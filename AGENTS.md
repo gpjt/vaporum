@@ -171,6 +171,11 @@ tailscale ip -4
 npm run build
 ```
 
+District plan A is a separate drawing in `docs/plan/`. The temporary
+user service `vaporum-plan.service` serves just that directory on the
+Tailscale address, port 8783. It needs no build. Keep the 3D study
+available on 8782 while reviewing the plan.
+
 ## Commands
 
 ```

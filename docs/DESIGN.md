@@ -5,6 +5,21 @@ walkable study is a small sample of it, built in the site's normal
 page so it can be tried over Tailscale on a phone. The original
 courtyard remains available in the pre-study revision `5135bcd`.
 
+## District plan A
+
+Open [the annotated district plan](plan/index.html) in a browser.
+It works offline with `plan.js` alongside it. The drawing is a proposal
+for the next scene. The walkable study still uses its original layout.
+The map uses metres east and south of the crater centre, with north up.
+The section follows x = −8 m. The surface walk passes beneath the
+promenade at z = −14 m, between the supports at −18 and −10 m.
+
+Try the views from the gate, the garden bench and the top of the stair
+first. Check the 3 m gap between the hall and water plant and the
+proposed ramp down to the airlock at walking speed. The sunlight layer
+estimates ground shadows from a round rim and simplified buildings.
+Test the actual crest and roof shapes before settling the low Sun.
+
 ## Comparing the illustrations
 
 The study opens in **Painted**. Tap **Original** at the top left to

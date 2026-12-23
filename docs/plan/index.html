@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaporum Base · District plan A</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#242d3b;--red:#b13820;--sea:#09696b;--gold:#eaa52e;--paper:#fcf4dc}
+body{margin:0;color:var(--ink);background:#eee3c5;font:16px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:1220px;margin:auto;padding:0 3% 30px;background:var(--paper)}
+header{display:flex;align-items:center;gap:15px;padding:23px 0 17px;border-bottom:3px solid}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(32px,5vw,56px);line-height:1;letter-spacing:-.055em;font-weight:900}
+.cap,small{font:bold 13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}
+header .cap{color:var(--red)}
+code{font:inherit}
+#mark{width:64px;flex:none}
+.edition{margin-left:auto;text-align:right;font-size:17px;font-weight:bold}
+.stripes{margin-left:auto;margin-bottom:5px;width:144px;height:10px;background:linear-gradient(90deg,#153f53 25%,#168185 25% 50%,#f3aa25 50% 75%,#db4722 75%)}
+nav{display:flex;align-items:center;gap:8px;margin:12px 0}
+button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:none;touch-action:manipulation}
+button:focus-visible,svg [role=button]:focus-visible{outline:3px solid #148c99;outline-offset:1px}
+nav button{padding:10px 18px;font-weight:bold;border-radius:4px;line-height:1.3}
+nav button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+nav button:hover:not([aria-pressed=true]),.key button:hover{background:#e8dcb9}
+nav small{margin-left:auto;color:#735438}
+.grid{display:grid;grid-template-columns: minmax(0,2fr) minmax(302px,1fr);gap:3%;align-items:start}
+svg{display:block;width:100%;height:auto}
+#map{border:1px solid #8e7757;background:#f4e9cb}
+#map text,#cut text{stroke:none;font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
+.pin{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pin rect{fill:#fff6de;stroke:var(--ink);stroke-width:.26}
+.pin text{font-size:3.26px;font-weight:bold;letter-spacing:-.09px}
+.pin circle,.key b{fill:var(--ink);background:var(--ink)}
+#map .pin .num{fill:white;text-anchor:middle;font-size:3.6px}
+.pin[aria-pressed=true] rect,.pin:hover rect{fill:#ffe096}
+.pin[aria-pressed=true] circle,.key button[aria-pressed=true] b{fill:var(--red);background:var(--red)}
+.pin[aria-pressed=true] .leader{stroke:var(--red);stroke-width:.52}
+#map[data-layer=inside] .pin:not([data-inside]),#map[data-layer=outside] .pin:not([data-outside]),#map[data-layer=light] .pin{display:none}
+#map:not([data-layer=inside]) #inside,#map:not([data-layer=outside]) #outside,#map:not([data-layer=light]) #light{display:none}
+aside{padding:6px 0}
+aside .cap,.sub .cap{color:var(--red)}
+h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 11px}
+#caption p{font-size:17px}
+#caption .measure{color:var(--sea);font-size:15px;font-weight:bold;border-top:1px solid #c1ae88;padding-top:10px;margin-top:12px}
+.key{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:18px 0}
+.key button{display:flex;gap:7px;align-items:center;text-align:left;font-size:15px;padding:4px 2px;min-height:42px}
+.key b{border-radius:50%;min-width:26px;color:white;text-align:center;line-height:26px}
+.key button[aria-pressed=true]{font-weight:bold;color:var(--red)}
+#note{padding:12px 15px 15px;border-left:5px solid var(--sea);background:#eee6c9}
+#note small{color:var(--sea);letter-spacing:.03em}
+h3{font-size:21px;letter-spacing:-.03em;line-height:1.15;margin:6px 0}
+#note p,.sub p{font-size:16px}
+#viewline{display:none;margin-top:12px}
+main:has(#map[data-layer=light]) #viewline{display:block}
+.sub{margin-top:22px;border-top:3px solid;padding:18px 0 0}
+.sub h2{font-size:26px}
+#cut{margin:12px 0}
+footer{padding-top:12px;display:flex;justify-content:space-between;gap:12px;margin-top:20px;border-top:1px solid #ae996e;font-size:14px}
+@media(max-width:850px){
+ main{max-width:700px;padding:0 14px 20px}
+ .grid{display:block}
+ aside{padding-top:16px;display:flex;flex-direction:column}
+ aside.detail #note{order:-1;margin-bottom:14px}
+ .key{margin:12px 0}
+ nav button{flex:1;padding:10px 4px}
+ nav small{display:none}
+}
+@media(max-width:540px){
+ main{padding:0 10px 16px}
+ header{gap:9px;padding:15px 0 11px}
+ header .cap{font-size:11px}
+ #mark{width:42px}
+ h1{font-size:clamp(25px,7.6vw,36px)}
+ .edition{font-size:12px;max-width:92px;line-height:1.1}
+ .stripes{width:70px;height:6px}
+ nav{gap:1px;margin:6px 0;font-size:15px}
+ #map{width:calc(100% + 20px);margin-left:-10px;border-width:1px 0}
+ .pin text{font-size:3.55px}
+ #caption p{font-size:16px}
+ .key button{font-size:14px}
+ .sub h2{font-size:23px}
+ footer{display:grid;gap:4px}
+}
+</style>
+<main>
+<header>
+<svg id="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#de4620"/><circle cx="43" cy="19" r="10" fill="#ffbe30"/><path d="M2 23L28 56L63 20L30 40L14 23Z" fill="#fff5da"/></svg>
+<div><div class="cap">Mare Vaporum · 2000</div><h1>Vaporum Base</h1></div>
+<div class="edition"><div class="stripes"></div>District plan A</div>
+</header>
+<nav aria-label="Map layers">
+<button data-view="plan" aria-pressed="true">Plan</button>
+<button data-view="inside" aria-pressed="false">Indoors</button>
+<button data-view="outside" aria-pressed="false">Surface</button>
+<button data-view="light" aria-pressed="false">Sunlight</button>
+<small>100 m across the rim</small>
+</nav>
+<div class="grid">
+<figure>
+<svg id="map" viewBox="-56 -56 112 112" data-layer="plan" aria-label="Proposed district, north up. Choose a numbered place for details.">
+<defs>
+<linearGradient id="tube"><stop stop-color="#a67948"/><stop offset=".14" stop-color="#fffadf"/><stop offset=".32" stop-color="#ffebbc"/><stop offset=".72" stop-color="#d7bb8d"/><stop offset="1" stop-color="#956d57"/></linearGradient>
+<linearGradient id="glass"><stop stop-color="#234957"/><stop offset=".2" stop-color="#78b8b2"/><stop offset=".45" stop-color="#47868c"/><stop offset="1" stop-color="#16384b"/></linearGradient>
+<radialGradient id="dome" cx=".28" cy=".35" r=".75"><stop stop-color="#eefca9" stop-opacity=".53"/><stop offset=".66" stop-color="#8fcb95" stop-opacity=".01"/><stop offset="1" stop-color="#083b41" stop-opacity=".55"/></radialGradient>
+<radialGradient id="roof" cx=".26" cy=".35" r=".74"><stop stop-color="#fffce1"/><stop offset=".64" stop-color="#f9da97"/><stop offset="1" stop-color="#ac6940"/></radialGradient>
+<pattern id="cells" width="1" height=".65" patternUnits="userSpaceOnUse"><rect width="1" height=".65" fill="#2a4967" stroke="#90a5bb" stroke-width=".08"/></pattern>
+<pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V1.2" stroke="#433949" stroke-width=".22"/></pattern>
+<pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#665443" stroke-width=".11" fill="none"/></pattern>
+<filter id="paper"><feTurbulence baseFrequency="1.54" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<g id="drawing" stroke="#413541" stroke-width=".19" stroke-linejoin="round" stroke-linecap="round"></g>
+<g id="labels"></g>
+</svg>
+</figure>
+<aside>
+<div id="caption" aria-live="polite"></div>
+<div id="viewline">
+<svg viewBox="0 0 340 120" role="img" aria-label="View from the gate past the low sill to the rover track, drawn to scale">
+<path d="M5 110H335" stroke="#3b3038" stroke-width="2"/>
+<path d="M0 54H93V65H0" fill="#caa36c" stroke="#3b3038"/>
+<path d="M91 2V51" stroke="#56a8ad" stroke-width="4"/>
+<path d="M91 51V54" stroke="#3b3038" stroke-width="4"/>
+<circle cx="37" cy="30.48" r="3" fill="#3b3038"/>
+<path d="M37 33V43L31 54M37 43L41 54M36 36L44 39" stroke="#3b3038" stroke-width="2.6" fill="none"/>
+<path d="M37 30.48L297.4 110" stroke="#c43822" stroke-width="1.8" stroke-dasharray="4 2"/>
+<path d="M288 109H309" stroke="#b28844" stroke-width="4" stroke-dasharray="2 2"/>
+<g font-size="13" font-weight="bold" fill="#242d3b"><text x="5" y="18">Gate</text><text x="102" y="25">Low sill</text><text x="6" y="84">Deck +4 m</text><text x="259" y="92">Tracks</text></g>
+</svg>
+<p>At the gate, an eye 1.68 m above the deck can see the tracks 18.7 m away if the sill is below 46 cm. Try glazing down to 20 cm.</p>
+</div>
+<div class="key" aria-label="Places"></div>
+<div id="note" aria-live="polite"></div>
+</aside>
+</div>
+<section class="sub">
+<div class="cap">North to south · section through the promenade</div>
+<h2>From the tower to the arrivals hall</h2>
+<svg id="cut" viewBox="-55 -24 110 30" role="img" aria-label="Section at x minus 8 metres. The Artemis Lounge deck stands 15 metres above the dust. The promenade floor is 4 metres above it."></svg>
+<p>The promenade leaves 3.2 m clear beneath its floor. A spiral stair climbs the remaining 11 m to the lounge. From the windows you can trace the railway over the far rim. Look up through the roof for Earth.</p>
+</section>
+<footer><span>Proposed dimensions in metres · Level 0 is the crater floor.</span><span>Vaporum Base &nbsp; / &nbsp; Study 02 &nbsp; · &nbsp; A</span></footer>
+</main>
+<script src="plan.js"></script>
+</html>
