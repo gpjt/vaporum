@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vaporum Base · District plan A</title>
+<title>Vaporum Base · District plan B</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#242d3b;--red:#b13820;--sea:#09696b;--gold:#eaa52e;--paper:#fcf4dc}
@@ -27,7 +27,7 @@ nav small{margin-left:auto;color:#735438}
 .grid{display:grid;grid-template-columns: minmax(0,2fr) minmax(302px,1fr);gap:3%;align-items:start}
 svg{display:block;width:100%;height:auto}
 #map{border:1px solid #8e7757;background:#f4e9cb}
-#map text,#cut text{stroke:none;font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
+#map text,#cut text,#north text{stroke:none;font-family:Arial,Helvetica,sans-serif;fill:var(--ink)}
 .pin{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pin rect{fill:#fff6de;stroke:var(--ink);stroke-width:.26}
 .pin text{font-size:3.26px;font-weight:bold;letter-spacing:-.09px}
@@ -37,7 +37,7 @@ svg{display:block;width:100%;height:auto}
 .pin[aria-pressed=true] circle,.key button[aria-pressed=true] b{fill:var(--red);background:var(--red)}
 .pin[aria-pressed=true] .leader{stroke:var(--red);stroke-width:.52}
 #map[data-layer=inside] .pin:not([data-inside]),#map[data-layer=outside] .pin:not([data-outside]),#map[data-layer=light] .pin{display:none}
-#map:not([data-layer=inside]) #inside,#map:not([data-layer=outside]) #outside,#map:not([data-layer=light]) #light{display:none}
+#map:not([data-layer=plan]) #arrival,#map:not([data-layer=inside]) #inside,#map:not([data-layer=outside]) #outside,#map:not([data-layer=light]) #light{display:none}
 aside{padding:6px 0}
 aside .cap,.sub .cap{color:var(--red)}
 h2{font-size:clamp(26px,2.4vw,36px);line-height:1.1;letter-spacing:-.045em;margin:5px 0 11px}
@@ -55,7 +55,7 @@ h3{font-size:21px;letter-spacing:-.03em;line-height:1.15;margin:6px 0}
 main:has(#map[data-layer=light]) #viewline{display:block}
 .sub{margin-top:22px;border-top:3px solid;padding:18px 0 0}
 .sub h2{font-size:26px}
-#cut{margin:12px 0}
+#cut,#north{margin:12px 0}
 footer{padding-top:12px;display:flex;justify-content:space-between;gap:12px;margin-top:20px;border-top:1px solid #ae996e;font-size:14px}
 @media(max-width:850px){
  main{max-width:700px;padding:0 14px 20px}
@@ -87,7 +87,7 @@ footer{padding-top:12px;display:flex;justify-content:space-between;gap:12px;marg
 <header>
 <svg id="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#de4620"/><circle cx="43" cy="19" r="10" fill="#ffbe30"/><path d="M2 23L28 56L63 20L30 40L14 23Z" fill="#fff5da"/></svg>
 <div><div class="cap">Mare Vaporum · 2000</div><h1>Vaporum Base</h1></div>
-<div class="edition"><div class="stripes"></div>District plan A</div>
+<div class="edition"><div class="stripes"></div>District plan B</div>
 </header>
 <nav aria-label="Map layers">
 <button data-view="plan" aria-pressed="true">Plan</button>
@@ -104,7 +104,6 @@ footer{padding-top:12px;display:flex;justify-content:space-between;gap:12px;marg
 <linearGradient id="glass"><stop stop-color="#234957"/><stop offset=".2" stop-color="#78b8b2"/><stop offset=".45" stop-color="#47868c"/><stop offset="1" stop-color="#16384b"/></linearGradient>
 <radialGradient id="dome" cx=".28" cy=".35" r=".75"><stop stop-color="#eefca9" stop-opacity=".53"/><stop offset=".66" stop-color="#8fcb95" stop-opacity=".01"/><stop offset="1" stop-color="#083b41" stop-opacity=".55"/></radialGradient>
 <radialGradient id="roof" cx=".26" cy=".35" r=".74"><stop stop-color="#fffce1"/><stop offset=".64" stop-color="#f9da97"/><stop offset="1" stop-color="#ac6940"/></radialGradient>
-<pattern id="cells" width="1" height=".65" patternUnits="userSpaceOnUse"><rect width="1" height=".65" fill="#2a4967" stroke="#90a5bb" stroke-width=".08"/></pattern>
 <pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V1.2" stroke="#433949" stroke-width=".22"/></pattern>
 <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#665443" stroke-width=".11" fill="none"/></pattern>
 <filter id="paper"><feTurbulence baseFrequency="1.54" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
@@ -139,7 +138,13 @@ footer{padding-top:12px;display:flex;justify-content:space-between;gap:12px;marg
 <svg id="cut" viewBox="-55 -24 110 30" role="img" aria-label="Section at x minus 8 metres. The Artemis Lounge deck stands 15 metres above the dust. The promenade floor is 4 metres above it."></svg>
 <p>The promenade leaves 3.2 m clear beneath its floor. A spiral stair climbs the remaining 11 m to the lounge. From the windows you can trace the railway over the far rim. Look up through the roof for Earth.</p>
 </section>
-<footer><span>Proposed dimensions in metres · Level 0 is the crater floor.</span><span>Vaporum Base &nbsp; / &nbsp; Study 02 &nbsp; · &nbsp; A</span></footer>
+<section class="sub">
+<div class="cap">Looking north · section beyond the rim</div>
+<h2>The solar field from Artemis</h2>
+<svg id="north" viewBox="-110 -26 110 30" role="img" aria-label="The lounge looks over the 12 metre crest to three rows of panels on the mare. The crest blocks the view from the crater floor."></svg>
+<p>Cross to the north windows of the lounge. The blue rows start about 33 m beyond the crest, on open ground. The green line shows the view to the foot of the nearest row. Down on the dust, the rock cuts off the view even to the top of the panels.</p>
+</section>
+<footer><span>Proposed dimensions in metres · Level 0 is the crater floor.</span><span>Vaporum Base &nbsp; / &nbsp; Study 02 &nbsp; · &nbsp; B</span></footer>
 </main>
-<script src="plan.js"></script>
+<script src="plan.js?draft=B"></script>
 </html>

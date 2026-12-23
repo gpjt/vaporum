@@ -118,10 +118,12 @@ view from the tower.
 
 ### Arrivals
 
-You arrive indoors through the Interstice gate. In the first view,
-somewhere beyond a curved information desk and a rack of postcards,
-you can see a sunlit rover track crossing grey dust under a black sky.
-Overhead, the departures board is turning over.
+The Interstice designer will make the gate on their side. We imagine
+an exterior glimpse of the Moon there. You step through into the
+pressurised arrivals hall, still looking out at the Moon. A curved
+information desk and a rack of postcards frame a low window. Beyond
+it, sunlit rover tracks cross grey dust under a black sky. Turn back
+into the hall and the departures board is turning over.
 
 The terminal has the bustle of a small airport. Baggage trolleys,
 illuminated transport emblems, a videophone, a kiosk selling
@@ -170,8 +172,9 @@ understand. While you wait for the pressure to change, you can see
 how long is left and which door will open next.
 
 Step out into the shadow of the crater rim. Walk beneath the
-promenade and follow rover tracks into hard sunlight past the solar
-arrays. Look back at the garden and find the bench where you were
+promenade and follow the rover tracks into hard sunlight. Look back
+through the arrivals window at the gate where you came in. Find
+the bench in the garden where you were
 sitting a few minutes ago. Up close you can see the footings, the
 radiator fins and the joints where one pressure vessel meets another.
 Further off, a dish turns slowly above the rocks.
@@ -189,8 +192,10 @@ fits together like one of the book's annotated illustrations. Now
 you can see where that train goes.
 
 Beyond the rim, the line runs across the mare towards other clusters
-of buildings. There are solar farms, a distant shuttle apron and low
-hills all the way to the horizon. Carry the lunar terrain well beyond
+of buildings. Put the solar arrays out on the mare, hidden by the
+rim until you reach the lounge. Through the north windows the rows
+of panels come into view. Further off there is a shuttle apron and
+low hills all the way to the horizon. Carry the lunar terrain well beyond
 the walkable area, especially where you can look down over the lip.
 
 Try a toroidal fusion power station on the floor of a neighbouring
@@ -441,8 +446,9 @@ For the study, leave a simple opening in the wall so
 you can walk straight out onto the lunar surface and back in again.
 Save the working airlock for the full scene. Walk past a parked rover,
 under a connecting tube and far enough out to look back through the
-glass at the people inside. Include a couple of pressure vessels,
-solar panels and enough of the crater to judge the light.
+glass at the people inside. The original study included a couple of
+pressure vessels, solar panels and enough of the crater to judge the
+light. For the full district, move the panels beyond the rim.
 
 ### Light
 

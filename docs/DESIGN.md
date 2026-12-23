@@ -5,7 +5,7 @@ walkable study is a small sample of it, built in the site's normal
 page so it can be tried over Tailscale on a phone. The original
 courtyard remains available in the pre-study revision `5135bcd`.
 
-## District plan A
+## District plan B
 
 Open [the annotated district plan](plan/index.html) in a browser.
 It works offline with `plan.js` alongside it. The drawing is a proposal
@@ -13,6 +13,19 @@ for the next scene. The walkable study still uses its original layout.
 The map uses metres east and south of the crater centre, with north up.
 The section follows x = −8 m. The surface walk passes beneath the
 promenade at z = −14 m, between the supports at −18 and −10 m.
+
+The first draft is in `dde44d3`. In B, arrive inside at (5, 22)
+on the +4 m deck. Face the rover tracks at (23.6, 20), about 6°
+north of east. Keep a low sill and space for the black sky above
+the rim. Leave the gate artwork in the Interstice to its designer.
+
+The solar field moves onto the mare north of the tower. The second
+section tries rows at z = −82, −91 and −100 m on ground at +8.5 m.
+At x = −8, an eye at +16.68 m by the lounge window (z = −30)
+looks over the +12 m crest with about 1.6 m to spare on the line
+to the foot of the nearest row. Keep the stair enclosed. Check the
+whole field against the actual ridgeline from every public path
+and window so only the lounge overlooks it.
 
 Try the views from the gate, the garden bench and the top of the stair
 first. Check the 3 m gap between the hall and water plant and the

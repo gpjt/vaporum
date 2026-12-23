@@ -120,9 +120,6 @@ function lock(){
 function equipment(){
   const tracks='M39 -17C28 -24 25 -15 25 -6S25 20 21 25S5 30 1 36';
   let s=path(tracks,'none','#8b7967',2.45,'stroke-dasharray=".19 .25"')+path(tracks,'none','#e1d3b8',1.64);
-  for(let i=0;i<3;i++)for(let j=0;j<2;j++){
-    s+=at(26.9+3.18*i,16+5.25*j,rect(-1.28,-2.54,2.56,5.08,cream)+rect(-1.12,-2.38,2.24,4.76,'url(#cells)'));
-  }
   s+=at(25,6.5,seq(3,i=>rect(-1.82,-2.15+1.67*i,3.64,1,ink,.3))+
     rect(-1.35,-2.72,2.7,5.44,cream,.4)+rect(-1.27,-2.22,2.54,1.3,dark,.4)+rect(-1.35,-.3,2.7,.68,red)
     +rect(-1,1,2,1.5,'url(#tube)'),8);
@@ -181,7 +178,10 @@ function arrow(x,z,a,c){
 function layers(){
   const sunLines=seq(3,i=>at(-39+i*5,30+i*3,
     path('M-6 0H6', 'none', white,1.08)+path('M-6 0H6','none',red,.53)+arrow(6,0,0,red),-35));
-  return group(route(inRoute,red)+route(branch,sea)+route(descent,dark,true)
+  const firstView=line([[5,22],[23.6,20]],red,.55,'stroke-dasharray="1 .8"')+
+    dot(23.6,20,.96,gold)+dot(5,22,.75,red)+arrow(15,20.92,-6,red);
+  return group(firstView+tag(36,24,'First view',19)+line([[27,22],[24.6,20]],ink,.26),'','id="arrival"')
+    +group(route(inRoute,red)+route(branch,sea)+route(descent,dark,true)
     +arrow(-8,-11,-90,red)+arrow(-8,9,-90,red)+arrow(0,-6,0,sea)+arrow(13,-1,90,sea)
     +tag(7,31,'Gate',12)+line([[7,28.8],[5,23]],ink,.28)
     +tag(7,-26,'+15 m',14)+tag(-33,4,'Rail',10)+line([[-28,4],[-25,4]],ink,.22),'','id="inside"')
@@ -191,7 +191,7 @@ function layers(){
     +tag(13,30,'Sunlit tracks',22)+line([[21,27.8],[23,21]],ink,.32),'','id="outside"')
     +group(sunLines+tag(-37,37,'Sun · 12°',20)+tag(-27,-24,'Rim shadow',23)+tag(29,31,'Direct sun',21)
     +tag(-2,45,'Low saddle · 7 m',30)+tag(10,-40,'Crest · 12 m',24)
-    +line([[5,22],[23.6,20]],red,.55,'stroke-dasharray="1 .8"')+dot(23.6,20,.96,gold)+dot(5,22,.75,red)
+    +firstView
     +tag(2,31,'First view',18)+line([[2,28.6],[5,22]],ink,.3),'','id="light"');
 }
 function furniture(){
@@ -209,7 +209,7 @@ $('#drawing').innerHTML=terrain+group(shade,'','id="shadow" opacity=".29"')+dist
 
 const places=[
   ['Arrivals',-10,39,22,[[-10,36],[-6,27]],'30 × 14 m · deck +4 m',
-   'From the Interstice gate, look east past the curved desk to a pair of sunlit tyre tracks. Turn back for the model shop on the south wall. Its half-built lander faces the departures board.','inside'],
+   'Step through the gate into the arrivals hall facing east. The first thing you see through the glass is the Moon. The desk and postcards frame the view. Turn back for the model shop and departures board.','inside'],
   ['Promenade',-40,-6,28,[[-26,-6],[-10,-6]],'6 m wide · deck +4 m',
    'Walk north along the glass. Take the first left for a view down into the station or the second for the airlock. Turn right beyond that for the garden. Keep going for the tower.','inside'],
   ['Garden',32,-31,20,[[29,-28],[19,-17]],'20 m across · crown +14 m',
@@ -217,13 +217,13 @@ const places=[
   ['Water plant',41,0,27,[[28,0],[18,6]],'14 × 8 m · gallery +4 m',
    'Follow the yellow pipe south from the garden to the gallery. The three tanks below the windows match the diagram on the rail. The return pipe runs under the floor.','inside'],
   ['Artemis',6,-43,21,[[3,-40],[-6,-31]],'15 m across · deck +15 m',
-   'An enclosed stair conceals the horizon until the last turn. Look south over the hall and the railway, then beyond the crater to the city. Try the fusion ring in the next depression to the north-east.','inside'],
+   'An enclosed stair conceals the horizon until the last turn. Look south over the station to follow the railway into the city. At the north windows the solar field comes into view for the first time. See the section below.','inside'],
   ['Airlock',-41,-16,20,[[-31,-16],[-18,-14]],'6 × 6 m · sill at 0 m',
    'A ramp drops 4 m in 12 m alongside the promenade. The outer door opens east, straight into the shadow under the walkway. Leave the door timing and the change into suits for a separate trial.','inside outside'],
   ['Station',-41,15,21,[[-30.5,15],[-21,9]],'16 m platform · rail at 0 m',
    'A two-car train comes out of the northern tunnel and stops below the glazed gallery. A low retaining wall keeps the track separate from the surface walk. The train is scenery for now.',''],
-  ['Solar field',26,37,24,[[27,34],[30,23]],'Six banks · facing south-west',
-   'The rover tracks lead to the arrays. Walk round the parked rover into sunlight and turn back between the water plant and the hall. The gap here is only 3 m wide.','outside']
+  ['Rover',41,13,18,[[32,13],[25,7]],'Surface · level 0',
+   'Walk past the parked rover into sunlight. Where the tyre tracks bend, turn west. Through the low window you can see someone arriving at the gate, standing where you started.','outside']
 ];
 function callout([name,x,z,w,a,,,layers],i){
   const id=i+1;
@@ -235,10 +235,10 @@ function callout([name,x,z,w,a,,,layers],i){
 $('#labels').innerHTML=places.map(callout).join('');
 $('.key').innerHTML=places.map(([name],i)=>`<button data-id="${i}" aria-pressed="false"><b>${i+1}</b>${name}</button>`).join('');
 const views={
-  plan:['01 / District plan','A station in a crater','Arrive in the south, walk north to the tower and watch for the train on your left. The garden occupies the eastern half of the crater. The rest of the city comes into view upstairs.','100 m rim to rim · about 84 m of level ground'],
+  plan:['01 / District plan','A first glimpse of the Moon','You arrive indoors, facing the sunlit rover tracks under a black sky. Turn into the station and follow the promenade north. Only from the Artemis Lounge can you see the solar field beyond the rim.','100 m rim to rim · about 84 m of level ground'],
   inside:['02 / Pressurised route','All the way indoors','Follow the red line from the gate to the spiral stair. The green branch goes through the garden to the water gallery. The dashed spur leads down to the airlock.',lengthOf(inRoute)+' m to the stair · '+lengthOf(branch)+' m from the junction to the gallery'],
   outside:['03 / Surface excursion','Out under the glass','Head east under the promenade, circle the garden clockwise and find the bench through the glass. Pass the rover on its west side. Return along the narrow lane north of arrivals.',lengthOf(outRoute)+' m suggested walk · '+lengthOf(descent)+' m from the promenade to the outer door'],
-  light:['04 / Low Sun','A break in the rim','The Sun shines from the south-west. A dip in the southern crest lets a shaft of light reach the rover tracks and the solar field. The airlock stays in shade.','Sun 12° high · bearing 235° · crest 7–12 m']
+  light:['04 / Low Sun','A break in the rim','The Sun shines from the south-west. A dip in the southern crest lets a shaft of light reach the rover tracks in the first view from the gate. The airlock stays in shade.','Sun 12° high · bearing 235° · crest 7–12 m']
 };
 const notes={
   plan:['Reading the plan','Choose a numbered place','Tap a label on the drawing or choose a place above for its dimensions and the view to look for. Switch layers to trace the two walks.'],
@@ -280,10 +280,8 @@ layer('plan');
 
 // Long section along x = -8. North is at the left. The glass tube is
 // cut open so that the floor, supports and stair are all visible.
-function section(){
-  let s=path('M-55 -8L-52 -10L-49 -12L-48 -10L-46 -9L-43 -2L-41 0H41L44 -2L46 -4L49 -7L52 -5L55 -6V5H-55Z','#bca789')
-    +path('M-55 -5L-49 -10L-42 1H43L49 -5L55 -4V5H-55Z','url(#hatch)','none');
-  s+=rect(-27.6,-15,7.2,15,'url(#tube)')+rect(-26.7,-15,5.4,11,dark)+rect(-24.4,-15,.8,11,sand);
+function towerSection(){
+  let s=rect(-27.6,-15,7.2,15,'url(#tube)')+rect(-26.7,-15,5.4,11,dark)+rect(-24.4,-15,.8,11,sand);
   for(let i=0;i<64;i++){
     const dx=Math.cos(i*Math.PI/12)*2.1;
     s+=rect(-24.44+dx,-4-i*11/64,.88,.13,cream,0,'stroke-width=".035"');
@@ -291,6 +289,12 @@ function section(){
   s+=path('M-31.5 -15V-16Q-31 -20 -24 -20Q-17 -20 -16.5 -16V-15Z','#70afb5')
     +path('M-31.5 -15H-16.5L-20.4 -13H-27.6Z',cream)+rect(-31.5,-15.5,15,1,red);
   s+=seq(7,i=>line([[-30+i*2,-15.5],[-29+i*1.67,-18.7]],cream,.32));
+  return s;
+}
+function section(){
+  let s=path('M-55 -8L-52 -10L-49 -12L-48 -10L-46 -9L-43 -2L-41 0H41L44 -2L46 -4L49 -7L52 -5L55 -6V5H-55Z','#bca789')
+    +path('M-55 -5L-49 -10L-42 1H43L49 -5L55 -4V5H-55Z','url(#hatch)','none');
+  s+=towerSection();
   for(let i=-18;i<=22;i+=8)s+=path(`M${i-1.6} 0l1 -3.4h1.2l1 3.4Z`,cream);
   s+=rect(-20.4,-7.5,34,4.3,cream,.32)+rect(-20.4,-7.1,34,2.95,sea)+rect(-20.4,-4.1,34,.45,red);
   s+=seq(13,i=>rect(-20+i*2.6,-7.2,.26,3.2,cream));
@@ -303,3 +307,22 @@ function section(){
   return group(s,'','stroke-linejoin="round" stroke="'+ink+'" stroke-width=".15"');
 }
 $('#cut').innerHTML=section();
+
+// Continue the same cut north along x = -8. SVG y is negative height.
+function northSection(){
+  const panels=seq(3,i=>at(-82-i*9,-8.5,
+    line([[0,0],[-.65,-1.45],[.64,0]],ink,.24)
+    +poly([[-2,-1.15],[-1.85,-1.5],[1,-.8],[.9,-.44]],'#315d87',ink,.14)));
+  const ground=path('M-110 -8.5H-62L-58 -9L-55 -8L-52 -10L-49 -12L-48 -10L-46 -9L-43 -2L-41 0H0V4H-110Z','#bca789')
+    +path('M-110 -7H-60L-55 -6L-49 -10L-42 1H0V4H-110Z','url(#hatch)','none');
+  // The lower ray is deliberately hidden behind the rock.
+  const lowRay=line([[-38,-1.68],[-83.85,-10]],red,.47,'stroke-dasharray=".9 .52"');
+  return group(lowRay+ground+panels+towerSection()
+    +line([[-30,-16.68],[-82,-8.5]],sea,.49)+dot(-30,-16.68,.56,white)
+    +dot(-38,-1.68,.45,red)+line([[-38,-1.68],[-38,0]],ink,.25)
+    +text(-91,-15,'Solar field',3.65)+text(-91,-11.5,'+8.5 m',2.9)
+    +text(-50,-18.2,'Crest +12 m',3.15)+text(-24,-21.6,'Artemis',3.65)
+    +text(-107,1,'N',3)+text(-4,1,'S',3),
+    '','stroke-linejoin="round" stroke="'+ink+'" stroke-width=".15"');
+}
+$('#north').innerHTML=northSection();
