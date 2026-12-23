@@ -1,4 +1,11 @@
-# A World-wide WAD site to start from
+# Vaporum Base
+
+A holiday on the Moon in the year 2000, as imagined in 1979.
+The [design brief](docs/VAPORUM-BRIEF.md) describes the city and
+[the first visual study](docs/VAPORUM-BRIEF.md#the-first-visual-study).
+The runnable site is still the [template courtyard](docs/DESIGN.md).
+
+## About the template
 
 [World-wide WAD](https://github.com/gpjt/world-wide-wad) is a
 cheap-and-cheerful metaverse: you do not need to be a big company to

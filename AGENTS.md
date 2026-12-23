@@ -4,8 +4,9 @@ This is a World-wide WAD site: one web page that draws a small 3D place
 people can walk round, see each other in, and chat. Portals to other
 sites are plain links. It began as a copy of `gpjt/wwwad-site-template`.
 
-Read `README.md` first for what is here and how to run it, and
-`docs/DESIGN.md` for what the place is. The project this belongs to is
+Read `README.md` first for what is here and how to run it,
+`docs/DESIGN.md` for the current scene and `docs/VAPORUM-BRIEF.md`
+for the agreed direction and first visual study. The project this belongs to is
 described in `gpjt/world-wide-wad` (`DESIGN.md` there); you do not need
 it to work here.
 
@@ -146,6 +147,29 @@ top of the file).
   building that is usually the main one; a habit of your own, such as
   a new branch for each piece of work, is not the owner's wish until
   they say so.
+
+## Private visual references
+
+The owner keeps a local mood board in `mood-board-images/`. Use it for
+inspiration only. Keep the originals and any copies out of Git, the
+site and the preview. The directory is deliberately ignored.
+
+## Phone preview on Vivian
+
+The owner reviews work on a phone over Tailscale. The temporary user
+service `vaporum-preview.service` serves this checkout on Vivian's
+Tailscale IPv4 address only, port 8782. The owner confirmed the
+courtyard works there. Keep this preview watcher-only. The presence
+and voice tests exercise signed-in behaviour with a stand-in for Google.
+
+Check the service and address, then rebuild and ask the owner to refresh
+the same URL. A temporary service may be gone after a reboot.
+
+```
+systemctl --user is-active vaporum-preview.service
+tailscale ip -4
+npm run build
+```
 
 ## Commands
 

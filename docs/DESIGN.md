@@ -1,4 +1,8 @@
-# The place
+# The current scene
+
+The [Vaporum Base design brief](VAPORUM-BRIEF.md) describes what
+we plan to build. This file documents the courtyard you can walk
+around in the meantime.
 
 What this site is, and why it is built as it is. Keep it up to date as
 the place changes: it is what the next person, or the next agent, reads

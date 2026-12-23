@@ -1,6 +1,8 @@
 node_modules/
 dist/
 shots/
+/.codex-attachments/
+/mood-board-images/
 .DS_Store
 
 # keys and lists of people never belong in the repo
