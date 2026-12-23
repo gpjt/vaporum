@@ -47,13 +47,18 @@ function palette(){
   });
   grain.colorSpace=THREE.NoColorSpace;
   grain.wrapS=grain.wrapT=THREE.RepeatWrapping;
+  const brush=brushTile();
+  printMaterial.uniforms.paper.value=grain;
+  printMaterial.uniforms.brush.value=brush;
   pigments.onBeforeCompile=s=>{
     s.uniforms.grain={value:grain};
+    s.uniforms.illustrate=illustrate;
+    s.uniforms.brush={value:brush};
     const vary='varying vec3 worldP, worldN; varying float coating;\n';
     s.vertexShader=vary+'attribute float finish;\n'+s.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       worldP=position; worldN=normal; coating=finish;`);
-    s.fragmentShader=vary+'uniform sampler2D grain;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    s.fragmentShader=vary+'uniform sampler2D grain, brush; uniform bool illustrate;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;
       vec3 eye=normalize(cameraPosition-p);
       float facing=max(0.,dot(n,eye));
@@ -83,10 +88,35 @@ function palette(){
         painted*=1.+.065*wash+.055*fleck.g;
         painted*=.30+.70*smoothstep(.035,.31,facing);
       }
+      if(illustrate){
+        // Project the brush over each side of a curve. Reduce the scale
+        // on the landscape so a stroke carries across several rocks.
+        vec3 q=p*(coating>2.5 ? .32 : 1.65);
+        vec3 w=n*n; w*=w; w/=dot(w,vec3(1.));
+        float drag=dot(w,vec3(texture2D(brush,q.zy).r,texture2D(brush,q.xz).r,texture2D(brush,q.xy).r))-.5;
+        float scumble=texture2D(brush,vec2(q.x+.52*q.y,q.z-.8*q.y)*.31).r-.5;
+        float stroke=drag+.58*scumble+.19*fleck.g;
+        if(coating<1.5){
+          float plane=dot(n,normalize(vec3(-.72,.87,.49)))+.31*stroke;
+          float shade=1.-smoothstep(-.23,.09,plane);
+          float bright=smoothstep(.35,.68,plane);
+          // Cool half tones, amber light and reflected colour just
+          // inside the shaded edge. Keep the low lunar sun outside.
+          vec3 tone=mix(vec3(1.),vec3(.61,.71,.88),shade)+bright*vec3(.26,.22,.11);
+          painted*=mix(vec3(1.),tone,indoor);
+          painted+=indoor*base*(.125+.19*max(0.,-n.y));
+          painted+=indoor*(.12*bright*base+.095*shade*(1.-facing)*vec3(.95,.62,.47));
+          float shine=dot(n,normalize(eye+vec3(-.55,.76,.35)))+.042*stroke;
+          painted+=vec3(1.,.96,.81)*smoothstep(.963,.995,shine)*(.22+.46*coating);
+          painted*=.56+.44*smoothstep(.03,.16,facing+.06*drag);
+        }
+        painted*=1.+stroke*.41;
+        painted+=vec3(.039,.032,.028)*max(0.,stroke);
+      }
       outgoingLight=painted+vec3(.009,.005,.009);
       #include <opaque_fragment>
     `).replace('#include <dithering_fragment>',`
-      gl_FragColor.rgb+=.053*fleck.r+.022*wash;
+      if(!illustrate) gl_FragColor.rgb+=.053*fleck.r+.022*wash;
     `);
   };
 }

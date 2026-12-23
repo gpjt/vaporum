@@ -30,6 +30,7 @@ const walker = wwwadWalk({
   start: { x: PLACES[0][1], z: PLACES[0][2], yaw: PLACES[0][3] * PI / 180 },       // where the body is before anyone has entered: the first place (whose heading is in degrees; this one is in radians)
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
+  alsoButtons: [$('original'), $('painted')],
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),
   onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
@@ -56,7 +57,7 @@ function update(dt) {
 function frame(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
   update(dt);
-  renderer.render(scene, camera);
+  renderStudy();
   requestAnimationFrame(frame);
 }
 
@@ -97,7 +98,7 @@ function installDebug() {
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
-      renderer.render(scene, camera);
+      renderStudy();
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up

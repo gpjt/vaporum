@@ -54,9 +54,21 @@ body { --wwwad-panel: var(--glass); --wwwad-text: var(--paper); --wwwad-dim: var
   --wwwad-hover: rgba(244, 244, 240, 0.12); --wwwad-fade: var(--ink); --wwwad-joy: rgba(28, 37, 48, 0.28); --wwwad-knob: rgba(244, 244, 240, 0.7); }
 .hud { position: fixed; display: none; }
 body[data-mode="walk"] .hud { display: flex; }
-#mark { top: 14px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; text-shadow: 0 1px 8px rgba(28, 37, 48, 0.5); pointer-events: none; }
+#mark { top: 20px; left: 16px; font-weight: 700; font-size: 1.15rem; line-height: 1; text-shadow: 0 1px 8px rgba(28, 37, 48, 0.5); pointer-events: none; }
+#comparison { left: 178px; top: 10px; padding: 2px; background: rgba(37,32,45,.84); border-radius: 24px; border: 1px solid var(--line); }
+#comparison button { border: 0; background: transparent; padding: 0 13px; height: 36px; border-radius: 22px; font-size: 14px; font-weight: 600; touch-action: manipulation; }
+#comparison button[aria-pressed="true"] { color: var(--ink); background: #ffda84; }
 #tools { top: 10px; right: 12px; gap: 8px; align-items: flex-start; }
-@media (max-width: 460px) { #mark { top: 56px; } }      /* on a narrow screen the title drops below the buttons */
+@media (max-width: 620px) {
+  #mark { top: 60px; }
+  #comparison { left: 12px; }
+  body #door { top: 86px; }
+}
+@media (max-width: 440px) {
+  body[data-net="on"] #comparison { top: 58px; }
+  body[data-net="on"] #mark { display: none; }
+  body[data-net="on"] #door { top: 106px; }
+}
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
 /* The buttons at the top are round pictures: a loudspeaker with an arrow beside it and a microphone (the sound controls, made
@@ -81,6 +93,10 @@ body:not([data-mode="walk"]) #door { display: none; }
 .wwwad-where { top: 104px; }
 </style>
 <div id="mark" class="hud ui">Vaporum Base</div>
+<div id="comparison" class="hud ui" role="group" aria-label="Illustration study">
+  <button type="button" id="original" aria-pressed="false">Original</button>
+  <button type="button" id="painted" aria-pressed="true">Painted</button>
+</div>
 <div id="tools" class="hud ui">
   <span id="sound"></span>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>

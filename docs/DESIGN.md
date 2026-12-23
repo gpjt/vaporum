@@ -5,6 +5,31 @@ walkable study is a small sample of it, built in the site's normal
 page so it can be tried over Tailscale on a phone. The original
 courtyard remains available in the pre-study revision `5135bcd`.
 
+## Comparing the illustrations
+
+The study opens in **Painted**. Tap **Original** at the top left to
+see the rendering from `c8bf208`. The two buttons keep your position
+and view, including the angle of your head. The choice lasts until
+you reload. Try the curve of the robot's casing, the traveller's
+red sleeves and the edge of the crater against the sky.
+
+The material in `src/25-illustration.js` lays strokes over the models
+in world coordinates. It brings up warm highlights and cools the
+shaded side of a curve. `src/26-print.js` draws a brush texture once
+with its own random seed, independent of the scenery. A final pass
+uses the colour and depth of neighbouring pixels to pick out edges
+in brown or blue-black and deepen contact shadows. The same depth
+locates the visible surface in the world so the paper grain, brush
+marks and pencil pressure follow it as you walk. The grain blends
+between fixed scales with distance. On the sky it follows direction
+alone.
+
+At 960 × 610 the opening shot went from 78 calls and 287,078 triangles
+to 79 and 287,080, including the initial shadow map. The extra two
+triangles cover the whole screen. Pixel shading and the extra colour
+and depth buffers cost more than those counts suggest. Check the
+feel of walking on a real phone.
+
 ## A short walk
 
 Walk between the traveller with the coffee and the robot, through

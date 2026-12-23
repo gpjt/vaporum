@@ -538,6 +538,16 @@ uses what an earlier one defines.
   study, files 25 through 37 build the scenery and the staged figures.
   See `docs/DESIGN.md` for their roles. The lighting shader uses the
   current promenade bounds and the sun shadow map is drawn once.
+- `src/26-print.js` switches the study between Painted (default) and
+  Original (`c8bf208`). Both live and test frames use `renderStudy()`.
+  Keep the paper and brush textures anchored to the scene. The owner
+  found grain fixed to the screen distracting during movement.
+  For matching Original shots, add this field to a shot spec. Keep
+  the brush seed independent of the scenery so both show the same place.
+
+  ```json
+  "eval": ["document.getElementById(\"original\").click()"]
+  ```
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
 - `src/80-visitors.js` how other people are drawn, and the join to the

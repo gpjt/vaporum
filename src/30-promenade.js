@@ -43,6 +43,7 @@ function glazing(){
       c.fillStyle='#fffbdd10';c.fillRect(x,0,b,h);
     }
   });
+  const jambDepth=.74;
   for(const s of [-1,1]){
     const x=s*5.73;
     solid(x,-2,8.54,.48);
@@ -60,13 +61,15 @@ function glazing(){
     box(ivory,s*1.51,2,-2,.34,4,.65);
     box(ink,s*1.334,1.56,-2,.025,3.12,.69);
     box(red,s*1.44,1.58,-1.66,.08,3.15,.04);
-    for(const z of [-2.35,-1.65]){
+    // Centre each casing on the frame surface so its face stands 2 cm proud.
+    for(const side of [-1,1]){
+      const z=-2+side*jambDepth/2;
       box(gold,s*1.48,1.68,z,.14,.26,.04);
       box(teal,s*1.48,1.72,z,.102,.049,.05,2);
     }
   }
   box(ivory,0,3.55,-2,3.05,.95,.68);
-  frameOpening(0,1.24,-2,3.14,4.2,.23,.55,.74,sand,1);
+  frameOpening(0,1.24,-2,3.14,4.2,.23,.55,jambDepth,sand,1);
   panel(ink,0,3.47,-1.61,2.94,.72,.10,.10);
   card(sign('Surface   ↑','01  /  MARE VAPORUM'),0,3.47,-1.55,2.78,.635);
   card(sign('Promenade','01  /  VAPORUM BASE'),0,3.47,-2.36,2.78,.635,PI);
