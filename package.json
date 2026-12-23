@@ -1,0 +1,29 @@
+{
+  "name": "wwwad-site-template",
+  "private": true,
+  "description": "A small World-wide WAD site to start your own from: a courtyard in flat colours, with steps, a terrace and one portal.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "npm run build && node --check dist/app.mjs",
+    "serve": "npm run build && node node_modules/wwwad-core/scripts/serve.cjs --port 8780",
+    "smoke": "npm run check && node node_modules/wwwad-walk/test/tools/prod.cjs desktop",
+    "test:page": "node build.mjs && node node_modules/wwwad-walk/test/tools/prod.cjs desktop && node node_modules/wwwad-walk/test/tools/prod.cjs touch && node node_modules/wwwad-walk/test/tools/live.cjs desktop && node node_modules/wwwad-walk/test/tools/live.cjs touch && node node_modules/wwwad-core/test/tools/fail.cjs",
+    "test:walk": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs walk.json",
+    "test:pictures": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs door.json && node node_modules/wwwad-core/test/tools/shot.cjs door-without.json",
+    "test:presence": "node build.mjs && node node_modules/wwwad-walk/test/tools/presence.cjs",
+    "test:portal": "node build.mjs && node node_modules/wwwad-walk/test/tools/portal.cjs",
+    "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/voice.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice",
+    "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs",
+    "leftovers": "node leftovers.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1",
+    "wwwad-core": "github:gpjt/wwwad-core#39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323",
+    "wwwad-walk": "github:gpjt/wwwad-walk#ebac33fb5d39432af8f8f3ebb7307d55f69c9043b2d042fd4851b2e76ba0da78"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
