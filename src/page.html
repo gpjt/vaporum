@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>The Courtyard</title>
+<title>Vaporum Base</title>
 <!-- Where this site's presence and chat server listens, relative to this page. Remove it and the place is walked alone. -->
 <meta name="wwwad-server" content="ws">
 <style>
@@ -19,7 +19,7 @@
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }      /* the page never scrolls, and a drag past its edge is not a gesture for the browser */
-body { background: #9fc4e8; color: var(--paper); font: 400 15px/1.45 system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+body { background: #100e18; color: var(--paper); font: 400 15px/1.45 system-ui, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -29,7 +29,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.185.1/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.185.1/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="Walkable 3D view of a courtyard"></canvas>
+<canvas id="view" tabindex="0" aria-label="Walkable 3D view of Vaporum Base"></canvas>
 
 <style>
 #who { display: grid; gap: 8px; justify-items: start; }
@@ -80,7 +80,7 @@ body:not([data-mode="walk"]) #door { display: none; }
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */
 .wwwad-where { top: 104px; }
 </style>
-<div id="mark" class="hud ui">The Courtyard</div>
+<div id="mark" class="hud ui">Vaporum Base</div>
 <div id="tools" class="hud ui">
   <span id="sound"></span>
   <button id="placesBtn" class="chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="places">Places</button>
@@ -118,7 +118,7 @@ body[data-ready] #boot { opacity: 0; visibility: hidden; pointer-events: none; }
     window.__boot('ERROR: this device could not start the 3D view (' + String(why).replace(/^Uncaught (Error: )?/, '') + ').'); el.dataset.failed = '1';
   };
   addEventListener('error', function (e) { window.__fail(e && e.message ? e.message : 'script error'); });
-  window.__boot('the courtyard'); window.__boot('fetching three.js 0.185.1 ...');
+  window.__boot('vaporum base'); window.__boot('fetching three.js 0.185.1 ...');
 })();
 </script>
 <script type="module" onerror="window.__fail('the 3D library did not load')">

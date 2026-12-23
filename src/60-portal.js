@@ -44,7 +44,7 @@ function buildPortal() {
   block(COLOUR.frame, x - 0.12, x + 0.5, h, h + 0.15, z - w / 2, z + w / 2, { solid: false });
   const glow = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow);
-  sheet.rotation.y = -PI / 2; sheet.position.set(x + 0.3, h / 2, z);       // facing west, into the yard, a little way into the wall
+  sheet.rotation.y = -PI / 2; sheet.position.set(x + 0.3, h / 2, z);       // facing west, into the promenade, a little way into the wall
   scene.add(sheet);
   colliders.push({ x0: x + 0.3, x1: x + 0.5, z0: z - w / 2, z1: z + w / 2, y0: 0, y1: h });      // nobody walks out through the back of it
   // It moves between two colours, slowly, so that it reads as a way out and not as paint. Still, for those who ask for less motion.
@@ -65,9 +65,8 @@ function portalFrame() {
   if (portalWays.leaving) return;
   const { x, z, w } = PORTAL_AT, out = x - P.x;            // out: how far in front of the doorway they are. Less than nothing is behind it.
   const facingIt = -Math.sin(P.yaw) > 0.2;                 // looking east, more or less. Someone who has just arrived through it has their back to it, and is not told about it.
-  // On the ground, and on the yard's side of the doorway. Nobody can get behind it here, because the courtyard ends at this wall.
-  // If you build on beyond the wall, someone behind it and in line with the doorway must not be taken through it: hence out >= 0.
-  const inFront = P.gy < 0.5 && out >= 0;
+  // Only from the promenade. It is possible to walk behind the portal outside.
+  const inFront = P.gy < 0.5 && P.z > -2 && out >= 0;
   let near = null, through = null;
   if (inFront && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
   if (inFront && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];

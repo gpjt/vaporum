@@ -534,7 +534,10 @@ uses what an earlier one defines.
 - `src/20-build.js` the shapes: `block`, `post`, `steps` (a flight
   rising north, south, east or west), `standOn`. Read its top: it says
   what makes a thing solid and what makes it a floor.
-- `src/40-scene.js` **the place itself. Start here.**
+- `src/40-scene.js` **the place itself. Start here.** For the visual
+  study, files 25 through 37 build the scenery and the staged figures.
+  See `docs/DESIGN.md` for their roles. The lighting shader uses the
+  current promenade bounds and the sun shadow map is drawn once.
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
 - `src/80-visitors.js` how other people are drawn, and the join to the

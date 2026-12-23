@@ -1,10 +1,7 @@
 import * as THREE from 'three';
 
 // ---------------------------------------------------------------------------
-// The Courtyard: a World-wide WAD site to start your own from. A walled yard
-// with steps up to a terrace, a wall and a pillar to walk round, and one
-// portal. Everything is in flat colours and is made by this page when it
-// opens. Units are metres. +Y is up; north is -Z, east is +X.
+// Vaporum Base. Units are metres. +Y is up, north is -Z, east is +X.
 //
 // This file: the things every other file uses. The files are joined end to
 // end by build.mjs, in the order of their names, so they share one scope.
@@ -20,19 +17,25 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 // --- renderer, scene, camera ----------------------------------------------------
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.setPixelRatio(TEST ? 1 : Math.min(window.devicePixelRatio || 1, 2));       // sharp on a phone, but no more pixels than twice the screen's own
+renderer.setPixelRatio(TEST ? 1 : Math.min(window.devicePixelRatio || 1, 1.65));       // limit fill cost on high density displays
 
-const SKY = 0x9fc4e8;                                // the sky is one colour; src/page.html uses the same for the page behind the view
+const SKY = 0x090816;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 
 const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 200);
 camera.rotation.order = 'YXZ';                       // turn, then tilt: what a head does. The walking library expects it.
 
-// Two lights and no shadows: the sky from above and the ground from below, and a sun to make the sides of things differ.
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.9));
-const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-sun.position.set(6, 12, 4);
+// The low sun and the landscape are fixed. Reuse the first shadow map
+// throughout the walk. The cool fill keeps shaded regolith legible.
+scene.add(new THREE.HemisphereLight(0x9eb7ed, 0xab8988, 1.24));
+const sun = new THREE.DirectionalLight(0xffeed3, 5.3);
+sun.position.set(-54, 18, 8); sun.target.position.set(0,0,-9); scene.add(sun.target);
+sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-34,right:34,top:21,bottom:-21,near:1,far:117});
+sun.shadow.radius=1.2; sun.shadow.normalBias=.027; sun.shadow.bias=-.00014;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
+renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
 scene.add(sun);
 
 const animated = [];                                 // functions run every frame: (seconds since the page opened, seconds since the last frame)

@@ -3,9 +3,10 @@
 A holiday on the Moon in the year 2000, as imagined in 1979.
 The [design brief](docs/VAPORUM-BRIEF.md) describes the city and
 [the first visual study](docs/VAPORUM-BRIEF.md#the-first-visual-study).
-The runnable site is still the [template courtyard](docs/DESIGN.md).
+The [walkable study](docs/DESIGN.md) takes you from the promenade
+out to the lunar surface.
 
-## About the template
+## About the site
 
 [World-wide WAD](https://github.com/gpjt/world-wide-wad) is a
 cheap-and-cheerful metaverse: you do not need to be a big company to
@@ -13,13 +14,9 @@ build a world of your own. Each world is an ordinary web page that draws its
 own 3D place. A shared protocol lets visitors see each other and chat,
 and a portal from one world to another is a plain link.
 
-This repository is a working site to make your own from: a courtyard in
-flat colours with steps, a terrace, a wall and a pillar to walk round,
-and one portal, to [the Interstice](https://interstice.gpjt.dev/), the
-place that joins every World-wide WAD site to the others. People who
-have joined in can chat in writing and talk aloud, each voice quieter
-with distance. It is deliberately plain, so that there is nothing to
-tear out.
+The site began as a copy of `gpjt/wwwad-site-template`. The original
+portal to [the Interstice](https://interstice.gpjt.dev/) is in the
+east wall of the promenade.
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
@@ -27,8 +24,7 @@ commands, and where things are.
 
 ## Starting
 
-On GitHub, press "Use this template" to make a repository of your own,
-and clone it. You need Node 22 or later, and
+Clone the repository. You need Node 22 or later and
 [`uv`](https://docs.astral.sh/uv/) to run the server (it fetches Python
 by itself).
 
@@ -41,7 +37,7 @@ npm run serve
 (npm 11 and older warn about a setting they do not know, `allow-git`.
 That is expected and harmless: `.npmrc` says why it is there.)
 
-Then open `http://localhost:8780/`. You are standing in the courtyard:
+Then open `http://localhost:8780/`. You start on the promenade.
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 
@@ -88,9 +84,9 @@ It takes several minutes: it opens the page in a headless browser as a
 desktop and as a phone, walks the routes in `test/walk.json`, and runs
 two browsers against the real server.
 
-## Making it yours
+## Working on the study
 
-1. **Change the place.** `src/40-scene.js` is the courtyard. Move a
+1. **Change the place.** `src/40-scene.js` assembles the study. Move a
    wall or change a colour, then build the page again and reload it in
    the browser. The server can be left running: it reads the page
    afresh each time it is asked for.
@@ -98,7 +94,7 @@ two browsers against the real server.
    ```
    npm run build
    ```
-2. **Name it.** The template calls itself "The Courtyard" and
+2. **Before deployment**, check for the template names "The Courtyard" and
    `courtyard`, at the made-up address `courtyard.example.org`. The
    names that matter to how the site runs are in:
    - `src/page.html`: the title, the mark in the corner, the first

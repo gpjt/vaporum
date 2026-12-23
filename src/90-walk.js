@@ -1,7 +1,7 @@
 // ===========================================================================
 // Walking, and the frame loop. The body, the keys, mouse and touch, and the
 // controls round the view (Places, Full screen, the hint, the joystick) are
-// the shared library wwwad-walk. This file tells it about the courtyard,
+// the shared library wwwad-walk. This file tells it about the promenade,
 // draws each frame, and starts everything.
 // ===========================================================================
 
@@ -10,9 +10,10 @@
 // Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), and how far they look up.
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
-  ['Courtyard', 0, 6, 0, 0],
-  ['Terrace', 0, -7.5, 180, -8],
-  ['Far corner', -7, 7, 315, 0],
+  ['Promenade', 0, 6, 0, 0],
+  ['Lunar surface', 0, -6, 312, 8],
+  ['Under the tube', 0, -18.5, 180, 10],
+  ['Promenade west', -7, 7, 315, 0],
   ['Interstice door', 8, 0, 90, 0],                        // just inside the portal, with their back to it, as if having stepped out of it
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
