@@ -1,16 +1,22 @@
 {
   "name": "Vaporum Base",
-  "bounds": {"min": [-24, -5, -34], "max": [24, 20, 14]},
+  "bounds": {"min": [-44, -2, -44], "max": [44, 22, 44]},
   "max_speed": 5.6,
   "voice": {"radius": 12},
   "arrivals": [
-    {"name": "Promenade", "p": [0, 0, 6], "yaw": 0},
-    {"name": "Lunar surface", "p": [0, 0, -6], "yaw": 312},
-    {"name": "Under the tube", "p": [0, 0, -18.5], "yaw": 180},
-    {"name": "Promenade west", "p": [-7, 0, 7], "yaw": 315},
-    {"name": "Interstice door", "p": [8, 0, 0], "yaw": 90}
+    {"name": "Arrivals", "p": [-1.65, 4, 22.35], "yaw": 285},
+    {"name": "Window", "p": [6.55, 4, 21.94], "yaw": 280},
+    {"name": "Promenade", "p": [-8, 4, 11], "yaw": 0},
+    {"name": "Concourse", "p": [1.4, 4, 20.3], "yaw": 65},
+    {"name": "Station", "p": [-20.95, 4, 10.9], "yaw": 44},
+    {"name": "Garden", "p": [6.6, 4, -6.1], "yaw": 310},
+    {"name": "Airlock", "p": [-15, 0, -14], "yaw": 270},
+    {"name": "Lunar surface", "p": [33, 0, -10], "yaw": 90},
+    {"name": "Under the tube", "p": [-8, 0, -14], "yaw": 270},
+    {"name": "Artemis Lounge", "p": [-6, 15, -17.9], "yaw": 218},
+    {"name": "North windows", "p": [-8, 15, -30], "yaw": 0},
+    {"name": "Earth", "p": [-8.55, 15, -19.2], "yaw": 163},
+    {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285}
   ],
-  "static": [
-    {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}
-  ]
+  "static": [{"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}]
 }

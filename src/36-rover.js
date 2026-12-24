@@ -1,7 +1,7 @@
-// Six-wheel utility vehicle. Front faces the promenade.
+// Six-wheel utility vehicle. The pressure sphere sits in a cradle above the bogies.
 function rover(){
-  solid(3.8,-8,2.64,4.52);
-  local(3.8,0,-8,0,()=>{
+  solid(25,15.1,2.64,4.52);
+  local(25,0,15.1,0,()=>{
     shadow(0,0,4.95,6.94);
     box(navy,0,.68,0,1.86,.39,3.98);
     box(gold,0,.96,0,2.21,.23,4.19);
@@ -21,34 +21,49 @@ function rover(){
         box(ivory,x,1.039,z,.532,.078,1.22);
       }
     }
-    panel(ivory,0,1.822,.84,2.02,1.599,2.34,.27);
-    panel(red,0,1.487,1.998,1.96,.21,.076,.044);
-    panel(rubber,0,2.064,2,1.826,.779,.087,.19);
-    panel(0x24465f,0,2.064,2.042,1.74,.698,.05,.166,1);
-    box(sand,0,2.064,2.094,.05,.71,.054,1);
+    // Concentric sections of one sphere make the hull, the wraparound
+    // visor and its seals. Longitude zero is the direction of travel.
+    const zCab=.79, yCab=2.08;
+    function shell(colour,r,left,right,bottom,top,finish=0){
+      const skin=new THREE.SphereGeometry(r,Math.max(3,Math.ceil(8*(right-left))),Math.max(2,Math.ceil(10*(top-bottom))),
+        PI/2+left,right-left,PI/2-top,top-bottom);
+      stamp(skin,colour,pose(0,yCab,zCab,0,0,0),finish);
+    }
+    shell(ivory,1.22,-PI,PI,-PI/2,PI/2);
+    shell(red,1.239,-PI,PI,-.48,-.31);
+    shell(ink,1.243,-1.89,1.89,-.155,.651);
+    for(let i=-2;i<=2;i++){
+      const a=i*.74;
+      shell(0x13475c,1.256,a-.342,a+.342,-.11,.594,1);
+      shell(0x619ba8,1.27,a-.332,a+.332,.515,.536);
+    }
+    drum(navy,0,3.239,zCab,.47,.12);
+    drum(ivory,0,3.32,zCab,.45,.06,.36);
+    drum(gold,0,3.41,zCab,.114,.13,.09,2);
     box(alloy,0,1.15,2.146,2.14,.152,.117,1);
-    card(sign('VR • 17','SURFACE SERVICE','#292437','#ffe495',false),0,1.393,2.061,.72,.166);
+    card(sign('VR • 17','SURFACE SERVICE','#292437','#ffe495',false),0,1.231,2.22,.81,.19);
     for(const s of [-1,1]){
-      drum(rubber,.756*s,1.407,2.06,.169,.09,.169,0,PI/2);
-      drum(bone,.756*s,1.407,2.116,.133,.029,.133,2,PI/2);
-      local(s*1.013,1.802,.862,s*PI/2,()=>{
-        panel(navy,0,.263,0,1.864,.79,.055,.17);
-        panel(0x23505b,0,.263,.036,1.794,.72,.034,.15,1);
-        box(red,0,-.32,.014,2.28,.215,.032);
-        box(bone,.164,.26,.092,.084,.775,.074);
-        card(sign('V • 17','VAPORUM BASE'),-.32,-.324,.047,.928,.211);
-        box(alloy,.77,-.18,.09,.254,.045,.086,1);
+      rod(alloy,[s*.89,1.05,1.94],[s*.89,1.4,1.94],.054);
+      drum(rubber,.89*s,1.414,1.94,.18,.27,.15,0,PI/2);
+      drum(bone,.89*s,1.414,2.086,.133,.029,.133,2,PI/2);
+      rod(alloy,[s*1.05,1.08,-.42],[s*1.12,1.78,.42],.06);
+      rod(alloy,[s*1.05,1.08,1.91],[s*1.12,1.78,1.13],.06);
+      local(s*1.17,1.36,zCab,s*PI/2,()=>{
+        panel(navy,0,0,0,.92,.25,.08,.048);
+        card(sign('V • 17','VAPORUM BASE'),0,0,.045,.87,.2);
       });
       drum(chrome,s*.55,1.581,-1.194,.392,1.38,.392,1,PI/2);
       for(const z of [-1.79,-.56])drum(red,s*.55,1.581,z,.405,.092,.405,0,PI/2);
       drum(rubber,s*.55,1.581,-1.896,.19,.115,.188,0,PI/2);
       rod(alloy,[s*.95,1,-1.7],[s*.95,1.74,-1.7],.047);
     }
-    box(teal,0,2.665,.703,1.49,.114,1.34);
-    for(let i=-5;i<=5;i++) box(navy,i*.11,2.734,.726,.046,.03,1.05);
-    drum(alloy,.716,3.06,-.075,.023,1.14,.013,1);
-    oval(gold,.716,3.669,-.075,.052,.057,.052,2);
-    drum(red,-.628,2.76,.589,.112,.206,.081,2);
+    // Radio mast and two insulated return lines from the aft tanks.
+    for(const s of [-1,1]){
+      rod(gold,[s*.54,1.86,-1.23],[s*.54,2.11,-1.23],.047);
+      rod(gold,[s*.54,2.11,-1.23],[s*.54,2.11,-.27],.047);
+    }
+    drum(alloy,.87,2.75,-1.7,.023,2.37,.013,1);
+    oval(gold,.87,3.96,-1.7,.052,.057,.052,2);
   });
   flush();
 }

@@ -1,20 +1,28 @@
 // ===========================================================================
 // Walking, and the frame loop. The body, the keys, mouse and touch, and the
 // controls round the view (Places, Full screen, the hint, the joystick) are
-// the shared library wwwad-walk. This file tells it about the promenade,
+// the shared library wwwad-walk. This file tells it about the district,
 // draws each frame, and starts everything.
 // ===========================================================================
 
 // --- places -------------------------------------------------------------------------
 // Where a visitor can be put: by the Places menu, by a link from another site, and when they first arrive (the first one).
-// Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), and how far they look up.
+// Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), pitch, and an optional height limit when selecting a floor.
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
 const PLACES = [
-  ['Promenade', 0, 6, 0, 0],
-  ['Lunar surface', 0, -6, 312, 8],
-  ['Under the tube', 0, -18.5, 180, 10],
-  ['Promenade west', -7, 7, 315, 0],
-  ['Interstice door', 8, 0, 90, 0],                        // just inside the portal, with their back to it, as if having stepped out of it
+  ['Arrivals', -1.65, 22.35, 285, -3],
+  ['Window', 6.55, 21.94, 280, -6],
+  ['Promenade', -8, 11, 0, 0],
+  ['Concourse', 1.4, 20.3, 65, 0],
+  ['Station', -20.95, 10.9, 44, -15],
+  ['Garden', 6.6, -6.1, 310, 6],
+  ['Airlock', -15, -14, 270, 0],
+  ['Lunar surface', 33, -10, 90, 17],
+  ['Under the tube', -8, -14, 270, 0, 1],
+  ['Artemis Lounge', -6, -17.9, 218, -21],
+  ['North windows', -8, -30, 0, -5],
+  ['Earth', -8.55, -19.2, 163, 76],
+  ['Interstice door', -1.65, 22.35, 285, -3],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
 // the other end asks for it by name.
@@ -91,10 +99,22 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
+    sky: () => ({sun:sunlight.visible, glare:glare.visible}),
+    // Test a continuous path across overlapping floors without resetting
+    // to the highest floor at every waypoint.
+    trace(points,under) {
+      placeAt(...points[0],0,0,under);
+      for (let i=1;i<points.length;i++){
+        const [x,z]=points[i], count=Math.ceil(Math.hypot(x-P.x,z-P.z)/.06);
+        for(let j=count;j>0;j--) walker.tryMove((x-P.x)/j,(z-P.z)/j);
+        if(Math.hypot(x-P.x,z-P.z)>.1)return {stopped:i,x:P.x,z:P.z,y:P.gy};
+      }
+      return {stopped:null,x:P.x,z:P.z,y:P.gy};
+    },
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
-      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4]); walker.setMode('walk'); update(0.016); }
+      if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();

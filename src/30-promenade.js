@@ -33,184 +33,131 @@ function frameOpening(x,y,z,w,h,b,r,d,c,f=0){
   geom.setIndex(Array.from({length:geom.attributes.position.count},(_,i)=>i));
   stamp(geom,c,pose(x,y,z-d/2,0,0,0),f);
 }
-function glazing(){
-  const glint=sheet(512,256,(c,w,h)=>{
-    const g=c.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,'#ffe9b530');g.addColorStop(.42,'#71bdb606');g.addColorStop(1,'#ffb15615');
-    c.fillStyle=g;c.fillRect(0,0,w,h);
-    c.transform(1,0,-.6,1,0,0);
-    for(const [x,b] of [[121,10],[142,3],[481,47],[536,4]]){
-      c.fillStyle='#fffbdd10';c.fillRect(x,0,b,h);
-    }
-  });
-  const jambDepth=.74;
-  for(const s of [-1,1]){
-    const x=s*5.73;
-    solid(x,-2,8.54,.48);
-    box(ivory,x,.31,-2,8.55,.62,.48);
-    box(ivory,x,3.8,-2,8.55,.55,.48);
-    box(red,x,.32,-2.25,8.55,.26,.04);
-    box(sand,x,.51,-1.69,8.55,.1,.25,1);
-    frameOpening(x,2.03,-2,8.64,3.52,.38,.9,.51,ivory);
-    frameOpening(x,2.03,-1.75,8.18,3.06,.115,.67,.085,sand,1);
-    frameOpening(x,2.03,-1.79,7.99,2.87,.06,.58,.04,ink);
-    frameOpening(x,2.03,-2.26,8.10,2.98,.16,.63,.07,rubber);
-    for(const j of [-1,1]) box(sand,x+j*1.63,2.03,-1.84,.045,2.88,.085,1);
-    const pane=card(glint,x,2.03,-1.91,7.86,2.72,0,0,true);
-    pane.material.side=THREE.DoubleSide;
-    box(ivory,s*1.51,2,-2,.34,4,.65);
-    box(ink,s*1.334,1.56,-2,.025,3.12,.69);
-    box(red,s*1.44,1.58,-1.66,.08,3.15,.04);
-    // Centre each casing on the frame surface so its face stands 2 cm proud.
-    for(const side of [-1,1]){
-      const z=-2+side*jambDepth/2;
-      box(gold,s*1.48,1.68,z,.14,.26,.04);
-      box(teal,s*1.48,1.72,z,.102,.049,.05,2);
-    }
-  }
-  box(ivory,0,3.55,-2,3.05,.95,.68);
-  frameOpening(0,1.24,-2,3.14,4.2,.23,.55,jambDepth,sand,1);
-  panel(ink,0,3.47,-1.61,2.94,.72,.10,.10);
-  card(sign('Surface   ↑','01  /  MARE VAPORUM'),0,3.47,-1.55,2.78,.635);
-  card(sign('Promenade','01  /  VAPORUM BASE'),0,3.47,-2.36,2.78,.635,PI);
-  for(let i=-6;i<=6;i++) box(gold,i*.2,.016,-2,.115,.008,.38,0,0,.4);
-}
-function hall(){
-  // Longitudinal light coves and wall returns.
-  box(ivory,0,4.27,4,20.72,.54,12.76);
-  box(0xe3c18d,0,4.04,4,20.8,.14,12.85);
-  box(teal,0,4.26,4,20.8,.18,12.85);
-  box(ivory,0,2,10.17,20.7,4,.34);
-  solid(0,10.17,20.7,.34);
-  for(const s of [-1,1]){
-    for(const [z,d] of s<0?[[4,12.1]]:[[-1.45,1.1],[5.45,9.1]]){
-      box(ivory,s*10.17,2,z,.34,4,d);
-      solid(s*10.17,z,.34,d);
-    }
-    for(const x of [1.71,5.75,9.72]){
-      box(sand,s*x,3.96,4,.52,.11,12,1);
-      box(0xffffd6,s*x,3.892,4,.335,.04,12,2);
-    }
-    for(let i=0;i<5;i++){
-      const z=4+i*.25;
-      box([sand,gold,red,0x973b26,teal][i],s*9.98,1.45,z,.05,2.95,.25);
-    }
-    box(sand,s*9.97,3.28,4,.11,.08,12,1);
-    for(const z of [1.95,6.03,9.82]){
-      box(0xe5ca94,s*9.08,3.59,z,2.25,.25,.35,0,0,0,-s*.59);
-      box(ivory,s*9.9,1.61,z,.35,3.24,.35);
-    }
-  }
-  box(ivory,10.17,3.3,0,.34,1.42,1.81);
-  box(0xb9a57c,10.47,1.27,0,.1,2.56,1.82);
-  for(let i=-4;i<=4;i++) box(0xd0b084,i*2.15,3.963,4,.023,.02,12);
-  for(let i=0;i<=6;i++) box(0xcaac87,0,3.964,-2+i*2,20,.02,.025);
-  for(const y of [.18,3.35]) box(sand,0,y,9.94,20,.12,.17,1);
-  flush();
-  glazing();
-  flush();
-  // Ceramic floor, with a pair of guidance stripes and light from the windows.
-  box(0xdcc392,0,-.09,4,20,.18,12.56);
-  const tiles=sheet(1536,1024,(c,w,h)=>{
-    const g=c.createLinearGradient(0,0,0,h);
-    g.addColorStop(0,'#fff5cd');g.addColorStop(.55,'#eedbb6');g.addColorStop(1,'#c7a47f');
-    c.fillStyle=g;c.fillRect(0,0,w,h);
-    for(let i=0;i<20;i++) for(let j=0;j<12;j++){
-      c.fillStyle='rgba(151,95,67,'+rand()*.07+')';c.fillRect(w*i/20,h*j/12,w/20,h/12);
-      c.strokeStyle='#64433852'; c.strokeRect(w*i/20,h*j/12,w/20,h/12);
-      c.strokeStyle='#fffbea9c'; c.strokeRect(w*i/20+1,h*j/12+1,w/20-2,h/12-2);
-    }
-    for(const s of [-1,1]){
-      c.fillStyle='#bb4e24';c.fillRect(w/2+s*124,0,5,h);
-      c.fillStyle='#e99a2e';c.fillRect(w/2+s*134,0,3,h);
-    }
-    for(const x of [0,w/2,w]){
-      const glow=c.createRadialGradient(x,0,5,x,0,470);
-      glow.addColorStop(0,'#ffffecc2');glow.addColorStop(1,'#fff5c800');
-      c.fillStyle=glow;c.fillRect(0,0,w,h);
-    }
-    for(const x of [0,w]){
-      const g=c.createLinearGradient(x,0,x===0?102:w-102,0);
-      g.addColorStop(0,'#62251599');g.addColorStop(1,'#62251500');
-      c.fillStyle=g;c.fillRect(0,0,w,h);
-    }
-  });
-  card(tiles,0,.004,4,20,12,0,-PI/2);
-  flush();
-}
 
-// Service elevations. The repeated segments help the pressure shell read at
-// rover scale. Lateral equipment is inset between the ribs.
-function utilities(){
-  for(const s of [-1,1]){
-    solid(10.43*s,4,.2,12.2);
-    local(10.34*s,0,4,s*PI/2,()=>{
-      box(rubber,0,.2,.04,12,.37,.11);
-      box(red,0,2.964,.025,12,.31,.09);
-      box(gold,0,3.21,.025,12,.11,.09);
-      for(let j=0;j<=4;j++){
-        const x=-6+3*j;
-        box(sand,x,2.06,0,.205,4.14,.278,1);
-        for(const y of [.42,3.8])box(alloy,x,y,.07,.29,.2,.22,1);
-      }
-      for(const x of [-4.5,-1.5,1.5,4.5]){
-        if(s===1 && x===4.5) continue;
-        panel(ink,x,1.76,.05,2.4,1.56,.09,.16);
-        panel(0x887879,x,1.76,.10,2.33,1.48,.06,.12);
-        for(let i=0;i<9;i++)box(alloy,x,1.14+i*.148,.145,2.21,.069,.118,1,-.28);
-      }
-      card(sign('VB   01','HABITAT   •   01'),s*1.5,3.42,.09,2.26,.52);
-    });
-    local(6.14*s,4.55,3,0,()=>{
-      drum(ivory,0,0,0,1.52,.38,1.32);
-      drum(teal,0,.27,0,1.23,.22);
-      drum(chrome,0,.52,0,.92,.3,.74,1);
-      for(let j=-1;j<=1;j++){
-        const h=j===0?2.45:1.04;
-        drum(navy,j*.53,.66+h/2,0,.045,h,.022);
-        oval(red,j*.53,h+.66,0,.041,.067,.041,2);
-      }
-    });
+// A low east window looking along the arriving visitor's heading.
+function arrivals(){
+  deck(-6,20,30,14); roof(-6,20,30.4,14.4,8.65);
+  for(const x of [-19,-11,-3,6])for(const z of [14.5,25.5])leg(x,z);
+  for(const [z,w] of [[15.65,5.3],[21.5,6.4],[25.65,2.7]])bay(9,z,w,PI/2,4,4.6);
+  bay(-21,20,14,PI/2,4,4.6);
+  for(const [x,w] of [[-16,10],[2,14]])bay(x,13,w,0,4,4.6);
+  box(ivory,-6,6.3,27,30,4.6,.38);barrier(-6,27,30,.38);
+  box(red,-6,4.52,27,30,.39,.42);
+  box(ivory,-8,8.06,13,6,1.18,.49);
+  for(const z of [15,19,23,26])strip(-6,z,29.8,.29,8.4);
+  flush();
+  interior=true;
+  for(let i=-20;i<=8;i++)box(0xc5ac86,i,4.001,20,.012,.002,14);
+  for(let i=14;i<27;i++)box(0xc5ac86,-6,4.001,i,30,.002,.012);
+  for(const [c,dx] of [[red,0],[gold,.18]]){
+    box(c,-3,4.005,20+dx,10,.006,.085);
+    box(c,-8-dx,4.005,16.5+dx/2,.085,.006,7+dx);
+  }
+  // The desk, gate and postcard stand frame three sides of the first view.
+  drum(teal,5.38,4.55,17.44,1.11,1.1,1.23);
+  drum(gold,5.38,4.77,17.44,1.21,.09);
+  drum(bone,5.38,5.12,17.44,1.32,.1);
+  roundSolid(5.38,17.44,1.25,5.2,4);
+  shadow(5.38,17.44,4,4,4.014);
+  local(5.68,5.49,17.85,.24,()=>{
+    panel(ivory,0,0,0,.68,.57,.46,.12);
+    panel(ink,0,0,.24,.56,.45,.04,.08);
+    panel(0x439a91,0,.02,.267,.49,.32,.018,.062,2);
+  });
+  legend('Information','ARRIVALS   /   VAPORUM',5.38,6.6,18.12,-PI/2,2.6,'#146664');
+  pot(7.84,17.12,1.27);pot(8,25.62,1.5);
+  local(6.6,4,23.44,-1.7,()=>{
+    pedestal(.89,.37);panel(ivory,0,1.26,0,.84,1.04,.21,.08);
+    card(sign('Postcards','MARE VAPORUM','#b73e21'),0,1.66,.111,.79,.18);
+    for(let i=-1;i<=1;i++)for(let j=0;j<4;j++){
+      const y=.89+j*.175,x=i*.25;
+      box(bone,x,y,.13,.24,.16,.02);
+      box([navy,teal,red][(i+j+1)%3],x,y,.144,.223,.142,.01);
+      oval(j%2?gold:bone,x+.04,y+.02,.153,.045,.045,.008);
+      box(sand,0,y-.06,.161,.8,.025,.02);
+    }
+  });
+  roundSolid(6.6,23.44,.42,5.8,4);
+  legend('Artemis Lounge  ↑','STATION  /  SURFACE  /  GARDEN',-8,7.36,13.4,0,4.8);
+  for(const [i,name] of ['Model shop','News','Coffee','Tickets'].entries()){
+    const x=-18.3+i*4.12;
+    box(ivory,x,5.57,25.58,4,3.14,2.4);
+    box([teal,red,gold,navy][i],x,5.51,24.34,3.76,2.6,.11);
+    box(ink,x,5.6,24.26,3.42,1.62,.08);
+    for(let j=0;j<4;j++)box([gold,ivory,red,teal][j],x-1.23+j*.79,5.21,24.15,.59,.63,.24);
+    legend(name,'VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
+    barrier(x,25.46,4,2.72);
+  }
+  const board=sheet(1024,352,c=>{
+    c.fillStyle='#182437';c.fillRect(0,0,1024,352);
+    c.font='bold 44px monospace';c.fillStyle='#ffbd43';c.fillText('DEPARTURES     VAPORUM    14 32',42,65);
+    c.font='38px monospace';
+    for(const [i,s] of ['14 36   MARE CENTRAL       02   BOARD','14 48   SHUTTLE APRON      01   ON TIME','15 12   EAST WORKS         02   ON TIME','15 25   SOUTH RIDGE        01   ON TIME'].entries()){
+      c.fillStyle=i?'#fff5ce':'#95ddd5';c.fillText(s,42,134+i*58);
+    }
+  });
+  panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
+  card(board,-15.86,6.26,13.53,7.47,2.55);
+  for(const x of [-18.6,-4.1]){
+    seat(x,16.4,.15,red);table(x+1.3,17);seat(x+2.6,16.4,-.4,teal);
+  }
+  flush(false);traveller(3.7,17.16,1.1,false);robot(-5.4,17.1);
+  interior=false;
+}
+function promenade(){
+  deck(-8, -3.72,6,33.48);roof(-8,-3.72,6.06,33.5);
+  for(const x of [-10.26,-5.74])for(const z of [-18,-10,-1,9])leg(x,z);
+  for(const [x,a,b] of [[-11,-20.4,-11],[-11,-11,0],[-11,3,5.2],[-11,8.8,13],
+    [-5,-20.4,-14],[-5,-14,-8],[-5,-4,2],[-5,2,8],[-5,8,13]])bay(x,(a+b)/2,b-a,PI/2);
+  for(const x of [-10,-6])strip(x,-3.7,.19,33.32);
+  for(let i=0;i<8;i++){
+    const z=11.77-i*4;
+    box(sand,-8,7.19,z,6,.17,.16);
+    for(const x of [-10.91,-5.09]){
+      if((x<-8&&z>-.95&&z<8.8)||(x>-8&&z>-8&&z<-4))continue;
+      box(ivory,x,5.6,z,.26,3.2,.23);
+    }
+  }
+  for(const [a,b,z,w] of [[-18,-11,7,3.6],[-13,-11,1.5,3],[-5,5,-6,4]]){
+    const x=(a+b)/2;
+    deck(x,z,b-a,w);roof(x,z,b-a,w);
+    bay(x,z-w/2,b-a);
+    bay(x,z+w/2,b-a);strip(x,z,b-a-.2,.2);
   }
   flush();
-}
-
-// Original lithograph for the west wall, with a star chart and the first
-// solar harvesters. Draw directly on canvas so it is available offline.
-function travelPoster(){
-  const map=sheet(640,880,(c,w,h)=>{
-    const circle=(x,y,r,col)=>{
-      c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
-    };
-    c.fillStyle='#ffedc5';c.fillRect(0,0,w,h);
-    c.fillStyle='#142e46';c.fillRect(18,18,604,604);
-    for(let i=0;i<145;i++)circle(18+rand()*604,18+rand()*410,1.45*rand(),'#fff5ce');
-    circle(423,231,174,'#ed5022');
-    circle(423,231,148,'#fc8125');
-    circle(423,231,124,'#ffb524');
-    circle(423,231,107,'#ffdb68');
-    c.save();c.beginPath();c.rect(18,18,604,604);c.clip();
-    for(let i=0;i<3;i++)circle([0,630,74][i],1170+i*86,827,['#dc9056','#275971','#77b6b3'][i]);
-    for(let i=0;i<5;i++){
-      const x=88+i*133,y=522-i*6;
-      c.strokeStyle='#143047';c.lineWidth=7;
-      c.beginPath();c.moveTo(x,y);c.lineTo(x,y-92);c.stroke();
-      c.save();c.translate(x,y-98);c.rotate(-.43);
-      c.fillStyle='#fff0ce';c.beginPath();c.ellipse(0,0,64,35,0,0,PI);c.fill();
-      c.beginPath();c.ellipse(0,0,64,10,0,0,TAU);c.fillStyle='#fdbc34';c.fill();
-      c.restore();circle(x,y,15,'#142d44');
-    }
-    c.restore();
-    c.fillStyle='#152a3a';c.font='bold 92px sans-serif';c.fillText('VAPORUM',35,733,566);
-    c.font='bold 30px monospace';c.fillText('POWER FROM THE MOON',39,802,480);
-    emblem(c,554,798,45);
-    for(let i=0;i<28000;i++) {
-      c.fillStyle=i%2?'#ffffff24':'#54203319';c.fillRect(rand()*w,rand()*h,2,2);
-    }
-  });
-  local(-9.95,1.94,.04,PI/2,()=>{
-    panel(sand,0,0,0,1.94,2.63,.068,.07,1);
-    card(map,0,0,.04,1.84,2.53);
-  });
+  interior=true;
+  for(const x of [-8,-8.18])box(x===-8?red:gold,x,4.006,-3.7,.085,.009,33.4);
+  legend('←  Station','OVERLOOK   /   PLATFORM 02',-8,6.85,9.43,0,3.06);
+  legend('←  Surface','RAMP   /   AIRLOCK',-8,6.87,3.6,0,3.17,'#973523');
+  legend('Garden  →','HYDROPONICS   /   WATER',-8,6.87,-3.4,0,3.26,'#166756');
+  legend('Artemis  ↑','OBSERVATION LOUNGE',-8,6.87,-13,0,3.52);
+  legend('Arrivals  ↑','CONCOURSE   /   INTERSTICE',-8,6.79,-3.55,PI,3.32);
+  pot(-9.97,-9.6,1.2);pot(-6.07,5,1.23);
   flush(false);
+  traveller(-6.44,-12.24,PI/2,true);interior=false;
+}
+function railway(){
+  deck(-20.15,6,4.3,16);roof(-20.15,6,4.45,16);
+  bay(-22.3,6,16,PI/2);bay(-20.15,-2,4.3);bay(-20.15,14,4.3);
+  bay(-18,1.6,7.2,PI/2);bay(-18,11.4,5.2,PI/2);
+  box(teal,-20.12,1.57,6,4.2,3.17,15.9);barrier(-20.12,6,4.2,15.9,0,3.2);
+  box(ink,-25,.07,0,4.47,.15,81);
+  for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,81,1);
+  for(const z of [-40,40]){
+    box(rubber,-25,2.34,z,5.97,4.7,3);
+    box(ivory,-25,4.83,z,6.28,.6,3.12);
+    for(const x of [-28, -22])box(ivory,x,2.3,z,.4,4.6,3.1);
+  }
+  for(const z of [2.4,9.6]){
+    box(ivory,-25,1.88,z,3.57,2.98,7);
+    box(red,-25,1.3,z,3.64,.42,7.08);
+    box(teal,-25,3.38,z,2.18,.24,5.2);
+    for(let i=-2;i<=2;i++)box(navy,-25,2.34,z+1.3*i,3.66,1.12,1.12);
+  }
+  for(const x of [-27.77,-22.62]){
+    box(sand,x,.7,0,.22,1.4,78);
+    box(red,x,1.42,0,.26,.1,78);
+    barrier(x,0,.24,84,0,2);
+  }
+  flush();
 }

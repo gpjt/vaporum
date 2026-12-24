@@ -122,7 +122,7 @@ The Interstice designer will make the gate on their side. We imagine
 an exterior glimpse of the Moon there. You step through into the
 pressurised arrivals hall, still looking out at the Moon. A curved
 information desk and a rack of postcards frame a low window. Beyond
-it, sunlit rover tracks cross grey dust under a black sky. Turn back
+it, a paved service road crosses grey dust under a black sky. Turn back
 into the hall and the departures board is turning over.
 
 The terminal has the bustle of a small airport. Baggage trolleys,
@@ -172,7 +172,7 @@ understand. While you wait for the pressure to change, you can see
 how long is left and which door will open next.
 
 Step out into the shadow of the crater rim. Walk beneath the
-promenade and follow the rover tracks into hard sunlight. Look back
+promenade and follow the service road into hard sunlight. Look back
 through the arrivals window at the gate where you came in. Find
 the bench in the garden where you were
 sitting a few minutes ago. Up close you can see the footings, the
@@ -214,6 +214,16 @@ in Mare Vaporum. The preliminary estimate is about 76° above the horizon.
 
 This should be somewhere people come back to meet friends long after
 they've seen the view.
+
+Two ideas to try later
+
+- Put a telescope in the Artemis Lounge, trained on Earth. Let visitors
+  look through it to see the oceans and cloud bands up close. Keep the
+  view through the roof at its natural scale.
+- Use the current date and time to set the direction of the Sun and
+  the phase of Earth. Earth can stay in its mean position in the sky.
+  We can ignore lunar libration. Try the walk in lunar night as well
+  as daylight before deciding whether to keep this.
 
 ### A possible Easter egg
 
@@ -459,6 +469,12 @@ curve of a cream pressure vessel in direct sunlight while its legs
 stand in shadow. Look for places where light through a dip in the
 rim picks out a patch of ground. Check how much reflected light the
 illustration needs to keep the shaded machinery legible.
+
+Keep the sky starless. Where the Sun clears the rim, a warm glare
+builds as you turn towards it. Even looking straight at the Sun, you
+can still make out the rover and the folds of the crater wall. Keep
+Earth at its natural angular size. Give the visitor a way to find it
+through the roof of the lounge.
 
 ### Review
 

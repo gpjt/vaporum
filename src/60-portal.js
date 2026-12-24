@@ -1,5 +1,5 @@
 // ===========================================================================
-// The portal: a doorway in the east wall that leads to another site. A portal
+// The portal: a doorway beside arrivals that leads to another site. A portal
 // is a link. Walking into it takes the browser to the other site's address, as
 // clicking a link would, and the Back button comes back. What happens on
 // walking in is wwwad-core's (wwwad-links.js); this file draws the doorway,
@@ -32,21 +32,22 @@ const PORTALS = [
   // 'concourse' is the Interstice's first place. Once it has a doorway to your site, ask here for the place by that doorway instead.
   { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'concourse', back: 'Interstice door' },
 ];
-const PORTAL_AT = { x: YARD, z: 0, w: 1.8, h: 2.4 };       // the doorway: in the east wall, this wide and this high
+const PORTAL_AT = { x: -1.65, z: 26.48, w: 1.8, h: 2.4 };
 const PORTAL_RIM = 0.1;                                    // how much of the light shows round the picture in it. The picture is made to fit: 1.6 m by 2.2 m, so 320 by 440
 let portalView = null;                                     // the picture in the doorway, once it has come
 
 function buildPortal() {
   const { x, z, w, h } = PORTAL_AT;
-  // A dark frame round the doorway, and in it a sheet of light that is not lit by the sun: it glows the same from anywhere.
-  block(COLOUR.frame, x - 0.12, x + 0.5, 0, h + 0.15, z - w / 2 - 0.15, z - w / 2);
-  block(COLOUR.frame, x - 0.12, x + 0.5, 0, h + 0.15, z + w / 2, z + w / 2 + 0.15);
-  block(COLOUR.frame, x - 0.12, x + 0.5, h, h + 0.15, z - w / 2, z + w / 2, { solid: false });
+  // Face north from the south wall, clear of the main east-west aisle.
+  barrier(x,z+.17,w+.32,.36,4,6.6);
+  box(ink,x,5.28,z+.17,w+.32,2.56,.36);
+  for(const s of [-1,1])box(sand,x+s*(w/2+.075),5.28,z,.15,2.56,.14,1);
+  legend('Interstice','RETURN GATE',x,6.79,z,PI,2.03);
+  flush(false);
   const glow = new THREE.MeshBasicMaterial({ color: 0xff4fa3 });
-  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow);
-  sheet.rotation.y = -PI / 2; sheet.position.set(x + 0.3, h / 2, z);       // facing west, into the promenade, a little way into the wall
-  scene.add(sheet);
-  colliders.push({ x0: x + 0.3, x1: x + 0.5, z0: z - w / 2, z1: z + w / 2, y0: 0, y1: h });      // nobody walks out through the back of it
+  const glowPlane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow);
+  glowPlane.rotation.y = PI; glowPlane.position.set(x,4+h/2,z-.025);
+  scene.add(glowPlane);
   // It moves between two colours, slowly, so that it reads as a way out and not as paint. Still, for those who ask for less motion.
   const a = new THREE.Color(0xff4fa3), b = new THREE.Color(0x4fd8ff);
   if (!REDUCED) animated.push((t) => glow.color.copy(a).lerp(b, 0.5 + 0.5 * Math.sin(t * 1.3)));
@@ -55,7 +56,7 @@ function buildPortal() {
   // picture never comes. The picture is as it is: not lit, and not tinted by the light behind it.
   picture('interstice.jpg').then((texture) => {
     const view = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * PORTAL_RIM, h - 2 * PORTAL_RIM), new THREE.MeshBasicMaterial({ map: texture }));
-    view.rotation.y = -PI / 2; view.position.set(x + 0.28, h / 2, z);
+    view.rotation.y = PI; view.position.set(x,4+h/2,z-.036);
     scene.add(view); portalView = view;
   }, () => {});
 }
@@ -63,13 +64,12 @@ function buildPortal() {
 // Called every frame while walking: say where the portal leads as the visitor comes up to it, and take them there when they walk in.
 function portalFrame() {
   if (portalWays.leaving) return;
-  const { x, z, w } = PORTAL_AT, out = x - P.x;            // out: how far in front of the doorway they are. Less than nothing is behind it.
-  const facingIt = -Math.sin(P.yaw) > 0.2;                 // looking east, more or less. Someone who has just arrived through it has their back to it, and is not told about it.
-  // Only from the promenade. It is possible to walk behind the portal outside.
-  const inFront = P.gy < 0.5 && P.z > -2 && out >= 0;
+  const { x, z, w } = PORTAL_AT, out = z-P.z;
+  const facingIt = Math.cos(P.yaw) < -0.65;
+  const inFront = P.gy === 4 && out >= 0;
   let near = null, through = null;
-  if (inFront && out < 7 && Math.abs(P.z - z) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
-  if (inFront && out < 0.75 && Math.abs(P.z - z) < w / 2) through = PORTALS[0];
+  if (inFront && out < 4 && Math.abs(P.x - x) < 1.5 + out * 0.5 && facingIt) near = PORTALS[0];
+  if (inFront && facingIt && out < 0.65 && Math.abs(P.x - x) < w / 2) through = PORTALS[0];
   portalWays.frame(near, through);
 }
 

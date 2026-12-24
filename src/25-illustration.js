@@ -37,6 +37,7 @@ function card(map,x,y,z,w,h,yaw=0,rx=0,alpha=false){
 }
 
 // The fourth pigment component is the finish: matte, polished, lit, or regolith.
+let interior=false;
 const pigments = new THREE.MeshLambertMaterial({vertexColors:true});
 function palette(){
   // A small tile of dry-brush grain. Sample at two scales in object space.
@@ -62,7 +63,8 @@ function palette(){
       vec3 n=normalize(worldN), p=worldP;
       vec3 eye=normalize(cameraPosition-p);
       float facing=max(0.,dot(n,eye));
-      float indoor=smoothstep(-2.15,-1.7,p.z)*(1.-smoothstep(9.92,10.05,abs(p.x)))*(1.-smoothstep(4.,4.25,p.y));
+      float indoor=step(3.5,coating);
+      float finishType=coating-4.*indoor;
       vec3 base=diffuseColor.rgb;
       vec3 light=vec3(1.,.945,.84)*(.72+.36*n.y-.28*n.z-.21*n.x);
       light+=vec3(.18,.22,.33)*max(0.,-n.z);
@@ -72,15 +74,15 @@ function palette(){
       vec2 uvP=p.xz+p.y*vec2(.43,1.);
       vec3 fleck=texture2D(grain,uvP*vec2(.31,.82)).rgb-.5;
       float wash=texture2D(grain,uvP*.024).r-.5;
-      if(coating>2.5){
+      if(finishType>2.5){
         float dust=texture2D(grain,uvP*.0035).b-.5;
         painted*=1.+.42*wash+.56*dust+fleck.g*.33;
-      }else if(coating>1.5){
+      }else if(finishType>1.5){
         painted=base;
       }else{
         float highlight=pow(max(0.,dot(n,normalize(eye+vec3(-.55,.76,.35)))),28.);
-        painted+=highlight*(.07+.37*coating)*min(1.,length(base)*3.);
-        if(coating>.5){
+        painted+=highlight*(.07+.37*finishType)*min(1.,length(base)*3.);
+        if(finishType>.5){
           vec3 ray=reflect(-eye,n);
           painted*=.45+.65*smoothstep(-.05,.08,ray.y)+.4*max(0.,-ray.y);
           painted+=vec3(.55,.45,.28)*exp(-abs(ray.y+.23)*16.)+.42*pow(abs(ray.x),22.);
@@ -91,12 +93,12 @@ function palette(){
       if(illustrate){
         // Project the brush over each side of a curve. Reduce the scale
         // on the landscape so a stroke carries across several rocks.
-        vec3 q=p*(coating>2.5 ? .32 : 1.65);
+        vec3 q=p*(finishType>2.5 ? .32 : 1.65);
         vec3 w=n*n; w*=w; w/=dot(w,vec3(1.));
         float drag=dot(w,vec3(texture2D(brush,q.zy).r,texture2D(brush,q.xz).r,texture2D(brush,q.xy).r))-.5;
         float scumble=texture2D(brush,vec2(q.x+.52*q.y,q.z-.8*q.y)*.31).r-.5;
         float stroke=drag+.58*scumble+.19*fleck.g;
-        if(coating<1.5){
+        if(finishType<1.5){
           float plane=dot(n,normalize(vec3(-.72,.87,.49)))+.31*stroke;
           float shade=1.-smoothstep(-.23,.09,plane);
           float bright=smoothstep(.35,.68,plane);
@@ -107,7 +109,7 @@ function palette(){
           painted+=indoor*base*(.125+.19*max(0.,-n.y));
           painted+=indoor*(.12*bright*base+.095*shade*(1.-facing)*vec3(.95,.62,.47));
           float shine=dot(n,normalize(eye+vec3(-.55,.76,.35)))+.042*stroke;
-          painted+=vec3(1.,.96,.81)*smoothstep(.963,.995,shine)*(.22+.46*coating);
+          painted+=vec3(1.,.96,.81)*smoothstep(.963,.995,shine)*(.22+.46*finishType);
           painted*=.56+.44*smoothstep(.03,.16,facing+.06*drag);
         }
         painted*=1.+stroke*.41;
@@ -146,7 +148,7 @@ function stamp(geo,c,m,f=0){
     temp.fromBufferAttribute(a.normal,i).applyNormalMatrix(normalMatrix);
     data.normal.push(temp.x,temp.y,temp.z);
     if(a.color) colour.fromBufferAttribute(a.color,i);
-    data.color.push(colour.r,colour.g,colour.b); data.finish.push(f);
+    data.color.push(colour.r,colour.g,colour.b); data.finish.push(f+(interior?4:0));
   }
   for(const i of geo.index.array) data.index.push(offset+i);
 }
@@ -183,7 +185,7 @@ function panel(c,x,y,z,w,h,d,r,f=0){
   stamp(geo,c,pose(x,y,z-d/2,0,0,0),f);
 }
 function solid(x,z,w,d,y1=5){colliders.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,y0:-.3,y1});}
-function roundSolid(cx,cz,r,y1=5){colliders.push({cx,cz,r,y0:-.3,y1});}
+function roundSolid(cx,cz,r,y1=5,y0=-.3){colliders.push({cx,cz,r,y0,y1});}
 const shade=sheet(128,128,c=>{
   const g=c.createRadialGradient(64,64,0,64,64,64);
   g.addColorStop(0,'#2c1429a8');g.addColorStop(.52,'#34163255');g.addColorStop(1,'#36243a00');

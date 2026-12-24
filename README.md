@@ -3,8 +3,8 @@
 A holiday on the Moon in the year 2000, as imagined in 1979.
 The [design brief](docs/VAPORUM-BRIEF.md) describes the city and
 [the first visual study](docs/VAPORUM-BRIEF.md#the-first-visual-study).
-The [walkable study](docs/DESIGN.md) takes you from the promenade
-out to the lunar surface.
+The [walkable district](docs/DESIGN.md) takes you from arrivals to
+the lunar surface, the garden and the Artemis Lounge.
 
 ## About the site
 
@@ -14,9 +14,9 @@ build a world of your own. Each world is an ordinary web page that draws its
 own 3D place. A shared protocol lets visitors see each other and chat,
 and a portal from one world to another is a plain link.
 
-The site began as a copy of `gpjt/wwwad-site-template`. The original
-portal to [the Interstice](https://interstice.gpjt.dev/) is in the
-east wall of the promenade.
+The site began as a copy of `gpjt/wwwad-site-template`. The portal
+to [the Interstice](https://interstice.gpjt.dev/) is on the south wall
+of the arrival hall, beside the ticket office.
 
 You will almost certainly build with a coding agent. `AGENTS.md` is
 written for it, whichever one you use: the rules of the project, the
@@ -37,7 +37,7 @@ npm run serve
 (npm 11 and older warn about a setting they do not know, `allow-git`.
 That is expected and harmless: `.npmrc` says why it is there.)
 
-Then open `http://localhost:8780/`. You start on the promenade.
+Then open `http://localhost:8780/`. You start in the hall facing the Moon.
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 

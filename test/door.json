@@ -2,8 +2,8 @@
 {"js":"window.__dbg.loaded().then((came) => came.length > 0 && came.every(Boolean))","expect":true},
 {"js":"window.__dbg.portalHasPicture()","expect":true}
 ],"shots":[
-{"out":"shots/door.jpg","walk":[6.95,0],"yaw":270},
-{"out":"shots/door_close.jpg","walk":[8.2,0.3],"yaw":270},
-{"out":"shots/door_aslant.jpg","walk":[7.35,1.92],"yaw":305},
-{"out":"shots/door_far.jpg","walk":[2.42,0.93],"yaw":279}
+{"out":"shots/door.jpg","walk":[-1.65,23.2],"yaw":180},
+{"out":"shots/door_close.jpg","walk":[-1.35,24.8],"yaw":180},
+{"out":"shots/door_aslant.jpg","walk":[0.75,23.9],"yaw":137},
+{"out":"shots/door_far.jpg","walk":[-2.65,21.8],"yaw":192}
 ]}

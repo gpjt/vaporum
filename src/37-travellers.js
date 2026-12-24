@@ -68,8 +68,8 @@ function face(dark) {
 function traveller(x,z,yaw,dark){
   const skin=dark?0xa35d40:0xf0af85, cloth=dark?0x10888a:0xe2411c;
   const band=dark?ivory:gold,boot=dark?navy:bone;
-  roundSolid(x,z,.29,1.8);
-  local(x,0,z,yaw,()=>{
+  roundSolid(x,z,.29,5.8,4);
+  local(x,4,z,yaw,()=>{
     shadow(0,0,1.45,1.15);
     for(const s of [-1,1]){
       const lead=s*.105;
@@ -136,8 +136,8 @@ function lens(x,y,z,r){
   oval(0x8febff,x-.019,y+.025,z+.068,r*.19,r*.15,.009,2);
 }
 function robot(x,z){
-  roundSolid(x,z,.37,1.56);
-  local(x,0,z,-.52,()=>{
+  roundSolid(x,z,.37,5.56,4);
+  local(x,4,z,-.52,()=>{
     shadow(0,0,1.62,1.43);
     for(const s of [-1,1]){
       for(const d of [-1,1])drum(rubber,s*.21,.122,d*.174,.123,.11,.123,0,0,PI/2);

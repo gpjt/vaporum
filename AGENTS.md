@@ -178,8 +178,12 @@ available on 8782 while reviewing the plan.
 
 For the district, visitors arrive indoors facing out at the Moon.
 The Interstice designer handles the gate on that site. Keep solar
-arrays beyond the rim, visible only from the Artemis Lounge. The
-earlier walkable study still has its test arrays inside the crater.
+arrays beyond the rim, visible only from the Artemis Lounge. Compare
+Arrivals and Window in portrait when adjusting the starting point.
+Keep the return gate clear of the main route across the hall. Keep
+the sky starless and Earth at its natural size. Even looking straight
+at the Sun, the rover and crater wall should remain legible.
+The painted study before the district is preserved in `6b46a52`.
 
 ## Commands
 
@@ -544,10 +548,13 @@ uses what an earlier one defines.
 - `src/20-build.js` the shapes: `block`, `post`, `steps` (a flight
   rising north, south, east or west), `standOn`. Read its top: it says
   what makes a thing solid and what makes it a floor.
-- `src/40-scene.js` **the place itself. Start here.** For the visual
-  study, files 25 through 37 build the scenery and the staged figures.
-  See `docs/DESIGN.md` for their roles. The lighting shader uses the
-  current promenade bounds and the sun shadow map is drawn once.
+- `src/40-scene.js` **the place itself. Start here.** Files 25
+  through 37 build the scenery and staged figures. See `docs/DESIGN.md`
+  for their roles. Mark indoor finishes with `interior`. The sun shadow
+  map is drawn once.
+- `src/41-routes.js` builds the garden, tower, ramp and airlock.
+  The surface, deck and lounge overlap in plan. Use the optional
+  height limit in Places and test walks to reach a lower floor.
 - `src/26-print.js` switches the study between Painted (default) and
   Original (`c8bf208`). Both live and test frames use `renderStudy()`.
   Keep the paper and brush textures anchored to the scene. The owner

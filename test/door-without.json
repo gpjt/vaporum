@@ -2,5 +2,5 @@
 {"js":"window.__dbg.loaded().then((came) => came.some(Boolean))","expect":false},
 {"js":"window.__dbg.portalHasPicture()","expect":false}
 ],"shots":[
-{"out":"shots/door_without.jpg","walk":[6.95,0],"yaw":270}
+{"out":"shots/door_without.jpg","walk":[-1.65,23.2],"yaw":180}
 ]}

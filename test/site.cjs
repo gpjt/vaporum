@@ -9,21 +9,21 @@ module.exports = {
 
   // Two browsers at once: two spots a few metres apart on open floor (from the second, heading 0 looks at the first), and
   // what the third entry of the Places menu is.
-  presence: { front: [0.6, 3], behind: [1.0, 7.5], third: ['under the tube', [0, -18.5]], phoneDensity: 2 },
+  presence: { front: [-8, 6], behind: [-8, 10], third: ['promenade', [-8, 11]], phoneDensity: 2 },
 
   // Voice: where the one who speaks stands, where the one who listens stands (a few metres off, well within the radius in
   // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
   // Here the speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
   // A site that gives the sound controls a sound of its own (`background` in src/85-sound.js) adds `ownSound` here, and the
   // voice test then checks that sound under the controls too: the top of node_modules/wwwad-core/test/tools/voice.cjs says how.
-  voice: { speaker: { walk: [0.6, 3] }, listener: { walk: [1.0, 7.5] }, onRight: { walk: [1.0, 7.5], yaw: 90 }, onLeft: { walk: [1.0, 7.5], yaw: 270 }, phoneDensity: 2 },
+  voice: { speaker: { walk: [-8, 6] }, listener: { walk: [-8, 10] }, onRight: { walk: [-8, 10], yaw: 90 }, onLeft: { walk: [-8, 10], yaw: 270 }, phoneDensity: 2 },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
-  spots: { start: [0, 6], named: ['lunar-surface', [0, -6]] },
+  spots: { start: [-1.65, 22.35], named: ['lunar-surface', [33, -10]] },
 
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.
   portals: [
-    { to: 'the Interstice', key: 'interstice', start: { walk: [8.6, 0], yaw: 270 }, sign: 'To the Interstice', asks: 'concourse', back: 'interstice-door', at: [8, 0], y: 0 },
+    { to: 'the Interstice', key: 'interstice', start: { walk: [-1.65, 23.3], yaw: 180 }, sign: 'To the Interstice', asks: 'concourse', back: 'interstice-door', at: [-1.65, 22.35], y: 4 },
   ],
 };

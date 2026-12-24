@@ -141,6 +141,7 @@ pageQuad.frustumCulled=false;
 printScene.add(pageQuad);
 renderer.info.autoReset=false;
 function renderStudy(){
+  updateSky();
   renderer.info.reset();
   if(!illustrate.value){
     renderer.render(scene,camera);
