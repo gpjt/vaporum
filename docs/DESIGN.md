@@ -91,8 +91,102 @@ return gate beside the ticket office on the south wall.
 | Earth | Look up through the lounge roof between the ribs. |
 
 The train, shopfronts and equipment are static. Both airlock thresholds
-are open for testing the route. Cycling doors, suits, environmental
-sound and most of the architectural detail are still to come.
+are open for testing the route. Cycling doors, suits and most of the
+architectural detail are still to come.
+
+## Sound study 01 · life support
+
+Start at Arrivals and compare the room with the loudspeaker off and
+on. Listen for air moving through the vents and the motor behind it.
+Try the promenade, garden and lounge, then walk down the ramp. The
+fans should fade to silence by the foot of the ramp. For this trial
+the fade follows height. When the doors work it should follow the
+pressure cycle inside the chamber instead. Outside is silent for now.
+
+We halved the fan gain during the first trial, including on the ramp. The Station sounds slider adjusts fans and voices in the
+recordings together. Voice chat has its own slider.
+
+There is a single 20-second loop in `static/sounds/life-support.wav`.
+Sound generated the 24-second ventilation recording. We filtered out
+low rumble, lifted the higher frequencies, adjusted the level and
+crossfaded three seconds across the join. The mono 16 kHz PCM file
+is 640,044 bytes. The browser asks for it on first use of sound and
+reuses the decoded buffer.
+
+## Sound study 02 · conversations in Arrivals
+
+The hall should feel occupied even when nobody else is visiting. Try
+the normal mix for two minutes, then add `?sound=3` to the address to
+hear the fans alone. Walk towards the station. By the turn
+off the promenade the Arrivals voices should be gone.
+
+The first trial sounded like a restless crowd. In the
+second, the five passages had too similar a rhythm.
+
+For the third trial, Sound recorded two friends waiting for a train
+separately. They talk about the train, the greenhouse, a child's
+drawing and whether there's time for tea. Their exchanges last about
+5, 14, 35 and 9 seconds. We edited the pauses and replies, filtered
+the voices and added room reflections so that the listener can hear
+the change of speaker without needing to follow the words.
+
+Even at low volume Giles could recognise the same two speakers in
+every exchange. The current trial keeps their conversation about the
+drawing and gives each of the other three exchanges a different pair
+of voices. Sound generated the six new parts. We matched the room
+reflections and the average level of each exchange to the previous mix.
+The four conversations start at 0, 14, 40 and 94 seconds.
+
+The 111-second mono loop in `static/sounds/concourse.mp3` is 373,628 bytes.
+
+## Sound study 03 · through the door
+
+From Arrivals, follow the floor stripes towards the station through
+the opening at x = −8, z = 13. The Concourse viewpoint is in the same
+hall as Arrivals. The connecting tube is called the Promenade in Places.
+Its three pairs of passers-by have a shorter, quieter rhythm. Sound
+recorded six new parts. The 47-second mono loop in
+`static/sounds/promenade.mp3` is 107,708 bytes.
+
+The two conversations crossfade over eight metres. At the doorway,
+each is at about 71% of its own level. On the hall side the distance
+to the opening matters, so voices recede as you walk along the wall.
+The Promenade dies away at the foot of the tower stairs.
+
+## Sound study 04 · throughout the district
+
+Giles chose 35% ventilation and 55% conversations in the two-room
+trial. Both now read 100%. The fan gain in Arrivals is 0.07 and the
+conversation gain is 0.1375 before the shared volume control.
+
+Listen for ordinary life in the other rooms. Passengers check their
+train and collect bags at the Station. In the Garden someone offers
+a leaf of lemon basil. Engineers listen for air in the pipes in the
+Water Gallery. At the top of the spiral stair, friends in the Artemis
+Lounge are trying to pick out a road on the surface. The last voices
+on the way outside are people helping each other with their suits.
+Both voices and ventilation fade down the ramp. The surface is silent.
+
+The browser starts fetching sounds on the first interaction with sound
+enabled. Arrivals needs only the fans and two neighbouring loops.
+Approaching each passage brings in the next room. Distant buffers are
+released. Each loop starts at the device's Unix time modulo its duration,
+so returning doesn't restart a sentence. This is approximate across
+devices. The shared client exposes no server clock.
+
+Compare `?sound=tune` with `?sound=tune-two` for the two-room trial at
+the same levels. Adjustments persist across reloads in the same tab.
+Reset both returns them to 100%. Conversations adjusts all seven areas
+together. The normal preview ignores the trial settings.
+
+Each file has a [rebuild recipe](sound/README.md). Only the finished
+recordings are served. Keep the private recordings outside Git.
+Check for dropped voices or a jump in level on the way through, in
+both directions, on a phone, desktop speakers and headphones.
+
+```
+npm run test:voice
+```
 
 ## Light and sky
 
@@ -174,4 +268,4 @@ At 900 × 580 with the UI hidden and the camera at (0, 1.68, 6)
 facing north, the courtyard drew 324 triangles in 20 calls. Study
 01 drew 287,078 triangles in 78 calls on the first frame and
 192,298 in 67 calls on the second. The one-off shadow pass accounts
-for the difference. The new scene adds no asset requests.
+for the difference. No sound adds a request at startup.

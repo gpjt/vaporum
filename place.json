@@ -18,5 +18,8 @@
     {"name": "Earth", "p": [-8.55, 15, -19.2], "yaw": 163},
     {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285}
   ],
-  "static": [{"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"}]
+  "static": [
+    {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"},
+    {"name": "sounds", "url": "/static/sounds/", "dir": "static/sounds"}
+  ]
 }

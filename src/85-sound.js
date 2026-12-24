@@ -8,8 +8,7 @@
 //
 // A visitor who has joined in hears the others who have, each quieter with
 // distance and from the side they are on, and can speak to them. Nobody else
-// hears or is heard. With no server, or with no "voice" entry in place.json,
-// none of this shows.
+// hears or is heard over voice chat. The station sounds are for everyone.
 // ===========================================================================
 
 // How this place sounds and how loud people's voices are in it: the owner's numbers, set by ear, and nobody else's. The
@@ -27,6 +26,220 @@ let voice = null;                                          // voice chat, once t
 let sound = null;                                          // the sound controls
 const voiceRight = new THREE.Vector3();
 
+// One continuous loop of the recirculation fans. The hall opens onto the
+// promenade at z=13. The upper floors and the surface overlap in plan.
+function ventilationLevel() {
+  const {x, gy, z} = P;
+  const arrivals = .20, promenade = .17, greenhouse = .155, lounge = .145;
+  // Until the lock cycles, use the walk down the ramp as the transition.
+  if (gy < 4) return promenade * clamp(gy / 4, 0, 1);
+  const hall = clamp((z - 7) / 6, 0, 1);
+  const garden = clamp((x + 5) / 10, 0, 1) * clamp((9 - z) / 6, 0, 1);
+  const tower = clamp((gy - 4) / 11, 0, 1);
+  return promenade + (arrivals - promenade) * hall
+    + (greenhouse - promenade) * garden + (lounge - promenade) * tower;
+}
+
+// The trial mix Giles chose now corresponds to 100% on both sliders.
+// These trims are independent of the shared Station sounds volume.
+const baseMix = { fanMix: .35, talkMix: .55 };
+const trim = { fanMix: 1, talkMix: 1 };
+const fans = { file: 'life-support.wav' };
+const murmur = { file: 'concourse.mp3' };
+const corridor = { file: 'promenade.mp3' };
+const platformTalk = { file: 'station.mp3' };
+const gardenTalk = { file: 'garden.mp3' };
+const waterTalk = { file: 'gallery.mp3' };
+const loungeTalk = { file: 'lounge.mp3' };
+const rampTalk = { file: 'airlock.mp3' };
+const conversations = [murmur, corridor, platformTalk, gardenTalk, waterTalk, loungeTalk, rampTalk];
+const soundPreview = new URLSearchParams(location.search).get('sound');
+const hallOnly = soundPreview === 'tune-hall';
+const twoRooms = soundPreview === 'tune-two';
+const tuning = soundPreview === 'tune' || twoRooms || hallOnly || TEST?.tune;
+const stationLoops = soundPreview === '3' ? [fans] : hallOnly ? [fans, murmur]
+  : twoRooms ? [fans, murmur, corridor] : [fans, ...conversations];
+let ambience = null;
+
+// Equal-power fades along the connecting passages. Height distinguishes
+// the inhabited deck from the ground underneath it and the tower above.
+function roomLevels() {
+  const { x, gy, z } = P;
+  for (const loop of conversations) loop.level = 0;
+  if (gy < 4) {
+    rampTalk.level = .15 * clamp(gy / 4, 0, 1);
+    return;
+  }
+  if (gy > 4) {
+    loungeTalk.level = .22 * clamp((gy - 11) / 4, 0, 1);
+    return;
+  }
+  const side = Math.max(0, Math.abs(x + 8) - 3);
+  if (hallOnly) {
+    if (z >= 13 || !side) murmur.level = .25 * clamp((z - 9) / 6, 0, 1);
+    return;
+  }
+  if (!twoRooms && z < 13 && z > -20 && side) {
+    if (x < -11) {
+      // The short passage to the ramp and the longer one to the trains.
+      const platform = z > 4 || x <= -18;
+      const angle = clamp(side / (platform ? 7 : 2), 0, 1) * Math.PI / 2;
+      corridor.level = .18 * Math.cos(angle);
+      if (platform) platformTalk.level = .25 * Math.sin(angle);
+      else rampTalk.level = .15 * Math.sin(angle);
+    } else {
+      const door = clamp(side / 9, 0, 1) * Math.PI / 2;
+      // On the garden side measure from the opening, not through glass.
+      const offset = Math.max(0, Math.abs(x - 13) - 2);
+      const distance = z < 0 ? -Math.hypot(z, offset) : z;
+      const bridge = clamp((distance + 2) / 4, 0, 1) * Math.PI / 2;
+      corridor.level = .18 * Math.cos(door);
+      gardenTalk.level = .18 * Math.sin(door) * Math.cos(bridge);
+      waterTalk.level = .16 * Math.sin(door) * Math.sin(bridge);
+    }
+    return;
+  }
+  // In Arrivals measure from the opening at x=-11..-5, z=13, so that
+  // voices recede around the corners as well as straight ahead.
+  const distance = z >= 13 ? Math.hypot(z - 13, side) : z - 13;
+  const angle = clamp((distance + 4) / 8, 0, 1) * Math.PI / 2;
+  const passage = z >= 13 ? 1 : clamp(1 - side / 4, 0, 1);
+  const stairs = clamp((z + 20) / 5, 0, 1);
+  if (z >= 13 || !side) murmur.level = .25 * Math.sin(angle);
+  corridor.level = .18 * Math.cos(angle) * passage * stairs;
+}
+
+// Temporary listening trial. Old percentages already went into baseMix.
+function bindMixTrial() {
+  for (const id of Object.keys(trim)) {
+    const slider = $(id), key = 'vaporum.trial.2.' + id;
+    try { slider.value = sessionStorage.getItem(key) ?? '100'; } catch {}
+    function adjust() {
+      trim[id] = slider.valueAsNumber / 100;
+      $(id + 'Value').value = slider.value + '%';
+      slider.setAttribute('aria-valuetext', slider.value + '%');
+      updateAmbience();
+    }
+    slider.addEventListener('input', adjust);
+    function save() {
+      try { sessionStorage.setItem(key, slider.value); } catch {}
+    }
+    slider.addEventListener('change', save);
+    $('mixReset').addEventListener('click', () => {
+      slider.value = '100';
+      adjust();
+      save();
+    });
+    slider.addEventListener('pointerup', () => canvas.focus({ preventScroll: true }));
+    adjust();
+  }
+  $('mixMaster').textContent = sound.on ? 'Tap to listen' : 'Sound off';
+  $('mixTrial').hidden = false;
+}
+
+function wakeAmbience() {
+  if (ambience?.on && ambience.ctx.state !== 'running') ambience.ctx.resume().catch(() => {});
+}
+
+// Fetch along the approach to each door. Give decoded buffers a few
+// metres of slack on the way out so pacing nearby doesn't reload them.
+function nearby(loop) {
+  if (loop === fans || loop.level > 1e-6) return true;
+  const { x, gy, z } = P;
+  const slack = loop.buffer || loop.loading ? 4 : 0;
+  if (loop === loungeTalk) return gy >= 8 - slack / 2;
+  if (gy < 2 || gy > 7) return false;
+  if (loop === murmur) return z >= 4 - slack && x > -14 - slack;
+  if (loop === corridor) return (x >= -17 - slack && x <= 2 + slack) || z >= 13;
+  if (loop === platformTalk) return x < -6 + slack && z > 3 - slack && z < 11 + slack;
+  if (loop === rampTalk) return x < -6 + slack && x > -18 - slack && z < 5 + slack && z > -8 - slack;
+  if (loop === gardenTalk) return x > -10 - slack && z < 6 + slack && z > -12 - slack;
+  if (loop === waterTalk) return x > 6 - slack && z > -6 - slack && z < 8 + slack;
+  return false;
+}
+
+function updateAmbience() {
+  if (!ambience) return;
+  fans.level = ventilationLevel();
+  roomLevels();
+  for (const loop of stationLoops) {
+    const near = nearby(loop);
+    const play = ambience.on && near;
+    if (!near) loop.buffer = null;
+    if (play && !loop.buffer && !loop.loading && !loop.failed) {
+      loop.loading = true;
+      arriving.push(loadLoop(loop));
+    }
+    if (play && loop.buffer && !loop.source) startLoop(loop);
+    if (!loop.source) continue;
+    const id = loop === fans ? 'fanMix' : 'talkMix';
+    const target = play ? loop.level * baseMix[id] * trim[id] * ambience.level : 0;
+    const now = ambience.ctx.currentTime;
+    if (target !== loop.target) {
+      loop.target = target;
+      const gain = loop.output.gain;
+      gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(target, now, play ? .09 : .025);
+    }
+    if (!play) {
+      loop.source.stop(now + .15);
+      loop.source = loop.output = null;
+    }
+  }
+}
+
+function startLoop(loop) {
+  const { ctx } = ambience;
+  const source = ctx.createBufferSource(), output = ctx.createGain();
+  source.buffer = loop.buffer;
+  source.loop = true;
+  output.gain.value = 0;
+  source.connect(output).connect(ctx.destination);
+  source.onended = () => output.disconnect();
+  loop.source = source;
+  loop.output = output;
+  loop.target = 0;
+  // Use UTC on the device. wwwad-core doesn't expose a server clock.
+  source.start(0, (Date.now() / 1000) % loop.buffer.duration);
+}
+
+async function loadLoop(loop) {
+  try {
+    const response = await fetch(wwwadStatic('sounds', loop.file));
+    if (!response.ok) throw new Error('Missing station sound');
+    loop.buffer = await ambience.ctx.decodeAudioData(await response.arrayBuffer());
+    updateAmbience();
+    return true;
+  } catch {
+    loop.failed = true;
+    if (ambience.on) sound.note('A station sound could not load. Switch sound off and on to retry.');
+    return false;
+  } finally {
+    loop.loading = false;
+  }
+}
+
+function stationSounds(play, level) {
+  if (TEST && !TEST.ambience) return;
+  if (tuning) $('mixMaster').textContent = play ? 'Station sounds ' + Math.round(level * 100) + '%' : 'Sound off';
+  if (!ambience) {
+    if (!play) return;
+    try {
+      ambience = { ctx: new AudioContext() };
+    } catch {
+      sound.note('This browser could not start the station sounds.');
+      return;
+    }
+  }
+  if (play && !ambience.on) {
+    for (const loop of stationLoops) loop.failed = false;
+  }
+  ambience.on = play;
+  ambience.level = level;
+  if (play) wakeAmbience();
+  updateAmbience();
+}
+
 function bindSound() {
   if (net.client) voice = wwwadVoice({
     client: net.client,
@@ -41,14 +254,11 @@ function bindSound() {
   sound = wwwadSound({
     buttons: $('sound'), box: $('soundBox'), buttonClass: 'chip', voice,
     mix: SOUND_SETTINGS,                                    // how loud voices are, and the place's own sound: the owner's, from the same numbers
-    // A place with a sound of its own (wind, rain, a fountain) gives it to the controls here, and the loudspeaker then works
-    // it and voices together, with a slider for each in the menu. `play` says whether it should be heard at all; `level` is
-    // what to multiply your own loudness by: 1 as your code makes it, and otherwise the owner's mix times the visitor's slider.
-    // The first call may already carry a level other than 1: make the sound at that level, not at full and then changed.
-    //   background: (play, level) => { ... }, backgroundLabel: 'Wind',
-    wake: () => { if (voice) voice.wake(); },
+    background: stationSounds, backgroundLabel: 'Station sounds',
+    wake: () => { wakeAmbience(); if (voice) voice.wake(); },
     closeOthers: closePlaces,                               // the sound menu and the Places menu open in the same corner: one at a time
     refocus: () => canvas.focus({ preventScroll: true }),   // after a press on one of these buttons the keys still walk
   });
   $('placesBtn').addEventListener('click', () => sound.closeMenu());
+  if (tuning) bindMixTrial();
 }

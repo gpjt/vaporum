@@ -59,6 +59,7 @@ function update(dt) {
   for (const fn of animated) fn(clock, dt);
   if (walker.mode !== 'walk') return;
   walker.step(dt);                                         // move the body, and put the camera in its head
+  updateAmbience();
   net.frame(dt);                                           // tell the server where we are; ease the others to where they are; place their names
   portalFrame();
 }
@@ -124,11 +125,16 @@ function installDebug() {
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
     P, PLACES, THREE, scene, camera, renderer, net, keys, floorAt: groundAt, portalLeaving: () => portalWays.leaving,
     get voice() { return voice; }, get sound() { return sound; },       // voice chat and the sound controls (85-sound.js), for the voice test: read when asked for, so it does not matter that they are made after these hooks, if they are
+    ventilation: () => fans.source && ambience.ctx.state === 'running' ? fans.output.gain.value : 0,
+    stationGains: () => stationLoops.map(loop =>
+      loop.source && ambience.ctx.state === 'running' ? loop.output.gain.value : 0),
+    murmur: () => murmur.source && ambience.ctx.state === 'running' ? murmur.output.gain.value : 0,
+    corridor: () => corridor.source && ambience.ctx.state === 'running' ? corridor.output.gain.value : 0,
     visitors: () => [...net.visitors.values()].map((v) => ({ id: v.id, name: v.name, colour: v.colour, at: [+v.x.toFixed(2), +v.y.toFixed(2), +v.z.toFixed(2)], target: v.person.p, shown: v.el.style.display !== 'none' })),
     drawVisitors: (list) => drawVisitors(list),              // for a picture with figures in it and no server
     // The files that arrive after the page (00-setup.js): settled when every one has come or been given up. The tools that
     // take pictures wait for this, so that a picture shows the same thing each time. It gives which came, in the order they
-    // were asked for: [true] here, [false] if the one picture did not come.
+    // were asked for. Station sounds are only fetched when sound is enabled.
     loaded: () => Promise.all(arriving),
     portalHasPicture: () => !!portalView,
   };

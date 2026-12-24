@@ -13,7 +13,7 @@
     "test:pictures": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs door.json && node node_modules/wwwad-core/test/tools/shot.cjs door-without.json",
     "test:presence": "node build.mjs && node node_modules/wwwad-walk/test/tools/presence.cjs",
     "test:portal": "node build.mjs && node node_modules/wwwad-walk/test/tools/portal.cjs",
-    "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/voice.cjs",
+    "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs ventilation.json && node node_modules/wwwad-core/test/tools/shot.cjs ventilation-without.json && node node_modules/wwwad-core/test/tools/voice.cjs",
     "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice",
     "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs",
     "leftovers": "node leftovers.mjs"

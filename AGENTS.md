@@ -334,20 +334,33 @@ doorway. The whole account is
 
 ## Sound
 
-The template makes no sound of its own. (It has voice chat, which is
-people's own voices: "Voice", below.) If the place is to have some,
-played from files in `static/` or made in the page:
+Keep only finished sounds in `static/sounds/`. For every sound add
+`docs/sound/<filename including extension>.md` to the repo and update
+`docs/sound/README.md`. Giles wants another agent to be able to
+**use or create a tool** to make a comparable recording, even without
+the original provider or session. Give the voice characteristics,
+transcript where applicable, timings, filtering, room treatment,
+encoding and measured RMS of the finished file. Keep source recordings,
+auditions and continuation files private and outside the repo.
+
+The current baseline uses Giles's 35% ventilation and 55% conversation
+settings from the two-room trial. Both now read 100% in `?sound=tune`.
+When baking in another mix, change the storage key so the old trims
+do not apply twice. Compare with `?sound=tune-two` for Arrivals and
+Promenade alone or `?sound=3` for fans alone. Keep each inhabited room's
+conversations distinct, with crossfades at openings, varied pairs,
+pauses and turns. Avoid crowd swells.
 
 - **Give it to the sound controls; do not add a button for it.** The
   loudspeaker at the top right is the one switch for everything a
   visitor hears, and its menu gains a slider for the place's sound
-  beside the one for voices. `src/85-sound.js` has the two lines to
-  fill in (`background`, `backgroundLabel`), and
+  beside the one for voices. `src/85-sound.js` connects the loops
+  through `background` and `backgroundLabel`, and
   `node_modules/wwwad-core/docs/VOICE.md`, "A site with a sound of its
   own", says exactly when your function is called and with what, and
-  how loud to make it beside people's voices. Then add `ownSound` to
-  `voice` in `test/site.cjs`, and `npm run test:voice` checks that
-  the loudspeaker and the slider work your sound.
+  how loud to make it beside people's voices. `npm run test:voice`
+  checks the fades and missing files, then the loudspeaker and slider
+  via `ownSound` in `test/site.cjs`. Tests opt in with `ambience: true`.
 - **You cannot hear it, and must say so.** The owner's ears are the
   only test of whether a sound is any good, or can be heard at all.
 - **Ask the owner to listen three ways before calling a sound done:**

@@ -41,6 +41,16 @@ Then open `http://localhost:8780/`. You start in the hall facing the Moon.
 W A S D or the arrow keys walk, dragging looks around. On a phone, the
 left thumb walks and the right looks.
 
+Press the loudspeaker in Arrivals. Listen for distant conversations
+over the fans. Follow the Promenade to the Station, Garden and Water
+Gallery, or climb to the Artemis Lounge. Each has its own voices.
+Both sounds fade as you descend the airlock ramp. Watchers hear both.
+The arrow beside the loudspeaker opens the volume menu. For the mix
+trial, add `?sound=tune` to the address. Both sliders start at 100%.
+
+[Sound recipes](docs/sound/README.md) include scripts, processing
+instructions and a tool for rebuilding the room recordings.
+
 If something else on your machine has port 8780, give another for this
 one run. (The site's usual port is the one in `package.json`.)
 
@@ -182,7 +192,7 @@ Two ways, both with Google sign-in so that you choose who may join in:
   folders of files it serves beside the page, and whether it has
   voice chat and how far a voice carries (take `"voice"` out and it
   has none).
-- `static/` those files: one picture, for the portal's doorway.
+- `static/` the portal picture and the station sounds.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for

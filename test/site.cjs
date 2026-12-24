@@ -16,7 +16,8 @@ module.exports = {
   // Here the speaker is north of the listener: facing west (90) puts the north on the right, facing east (270) on the left.
   // A site that gives the sound controls a sound of its own (`background` in src/85-sound.js) adds `ownSound` here, and the
   // voice test then checks that sound under the controls too: the top of node_modules/wwwad-core/test/tools/voice.cjs says how.
-  voice: { speaker: { walk: [-8, 6] }, listener: { walk: [-8, 10] }, onRight: { walk: [-8, 10], yaw: 90 }, onLeft: { walk: [-8, 10], yaw: 270 }, phoneDensity: 2 },
+  voice: { speaker: { walk: [-8, 6] }, listener: { walk: [-8, 10] }, onRight: { walk: [-8, 10], yaw: 90 }, onLeft: { walk: [-8, 10], yaw: 270 }, phoneDensity: 2,
+    cfg: { ambience: true }, ownSound: '__dbg.ventilation()' },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
   spots: { start: [-1.65, 22.35], named: ['lunar-surface', [33, -10]] },

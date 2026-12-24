@@ -64,10 +64,18 @@ body[data-mode="walk"] .hud { display: flex; }
   #comparison { left: 12px; }
   body #door { top: 86px; }
 }
+@media (max-width: 510px) {
+  #soundBox { top: 86px; }
+}
 @media (max-width: 440px) {
   body[data-net="on"] #comparison { top: 58px; }
   body[data-net="on"] #mark { display: none; }
-  body[data-net="on"] #door { top: 106px; }
+  body[data-net="on"] #door, body[data-net="on"] #soundBox { top: 106px; }
+}
+@media (max-width: 385px) {
+  #comparison { top: 58px; }
+  body #mark { display: none; }
+  body #door, #soundBox { top: 106px; }
 }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; background: var(--glass); font-weight: 600; font-size: 14px; }
 #fsBtn[aria-pressed="true"] { border-color: var(--accent); }
@@ -75,6 +83,20 @@ body[data-mode="walk"] .hud { display: flex; }
    in #sound by wwwad-core's wwwad-sound.js, with their notice and menu in #soundBox), then Places and Full screen, which are
    this page's own and are given their pictures by wwwad-core's wwwad-icons.js (src/90-walk.js). Only while walking. */
 body:not([data-mode="walk"]) #soundBox { display: none; }
+/* Temporary controls for the sound=tune preview. Leave room for the shared menus. */
+#mixTrial { position: fixed; top: 62px; left: 12px; box-sizing: border-box; width: min(292px, 100vw - 24px);
+  padding: 0 14px 8px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37,32,45,.9); font-size: 14px; }
+#mixTrial:not([open]) { width: auto; padding-bottom: 0; border-radius: 24px; }
+body:not([data-mode="walk"]) #mixTrial, body:has(#places:not([hidden]), .wwwad-sound-menu:not([hidden])) #mixTrial { display: none; }
+#mixTrial summary { cursor: pointer; font-weight: 700; line-height: 42px; }
+#mixTrial summary::marker, #mixTrial output { color: var(--accent); }
+#mixTrial output { float: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+#mixTrial input { display: block; width: 100%; margin: 0; height: 38px; accent-color: var(--accent); touch-action: none; cursor: pointer; }
+#mixTrial footer { display: flex; justify-content: space-between; align-items: center; color: var(--dim); font-size: 13px; }
+#mixTrial button { background: transparent; padding: 8px 12px; color: var(--paper); }
+@media (max-width: 620px) { #mixTrial { top: 88px; } }
+@media (max-width: 440px) { body[data-net="on"] #mixTrial { top: 106px; } }
+@media (max-width: 385px) { #mixTrial { top: 106px; } }
 /* The Places menu, the hint, the fade and the joystick are laid out by wwwad-walk.js. The hint moves up to clear the chat box. */
 body[data-net="on"] #hint, body[data-net="watch"] #hint { bottom: 62px; }
 /* On a narrow screen the hint, in the middle, and the chat's newest lines, at the left, want the same strip above the chat's
@@ -103,6 +125,14 @@ body:not([data-mode="walk"]) #door { display: none; }
   <button id="fsBtn" class="chip" type="button">Full screen</button>
 </div>
 <div id="soundBox" class="ui"></div>
+<details id="mixTrial" class="ui" hidden open>
+  <summary>Sound check</summary>
+  <label for="fanMix">Ventilation</label><output for="fanMix" id="fanMixValue"></output>
+  <input id="fanMix" type="range" min="0" max="300" step="5" value="100">
+  <label for="talkMix">Conversations</label><output for="talkMix" id="talkMixValue"></output>
+  <input id="talkMix" type="range" min="0" max="300" step="5" value="100">
+  <footer><span id="mixMaster"></span><button class="chip" type="button" id="mixReset">Reset both</button></footer>
+</details>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
 <div id="door" class="ui" aria-live="polite"></div>
