@@ -14,6 +14,9 @@ in each room. Expect different voices and breaths on each remake.
 | `gallery.mp3` | [Water Gallery](gallery.mp3.md) | 59 s | −31.89 dBFS | −7.57 dBFS |
 | `lounge.mp3` | [Artemis Lounge](lounge.mp3.md) | 83 s | −31.41 dBFS | −9.38 dBFS |
 | `airlock.mp3` | [Airlock landing](airlock.mp3.md) | 43 s | −33.31 dBFS | −7.96 dBFS |
+| `radio-english.mp3` | [Surface radio](radio-english.mp3.md) | 197 s | −38.71 dBFS | −19.11 dBFS |
+| `radio-dry.mp3` | [Second radio trial](radio-dry.mp3.md) | 119 s | −34.10 dBFS | −15.14 dBFS |
+| `radio.mp3` | [First radio trial](radio.mp3.md) | 119 s | −33.46 dBFS | −16.45 dBFS |
 | `life-support.wav` | [Recirculation fans](life-support.wav.md) | 20 s | −26.57 dBFS | −14.11 dBFS |
 
 For each new sound, put `<filename including extension>.md` here and
@@ -21,6 +24,9 @@ add a row. Keep only the finished assets in `static/sounds/`. It is
 public. Keep raw recordings, auditions and intermediate edits in a
 private folder outside the repository. No original session, proprietary
 voice identifier or private file is required for a fresh performance.
+
+For the surface use the [radio recipe](radio-english.mp3.md) and its own
+finishing script. The steps below apply to the indoor conversations.
 
 ## 1. Record and edit the dry dialogue
 

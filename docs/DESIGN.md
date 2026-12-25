@@ -165,7 +165,7 @@ a leaf of lemon basil. Engineers listen for air in the pipes in the
 Water Gallery. At the top of the spiral stair, friends in the Artemis
 Lounge are trying to pick out a road on the surface. The last voices
 on the way outside are people helping each other with their suits.
-Both voices and ventilation fade down the ramp. The surface is silent.
+Both voices and ventilation fade down the ramp.
 
 The browser starts fetching sounds on the first interaction with sound
 enabled. Arrivals needs only the fans and two neighbouring loops.
@@ -176,7 +176,7 @@ devices. The shared client exposes no server clock.
 
 Compare `?sound=tune` with `?sound=tune-two` for the two-room trial at
 the same levels. Adjustments persist across reloads in the same tab.
-Reset both returns them to 100%. Conversations adjusts all seven areas
+Reset all returns them to 100%. Conversations adjusts all seven indoor areas
 together. The normal preview ignores the trial settings.
 
 Each file has a [rebuild recipe](sound/README.md). Only the finished
@@ -187,6 +187,27 @@ both directions, on a phone, desktop speakers and headphones.
 ```
 npm run test:voice
 ```
+
+## Sound study 05 · the surface radio
+
+Start at `?sound=tune&radio=3#arrive=lunar-surface`. The third trial
+uses ordinary English. The workers talk about traffic, solar panels,
+a gauge reading and a delivery. For a moment they catch up on a
+colleague's new job. Speech is 5 dB quieter than in the second trial.
+Listen for the rhythm of the exchanges. Words may come through if
+you listen closely. Every transmission closes with a beep and a pause
+before the reply. No hiss between calls. The suit and breathing are
+for a later trial.
+
+Set `radio=2` to compare with the invented syllables that gave the
+speech an odd rhythm. The earlier `radio=1` processing spread syllables
+in time and introduced a pre-echo. Only the selected take loads.
+
+The 563,636-byte mono [radio loop](sound/radio-english.mp3.md) loads partway down
+the ramp or on arrival outside. The channel opens as you leave the
+airlock at x = −12 and closes as you come back in. When the doors
+cycle, switch this to follow the outer door. Like the room sounds the
+channel keeps its place by the device clock.
 
 ## Light and sky
 

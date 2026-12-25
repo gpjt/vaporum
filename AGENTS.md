@@ -351,6 +351,16 @@ Promenade alone or `?sound=3` for fans alone. Keep each inhabited room's
 conversations distinct, with crossfades at openings, varied pairs,
 pauses and turns. Avoid crowd swells.
 
+The third trial slider controls the surface radio independently. Keep
+the working channel quiet, with no static between transmissions.
+Giles wants a closing beep after every speaker and a pause before the
+reply. Use normal English for routine work with occasional chat.
+Giles found the rhythm of invented syllables odd. Keep the voices
+low and use radio distortion. The first trial's phase processing
+caused a pre-echo. See `docs/sound/radio-english.mp3.md` for the separate
+finishing process. While the airlock doors are static, crossing the
+outer threshold stands in for opening the door.
+
 - **Give it to the sound controls; do not add a button for it.** The
   loudspeaker at the top right is the one switch for everything a
   visitor hears, and its menu gains a slider for the place's sound

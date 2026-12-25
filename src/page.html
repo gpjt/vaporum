@@ -131,7 +131,11 @@ body:not([data-mode="walk"]) #door { display: none; }
   <input id="fanMix" type="range" min="0" max="300" step="5" value="100">
   <label for="talkMix">Conversations</label><output for="talkMix" id="talkMixValue"></output>
   <input id="talkMix" type="range" min="0" max="300" step="5" value="100">
-  <footer><span id="mixMaster"></span><button class="chip" type="button" id="mixReset">Reset both</button></footer>
+  <div id="radioTrial">
+    <label for="radioMix">Surface radio</label><output for="radioMix" id="radioMixValue"></output>
+    <input id="radioMix" type="range" min="0" max="300" step="5" value="100">
+  </div>
+  <footer><span id="mixMaster"></span><button class="chip" type="button" id="mixReset">Reset all</button></footer>
 </details>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
