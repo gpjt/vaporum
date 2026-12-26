@@ -5,14 +5,21 @@ established the painted look and the walkable layout of the visitor
 district. The original courtyard is in `5135bcd` and the small painted
 study in `6b46a52`.
 
-The scale of the district felt right on the phone. Giles identified
-two areas to revisit later.
+The scale of the district felt right on the phone.
 
-- Give the Artemis Lounge more room and a bar. The view beyond the
-  rim also needs more to discover after the climb.
+## To do
+
 - Give the ground and especially the crater walls a more distinctly
   lunar character. Check the result both at walking height and from
   the lounge.
+- Give visitors more to discover beyond the rim after the climb.
+
+Leave these two major redesigns until last. Both rooms work for the
+current phase, but need more space and detail before the site is finished.
+
+- Enlarge the greenhouse and develop the growing areas in more detail.
+- Enlarge the Artemis Lounge, add a bar and give the rest of the room
+  the same attention as the view.
 
 ## District plan B
 
@@ -291,11 +298,20 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   `?desk=2` for the keyboard. Each reload starts just before the
   sip. In a free-camera shot, try `t` of 2.5, 4.5, 10
   and 20 seconds for the downward glance, sip, hall and window.
-- The second traveller takes his tea along the promenade. For the
-  gait study in `src/39-stroll.js` he walks the same stretch in
-  both directions, turning to look out at each end. The first walk
-  looked stiff and wide-legged. Along the straight he now takes
-  80 cm steps. The 80% timing pass stretches the original 1.08 s
+- The second traveller takes his tea to the greenhouse, the station
+  overlook and Information. He leans in to study a plant, looks along
+  the train or stops for a chat. She turns away from the screen to
+  acknowledge him. Open `?stride=garden`, `?stride=station` or
+  `?stride=arrivals` to see the last six seconds of his approach
+  and the stop. Reload to replay. Ordinary visits use the device
+  clock and a shared sequence of journeys with pauses of 24–78 seconds.
+  The order and length of visits vary independently of the visitor.
+  The six routes in `src/39-itinerary.js` round the corners before
+  placing his feet. The walking tests follow those same marks.
+- The original gait study in `src/39-stroll.js` is still available
+  along the promenade windows. The first walk looked stiff and
+  wide-legged. Along the straight he now takes steps of up to
+  80 cm. The 80% timing pass stretches the original 1.08 s
   step to 1.35 s and keeps the same lift, giving him about 0.55 s
   clear of the deck. His last two bounds get progressively smaller
   as he turns to the glass. His weight settles over the planted
@@ -303,8 +319,9 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   `?stride=side` for the crossing, `?stride=slow` for 40% speed
   or `?stride=front` for the approach and turn. `?stride=stop`
   starts just before he slows down. Reload to replay.
-  For free-camera shots use `t` from 10.55 to 13.25 for a stride
-  and 17.3 to 23.2 for the stop. Normal visits use the device clock.
+  For free-camera shots set `stride` in the test's `cfg` to the
+  desired preview name. Use `side` and `t` from 1 to 3.7 for a stride
+  or `stop` and `t` from 1.8 to 7.7 for the stop.
   With reduced motion he stays by the north end of the walk.
   Like live visitors he can be walked through. His old fixed
   collision circle is gone. The robot stays put. Live visitors

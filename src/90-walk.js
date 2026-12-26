@@ -103,6 +103,10 @@ async function main() {
 function installDebug() {
   window.__dbg = {
     sky: () => ({sun:sunlight.visible, glare:glare.visible}),
+    teaWalk(from,to) {
+      const {path}=teaRoute(teaStops[from],teaStops[to]);
+      return this.trace(path.map(({x,z})=>[x,z]),4);
+    },
     // Test a continuous path across overlapping floors without resetting
     // to the highest floor at every waypoint.
     trace(points,under) {

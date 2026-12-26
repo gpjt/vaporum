@@ -109,10 +109,11 @@ function informationDeskTraveller(x,z,yaw) {
     const ramp=u=>{ u=clamp(u,0,1); return u*u*(3-2*u); };
     const hold=(t,inTime,outTime,end)=>ramp(t/inTime)*ramp((end-t)/(end-outTime));
     function move(t){
+      const chat=deskVisit(t);
       const tea=t%53.7-1.6;
       const lookDown=hold(tea,.64,1.22,2.1);
-      const lift=hold(tea-.54,1.42,3.06,4.62);
-      const tilt=hold(tea-1.96,.68,1.09,1.64);
+      const lift=hold(tea-.54,1.42,3.06,4.62)*(1-chat);
+      const tilt=hold(tea-1.96,.68,1.09,1.64)*(1-chat);
       const available=1-hold(tea+.9,.86,6.2,7.5);
       const hall=(t+16)%23.7, windowTime=(t+17)%34.2;
       const turn=hold(hall,1.03,4.25,5.63)*available;
@@ -125,17 +126,23 @@ function informationDeskTraveller(x,z,yaw) {
       const breath=REDUCED?0:.006*Math.sin(1.34*t+.33*Math.sin(.63*t));
       waist.rotation.set(.078+breath-.05*lift-.066*follow-.043*view,
         -.29*follow+.075*view,-.087*weight,'YXZ');
+      waist.rotation.x+=(.025+breath-waist.rotation.x)*chat;
+      waist.rotation.y+=(-.58-waist.rotation.y)*chat;
       free.rotation.set(-waist.rotation.x+.038,.11*weight,-waist.rotation.z-.035*weight);
       head.rotation.set(
         .21+.20*lookDown-.16*lift-.17*tilt-.26*view-.19*turn,
         .03-1.02*turn+.49*view+.09*lift+.046*weight,
         -.053*turn-.034*view+.048*weight,'YXZ');
+      const nod=hold((t+3.1)%9.73,.34,.41,.92);
+      const aside=hold((t+.68)%14.1,.71,2.4,3.1);
+      head.rotation.x+=(.08*nod+.135*aside-head.rotation.x)*chat;
+      head.rotation.y+=(-.79+.56*aside+.036*weight-head.rotation.y)*chat;
       const blink=Math.max(hold((t+2)%5.63,.081,.096,.226),hold(hall,.09,.11,.24));
       eyes.scale.y=1-.93*blink;
       liftCup(lift,tilt);
     }
     move(0);
-    if(!REDUCED) animated.push(seconds=>move(TEST || deskView ? seconds : Date.now()/1000));
+    if(!REDUCED) animated.push(seconds=>move(teaClock(seconds)));
   }
   traveller(x,z,yaw,false,{...rig,animate,leg,legs});
 }

@@ -2,34 +2,18 @@
 // on a phone, with the usual walking controls and no change to Places.
 const walkRate=.8;
 const strideView=new Map([
+  ['garden',{at:[8.78,-12.67,180,-20],stop:'garden',start:0,rate:1}],
+  ['station',{at:[-21.74,.35,189,-20],stop:'station',start:0,rate:1}],
+  ['arrivals',{at:[6.55,19.51,74,-16],stop:'arrivals',start:0,rate:1}],
   ['front',{at:[-7.18,-1.52,346,-20],start:7.15,rate:1}],
   ['stop',{at:[-7.08,-1.23,348,-23],start:15.5,rate:1}],
   ['side',{at:[-9.17,-7.2,270,-17],start:9.55,rate:1}],
   ['slow',{at:[-9.17,-7.2,270,-17],start:9.85,rate:.4}]
-]).get(new URLSearchParams(location.search).get('stride'));
+]).get(TEST?.stride || new URLSearchParams(location.search).get('stride'));
 
 function strideEase(t){
   t=clamp(t,0,1);
   return t*t*(3-2*t);
-}
-
-// Each mark is one landing, described by the centre line and heading.
-// Use short steps to turn, then ten longer ones along the glass.
-// At either window he comes to rest facing east with both feet down.
-function promenadeSteps(direction){
-  const marks=[[0,PI/2],[0,PI/2],[.065,.53],[.226,.17]];
-  for(let i=0;i<=10;i++) marks.push([.66+i*.8,0]);
-  // Plant the outside boot facing the glass. The inside boot comes
-  // alongside it, without another shuffle once he has stopped.
-  marks.push([9.14,.64],[9.32,PI/2],[9.32,PI/2]);
-  return marks.map(([distance,angle],i)=>{
-    const side=direction*(i%2?1:-1);
-    const yaw=direction===1?angle:PI-angle;
-    const z=direction===1?-12.24+distance:-2.92-distance;
-    const walking=i>=4 && i<=14;
-    const offset=side*(walking ? .058 : .096+.021*Math.sin(angle));
-    return {side,z,yaw,footX:Math.cos(yaw)*offset,footZ:z-Math.sin(yaw)*offset};
-  });
 }
 
 // Work in the figure's moving coordinate frame. The boot rotates around
@@ -62,7 +46,7 @@ function walkingLeg(root,side){
   const low=V(),high=V();
 
   function place(from,to,amount,yaw,z,pitch,lift,outward=0){
-    const x=THREE.MathUtils.lerp(from.footX,to.footX,amount);
+    const x=THREE.MathUtils.lerp(from.footX,to.footX,amount)-root.position.x;
     const dz=THREE.MathUtils.lerp(from.footZ,to.footZ,amount)-z;
     const angle=THREE.MathUtils.lerp(from.yaw,to.yaw,amount)-yaw+side*.038;
     const pivot=pitch>0?.187:-.093, roll=pivot*(1-Math.cos(pitch));
@@ -104,7 +88,7 @@ const crossingTime=1.08, flight=.205, pushOff=.024;
 function flightAt(path,i){
   if(i===path.length-3) return .16;
   if(i===path.length-2) return .115;
-  return i>0 && i<path.length && Math.abs(path[i].z-path[i-1].z)>.7 ? flight : 0;
+  return i>=5 && i<=path.length-4 ? flight : 0;
 }
 
 // u = 0 is mid-flight. He rolls onto the ball of his trailing foot,
@@ -124,6 +108,8 @@ function boundingRise(u){
   return -depth*down*(2-down)+(depth+.004)*straighten+(pushOff-.004)*push**5;
 }
 
+function stepSize(a,b){return Math.hypot(a.x-b.x,a.z-b.z)/.8;}
+
 // A boot's swing can straddle two changes of supporting leg. Sample
 // it as one uninterrupted motion, from toe-off to heel strike.
 function swingBoot(leg,path,i,u,yaw,z){
@@ -131,7 +117,7 @@ function swingBoot(leg,path,i,u,yaw,z){
   const start=flightAt(path,i), end=flightAt(path,i+1);
   const a=clamp((u+start)/(1+start+end),0,1);
   const amount=a*a*a*(10+a*(6*a-15));
-  const before=Math.abs(path[i].z-from.z)/.8, after=Math.abs(to.z-path[i].z)/.8;
+  const before=stepSize(from,path[i]), after=stepSize(path[i],to);
   const pitch=.29*before*(1-strideEase((a-.25)/.49))-.17*after*strideEase((a-.51)/.32)
     +.20*before*strideEase(a/.24)*(1-strideEase((a-.24)/.28));
   const arc=Math.sin(PI*a);
@@ -139,9 +125,11 @@ function swingBoot(leg,path,i,u,yaw,z){
   const lift=.042*arc*arc+.081*(Math.max(start,end)/flight)**2*arc*(1.85-1.6*arc*arc)+reach;
   // The outside boot passes around the foot already turned towards
   // the glass. Cutting across the corner would clip the planted heel.
-  const outward=i===path.length-3 ? .122 : .032;
+  const outward=i===path.length-3 ? .122 : .032+from.side*(path[i].bend || 0);
   leg.place(from,to,amount,yaw,z,pitch,lift,outward*arc*arc);
 }
+
+const teaBreak=teaBreakPlan();
 
 function promenadeTraveller(){
   const rig=travellerRig(0,0,0);
@@ -151,21 +139,11 @@ function promenadeTraveller(){
   let carry;
   traveller(0,0,0,true,{...rig,walking:true,animate(...points){carry=cupArm(rig,...points);}});
 
-  const out=promenadeSteps(1), back=promenadeSteps(-1);
-  // The shorter finishing steps still take time in low gravity.
-  const times=[0,0];
-  for(let i=1;i<out.length-1;i++){
-    const span=Math.max(flightAt(out,i),flightAt(out,i+1));
-    times.push(times[i]+(span===0 ? .64 : crossingTime-.95*(flight-span))/walkRate);
-  }
-  const duration=times.at(-1);
   const lerp=THREE.MathUtils.lerp;
-  let lastPhase;
+  let lastPhase,lastPath;
   function move(seconds){
-    const t=seconds%(2*duration+22);
-    const returning=t>=duration+11;
-    const path=returning?back:out;
-    const localTime=t-(returning?duration+11:0)-1.4;
+    const {route,localTime,stop:destination,pause}=teaBreak(seconds);
+    const {path,times,duration,turn}=route;
     const elapsed=clamp(localTime,0,duration);
     let i=1;
     while(i<path.length-2 && times[i+1]<=elapsed)i++;
@@ -174,11 +152,12 @@ function promenadeTraveller(){
     const s=stance.side;
     // At the widest split the hips are midway between the feet. Interpolate
     // through the planted foot, easing into and out of each turn.
+    const x=stance.x+.5*((next.x-stance.x)*u*u+(last.x-stance.x)*(1-u)*(1-u));
     const z=stance.z+.5*((next.z-stance.z)*u*u+(last.z-stance.z)*(1-u)*(1-u));
     const yaw=stance.yaw+.5*((next.yaw-stance.yaw)*u*u+(last.yaw-stance.yaw)*(1-u)*(1-u));
-    root.position.set(-6.66,4,z);
+    root.position.set(x,4,z);
     root.rotation.y=yaw;
-    const before=Math.abs(stance.z-last.z)/.8, after=Math.abs(next.z-stance.z)/.8;
+    const before=stepSize(last,stance), after=stepSize(stance,next);
     const pace=lerp(before,after,strideEase(u));
     const active=strideEase(phase-1)*strideEase(path.length-1-phase);
     const pass=Math.sin(PI*u), support=s*pass*active;
@@ -205,29 +184,42 @@ function promenadeTraveller(){
     const sink=strideEase((stop+.53)/.74)*(1-strideEase((stop-.21)/1.17));
     const arm=strideEase((stop+1.12)/1.63)*(1-strideEase((stop-.51)/1.43));
     const rise=lerp(grounded,boundingRise(u),power)-.018*sink;
-    const coast=(returning?1:-1)*drift;
+    const coast=-turn*drift;
     const sway=.015*support+.032*(1-active)+.045*coast;
     pelvis.position.set(sway,1.02+rise,.019*drift);
     pelvis.rotation.set(0,-.124*twist,.025*support+.033*(1-active),'YXZ');
     // Only the gaze changes once the weight transfer has finished.
-    const phaseKey=(returning?-1:1)*(phase+clamp(stop,0,1.6));
-    if(phaseKey!==lastPhase) for(const leg of legs)leg.dress(pelvis);
-    lastPhase=phaseKey;
+    const phaseKey=phase+clamp(stop,0,1.6);
+    if(path!==lastPath || phaseKey!==lastPhase) for(const leg of legs)leg.dress(pelvis);
+    lastPath=path; lastPhase=phaseKey;
     waist.position.copy(pelvis.position);
     waist.rotation.set(.023+.012*pace+.045*sink,.082*twist-.063*coast,
       -.019*support-.043*(1-active)+.038*coast,'YXZ');
     free.rotation.set(-.31*twist-.035-.135*arm,.12*twist,-.026-.04*support+.075*arm,'YXZ');
+    // Let him study a leaf, look along the platform, or listen at
+    // Information. Ease out of the pose before the next first step.
+    const rest=destination ? strideEase((stop-.4)/1.6)*strideEase((pause-stop)/1.9) : 0;
+    const garden=destination==='garden' ? rest : 0;
+    const station=destination==='station' ? rest : 0;
+    const chat=destination==='arrivals' ? rest : 0;
+    const inspect=strideEase((stop%16.3)/2.8)*strideEase((8.2-stop%16.3)/2.1)*garden;
+    const along=Math.sin(.39*stop+.7*Math.sin(.63*stop))*station;
+    const nod=strideEase((stop%7.8-2.6)/.36)*strideEase((3.57-stop%7.8)/.54)*chat;
+    waist.rotation.x+=.105*inspect+.075*station+.026*nod;
+    waist.rotation.y+=.21*along;
+    free.rotation.x-=.1*inspect+.07*station;
     // Keep the rim level, absorbing a little of the rise in his elbow.
     cup.position.set(.079,1.248-.26*rise,.25-.02*twist);
     cup.quaternion.copy(waist.quaternion).invert();
     carry(.05);
     const ahead=path[Math.min(i+2,path.length-1)];
     const lead=lerp(next.yaw,ahead.yaw,strideEase(u))-yaw;
-    const glance=.135*Math.sin(seconds*.56);
-    head.rotation.set(.032+.06*(1-active),.68*lead*active-.076*twist+glance,.036*support,'YXZ');
+    const glance=.135*Math.sin(seconds*.56)*(1-.68*chat);
+    head.rotation.set(.032+.06*(1-active)+.13*garden+.19*inspect+.29*station-.087*chat+.124*nod,
+      .68*lead*active-.076*twist+glance+.46*along+.09*chat,.036*support-.09*inspect,'YXZ');
     const blink=(seconds+1.9)%4.91;
     eyes.scale.y=1-.92*strideEase(blink/.077)*(1-strideEase((blink-.086)/.12));
   }
   move(0);
-  if(!REDUCED) animated.push(t=>move(strideView?t*strideView.rate+strideView.start:TEST?t:Date.now()/1000));
+  if(!REDUCED) animated.push(t=>move(teaClock(t)));
 }

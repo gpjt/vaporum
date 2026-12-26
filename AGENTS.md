@@ -600,7 +600,11 @@ uses what an earlier one defines.
 - `src/39-stroll.js` places the promenade traveller's boots. Both
   landing marks at a stop are needed so there's a planted foot as
   well as a swinging one on the first and last steps. He has no
-  fixed collider at the window. Keep his route clear in `test/walk.json`.
+  fixed collider at the window. His three stops and approaches are
+  in `src/39-itinerary.js`. Keep the final straight perpendicular
+  to the way he faces at rest so he can turn in either direction.
+  The six tea walks in `test/walk.json` follow the actual step marks.
+  Recheck them when moving the beds, station glass or Information.
 - `src/41-routes.js` builds the garden, tower, ramp and airlock.
   The surface, deck and lounge overlap in plan. Use the optional
   height limit in Places and test walks to reach a lower floor.
