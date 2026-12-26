@@ -42,8 +42,8 @@ function ventilationLevel() {
 
 // The trial mix Giles chose now corresponds to 100% on the sliders.
 // These trims are independent of the shared Station sounds volume.
-const baseMix = { fanMix: .4375, talkMix: .3575, radioMix: .255, breathMix: .054 };
-const trim = { fanMix: 1, talkMix: 1, radioMix: 1, breathMix: 1 };
+const baseMix = { fanMix: .4375, talkMix: .3575, radioMix: .255, breathMix: .054, suitMix: .045 };
+const trim = { fanMix: 1, talkMix: 1, radioMix: 1, breathMix: 1, suitMix: 1 };
 const fans = { file: 'life-support.wav', mix: 'fanMix' };
 const murmur = { file: 'concourse.mp3' };
 const corridor = { file: 'promenade.mp3' };
@@ -62,12 +62,20 @@ const surfaceRadio = { mix: 'radioMix', file: radioTrial === '1' ? 'radio.mp3'
 const breathTrial = soundPreview === 'tune' ? soundQuery.get('breath') : null;
 const breathing = { mix: 'breathMix', file: breathTrial === '1' ? 'breathing.mp3'
   : breathTrial === '2' ? 'breathing-soft.mp3' : 'breathing-natural.mp3' };
+const suitTrial = soundPreview === 'tune' ? soundQuery.get('suit') : null;
+const suitAir = { mix: 'suitMix', file: 'suit-air.mp3' };
 const hallOnly = soundPreview === 'tune-hall';
 const twoRooms = soundPreview === 'tune-two';
-const tuning = soundPreview === 'tune' || twoRooms || hallOnly || TEST?.tune;
+// Listening links use the approved mix. Only open the sliders and
+// apply saved trial settings when explicitly tuning the mix.
+const tuning = soundQuery.get('mix') === '1' || TEST?.tune;
 const stationLoops = soundPreview === '3' ? [fans] : hallOnly ? [fans, murmur]
   : twoRooms ? [fans, murmur, corridor] : [fans, ...conversations, surfaceRadio];
-if (stationLoops.includes(surfaceRadio) && breathTrial !== '0') stationLoops.push(breathing);
+if (stationLoops.includes(surfaceRadio)) {
+  if (breathTrial !== '0') stationLoops.push(breathing);
+  // Keep the earlier breathing comparisons intact unless suit air is requested.
+  if (suitTrial === '1' || (suitTrial === null && breathTrial === null)) stationLoops.push(suitAir);
+}
 let ambience = null;
 
 // Until the lock cycles, crossing its east threshold opens the channel.
@@ -130,9 +138,10 @@ function roomLevels() {
 // Temporary listening trial. Old percentages already went into baseMix.
 function bindMixTrial() {
   for (const id of Object.keys(trim)) {
-    const slider = $(id), key = 'vaporum.trial.3.' + id;
-    if ((id === 'radioMix' && !stationLoops.includes(surfaceRadio)) ||
-        (id === 'breathMix' && !stationLoops.includes(breathing))) {
+    // Only suit ventilation changed since the four-slider mix.
+    const version = id === 'suitMix' ? 4 : 3;
+    const slider = $(id), key = `vaporum.trial.${version}.${id}`;
+    if (id !== 'talkMix' && !stationLoops.some(loop => loop.mix === id)) {
       slider.parentElement.hidden = true;
       continue;
     }
@@ -170,7 +179,7 @@ function nearby(loop) {
   if (loop === fans || loop.level > 1e-6) return true;
   const { x, gy, z } = P;
   if (loop === surfaceRadio) return gy < 3; // preload on the ramp
-  if (loop === breathing) return gy === 4 && x < -11 && x > -18 && z >= 0 && z <= 3;
+  if (loop === breathing || loop === suitAir) return gy === 4 && x < -11 && x > -18 && z >= 0 && z <= 3;
   const slack = loop.buffer || loop.loading ? 4 : 0;
   if (loop === loungeTalk) return gy >= 8 - slack / 2;
   if (gy < 2 || gy > 7) return false;
@@ -188,7 +197,7 @@ function updateAmbience() {
   fans.level = ventilationLevel();
   surfaceRadio.level = radioLevel();
   // Fade in on the ramp. No change with walking speed or radio traffic.
-  breathing.level = clamp(1 - P.gy / 4, 0, 1);
+  breathing.level = suitAir.level = clamp(1 - P.gy / 4, 0, 1);
   roomLevels();
   for (const loop of stationLoops) {
     const near = nearby(loop);

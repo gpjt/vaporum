@@ -2,10 +2,11 @@
   "w":390,"h":780,"touch":true,"mobile":true,"noStatic":true,
   "cfg":{"manual":true,"server":null,"ambience":true},
   "eval":[
+    {"js":"document.getElementById('mixTrial').hidden", "expect":true},
     {"js":"window.dispatchEvent(new Event('pointerup')); document.querySelector('.wwwad-sound-on').click(); __dbg.loaded()", "expect":[false,false,false,false]},
     {"js":"[__dbg.ventilation(),__dbg.murmur(),__dbg.corridor()]", "expect":[0,0,0]},
     {"js":"__dbg.sound.state().note.includes('could not load')", "expect":true},
-    {"js":"__dbg.view({place:7}); __dbg.loaded()", "expect":[false,false,false,false,false,false]},
+    {"js":"__dbg.view({place:7}); __dbg.loaded()", "expect":[false,false,false,false,false,false,false]},
     {"js":"__dbg.stationGains().every(v=>v===0)", "expect":true},
     {"js":"__dbg.walk([-1.65,22.35],[-8,22.35])", "expect":{"reached":true}}
   ],

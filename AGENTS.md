@@ -345,7 +345,10 @@ auditions and continuation files private and outside the repo.
 
 The current baseline applies Giles's 125% ventilation, 65% conversation,
 300% breathing and 300% radio settings to the previous mix. All four
-now read 100% in `?sound=tune`. See `baseMix` in `src/85-sound.js`.
+now read 100% in `?mix=1`. See `baseMix` in `src/85-sound.js`.
+Giles wants the five trial sliders hidden. Only `mix=1` and the
+test harness enable them and apply saved adjustments. Keep the
+`sound=tune` comparison links free of the panel.
 When baking in another mix, change the storage key so the old trims
 do not apply twice. Compare with `?sound=tune-two` for Arrivals and
 Promenade alone or `?sound=3` for fans alone. Keep each inhabited room's
@@ -368,6 +371,12 @@ slider isolates its level. Giles found the first trial bright,
 especially on the exhale. The second still sounded like a flanger
 paused at the high point of its cycle. The third uses plain resampling
 and keeps more of the low end. See `docs/sound/breathing-natural.mp3.md`.
+
+The fifth slider controls suit ventilation. Giles approved 0.045
+at 100%, just at the edge of hearing. Keep it independent of the
+base fans and the breathing level. Compare `?sound=tune&suit=1` with
+`?sound=tune&suit=0`. The suit and breathing fade together on the ramp
+until the doors cycle. See `docs/sound/suit-air.mp3.md`.
 
 - **Give it to the sound controls; do not add a button for it.** The
   loudspeaker at the top right is the one switch for everything a

@@ -83,7 +83,7 @@ body[data-mode="walk"] .hud { display: flex; }
    in #sound by wwwad-core's wwwad-sound.js, with their notice and menu in #soundBox), then Places and Full screen, which are
    this page's own and are given their pictures by wwwad-core's wwwad-icons.js (src/90-walk.js). Only while walking. */
 body:not([data-mode="walk"]) #soundBox { display: none; }
-/* Temporary controls for the sound=tune preview. Leave room for the shared menus. */
+/* Optional mix=1 controls. Leave room for the shared menus. */
 #mixTrial { position: fixed; top: 62px; left: 12px; box-sizing: border-box; width: min(292px, 100vw - 24px);
   max-height: calc(100dvh - 118px); overflow-y: auto;
   padding: 0 14px 8px; border: 1px solid var(--line); border-radius: 16px; background: rgba(37,32,45,.9); font-size: 14px; }
@@ -128,7 +128,7 @@ body:not([data-mode="walk"]) #door { display: none; }
 <div id="soundBox" class="ui"></div>
 <details id="mixTrial" class="ui" hidden open>
   <summary>Sound check</summary>
-  <label for="fanMix">Ventilation</label><output for="fanMix" id="fanMixValue"></output>
+  <label for="fanMix">Base ventilation</label><output for="fanMix" id="fanMixValue"></output>
   <input id="fanMix" type="range" min="0" max="300" step="5" value="100">
   <label for="talkMix">Conversations</label><output for="talkMix" id="talkMixValue"></output>
   <input id="talkMix" type="range" min="0" max="300" step="5" value="100">
@@ -139,6 +139,10 @@ body:not([data-mode="walk"]) #door { display: none; }
   <div>
     <label for="breathMix">Breathing</label><output for="breathMix" id="breathMixValue"></output>
     <input id="breathMix" type="range" min="0" max="300" step="5" value="100">
+  </div>
+  <div>
+    <label for="suitMix">Suit ventilation</label><output for="suitMix" id="suitMixValue"></output>
+    <input id="suitMix" type="range" min="0" max="300" step="5" value="100">
   </div>
   <footer><span id="mixMaster"></span><button class="chip" type="button" id="mixReset">Reset all</button></footer>
 </details>

@@ -174,9 +174,7 @@ so returning doesn't restart a sentence. This is approximate across
 devices. The shared client exposes no server clock.
 
 Compare `?sound=tune` with `?sound=tune-two` for the two-room trial at
-the same levels. Adjustments persist across reloads in the same tab.
-Reset all returns them to 100%. Conversations adjusts all seven indoor areas
-together. The normal preview ignores the trial settings.
+the same levels. Both use the approved mix.
 
 Each file has a [rebuild recipe](sound/README.md). Only the finished
 recordings are served. Keep the private recordings outside Git.
@@ -212,7 +210,7 @@ channel keeps its place by the device clock.
 Start at `?sound=tune&breath=3#arrive=airlock` and turn on sound.
 Listen for a few quiet breaths. Walk straight out to hear the radio
 join in. Try running and stopping. Breathing should feel as calm as
-it did standing still. Use the Breathing slider to compare levels.
+it did standing still. Add `&mix=1` before the hash for the Breathing slider.
 The third trial slows the recordings directly, preserving more of
 the low frequencies in each breath. Compare `breath=2` for the earlier
 treble cut on the exhale, `breath=1` for the brighter first trial
@@ -221,16 +219,36 @@ or `breath=0` for silence inside the lock.
 The [62-second loop](sound/breathing-natural.mp3.md) fades in down the ramp,
 holds steady through the lock and outside, and fades on the way back
 up. The ramp stands in for the pressure change until the airlock
-cycles. Suit ventilation is still to come.
+cycles. The earlier `breath` links omit suit ventilation for comparison.
 
 ## Checking the mix
 
+The five trial sliders are hidden. To revisit them, use `?mix=1` or
+add `&mix=1` to a comparison link before the hash. Adjustments persist
+across reloads in that tab and apply only while the panel is enabled.
+**Reset all** restores the approved mix. The Conversations slider
+adjusts all seven indoor areas together.
+
 Giles set ventilation to 125%, conversations to 65%, breathing to
 300% and radio to 300% during the third breathing trial. Those levels
-are now the defaults. All four sliders in `?sound=tune` read 100%
+are now the defaults. Those four sliders read 100%
 at that mix. Before the shared volume control, the gains in Arrivals
 are 0.0875 for ventilation and 0.089375 for conversations. On the
 surface they are 0.054 for breathing and 0.255 for radio.
+
+## Sound study 07 · suit ventilation
+
+Start at `?sound=tune&suit=1#arrive=airlock`. In the pauses between
+breaths there should be a little air circulating behind your head.
+Walk out through the door. The airflow continues under the radio.
+Walk back up the ramp and the base fans gradually take over.
+
+The fifth slider controls [suit ventilation](sound/suit-air.mp3.md)
+alone. Giles approved a gain of 0.045, just at the edge of hearing.
+That was 300% in the first trial and now reads 100%.
+Try `?sound=tune&suit=0#arrive=airlock` for the previous mix
+or `?sound=tune&suit=1&breath=0#arrive=airlock` to isolate the airflow.
+The 72,308-byte loop loads as you approach the ramp or start outside.
 
 ## Light and sky
 

@@ -44,11 +44,12 @@ left thumb walks and the right looks.
 Press the loudspeaker in Arrivals. Listen for distant conversations
 over the fans. Follow the Promenade to the Station, Garden and Water
 Gallery, or climb to the Artemis Lounge. Each has its own voices.
-Both sounds fade as you descend the airlock ramp and your breathing
-becomes audible. Cross the outer door to pick up the occasional
+Both sounds fade as you descend the airlock ramp. Listen for your
+breathing over the faint flow of air inside your helmet.
+Cross the outer door to pick up the occasional
 transmission. Watchers can listen too.
-The arrow beside the loudspeaker opens the volume menu. For the mix
-trial, add `?sound=tune` to the address. All four sliders start at 100%.
+The arrow beside the loudspeaker opens the volume menu. The five
+[mix controls](docs/DESIGN.md#checking-the-mix) are hidden by default.
 
 [Sound recipes](docs/sound/README.md) include scripts, processing
 instructions and a tool for rebuilding the room recordings.
