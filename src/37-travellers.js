@@ -59,7 +59,7 @@ function face(dark,rig) {
         .019,.042,.034,0,.22,0,-.64);
     }
   }
-  rig?.head.attach(flush(false));
+  rig.head.attach(flush(false));
   for(const s of [-1,1]) local(s*.035,.001,.087,s*.41,()=>{
     oval(0xffefcf,0,0,.003,.018,.0064,.004);
     oval(hair,-.001,0,.007,.0065,.0067,.002);
@@ -67,39 +67,43 @@ function face(dark,rig) {
     rod(hair,[-s*.019,.002,.006],[s*.003,.007,.008],.0018);
     rod(hair,[s*.003,.007,.008],[s*.023,.004,.003],.0021,0,.0007);
   });
-  rig?.eyes.attach(flush(false));
+  rig.eyes.attach(flush(false));
 }
+function standingLegs(rig,cloth,boot,band){
+  shadow(0,0,1.45,1.15);
+  for(const s of [-1,1]){
+    const lead=s===1?-.033:.042;
+    local(.074*s,0,0,s*.10,()=>{
+      shadow(.05*s,lead,.37,.53);
+      profile(rubber,[[.016,.063,.14,lead+.047,s*.05],[.046,.065,.141,lead+.047,s*.05]]);
+      profile(boot,[[.045,.067,.14,lead+.045,s*.05],[.084,.066,.132,lead+.041,s*.05],
+        [.132,.055,.086,lead,s*.05],[.18,.052,.065,lead,s*.048],[.229,.045,.054,lead,s*.046]]);
+      const start=data.finish.length;
+      profile(cloth,[[.188,.083,.094,lead,s*.049],[.21,.084,.093,lead,s*.05],
+        [.445,.061,.071,lead*.62+.035,s*.024],[.483,.072,.077,lead*.62+.041,s*.02],
+        [.52,.069,.083,lead*.59+.039,s*.02],[.56,.078,.082,lead*.53+.027,s*.016],
+        [.78,.098,.105,lead*.22,.005*s],[.91,.094,.126,0,-.006*s],[.99,.083,.093,0,-.011*s]]);
+      rig.leg(s,start,data.finish.length);
+      for(const y of [.22,.245]) rod(band,[s*.05,y,lead],[s*.05,y+.012,lead],.098,0,.098,16);
+    });
+  }
+  rig.legs(flush(false));
+}
+
 function traveller(x,z,yaw,dark,rig){
   const skin=dark?0xa35d40:0xf0af85, cloth=dark?0x10888a:0xe2411c;
   const band=dark?ivory:gold,boot=dark?navy:bone;
-  roundSolid(x,z,.29,5.8,4);
+  if(!rig.walking) roundSolid(x,z,.29,5.8,4);
   local(x,4,z,yaw,()=>{
-    shadow(0,0,1.45,1.15);
-    for(const s of [-1,1]){
-      const lead=rig?(s===1?-.033:.042):s*.105;
-      local((rig?.074:.094)*s,0,0,s*(rig?.10:.14),()=>{
-        shadow(.05*s,lead,.37,.53);
-        profile(rubber,[[.016,.063,.14,lead+.047,s*.05],[.046,.065,.141,lead+.047,s*.05]]);
-        profile(boot,[[.045,.067,.14,lead+.045,s*.05],[.084,.066,.132,lead+.041,s*.05],
-          [.132,.055,.086,lead,s*.05],[.18,.052,.065,lead,s*.048],[.229,.045,.054,lead,s*.046]]);
-        const start=data.finish.length;
-        profile(cloth,[[.188,.083,.094,lead,s*.049],[.21,.084,.093,lead,s*.05],
-          [.445,.061,.071,lead*.62+.035,s*.024],[.483,.072,.077,lead*.62+.041,s*.02],
-          [.52,.069,.083,lead*.59+.039,s*.02],[.56,.078,.082,lead*.53+.027,s*.016],
-          [.78,.098,.105,lead*.22,.005*s],[.91,.094,.126,0,-.006*s],[.99,.083,.093,0,-.011*s]]);
-        if(rig) rig.leg(s,start,data.finish.length);
-        for(const y of [.22,.245]) rod(band,[s*.05,y,lead],[s*.05,y+.012,lead],.098,0,.098,16);
-      });
-    }
-    if(rig) rig.legs(flush(false));
+    if(!rig.walking) standingLegs(rig,cloth,boot,band);
     const trousers=[[.765,.11,.08],[.834,.18,.119],[.907,.185,.134],[.99,.159,.119],[1.045,.15,.108]];
-    if(rig) profile(cloth,[...trousers,[1.073,.12,.086]]);
+    profile(cloth,[...trousers,[1.073,.12,.086]]);
     profile(band,[[.99,.163,.123],[1.052,.161,.12]]);
     box(sand,0,1.021,.123,.114,.06,.02,1);
     box(ink,0,1.021,.136,.07,.031,.009);
-    rig?.hips.attach(flush(false));
+    rig.hips.attach(flush(false));
     // Tuck the shirt inside the belt through the full turn of her hips.
-    const tucked=rig?[[1.008,.134,.093],[1.048,.153,.11]]:trousers;
+    const tucked=[[1.008,.134,.093],[1.048,.153,.11]];
     profile(cloth,[...tucked,[1.066,.165,.119],[1.135,.153,.11],
       [1.29,.185,.132,.013],[1.348,.203,.119],[1.397,.222,.098],
       [1.429,.178,.081],[1.465,.074,.071]]);
@@ -114,24 +118,23 @@ function traveller(x,z,yaw,dark,rig){
     rod(gold,[0,1.286,.147],[0,1.46,.071],.006);
     box(ivory,-.121,1.333,.111,.072,.044,.014);
     box(navy,-.121,1.328,.12,.064,.012,.004);
-    rig?.body.attach(flush(false));
-    local(0,1.606,.018,rig?0:dark?.21:-.16,()=>face(dark,rig),rig?0:-.018);
+    rig.body.attach(flush(false));
+    local(0,1.606,.018,0,()=>face(dark,rig));
     for(const s of [-1,1]){
       const bent=s===1;
-      const a=[s*.197,1.35,0], b=rig?(bent?[.247,1.09,.01]:[-.238,1.086,-.023])
-        :[s*(bent?.27:.265),1.09,bent?.019:-.079];
+      const a=[s*.197,1.35,0], b=bent?[.247,1.09,.01]:[-.238,1.086,-.023];
       const wrist=bent?[.114,1.17,.251]:[-.239,.85,.063];
-      if(bent && rig){
+      if(bent){
         rig.upper.position.set(...a);
         rig.lower.position.set(...b);
       }
       oval(cloth,...a,.084,.085,.092);
       rod(cloth,a,b,.084,0,.06,16);
-      if(bent) rig?.upper.attach(flush(false));
+      if(bent) rig.upper.attach(flush(false));
       oval(cloth,...b,.061,.068,.067);
       rod(cloth,b,wrist,.067,0,.047,16);
       rod(band,wrist,V(...wrist).lerp(V(...b),.19).toArray(),.049,0,.057);
-      if(bent) rig?.lower.attach(flush(false));
+      if(bent) rig.lower.attach(flush(false));
       oval(skin,...wrist,.039,.037,.035);
       if(bent){
         oval(skin,.079,1.168,.275,.055,.042,.036);
@@ -140,13 +143,13 @@ function traveller(x,z,yaw,dark,rig){
         drum(teal,.046,1.208,.313,.0455,.028);
         drum(ink,.046,1.261,.313,.041,.002);
         for(let i=0;i<4;i++)oval(skin,.079,1.153+i*.015,.337,.029,.008,.012);
-        rig?.cup.attach(flush(false));
-        if(rig) rig.animate(V(...a),V(...b),V(...wrist));
+        rig.cup.attach(flush(false));
+        rig.animate(V(...a),V(...b),V(...wrist));
       }else{
         oval(skin,-.237,.801,.081,.031,.062,.041);
         for(let i=0;i<4;i++)oval(skin,-.232,.747,.057+i*.018,.012,.043-i*.003,.012,0,0,0,-.15);
         oval(skin,-.217,.8,.123,.016,.037,.016,0,-.49);
-        rig?.free.attach(flush(false));
+        rig.free.attach(flush(false));
       }
     }
   });flush(false);

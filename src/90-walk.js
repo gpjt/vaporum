@@ -91,6 +91,7 @@ async function main() {
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
   else if (deskView && !arrival.arrive) placeAt(...deskView);
+  else if (strideView && !arrival.arrive) placeAt(...strideView.at);
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });

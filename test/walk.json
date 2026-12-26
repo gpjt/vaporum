@@ -15,6 +15,8 @@
 {"js": "['north to tower',__dbg.walk([-8, 20],[-8, -21.6])]", "expect": ["north to tower", {"reached": true}]},
 {"js": "['tower east jamb',__dbg.walk([-5.8, -19],[-5.8, -22],2.7,4)]", "expect": ["tower east jamb", {"reached": false}]},
 {"js": "['tower west jamb',__dbg.walk([-10.2, -19],[-10.2, -22],2.7,4)]", "expect": ["tower west jamb", {"reached": false}]},
+{"js": "['the traveller’s promenade route',__dbg.trace([[-6.66,-12.24],[-6.66,-2.92]],4)]", "expect": ["the traveller’s promenade route", {"stopped": null, "x": -6.66, "z": -2.92, "y": 4}]},
+{"js": "['past the former window spot',__dbg.walk([-8,-12.24],[-5.9,-12.24])]", "expect": ["past the former window spot", {"x": -6.11, "z": -12.24, "y": 4, "reached": true, "y0": 4}]},
 {"js": "['promenade side',__dbg.walk([-8, 11],[-3, 11])]", "expect": ["promenade side", {"reached": false}]},
 {"js": "['to gallery over rail',__dbg.walk([-8, 7],[-20, 7])]", "expect": ["to gallery over rail", {"reached": true}]},
 {"js": "['station glass',__dbg.walk([-20, 7],[-24, 7])]", "expect": ["station glass", {"reached": false}]},

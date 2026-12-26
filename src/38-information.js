@@ -5,9 +5,9 @@ const deskView = new Map([
   ['2',[3.78,18.55,315,-23]]
 ]).get(new URLSearchParams(location.search).get('desk'));
 
-function informationDeskTraveller(x,z,yaw) {
+function travellerRig(x,z,yaw) {
   // Attach each painted batch in its original pose. All the moving joints
-  // are measured from her feet, in metres, with +z towards the desk.
+  // are measured from the floor, in metres, with +z in the direction they face.
   function joint(parent,x,y,z) {
     const node=new THREE.Group();
     node.position.set(x,y,z);
@@ -23,6 +23,36 @@ function informationDeskTraveller(x,z,yaw) {
   const upper=joint(body,0,0,0), lower=joint(body,0,0,0);
   const cup=joint(body,.046,1.261,.265); // near edge of the rim
 
+  return {root,pelvis,hips,waist,body,head,eyes,free,upper,lower,cup};
+}
+
+// The cup and hand travel together. Find an elbow on the circle of
+// possible bends, keeping both lengths of the sleeve constant.
+function cupArm({upper,lower,cup},shoulder,elbow,wrist) {
+  const grip=wrist.clone().sub(cup.position);
+  const arm=elbow.clone().sub(shoulder), forearm=wrist.clone().sub(elbow);
+  const a2=arm.lengthSq(), b2=forearm.lengthSq();
+  arm.normalize(); forearm.normalize();
+  const hand=V(), axis=V(), pole=V(), dir=V();
+  return flare=>{
+    hand.copy(grip).applyQuaternion(cup.quaternion).add(cup.position);
+    axis.subVectors(hand,shoulder);
+    const d=axis.length(), along=(a2-b2+d*d)/(2*d);
+    axis.normalize();
+    // Project the relaxed elbow direction onto the circle of possible
+    // bends. Lead a little outwards to keep the elbow clear of the ribs.
+    pole.copy(arm); pole.x+=flare;
+    pole.addScaledVector(axis,-pole.dot(axis)).normalize();
+    lower.position.copy(shoulder).addScaledVector(axis,along)
+      .addScaledVector(pole,Math.sqrt(Math.max(0,a2-along*along)));
+    upper.quaternion.setFromUnitVectors(arm,dir.subVectors(lower.position,shoulder).normalize());
+    lower.quaternion.setFromUnitVectors(forearm,dir.subVectors(hand,lower.position).normalize());
+  };
+}
+
+function informationDeskTraveller(x,z,yaw) {
+  const rig=travellerRig(x,z,yaw);
+  const {pelvis,waist,head,eyes,free,cup}=rig;
   // Only the two trouser panels flex. Keep the cuffs pinned to the boots,
   // carry the waistband with the hips and soften the unloaded knee.
   const ranges=[];
@@ -63,29 +93,15 @@ function informationDeskTraveller(x,z,yaw) {
   function animate(shoulder,elbow,wrist) {
     // The hand holds the cup. Solve the elbow from the shoulder and
     // moving wrist so the sleeve keeps its length even as she tips it.
-    const rest=cup.position.clone(), grip=wrist.clone().sub(rest);
-    const arm=elbow.clone().sub(shoulder), forearm=wrist.clone().sub(elbow);
-    const a2=arm.lengthSq(), b2=forearm.lengthSq();
-    arm.normalize(); forearm.normalize();
-    const hand=V(), axis=V(), pole=V(), dir=V(), lip=V();
+    const rest=cup.position.clone(), lip=V();
+    const solve=cupArm(rig,shoulder,elbow,wrist);
     function liftCup(lift,tilt) {
       lip.set(0,.006,.117).applyQuaternion(head.quaternion).add(head.position);
       cup.position.lerpVectors(rest,lip,lift);
       cup.position.x+=(1-lift)*.056;
       cup.position.z+=.052*Math.sin(PI*lift)-.026*(1-lift);
       cup.rotation.set(-.39*tilt,head.rotation.y*lift,0,'YXZ');
-      hand.copy(grip).applyQuaternion(cup.quaternion).add(cup.position);
-      axis.subVectors(hand,shoulder);
-      const d=axis.length(), along=(a2-b2+d*d)/(2*d);
-      axis.normalize();
-      // Project her relaxed elbow direction onto the circle of possible
-      // bends. Lead a little outwards to keep her elbow clear of her ribs.
-      pole.copy(arm); pole.x+=.38*lift;
-      pole.addScaledVector(axis,-pole.dot(axis)).normalize();
-      lower.position.copy(shoulder).addScaledVector(axis,along)
-        .addScaledVector(pole,Math.sqrt(Math.max(0,a2-along*along)));
-      upper.quaternion.setFromUnitVectors(arm,dir.subVectors(lower.position,shoulder).normalize());
-      lower.quaternion.setFromUnitVectors(forearm,dir.subVectors(hand,lower.position).normalize());
+      solve(.38*lift);
     }
 
     // Stagger the looks, shifts and sips. A sip takes precedence over a
@@ -121,5 +137,5 @@ function informationDeskTraveller(x,z,yaw) {
     move(0);
     if(!REDUCED) animated.push(seconds=>move(TEST || deskView ? seconds : Date.now()/1000));
   }
-  traveller(x,z,yaw,false,{body,head,eyes,upper,lower,cup,free,animate,leg,legs,hips});
+  traveller(x,z,yaw,false,{...rig,animate,leg,legs});
 }

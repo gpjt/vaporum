@@ -291,7 +291,23 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   `?desk=2` for the keyboard. Each reload starts just before the
   sip. In a free-camera shot, try `t` of 2.5, 4.5, 10
   and 20 seconds for the downward glance, sip, hall and window.
-  The second traveller and robot remain stationary. Live visitors
+- The second traveller takes his tea along the promenade. For the
+  gait study in `src/39-stroll.js` he walks the same stretch in
+  both directions, turning to look out at each end. The first walk
+  looked stiff and wide-legged. Along the straight he now takes
+  80 cm steps. The 80% timing pass stretches the original 1.08 s
+  step to 1.35 s and keeps the same lift, giving him about 0.55 s
+  clear of the deck. His last two bounds get progressively smaller
+  as he turns to the glass. His weight settles over the planted
+  boot and his free arm comes to rest a little later. Try
+  `?stride=side` for the crossing, `?stride=slow` for 40% speed
+  or `?stride=front` for the approach and turn. `?stride=stop`
+  starts just before he slows down. Reload to replay.
+  For free-camera shots use `t` from 10.55 to 13.25 for a stride
+  and 17.3 to 23.2 for the stop. Normal visits use the device clock.
+  With reduced motion he stays by the north end of the walk.
+  Like live visitors he can be walked through. His old fixed
+  collision circle is gone. The robot stays put. Live visitors
   still use the template figures in `src/80-visitors.js`.
 - The surface is flat within a 42 m radius. The concourse is at
   +4 m and the lounge at +15 m. The stair uses a sloping floor for

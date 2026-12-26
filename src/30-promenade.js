@@ -130,7 +130,7 @@ function promenade(){
   legend('Arrivals  ↑','CONCOURSE   /   INTERSTICE',-8,6.79,-3.55,PI,3.32);
   pot(-9.97,-9.6,1.2);pot(-6.07,5,1.23);
   flush(false);
-  traveller(-6.44,-12.24,PI/2,true);interior=false;
+  promenadeTraveller();interior=false;
 }
 function railway(){
   deck(-20.15,6,4.3,16);roof(-20.15,6,4.45,16);
