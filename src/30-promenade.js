@@ -54,16 +54,12 @@ function arrivals(){
     box(c,-8-dx,4.005,16.5+dx/2,.085,.006,7+dx);
   }
   // The desk, gate and postcard stand frame three sides of the first view.
-  drum(teal,5.38,4.55,17.44,1.11,1.1,1.23);
-  drum(gold,5.38,4.77,17.44,1.21,.09);
-  drum(bone,5.38,5.12,17.44,1.32,.1);
-  roundSolid(5.38,17.44,1.25,5.2,4);
+  drum(teal,5.38,4.47,17.44,1.11,.94,1.23);
+  drum(gold,5.38,4.68,17.44,1.21,.085);
+  drum(bone,5.38,4.985,17.44,1.32,.1);
+  roundSolid(5.38,17.44,1.25,5.035,4);
   shadow(5.38,17.44,4,4,4.014);
-  local(5.68,5.49,17.85,.24,()=>{
-    panel(ivory,0,0,0,.68,.57,.46,.12);
-    panel(ink,0,0,.24,.56,.45,.04,.08);
-    panel(0x439a91,0,.02,.267,.49,.32,.018,.062,2);
-  });
+  informationTerminal();
   legend('Information','ARRIVALS   /   VAPORUM',5.38,6.6,18.12,-PI/2,2.6,'#146664');
   pot(7.84,17.12,1.27);pot(8,25.62,1.5);
   local(6.6,4,23.44,-1.7,()=>{
@@ -101,7 +97,7 @@ function arrivals(){
   for(const x of [-18.6,-4.1]){
     seat(x,16.4,.15,red);table(x+1.3,17);seat(x+2.6,16.4,-.4,teal);
   }
-  flush(false);traveller(3.7,17.16,1.1,false);robot(-5.4,17.1);
+  flush(false);informationDeskTraveller(3.84,17.78,1.45);robot(-5.4,17.1);
   interior=false;
 }
 function promenade(){

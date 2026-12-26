@@ -281,9 +281,18 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
 - `src/30-promenade.js` and `src/32-fittings.js` build the hall,
   station, glazed links and furnishings. `src/41-routes.js` builds
   the garden, water gallery, tower and airlock. North is −Z.
-- The two people and the robot in `src/37-travellers.js` are static
-  models for judging scale and detail in the watcher preview. Live
-  visitors still use the template figures in `src/80-visitors.js`.
+- The woman at Information reads the departures on the green screen,
+  shifts her weight and takes an occasional sip. The keyboard in
+  `src/33-terminal.js` is within reach. She has a cup in hand and
+  isn't typing. `src/38-information.js` moves the figure from
+  `src/37-travellers.js` on the device clock. Her hips and knees
+  move while her boots and collision circle stay put. Reduced
+  motion keeps her still. Open `?desk=1` for the whole figure or
+  `?desk=2` for the keyboard. Each reload starts just before the
+  sip. In a free-camera shot, try `t` of 2.5, 4.5, 10
+  and 20 seconds for the downward glance, sip, hall and window.
+  The second traveller and robot remain stationary. Live visitors
+  still use the template figures in `src/80-visitors.js`.
 - The surface is flat within a 42 m radius. The concourse is at
   +4 m and the lounge at +15 m. The stair uses a sloping floor for
   each turn. The optional sixth Places field limits the height when

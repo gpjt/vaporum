@@ -1,4 +1,4 @@
-// The study is static. Bake transformed positions, normals and pigments into
+// Bake transformed positions, normals and pigments into
 // indexed meshes, split by area so the camera can cull whole groups at once.
 const V = (x,y,z) => new THREE.Vector3(x,y,z);
 const UP = V(0,1,0);
@@ -55,10 +55,13 @@ function palette(){
     s.uniforms.grain={value:grain};
     s.uniforms.illustrate=illustrate;
     s.uniforms.brush={value:brush};
-    const vary='varying vec3 worldP, worldN; varying float coating;\n';
+    const vary='varying vec3 worldP, worldN, paintP; varying float coating;\n';
     s.vertexShader=vary+'attribute float finish;\n'+s.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
-      worldP=position; worldN=normal; coating=finish;`);
+      // The brush stays on the cloth when a figure moves under the lights.
+      paintP=position; coating=finish;
+      worldP=(modelMatrix*vec4(position,1.)).xyz;
+      worldN=inverseTransformDirection(transformedNormal,viewMatrix);`);
     s.fragmentShader=vary+'uniform sampler2D grain, brush; uniform bool illustrate;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;
       vec3 eye=normalize(cameraPosition-p);
@@ -71,7 +74,7 @@ function palette(){
       light*=1.-.20*exp(-max(0.,p.y)*3.)*(1.-abs(n.y));
       light*=1.-.2*smoothstep(8.,10.,max(abs(p.x),p.z));
       vec3 painted=mix(outgoingLight,light*base,indoor);
-      vec2 uvP=p.xz+p.y*vec2(.43,1.);
+      vec2 uvP=paintP.xz+paintP.y*vec2(.43,1.);
       vec3 fleck=texture2D(grain,uvP*vec2(.31,.82)).rgb-.5;
       float wash=texture2D(grain,uvP*.024).r-.5;
       if(finishType>2.5){
@@ -93,7 +96,7 @@ function palette(){
       if(illustrate){
         // Project the brush over each side of a curve. Reduce the scale
         // on the landscape so a stroke carries across several rocks.
-        vec3 q=p*(finishType>2.5 ? .32 : 1.65);
+        vec3 q=paintP*(finishType>2.5 ? .32 : 1.65);
         vec3 w=n*n; w*=w; w/=dot(w,vec3(1.));
         float drag=dot(w,vec3(texture2D(brush,q.zy).r,texture2D(brush,q.xz).r,texture2D(brush,q.xy).r))-.5;
         float scumble=texture2D(brush,vec2(q.x+.52*q.y,q.z-.8*q.y)*.31).r-.5;
@@ -133,6 +136,7 @@ function flush(casts=true) {
   const mesh=new THREE.Mesh(geo,pigments);
   mesh.castShadow=casts; mesh.receiveShadow=true;
   scene.add(mesh); data=batchData();
+  return mesh;
 }
 const cube=new THREE.BoxGeometry(), globe=new THREE.SphereGeometry(1,16,10);
 const q=new THREE.Quaternion(), temp=V(0,0,0), colour=new THREE.Color();

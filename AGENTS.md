@@ -589,9 +589,14 @@ uses what an earlier one defines.
   rising north, south, east or west), `standOn`. Read its top: it says
   what makes a thing solid and what makes it a floor.
 - `src/40-scene.js` **the place itself. Start here.** Files 25
-  through 37 build the scenery and staged figures. See `docs/DESIGN.md`
+  through 38 build the scenery and staged figures. See `docs/DESIGN.md`
   for their roles. Mark indoor finishes with `interior`. The sun shadow
   map is drawn once.
+- `src/37-travellers.js` and `src/38-information.js` show how to move
+  an illustrated figure. Set each joint's pivot **before** attaching
+  the world-space mesh returned by `flush(false)`. Three.js preserves
+  the world pose at attachment. Moving the pivot afterwards will
+  carry the whole limb with it. See `docs/DESIGN.md` for preview times.
 - `src/41-routes.js` builds the garden, tower, ramp and airlock.
   The surface, deck and lounge overlap in plan. Use the optional
   height limit in Places and test walks to reach a lower floor.
