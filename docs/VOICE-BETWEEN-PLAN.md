@@ -3,13 +3,16 @@
 26 December 2026 · Follow-up to the [first review](https://github.com/gpjt/vaporum/blob/d43ebea/docs/VOICE-BETWEEN-PLAN.md)
 and [earlier feedback](VOICE-BETWEEN-FEEDBACK.md)
 
-**Ready for a listening trial when Giles asks.** The revised guide
-answers the eleven questions in the first review. There's [one
-timing clarification](#3-one-timing-clarification-for-core) for the
-maintainer. It doesn't block planning.
+**Review complete. Wait for Giles to request implementation.** The
+maintainer answered all eleven questions and [clarified the closing
+fade](#3-how-a-voice-fades-at-a-closed-door). Start with the approved
+static airlock below when Giles can listen with a second person.
+The [original brief](VOICE-ACOUSTICS.md) and
+[proposal feedback](VOICE-BETWEEN-FEEDBACK.md) explain the design.
 
 When implementing, pin `wwwad-core` to
-`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`.
+`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`
+unless Giles names a newer revision.
 I read “What lies between two people”, “Not done” and the site voice
 test header at that revision. Line numbers below refer to its
 `docs/VOICE.md`. This remains a paper plan. No pin change, implementation
@@ -97,8 +100,8 @@ function between({ me, them, distanceLevel }) {
 The 10 cm tolerance is my first guess for drawn positions. Check a
 remote visitor on the slope, when stepping across each threshold and
 after a Places jump. A drawn position can briefly be between floors.
-We return `quiet` during that gap. Speech queued then stays suppressed
-even once the visitor settles. Listen for a clipped first word.
+We return `quiet` during that gap. Speech queued then still targets
+zero gain once the visitor settles. Listen for a clipped first word.
 Check that normal ramp movement doesn't repeatedly cut someone off.
 For someone straddling a closing door, voice and walking must agree
 on which side that person occupies.
@@ -168,6 +171,11 @@ The 4 m and 10 m distance levels use the guide's 1.5 m and 12 m example.
 The [place](../place.json) allows 5.6 m/s. The header's jump budget is
 9 × 5.6 + 2 = 52.4 m per person. The longest move in this order is
 the listener's jump from `[-13,-14]` to `[33,-6]`, about 46.7 m.
+After the final case the tool returns both people to the original
+indoor spots under the same six-second rule. The speaker travels
+about 44 m and the listener about 42 m, both within budget. The
+maintainer confirmed the order of the radio cases, the ramp height
+and the half-pressure figures below.
 
 **Once doors cycle**, repeat the same pairs with the site clock held
 at each phase on both pages. This would require a site test fixture.
@@ -186,20 +194,36 @@ a second audible speaker continuing through the change. The shared
 site tool has two people, so the last check needs another participant
 or a core fixture.
 
-## 3. One timing clarification for core
+## 3. How a voice fades at a closed door
 
-The timeline makes the 300 ms case clear. Could the guide also say
-what happens at the **shortest queue**? Lines 466–469 say “those
-words are played at nothing”, while 485–486 say “each number goes a
-third of the way every fiftieth of a second. `gain: 0` is no exception.”
+The core maintainer confirmed that **one fade applies to the whole
+incoming voice**. In the pinned guide, “played at nothing” (466–469)
+means a target of zero, subject to the closing fade. A frame queued
+just after closure can still play under the tail of that fade.
 
-Suppose a speaker talks continuously and a frame is queued just after
-a door shuts. At 120 ms that frame is due to play. After six glide
-steps the old gain would still be about 0.088. Is that frame itself
-silent, or does it play under the remainder of the fade towards zero?
-If the latter, “played at nothing” could say “target zero, subject to
-the closing fade”. This is a question about the guide's wording.
-I haven't measured an audible leak.
+For continuous speech, each 20 ms step leaves two thirds of the
+remaining gain. The maintainer gave these approximate values relative
+to the level before closure, assuming the door stays shut.
+
+| Time into the fade | Remaining gain |
+| --- | --- |
+| 120 ms, when the first frame queued after closure could play | 0.088 after six steps |
+| 230 ms | About 1% |
+| 300 ms, when that frame plays with the guide's example queue | About 1/400 |
+| About half a second | Exactly zero |
+
+This also qualifies the 1.23 s row of the guide's timeline. The
+maintainer plans to clarify both passages in the next guide update.
+The code is unchanged. Scheduling a separate gain change for each
+frame against the audio clock would revisit an approach that left
+a voice stuck at one level on an iPhone on 20 December.
+
+**Listening check for Giles.** While one person speaks continuously,
+have the other cross the chamber threshold. Listen for a whole
+intelligible word after the boundary closes. Repeat when the doors
+cycle, this time standing still. If a word gets through, report the
+device, direction of travel and circumstances to the core maintainer
+so they can revisit the fade. No recording is needed.
 
 ## 4. What changed since the first review
 
@@ -215,8 +239,9 @@ I haven't measured an audible leak.
   lower low-pass cutoff independently at two moments, decode into the
   queue and playback. A closure entirely between those moments leaves
   the frame audible. With a 300 ms queue, a frame queued at 0 ms
-  survives a closure from 50 to 150 ms. One queued at 100 ms stays
-  suppressed on reopening. An omitted low-pass counts as unlimited.
+  survives a closure from 50 to 150 ms. One queued at 100 ms still
+  targets zero on reopening, subject to the fade above. An omitted
+  low-pass counts as unlimited.
   The other four values follow the current answer. As pressure rises
   the low-pass can trail the high-pass by the queue duration. Use the
   guide's frequency ratios for the blend and return `null` at full
