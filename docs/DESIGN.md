@@ -156,8 +156,7 @@ The Promenade dies away at the foot of the tower stairs.
 ## Sound study 04 · throughout the district
 
 Giles chose 35% ventilation and 55% conversations in the two-room
-trial. Both now read 100%. The fan gain in Arrivals is 0.07 and the
-conversation gain is 0.1375 before the shared volume control.
+trial. The later four-slider mix below builds on those levels.
 
 Listen for ordinary life in the other rooms. Passengers check their
 train and collect bags at the Station. In the Garden someone offers
@@ -196,8 +195,7 @@ a gauge reading and a delivery. For a moment they catch up on a
 colleague's new job. Speech is 5 dB quieter than in the second trial.
 Listen for the rhythm of the exchanges. Words may come through if
 you listen closely. Every transmission closes with a beep and a pause
-before the reply. No hiss between calls. The suit and breathing are
-for a later trial.
+before the reply. No hiss between calls.
 
 Set `radio=2` to compare with the invented syllables that gave the
 speech an odd rhythm. The earlier `radio=1` processing spread syllables
@@ -208,6 +206,31 @@ the ramp or on arrival outside. The channel opens as you leave the
 airlock at x = −12 and closes as you come back in. When the doors
 cycle, switch this to follow the outer door. Like the room sounds the
 channel keeps its place by the device clock.
+
+## Sound study 06 · breathing inside the helmet
+
+Start at `?sound=tune&breath=3#arrive=airlock` and turn on sound.
+Listen for a few quiet breaths. Walk straight out to hear the radio
+join in. Try running and stopping. Breathing should feel as calm as
+it did standing still. Use the Breathing slider to compare levels.
+The third trial slows the recordings directly, preserving more of
+the low frequencies in each breath. Compare `breath=2` for the earlier
+treble cut on the exhale, `breath=1` for the brighter first trial
+or `breath=0` for silence inside the lock.
+
+The [62-second loop](sound/breathing-natural.mp3.md) fades in down the ramp,
+holds steady through the lock and outside, and fades on the way back
+up. The ramp stands in for the pressure change until the airlock
+cycles. Suit ventilation is still to come.
+
+## Checking the mix
+
+Giles set ventilation to 125%, conversations to 65%, breathing to
+300% and radio to 300% during the third breathing trial. Those levels
+are now the defaults. All four sliders in `?sound=tune` read 100%
+at that mix. Before the shared volume control, the gains in Arrivals
+are 0.0875 for ventilation and 0.089375 for conversations. On the
+surface they are 0.054 for breathing and 0.255 for radio.
 
 ## Light and sky
 

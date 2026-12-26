@@ -32,4 +32,4 @@ Two engineers read a gauge and listen for air. A second pair traces the pipes be
 - 6.66 · Woman in her thirties, measured and precise, slight breathiness between phrases. “There it goes again. Is that the one you meant?”
 - 11.87 · Man in his thirties, clear American midrange, concentrating on a reading. “That's better. Put the cover back on.”
 
-At full strength here the site applies 0.088 gain before the shared volume control.
+At full strength here the site applies 0.0572 gain before the shared volume control.

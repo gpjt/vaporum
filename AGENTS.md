@@ -343,8 +343,9 @@ transcript where applicable, timings, filtering, room treatment,
 encoding and measured RMS of the finished file. Keep source recordings,
 auditions and continuation files private and outside the repo.
 
-The current baseline uses Giles's 35% ventilation and 55% conversation
-settings from the two-room trial. Both now read 100% in `?sound=tune`.
+The current baseline applies Giles's 125% ventilation, 65% conversation,
+300% breathing and 300% radio settings to the previous mix. All four
+now read 100% in `?sound=tune`. See `baseMix` in `src/85-sound.js`.
 When baking in another mix, change the storage key so the old trims
 do not apply twice. Compare with `?sound=tune-two` for Arrivals and
 Promenade alone or `?sound=3` for fans alone. Keep each inhabited room's
@@ -360,6 +361,13 @@ low and use radio distortion. The first trial's phase processing
 caused a pre-echo. See `docs/sound/radio-english.mp3.md` for the separate
 finishing process. While the airlock doors are static, crossing the
 outer threshold stands in for opening the door.
+
+Giles wants calm, ordinary breathing inside the helmet. Keep it faint,
+with no panting, gasps or change of pace when running. The fourth trial
+slider isolates its level. Giles found the first trial bright,
+especially on the exhale. The second still sounded like a flanger
+paused at the high point of its cycle. The third uses plain resampling
+and keeps more of the low end. See `docs/sound/breathing-natural.mp3.md`.
 
 - **Give it to the sound controls; do not add a button for it.** The
   loudspeaker at the top right is the one switch for everything a

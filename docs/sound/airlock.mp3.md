@@ -23,4 +23,4 @@ Two colleagues check their equipment before the descent. A different worker remi
 
 - 0.17 · Young adult with a low, projecting voice and emphatic American vowels. “Your gloves are on the bench, just behind you.”
 
-At full strength here the site applies 0.0825 gain before the shared volume control.
+At full strength here the site applies 0.053625 gain before the shared volume control.

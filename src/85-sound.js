@@ -40,11 +40,11 @@ function ventilationLevel() {
     + (greenhouse - promenade) * garden + (lounge - promenade) * tower;
 }
 
-// The trial mix Giles chose now corresponds to 100% on both sliders.
+// The trial mix Giles chose now corresponds to 100% on the sliders.
 // These trims are independent of the shared Station sounds volume.
-const baseMix = { fanMix: .35, talkMix: .55, radioMix: .085 };
-const trim = { fanMix: 1, talkMix: 1, radioMix: 1 };
-const fans = { file: 'life-support.wav' };
+const baseMix = { fanMix: .4375, talkMix: .3575, radioMix: .255, breathMix: .054 };
+const trim = { fanMix: 1, talkMix: 1, radioMix: 1, breathMix: 1 };
+const fans = { file: 'life-support.wav', mix: 'fanMix' };
 const murmur = { file: 'concourse.mp3' };
 const corridor = { file: 'promenade.mp3' };
 const platformTalk = { file: 'station.mp3' };
@@ -57,13 +57,17 @@ const soundQuery = new URLSearchParams(location.search);
 const soundPreview = soundQuery.get('sound');
 // Keep both earlier listening links working. Only load the selected take.
 const radioTrial = soundPreview === 'tune' ? soundQuery.get('radio') : null;
-const surfaceRadio = { file: radioTrial === '1' ? 'radio.mp3'
+const surfaceRadio = { mix: 'radioMix', file: radioTrial === '1' ? 'radio.mp3'
   : radioTrial === '2' ? 'radio-dry.mp3' : 'radio-english.mp3' };
+const breathTrial = soundPreview === 'tune' ? soundQuery.get('breath') : null;
+const breathing = { mix: 'breathMix', file: breathTrial === '1' ? 'breathing.mp3'
+  : breathTrial === '2' ? 'breathing-soft.mp3' : 'breathing-natural.mp3' };
 const hallOnly = soundPreview === 'tune-hall';
 const twoRooms = soundPreview === 'tune-two';
 const tuning = soundPreview === 'tune' || twoRooms || hallOnly || TEST?.tune;
 const stationLoops = soundPreview === '3' ? [fans] : hallOnly ? [fans, murmur]
   : twoRooms ? [fans, murmur, corridor] : [fans, ...conversations, surfaceRadio];
+if (stationLoops.includes(surfaceRadio) && breathTrial !== '0') stationLoops.push(breathing);
 let ambience = null;
 
 // Until the lock cycles, crossing its east threshold opens the channel.
@@ -126,9 +130,10 @@ function roomLevels() {
 // Temporary listening trial. Old percentages already went into baseMix.
 function bindMixTrial() {
   for (const id of Object.keys(trim)) {
-    const slider = $(id), key = 'vaporum.trial.2.' + id;
-    if (id === 'radioMix' && !stationLoops.includes(surfaceRadio)) {
-      $('radioTrial').hidden = true;
+    const slider = $(id), key = 'vaporum.trial.3.' + id;
+    if ((id === 'radioMix' && !stationLoops.includes(surfaceRadio)) ||
+        (id === 'breathMix' && !stationLoops.includes(breathing))) {
+      slider.parentElement.hidden = true;
       continue;
     }
     try { slider.value = sessionStorage.getItem(key) ?? '100'; } catch {}
@@ -165,6 +170,7 @@ function nearby(loop) {
   if (loop === fans || loop.level > 1e-6) return true;
   const { x, gy, z } = P;
   if (loop === surfaceRadio) return gy < 3; // preload on the ramp
+  if (loop === breathing) return gy === 4 && x < -11 && x > -18 && z >= 0 && z <= 3;
   const slack = loop.buffer || loop.loading ? 4 : 0;
   if (loop === loungeTalk) return gy >= 8 - slack / 2;
   if (gy < 2 || gy > 7) return false;
@@ -181,6 +187,8 @@ function updateAmbience() {
   if (!ambience) return;
   fans.level = ventilationLevel();
   surfaceRadio.level = radioLevel();
+  // Fade in on the ramp. No change with walking speed or radio traffic.
+  breathing.level = clamp(1 - P.gy / 4, 0, 1);
   roomLevels();
   for (const loop of stationLoops) {
     const near = nearby(loop);
@@ -192,7 +200,7 @@ function updateAmbience() {
     }
     if (play && loop.buffer && !loop.source) startLoop(loop);
     if (!loop.source) continue;
-    const id = loop === fans ? 'fanMix' : loop === surfaceRadio ? 'radioMix' : 'talkMix';
+    const id = loop.mix ?? 'talkMix';
     const target = play ? loop.level * baseMix[id] * trim[id] * ambience.level : 0;
     const now = ambience.ctx.currentTime;
     if (target !== loop.target) {

@@ -38,4 +38,4 @@ Let people take time to find the lights. A friend teases the resident on the las
 - 0.17 · Older Englishman, resonant and unhurried, speaking to a friend. “For the first week I came up here every night after work. I was always the last one to leave.”
 - 7.58 · Young woman, light and clear, gently teasing. “You still are, sometimes.”
 
-At full strength here the site applies 0.121 gain before the shared volume control.
+At full strength here the site applies 0.07865 gain before the shared volume control.

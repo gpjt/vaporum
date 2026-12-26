@@ -18,6 +18,9 @@ in each room. Expect different voices and breaths on each remake.
 | `radio-dry.mp3` | [Second radio trial](radio-dry.mp3.md) | 119 s | −34.10 dBFS | −15.14 dBFS |
 | `radio.mp3` | [First radio trial](radio.mp3.md) | 119 s | −33.46 dBFS | −16.45 dBFS |
 | `life-support.wav` | [Recirculation fans](life-support.wav.md) | 20 s | −26.57 dBFS | −14.11 dBFS |
+| `breathing-natural.mp3` | [Helmet breathing](breathing-natural.mp3.md) | 62 s | −38.00 dBFS | −15.22 dBFS |
+| `breathing-soft.mp3` | [Second breathing trial](breathing-soft.mp3.md) | 62 s | −38.03 dBFS | −14.52 dBFS |
+| `breathing.mp3` | [First breathing trial](breathing.mp3.md) | 62 s | −37.66 dBFS | −14.52 dBFS |
 
 For each new sound, put `<filename including extension>.md` here and
 add a row. Keep only the finished assets in `static/sounds/`. It is
@@ -25,8 +28,9 @@ public. Keep raw recordings, auditions and intermediate edits in a
 private folder outside the repository. No original session, proprietary
 voice identifier or private file is required for a fresh performance.
 
-For the surface use the [radio recipe](radio-english.mp3.md) and its own
-finishing script. The steps below apply to the indoor conversations.
+The [radio](radio-english.mp3.md) and [breathing](breathing-natural.mp3.md)
+recipes each have their own finishing script. The steps below apply
+to the indoor conversations.
 
 ## 1. Record and edit the dry dialogue
 

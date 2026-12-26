@@ -71,4 +71,4 @@ Keep the gaps silent. Encode mono MP3 at LAME quality 2.
 
 Check that the 119-second decoded loop measures about −33.46 dBFS RMS
 and leaves ample headroom (first pass peak −16.45 dBFS). The scene
-applies a trial gain of 0.085 before the shared volume control.
+applies a trial gain of 0.255 before the shared volume control.

@@ -32,4 +32,4 @@ Leave room for the visitor to rub the leaf and smell it. Let the gardener pause 
 - 0.17 · Woman in middle age, soft, slightly grainy North American voice, quietly proud of the plants. “Have you seen my pencil?”
 - 2.31 · Younger man, warm baritone, quick American speech and an amused lift. “It's just behind your ear.”
 
-At full strength here the site applies 0.099 gain before the shared volume control.
+At full strength here the site applies 0.06435 gain before the shared volume control.

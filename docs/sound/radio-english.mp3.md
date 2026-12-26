@@ -72,5 +72,5 @@ least 1.5 seconds before a reply and longer gaps between exchanges.
 
 Encode mono MP3 with LAME quality 2. Listen for 22 closing beeps.
 The decoded loop measures −38.71 dBFS RMS including silence, with
-a peak of −19.11 dBFS. The scene applies 0.085 gain at the trial
+a peak of −19.11 dBFS. The scene applies 0.255 gain at the trial
 slider's 100% setting. Judge intelligibility at that level.

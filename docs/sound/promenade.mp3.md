@@ -29,4 +29,4 @@ Start times in the script are seconds from the beginning of each WAV.
 
 Keep the long gaps between groups. Check that the quiet answers survive
 the filtering and the fan noise. Target -32.75 dBFS RMS across the
-whole loop. At full strength in the corridor the site applies 0.099 gain.
+whole loop. At full strength in the corridor the site applies 0.06435 gain.

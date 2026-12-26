@@ -60,4 +60,4 @@ with 4 ms fades. Under the voice and beep add filtered radio hiss at
 beep. Allow 1.5 to 2.7 seconds of silence for replies and longer breaks
 between exchanges. Encode mono MP3 at LAME quality 2. Verify thirteen
 closing tones and silence in the gaps. The decoded loop measures
-−34.10 dBFS RMS with a peak of −15.14 dBFS. The trial gain is 0.085.
+−34.10 dBFS RMS with a peak of −15.14 dBFS. The trial gain is 0.255.

@@ -51,4 +51,4 @@ Zealand voice. Let them look at the paper during pauses.
 - 7.15 · The man, dryly. “You said that last time.”
 
 Aim for -31.19 dBFS RMS over the whole decoded MP3, including the gaps.
-Keep the fan out of this file. The site normally plays it at 0.1375 gain.
+Keep the fan out of this file. The site normally plays it at 0.089375 gain.

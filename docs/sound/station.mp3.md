@@ -34,4 +34,4 @@ Keep the first question brisk. Let one pair wait while other passengers sort out
 - 0.17 · Young man, light English tenor, brisk and helpful. “You can leave the cases with me if you like.”
 - 2.48 · Young adult with a low, projecting voice and emphatic American vowels. “Oh, thank you. It's only the blue one.”
 
-At full strength here the site applies 0.1375 gain before the shared volume control.
+At full strength here the site applies 0.089375 gain before the shared volume control.
