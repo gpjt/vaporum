@@ -1,20 +1,19 @@
 # Vaporum Base review of the `between` guide
 
-26 December 2026 · Paper review for the WWWAD core maintainer at `ee5e0f0`
+26 December 2026 · Follow-up to the [first review](https://github.com/gpjt/vaporum/blob/d43ebea/docs/VOICE-BETWEEN-PLAN.md)
+and [earlier feedback](VOICE-BETWEEN-FEEDBACK.md)
 
-**I could plan the first version from the guide.** The most useful
-clarification would be a timeline showing exactly when a shut door
-reaches silence and which queued words survive reopening. The other
-material gap is how to test loss of a voice at the radius.
-The [questions for the maintainer](#3-where-i-had-to-guess) include
-the passages I had to interpret.
+**Ready for a listening trial when Giles asks.** The revised guide
+answers the eleven questions in the first review. There's [one
+timing clarification](#3-one-timing-clarification-for-core) for the
+maintainer. It doesn't block planning.
 
-I used only the requested sections of `docs/VOICE.md`, the header of
-`test/tools/voice.cjs` and the worked example in `test/page/plain.js`
-for core behaviour. Line numbers below refer to that revision. I
-haven't inspected the implementation or run the new tests. The
-[previous feedback](VOICE-BETWEEN-FEEDBACK.md) records the earlier
-checks of Vaporum's floor heights.
+When implementing, pin `wwwad-core` to
+`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`.
+I read “What lies between two people”, “Not done” and the site voice
+test header at that revision. Line numbers below refer to its
+`docs/VOICE.md`. This remains a paper plan. No pin change, implementation
+or voice trial has taken place.
 
 **This changes playback only.** The server can still send speech that
 the page silences. Nothing here provides privacy. A silenced speaker
@@ -40,13 +39,11 @@ footprints. On the ramp the floor rises from zero at the inner door
 to +4 m at the landing. The chamber itself is at zero. Its east
 threshold belongs to the surface, matching the recorded radio.
 
-**Decision for Giles.** Both doorways are currently open for walking.
-I propose treating the chamber as the moment just before the outer
-door opens, with both doors acoustically shut and the chamber at zero
-pressure. This matches the pause with only suit sounds in the current
-walk. Two people in the lock can talk by helmet radio. A friend on
-the ramp or outside drops out as you cross the threshold. That abrupt
-change at a visibly open doorway is a temporary compromise.
+**Giles approved the first airlock trial.** Treat the chamber as a
+vacuum with both doors acoustically shut. Two people in the lock can
+talk by helmet radio. A friend on the ramp or outside fades out as
+you cross the threshold. Both doorways remain open for walking.
+Giles will try that compromise with a second person.
 
 Later, sample one snapshot of the same cycle that drives the doors,
 countdown and station sounds. An open inner door joins the chamber to
@@ -91,7 +88,8 @@ function between({ me, them, distanceLevel }) {
   if (p === 1) return null
   return {
     level: 0.6 + (distanceLevel - 0.6) * p, stereo: p, reverb: p,
-    highpassHz: 300 - 280 * p, lowpassHz: 3400 + 16600 * p
+    highpassHz: 300 * Math.pow(20 / 300, p),
+    lowpassHz: 3400 * Math.pow(20000 / 3400, p)
   }
 }
 ```
@@ -99,8 +97,11 @@ function between({ me, them, distanceLevel }) {
 The 10 cm tolerance is my first guess for drawn positions. Check a
 remote visitor on the slope, when stepping across each threshold and
 after a Places jump. A drawn position can briefly be between floors.
-Revise the classification if it chatters. The door assignment for a
-person straddling a closing door must ultimately agree with walking.
+We return `quiet` during that gap. Speech queued then stays suppressed
+even once the visitor settles. Listen for a clipped first word.
+Check that normal ramp movement doesn't repeatedly cut someone off.
+For someone straddling a closing door, voice and walking must agree
+on which side that person occupies.
 
 ## 2. Cases for Vaporum's `voice.between`
 
@@ -121,28 +122,49 @@ const outside = { walk: [-9, -14], under: 1 }
 const radio = { level: 0.6, gain: 1, direct: 0.6, side: 0, stereo: 0,
                 reverb: 0, highpassHz: 300, lowpassHz: 3400 }
 
+const deckAt = [-8, 4, -14], belowAt = [-8, 0, -14]
+const rampAt = [-15, 1, -8], sillAt = [-15, 0, -11.87]
+const westAt = [-17, 0, -14], eastAt = [-13, 0, -14], outsideAt = [-9, 0, -14]
+
 const between = [
   { name: 'along promenade', speaker: { walk: [-8, 6] },
     listener: { walk: [-8, 10] }, metres: 4, hears: 'as usual' },
-  { name: 'down through deck', speaker: deck, listener: below, metres: 4, hears: 'nothing' },
-  { name: 'up through deck', speaker: below, listener: deck, metres: 4, hears: 'nothing' },
+  { name: 'down through deck', speaker: deck, listener: below,
+    speakerAt: deckAt, listenerAt: belowAt, metres: 4, hears: 'nothing' },
+  { name: 'up through deck', speaker: below, listener: deck,
+    speakerAt: belowAt, listenerAt: deckAt, metres: 4, hears: 'nothing' },
   { name: 'along ramp', speaker: ramp, listener: { walk: [-15, -4.2] },
-    metres: 4.01, hears: 'as usual' },
-  { name: 'into lock', speaker: ramp, listener: insideSill, metres: 4, hears: 'nothing' },
-  { name: 'back to ramp', speaker: insideSill, listener: ramp, metres: 4, hears: 'nothing' },
-  { name: 'together in lock', speaker: west, listener: east, metres: 4, hears: radio },
-  { name: 'out of lock', speaker: east, listener: outside, metres: 4, hears: 'nothing' },
-  { name: 'back into lock', speaker: outside, listener: east, metres: 4, hears: 'nothing' },
+    speakerAt: rampAt, listenerAt: [-15, 2.267, -4.2], metres: 4.01, hears: 'as usual' },
+  { name: 'into lock', speaker: ramp, listener: insideSill,
+    speakerAt: rampAt, listenerAt: sillAt, metres: 4, hears: 'nothing' },
+  { name: 'back to ramp', speaker: insideSill, listener: ramp,
+    speakerAt: sillAt, listenerAt: rampAt, metres: 4, hears: 'nothing' },
+  { name: 'together in lock', speaker: west, listener: east,
+    speakerAt: westAt, listenerAt: eastAt, metres: 4, hears: radio },
+  { name: 'out of lock', speaker: east, listener: outside,
+    speakerAt: eastAt, listenerAt: outsideAt, metres: 4, hears: 'nothing' },
+  { name: 'back into lock', speaker: outside, listener: east,
+    speakerAt: outsideAt, listenerAt: eastAt, metres: 4, hears: 'nothing' },
   { name: 'radio near', speaker: { walk: [33, -10] },
     listener: { walk: [33, -6], yaw: 90 }, metres: 4,
     hears: { ...radio, distanceLevel: 0.762 } },
   { name: 'radio far and turned', speaker: { walk: [33, -10] },
     listener: { walk: [33, 0], yaw: 270 }, metres: 10,
-    hears: { ...radio, distanceLevel: 0.190 } }
+    hears: { ...radio, distanceLevel: 0.190 } },
+  { name: 'just inside radio range', speaker: { walk: [33, -10] },
+    listener: { walk: [33, 1.9] }, hears: { ...radio, distance: 11.9 } },
+  { name: 'just outside radio range', speaker: { walk: [33, -10] },
+    listener: { walk: [33, 2.1] }, hears: { distance: 12.1, direct: 0 } }
 ]
 ```
 
-Those last two distance levels use the guide's 1.5 m and 12 m example.
+Keep the last two cases consecutive with the same speaker talking.
+The server continues sending just beyond the radius. At 12 m exactly
+the site can still override `distanceLevel: 0`. Beyond it the hook
+is skipped. Use the tighter `distance` tolerance (0.05 m) for that
+20 cm move. Reserve `'nothing'` for deliberate silence within range.
+
+The 4 m and 10 m distance levels use the guide's 1.5 m and 12 m example.
 The [place](../place.json) allows 5.6 m/s. The header's jump budget is
 9 × 5.6 + 2 = 52.4 m per person. The longest move in this order is
 the listener's jump from `[-13,-14]` to `[33,-6]`, about 46.7 m.
@@ -154,7 +176,7 @@ The tool's six-second jumps cannot select a live door phase reliably.
 | Phase | Ramp ↔ lock | Lock ↔ outside | West ↔ east in lock |
 | --- | --- | --- | --- |
 | Inner open | as usual | nothing | as usual |
-| Both shut at half pressure, each direction of travel | nothing | nothing | level 0.681, stereo and reverb 0.5, filters 160 and 11,700 Hz |
+| Both shut at half pressure, each direction of travel | nothing | nothing | level 0.681, stereo and reverb 0.5, filters 77.46 and 8,246 Hz |
 | Outer open | nothing | radio | radio |
 
 Keep both through-deck cases silent throughout. Separately, with
@@ -162,125 +184,76 @@ people stationary, listen to a whole cycle in both directions. Check
 an utterance ending just before closure, one starting while shut and
 a second audible speaker continuing through the change. The shared
 site tool has two people, so the last check needs another participant
-or a core fixture. Try the radio edge at `[33,1.9]` and `[33,2.1]`
-with the same speaker at `[33,-10]`. Expect radio then silence.
+or a core fixture.
 
-## 3. Where I had to guess
+## 3. One timing clarification for core
 
-References below use **Guide** for `docs/VOICE.md`, **Header** for
-`test/tools/voice.cjs` and **Plain** for `test/page/plain.js`.
-These questions concern the written contract. I haven't verified
-whether any of them affect the implementation.
+The timeline makes the 300 ms case clear. Could the guide also say
+what happens at the **shortest queue**? Lines 466–469 say “those
+words are played at nothing”, while 485–486 say “each number goes a
+third of the way every fiftieth of a second. `gain: 0` is no exception.”
 
-### Door timing and playback
+Suppose a speaker talks continuously and a frame is queued just after
+a door shuts. At 120 ms that frame is due to play. After six glide
+steps the old gain would still be about 0.088. Is that frame itself
+silent, or does it play under the remainder of the fade towards zero?
+If the latter, “played at nothing” could say “target zero, subject to
+the closing fade”. This is a question about the guide's wording.
+I haven't measured an audible leak.
 
-1. **How hard is zero?** Guide 388 says “0 is silence”, 443–445 says
-   “a door that shuts cuts off the words already waiting”, and 449 says
-   “A change glides over about a tenth of a second”. Does zero bypass
-   the ordinary glide on both the direct path and the echo send? Can
-   the next syllable still be heard during that tenth of a second?
-   A click-free cut with a stated maximum delay would help.
-2. **Close and reopen inside the queue.** Guide 441–442 says “both
-   when it arrived and while it is played: the lower of the two answers”.
-   A frame arrives at 0 ms while open, the door shuts at 50 ms, opens
-   at 150 ms, and the frame plays at 300 ms. Both endpoint answers are
-   open. Does the frame survive? “The voice comes up only when what is
-   playing arrived after” (446–447) suggests it is discarded. Please
-   distinguish this from a frame arriving at 100 ms, which is clearly
-   suppressed. Does “arrived” mean received or decoded and queued?
-3. **First word.** Guide 452–454 says “Except when nothing of that
-   voice is sounding”. Does that include a continuous speaker with
-   `gain: 0`, a queue that has yet to start, or just an empty queue?
-   I'd expect a voice coming back through an opening to start with
-   the correct filters, even after a jump.
-4. **Filter transition.** Guide 428's lock example ends with
-   “stereo: p, reverb: p” and omits the radio filters in 427. At
-   `p = 0` that gives a different voice from the surface. I supplied
-   my own interpolation. Guide 448 says “The other four numbers follow
-   the answer of the moment”. That means the low-pass can lag pressure
-   recovery by up to 400 ms while the high-pass follows it immediately.
-   Is bypass treated as unlimited bandwidth for the lower-of-two rule?
-   Is the brief asymmetric colour intentional?
+## 4. What changed since the first review
 
-### What gets measured
-
-5. **Radius.** Guide 361–362 says “Past it a voice is played at
-   nothing”, Plain 69 says “as loud at twelve metres as at one”.
-   Does `between` run at exactly 12 m when `distanceLevel` is zero?
-   Header 32 defines `'nothing'` as “silent, though the server is still
-   sending it”. I can't express an absent stream with that expectation.
-   I've kept the edge check separate. The half-metre tolerance also
-   exceeds the 20 cm separation of our edge spots.
-6. **Reported and applied values.** Guide 473–477 distinguishes “what
-   you last answered” from “as they are in use at that moment”. Header
-   33–36 accepts “stereo and reverb”, which the guide doesn't list as
-   separate top-level readings. Does the tool read those from
-   `between`? Is `side` after the stereo multiplier? Does the tool
-   wait for the queue, eased positions and glides to settle before
-   checking `direct` and filters? I assumed settled values and an
-   effective `side` of zero.
-7. **Silent voices.** Guide 471 says “for each voice being heard”.
-   Can I find a received but silenced voice in `hearing()`, only in
-   `stats().speakers`, or neither? For Header 32, how does the tool
-   distinguish deliberate silence from loss of the speaker's position
-   during a jump? A worked silence assertion would help.
-8. **Nominal agreement can hide a gap.** Header 28–29 says distance
-   “shows that both got there”. Swapping two people across the deck
-   leaves distance unchanged, as does leaving both at the previous
-   pair of positions 4 m apart. Does the tool confirm actual positions
-   or receipt of the moves too? Header 39–40 explicitly turns reverb
-   off. The site cases can check the requested send, but can't detect
-   an audible echo leaking through a closed door.
-
-### Smaller wording points
-
-9. Guide 432–438 says “again every 20 ms” while queued, then “It is
-   not asked about someone who is silent.” Plain 65 says “fifty times
-   a second”. I budget for up to 100 calls per active voice per second,
-   including checks after sending stops. Guide 435's “four people at
-   most” is our default, configurable per 355–360.
-10. Guide 382 allows “`null` or `undefined`” but 463 warns about
-    “something that is not an object”. Explicitly exempt both clear-path
-    returns. Is an explicit `undefined` **field** also allowed? I'd
-    omit it. Plain 87 returns the shared `RADIO.on` object, so I assume
-    immutable constants are safe to reuse and core won't modify them.
-11. Guide 393 says reverb multiplies the send “after `gain`”. The
-    worked calculation at 399–411 covers direct speech only. Does
-    overriding `level` also replace the distance input to the echo
-    calculation? This affects the half-pressurised chamber. Also,
-    “turned down for distance” in “Not done” (537) only holds when
-    the site leaves the distance curve in place.
-
-## 4. Compared with our earlier requests
-
-The guide covers the six controls, actual feet coordinates, unknown
-positions, `distanceLevel`, per-speaker diagnostics and checks after
-the final packet. No new server feature is needed. The arrival-time
-restriction on gain and low-pass goes further than the proposal.
-The remaining uncertainties are the precise cut and reopening rules
-above. “For a radio more than a narrow band” (533–535) explicitly
-defers compression, which we were happy to defer. I found no missing
-control that would prevent a first listening trial.
+- **Timing (questions 1–3).** In a visible page allow up to 20 ms for
+  the next check, then roughly 110 ms to reach a tenth of the previous
+  gain and 230 ms to reach a hundredth. The echo send follows the
+  same fade. Existing echoes decay naturally. Checks continue until
+  the last queued words finish. A fresh start sets every parameter
+  immediately. While a continuous voice stays at zero gain, core
+  updates the other parameters immediately so the returning voice
+  comes back in the right band.
+- **Which words survive (2, 4).** Core takes the lower gain and the
+  lower low-pass cutoff independently at two moments, decode into the
+  queue and playback. A closure entirely between those moments leaves
+  the frame audible. With a 300 ms queue, a frame queued at 0 ms
+  survives a closure from 50 to 150 ms. One queued at 100 ms stays
+  suppressed on reopening. An omitted low-pass counts as unlimited.
+  The other four values follow the current answer. As pressure rises
+  the low-pass can trail the high-pass by the queue duration. Use the
+  guide's frequency ratios for the blend and return `null` at full
+  pressure to restore the normal indoor path.
+- **Tests and diagnostics (5–8).** Check each person's feet within
+  0.25 m on both sides of the deck and doors. A distance alone can't
+  detect swapped floors. Keep positive controls because our own
+  `unknown` branch also returns zero gain. The tool waits 1.5 seconds,
+  then checks over 4.5 seconds. Numeric cases check reported values
+  only. `side` includes the stereo multiplier. `stereo` and `reverb`
+  come from the last answer, defaulting to 1. Core tests the audible
+  echo separately. Recently active silenced voices with known positions
+  still appear in `hearing()` and `stats().speakers`.
+- **Callback contract (9–11).** Budget for bursts and about 100 calls
+  per second per active speaker at the upper end. Never count calls
+  to time a door. Core copies the numbers, so shared constants are
+  safe. Missing, null and undefined fields use defaults. `level`
+  replaces the distance curve for both direct sound and echo.
+  Compression can wait until we've heard the band-limited radio.
 
 ## 5. Risks to check with Giles
 
-- **Phone timing.** “About one a second” for background timers
-  (457–459) could let the whole queue play after a door shuts. Try
-  switching apps during speech, returning during a different door
-  phase and jumping via Places. Use the same local phase for sound,
-  lights and doors. Guide 518–519 says “Core gives a page no shared
-  clock”. Two listeners can disagree briefly. Don't cache a door
-  decision for the suggested tenth of a second across a phase change.
+- **Phone timing.** Background timers can slow to about one check a
+  second (507–509). Try switching apps during speech, returning during
+  a different door phase and jumping via Places. Use the same local
+  phase for sound, lights and doors. Core supplies no shared clock,
+  so listeners can briefly disagree. Recompute the cheap position and
+  door checks each call.
 - **Failure behaviour.** An invalid result plays the voice “as if
-  nothing had been returned” (466). A typo could restore ordinary
+  nothing had been returned” (535). A typo could restore ordinary
   speech through the hull. Prefer validated constants, explicit
   silence for ambiguous geometry and a test for console warnings.
-- **Listening and headroom.** “Nothing holding the total down”
-  (520–521) matters when four voices stay at constant level. Try
-  overlapping speakers on a phone, desktop and headphones. Check that
-  live words remain clear over the recorded work channel. Keep live
-  voices on Voices and all recorded calls, breathing and suit air on
-  Station sounds. No automatic ducking or extra live radio beeps.
-  Our existing `ownSound` reads the indoor fans and goes to zero
-  outside. Confirm the tool checks it at the original indoor spots.
+- **Listening and headroom.** Four constant-level voices can add up
+  to distortion (652–656). Try overlapping speakers on a phone,
+  desktop and headphones. Check that live words remain clear over
+  the recorded work channel. Keep live voices on Voices and all
+  recorded calls, breathing and suit air on Station sounds. No
+  automatic ducking or extra live radio beeps. The tool checks our
+  fan-based `ownSound` at the indoor spots before moving outside.
   Keep the visible countdown and door lights useful with audio off.
