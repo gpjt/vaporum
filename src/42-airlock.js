@@ -2,11 +2,11 @@
 // The short review links are local to watchers. Joined visitors always
 // see the ordinary cycle, even if they arrived via a review link.
 const lockPreview=new Map([
-  ['out',{at:[-16.05,-14,270,0],time:82,partner:[-15.7,-12.1]}],
-  ['in',{at:[-15,-15.05,180,0],time:22,partner:[-17.08,-14.75]}],
+  ['out',{at:[-16.05,-14,270,0,1],time:82,partner:[-15.7,-12.1]}],
+  ['in',{at:[-15,-15.05,180,0,1],time:22,partner:[-17.08,-14.75]}],
   ['ramp',{at:[-15,-7,0,-13],time:65}],
   ['surface',{at:[-8,-14,90,0,1],time:5}],
-  ['suit',{at:[-16.05,-14.6,188,-15],time:99,partner:[-15.7,-12.1]}]
+  ['suit',{at:[-16.05,-14.6,188,-15,1],time:99,partner:[-15.7,-12.1]}]
 ]).get(TEST?.lock || new URLSearchParams(location.search).get('lock'));
 
 function lockPhase(seconds){

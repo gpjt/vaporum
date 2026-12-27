@@ -13,9 +13,9 @@
     {"name": "Airlock", "p": [-15, 0, -14], "yaw": 270},
     {"name": "Lunar surface", "p": [33, 0, -10], "yaw": 90},
     {"name": "Under the tube", "p": [-8, 0, -14], "yaw": 270},
-    {"name": "Artemis Lounge", "p": [-6, 15, -17.9], "yaw": 218},
-    {"name": "North windows", "p": [-8, 15, -30], "yaw": 0},
-    {"name": "Earth", "p": [-8.55, 15, -19.2], "yaw": 163},
+    {"name": "Artemis Lounge", "p": [3.6, 15, -17.05], "yaw": 59},
+    {"name": "North windows", "p": [-8, 15, -37.85], "yaw": 0},
+    {"name": "Earth", "p": [-7.65, 15, -10.64], "yaw": 163},
     {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285}
   ],
   "static": [

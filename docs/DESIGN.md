@@ -17,19 +17,118 @@ the rim from the Artemis Lounge.
 - Check how smoothly the ordinary page runs on a phone with the new
   landscape. The temporary comparison keeps both versions in memory.
 
-Leave these two major redesigns until last. Both rooms work for the
-current phase, but need more space and detail before the site is finished.
+- Try a conversation in the 30 m Artemis Lounge. Review the space
+  for standing friends, the window walk and the view over the seats.
+- Try the larger crater and the proposed garden envelope together
+  before moving the tower north.
 
-- Aim for a greenhouse about twice its current size. Replace the test
-  rows of pots on shelves with a much wider variety of species and
-  ways of growing them.
-- Enlarge the Artemis Lounge, add a bar and give the rest of the room
-  the same attention as the view.
+## Artemis Lounge · first walkable study
+
+Giles chose 30 m to keep more of the seats close to a view. For this
+trial the new room sits on the existing tower at (−8, −24). It keeps
+the spiral stair and the +15 m deck. The wider crater, longer promenade
+and 42 m garden in the drawings are still proposals.
+
+Choose **Artemis Lounge** to face the curved bar. Two breaks in the
+stools make space to stand together at the counter. From the stair
+landing, bear left and take three shallow steps into the conversation
+pit. One continuous bench curves from one side of the steps to the
+other. Look west over the seats for the ferry, then back at the enamel
+panorama around the stair. A clear path runs right round the windows.
+The low tables and seats are solid. Visitors can stand among them.
+There is no sitting action yet.
+
+For a solo review use `?artemis=bar` or `?artemis=pit`. Tap the arrows
+for nine viewpoints or the name to return after walking. Use the plain
+address for normal shared visits. To review the room with six test
+figures, four in the pit and two at the bar, run
+
+```
+npm run shot -- artemis.json
+```
+
+The deck in `src/43-artemis.js` has two holes, one for the stair
+and one for the pit. The pit floor is at +14.55 m. The floor height
+and the treads use the same radii. The audio mix stays at the lounge
+setting throughout the room, including the pit and the area directly
+above the garden link. **Airlock** and the airlock previews now need a
+height limit when picking the floor. Otherwise they land on the lounge
+deck above the chamber. Remember that overlap in the future voice tests.
+
+## District plan C · wider proposal
+
+[Open the four drawings](plan/index.html). In C, north is up, distances are in metres and the
+crater centre stays at (0, 0). The room drawings use their own centres.
+Tap a numbered label for the proposed use of a spot and scroll down
+for a section. **B outline** shows the old floor and rooms in their
+original positions on the district plan. On each room drawing it
+centres the old room on the new one to compare sizes.
+
+The test for the plan is where you would ask friends to meet. Try it
+with a pair of visitors and a group of four. Can you spot a friend
+coming up the stair, face one another without blocking a route, or
+stand side by side looking out? Furnish for sitting but keep space for
+standing avatars. Sitting isn't required for this study.
+
+| Place | B as built | C to try |
+| --- | --- | --- |
+| Level ground | 84 m diameter | 150 m, with a nominal 178 m crest diameter |
+| Artemis | 15 m at (−8, −24) | 30 m at (−8, −41), also drawn at 45 m |
+| Garden | 20 m at (13, −10) | 42 m at (32, −17) |
+| Solar field | First row at z = −82 | First row at z = −128 |
+
+- [Artemis](plan/index.html#lounge) keeps the 11 m climb and +15 m
+  deck. The bar wraps round the enclosed side of the stair. Put the
+  conversation pit opposite, three 15 cm steps down. The outside walk
+  passes behind the seats. Keep the 30 m version first. The wider option
+  uses the same stairs, pit, counter and furniture sizes. At 45 m the
+  lounge and garden outlines still have 3.15 m between them.
+- [The garden](plan/index.html#garden) borrows the scale and sense of
+  discovery of a Kew glasshouse. There are benches by the lily pool,
+  at the far turn and at the east window. The orchard and hydroponic
+  beds lead to a second door. Try a short link from the water gallery
+  back to the promenade so visitors can walk a circuit.
+- [The surface](plan/index.html#surface) has open ground west of the
+  railway and south of Arrivals. A proposed underpass reaches the far
+  side of the fenced tracks. The ramps would take the floor down to
+  −3.3 m. Keep their edges well away from the gathering places.
+
+**12 m radius** draws the current voice radius around the selected
+point. Tap the drawing to move it. This is a horizontal distance guide.
+It ignores height, obstructions and server selection. It gives no
+assurance of privacy. The [voice plan](VOICE-BETWEEN-PLAN.md) is
+still separate from this work.
+
+### Checks for the walkable study
+
+1. Mock up both roof envelopes at their new positions. A full
+   hemisphere takes the garden to +25 m. Check the eastern view, the
+   solar field, Earth through the glazing and the silhouette from
+   Arrivals. Keep the existing rover and hall in place. The garden
+   road, distant districts, horizon, clipping distances and shadow maps
+   will all need attention when the crater grows.
+2. The section uses a +12 m crest at z ≈ −88.64 m and a solar field
+   at +8.5 m. From 1 m inside the north glass the line to the foot of
+   the first row clears that point by 0.91 m or 1.42 m, depending on
+   the lounge size. Check the full irregular crest from both levels.
+   The ground shadows on the plan use simplified roof volumes and
+   a low south-west Sun. They omit small structures and supports.
+3. Before moving any floors, revisit the server bounds in all three
+   axes, the circular wall spacing, stair landing, room acoustics
+   and visitor routes. Move Places, arrivals and tests together.
+   Revisit the 3D landscape comparison and its old camera stops.
+
+The drawings work offline with the adjacent scripts. Check the
+controls on both sizes of screen with
+
+```
+node test/plan.cjs
+```
 
 ## District plan B
 
-Open [the annotated district plan](plan/index.html) in a browser.
-It works offline with `plan.js` alongside it. Plan A is in `dde44d3`
+Open [the earlier annotated district plan](plan/b.html) in a browser.
+It works offline with `drawing.js` and `plan.js` alongside it. Plan A is in `dde44d3`
 and B in `ecf4568`. The map uses metres east and south of the crater
 centre, with north up.
 The section follows x = −8 m. The surface walk passes beneath the
@@ -98,7 +197,7 @@ return gate beside the ticket office on the south wall.
 | Airlock | Walk east under the promenade, then round the dome towards the rover. |
 | Lunar surface | See how the district looks from near the eastern wall. |
 | Under the tube | Compare the walk at ground level with the view from the deck above. |
-| Artemis Lounge | Look back over the district from the south windows. |
+| Artemis Lounge | Meet at the bar, then walk round to the pit and the south windows. |
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 
@@ -387,9 +486,9 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   motion is enabled. The viewer stays out of the live session
   and leaves the saved colour alone. The × returns to Arrivals.
 - The surface is flat within a 42 m radius. The concourse is at
-  +4 m and the lounge at +15 m. The stair uses a sloping floor for
+  +4 m and the lounge at +15 m except for the pit. The stair uses a sloping floor for
   each turn. The optional sixth Places field limits the height when
-  picking a floor. This lets **Under the tube** land below the deck.
+  picking a floor. **Airlock** and **Under the tube** both use it.
   `test/walk.json` includes continuous walks up and down the stair and
   ramp, through arrivals and round the outside of the district.
 - Chat, presence, portals, voice and walking use the existing shared

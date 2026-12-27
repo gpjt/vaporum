@@ -32,6 +32,9 @@ function ventilationLevel(air) {
   const {x, gy, z} = P;
   const arrivals = .20, promenade = .17, greenhouse = .155, lounge = .145;
   if (gy < 4) return promenade * air;
+  // The east side now overlaps the garden approach in plan. The
+  // sunken seats and three steps share the lounge mix.
+  if (onLoungeDeck(x,gy,z)) return lounge;
   const hall = clamp((z - 7) / 6, 0, 1);
   const garden = clamp((x + 5) / 10, 0, 1) * clamp((9 - z) / 6, 0, 1);
   const tower = clamp((gy - 4) / 11, 0, 1);
@@ -95,7 +98,7 @@ function roomLevels(air) {
     return;
   }
   if (gy > 4) {
-    loungeTalk.level = .22 * clamp((gy - 11) / 4, 0, 1);
+    loungeTalk.level = .22 * (onLoungeDeck(x,gy,z) ? 1 : clamp((gy - 11) / 4, 0, 1));
     return;
   }
   const side = Math.max(0, Math.abs(x + 8) - 3);

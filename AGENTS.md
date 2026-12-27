@@ -176,6 +176,28 @@ user service `vaporum-plan.service` serves just that directory on the
 Tailscale address, port 8783. It needs no build. Keep the 3D study
 available on 8782 while reviewing the plan.
 
+Plan C is at `index.html`. The current walk tries the 30 m Artemis
+Lounge on the original tower. The wider district is still a proposal.
+Keep the B drawing at `b.html` working when changing
+the shared SVG helpers in `drawing.js`. For the lounge and garden,
+check where friends can stand to chat without blocking a route.
+See `docs/DESIGN.md` for dimensions and assumptions. Test the drawings
+offline on phone and desktop with
+
+```
+node test/plan.cjs
+```
+
+Use `?artemis=bar` for the solo lounge tour. The widened deck is
+above the airlock. Set the floor limit for any lower-level preview,
+arrival or test under the lounge. The pit steps are 15 cm high.
+Check the full window circuit and pit entrance with the walking
+tests, then inspect the groups at the bar and in the pit with
+
+```
+npm run shot -- artemis.json
+```
+
 For the district, visitors arrive indoors facing out at the Moon.
 The Interstice designer handles the gate on that site. Keep solar
 arrays beyond the rim, visible only from the Artemis Lounge. Compare

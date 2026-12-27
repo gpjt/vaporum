@@ -125,37 +125,7 @@ function tower(){
     });
   }
   flush(false);interior=false;
-  roundDeck(cx,cz,7.5,15,hole);
-  // Conical skirt is hollow so it never cuts across the steps.
-  stamp(new THREE.CylinderGeometry(7.5,3.58,1.66,56,1,true),ivory,pose(cx,14.12,cz,0,0,0));
-  hoop(red,cx,14.82,cz,7.38,.22,PI/2,0,0,64);
-  circularWall(cx,cz,7.38,15,4,()=>false);
-  for(let i=0;i<20;i++){
-    const a=i*PI/10;
-    local(cx,15,cz,a,()=>{
-      box(ivory,0,.24,7.36,2.4,.48,.18);
-      box(sand,0,.51,7.36,2.4,.08,.28,1);
-      box(ivory,-1.16,1.78,7.32,.11,3.3,.19);
-      card(sheen,0,1.83,7.34,2.34,2.61,0,0,true).material.side=THREE.DoubleSide;
-      rod(ivory,[0,3.12,7.37],[0,4.56,2],.094);
-      if(i<10||i>13){
-        box(teal,0,.54,3.56,1.17,1.08,.12);
-        box(gold,0,1.1,3.56,1.17,.08,.16);
-        for(let j=-1;j<=1;j++){
-          const t=a+j*.104;roundSolid(cx+3.56*Math.sin(t),cz+3.56*Math.cos(t),.13,16.14,15);
-        }
-      }
-    });
-  }
-  hoop(ivory,cx,18.13,cz,7.36,.18,PI/2,0,0,64);
-  drum(bone,cx,19.52,cz,2.15,.18);
-  flush();
-  interior=true;
-  for(const x of [-13,-3]){
-    seat(x,-25.15,.24,red,15);table(x,-24,15);seat(x,-22.85,PI,red,15);
-  }
-  legend('Artemis','LOUNGE   /   +15 M',-8,17.65,-20.39,0,2.25);
-  flush(false);interior=false;
+  artemis(cx,cz,hole);
 }
 
 function excursion(){

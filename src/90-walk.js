@@ -16,12 +16,12 @@ const PLACES = [
   ['Concourse', 1.4, 20.3, 65, 0],
   ['Station', -20.95, 10.9, 44, -15],
   ['Garden', 6.6, -6.1, 310, 6],
-  ['Airlock', -15, -14, 270, 0],
+  ['Airlock', -15, -14, 270, 0, 1],
   ['Lunar surface', 33, -10, 90, 17],
   ['Under the tube', -8, -14, 270, 0, 1],
-  ['Artemis Lounge', -6, -17.9, 218, -21],
-  ['North windows', -8, -30, 0, -5],
-  ['Earth', -8.55, -19.2, 163, 76],
+  ['Artemis Lounge', 3.6, -17.05, 59, -7],
+  ['North windows', -8, -37.85, 0, -5],
+  ['Earth', -7.65, -10.64, 163, 76],
   ['Interstice door', -1.65, 22.35, 285, -3],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
@@ -91,7 +91,7 @@ async function main() {
     walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
     net.arrive(arrival);
     walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
-    if(survey.enabled) openSurvey();
+    if(survey.enabled || artemisView) openSurvey();
     else if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
     else if (lockPreview && !arrival.arrive) placeAt(...lockPreview.at);
     else if (deskView && !arrival.arrive) placeAt(...deskView);

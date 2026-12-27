@@ -1,0 +1,16 @@
+{
+  "w":720,"h":420,
+  "cfg":{"manual":true,"server":null,"artemis":"bar"},
+  "eval":[
+    {"js":"Array.from({length:9},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[15,15,15,15,14.55,15,15,15,15]},
+    "window.groupAtPit=[72,177,275,334].map(d=>{const a=d*Math.PI/180;return [-17.67+Math.cos(a),-22.9+Math.sin(a)]});void 0",
+    {"js":"groupAtPit.every(p=>__dbg.trace([[-17.67,-22.9],p],14.55).stopped===null)","expect":true},
+    "window.friends=groupAtPit.map(([x,z])=>[x,14.55,z,-17.67,-22.9]).concat([[-1,15,-24.86,-1.28,-23.95],[-.61,15,-23.77,-1,-24.86]]);void 0",
+    {"js":"__dbg.drawVisitors(friends.map(([x,y,z,atX,atZ],i)=>({x,y,z,s:1,tall:1,yaw:Math.atan2(x-atX,z-atZ),colour:['#e7421b','#226581','#eeb833','#628d4b','#4572cc','#f23762'][i]})))","expect":6}
+  ],
+  "shots":[
+    {"out":"shots/artemis-bar.jpg","place":9,"ui":0},
+    {"out":"shots/artemis-pit.jpg","walk":[-14.3,-27.8],"yaw":146,"pitch":-16,"ui":0},
+    {"out":"shots/artemis-stair.jpg","pos":[-21.74,16.68,-26.4],"look":[-12,15.65,-23.25],"ui":0}
+  ]
+}

@@ -111,16 +111,18 @@ on which side that person occupies.
 Keep the existing indoor `speaker`, `listener`, side checks, `cfg`
 and `ownSound` in [test/site.cjs](../test/site.cjs). Add the following
 array under `voice` once the pin changes. Positions are `[x,z]` in
-metres. `under` selects a floor. Turn the listener sideways where a
+metres. `under` selects a floor. Since the 30 m lounge study the deck
+also overhangs the chamber, so the lock cases below specify the lower
+level. Turn the listener sideways where a
 centred voice might otherwise pass by accident.
 
 ```js
 const deck = { walk: [-8, -14], under: 5 }
 const below = { walk: [-8, -14], under: 1 }
 const ramp = { walk: [-15, -8] }                         // y = 1
-const insideSill = { walk: [-15, -11.87] }             // y = 0
-const west = { walk: [-17, -14] }
-const east = { walk: [-13, -14] }
+const insideSill = { walk: [-15, -11.87], under: 1 }   // y = 0
+const west = { walk: [-17, -14], under: 1 }
+const east = { walk: [-13, -14], under: 1 }
 const outside = { walk: [-9, -14], under: 1 }
 const radio = { level: 0.6, gain: 1, direct: 0.6, side: 0, stereo: 0,
                 reverb: 0, highpassHz: 300, lowpassHz: 3400 }

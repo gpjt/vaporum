@@ -10,7 +10,7 @@
     "window.indoors=[[6.55,5.68,21.94],[-8,5.68,-18],[7,5.68,-8],[-20.95,5.68,10.9]]; void 0",
     "window.perimeter=Array.from({length:36},(_,i)=>[41*Math.cos(i*Math.PI/18),1.68,41*Math.sin(i*Math.PI/18)]); void 0",
     {"js":"[...indoors,...perimeter].filter(at=>[-16.93,-11.07,-5.07,.93].some(x=>[-82.5,-100.5].some(z=>!solarBlocked(at,x,10.28,z))))","expect":[]},
-    {"js":"[-16.93,-11.07,-5.07,.93].every(x=>[-81.5,-99.5].every(z=>!solarBlocked([-8,16.68,-30],x,8.76,z)))","expect":true}
+    {"js":"[-16.93,-11.07,-5.07,.93].every(x=>[-81.5,-99.5].every(z=>!solarBlocked([-8,16.68,-37.85],x,8.76,z)))","expect":true}
   ],
   "shots":[
     {"out":"shots/landscape-wall.jpg","ui":0,"pos":[32,1.68,6],"look":[46,2.1,10]},
