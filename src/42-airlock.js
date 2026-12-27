@@ -5,6 +5,7 @@ const lockPreview=new Map([
   ['out',{at:[-16.05,-14,270,0],time:82,partner:[-15.7,-12.1]}],
   ['in',{at:[-15,-15.05,180,0],time:22,partner:[-17.08,-14.75]}],
   ['ramp',{at:[-15,-7,0,-13],time:65}],
+  ['surface',{at:[-8,-14,90,0,1],time:5}],
   ['suit',{at:[-16.05,-14.6,188,-15],time:99,partner:[-15.7,-12.1]}]
 ]).get(TEST?.lock || new URLSearchParams(location.search).get('lock'));
 
@@ -28,15 +29,23 @@ function needsSuit(x,y,z){
 // frame local +Z points into the chamber. The moving slabs run in
 // pockets inside the fixed jambs. Only their exposed parts are solid.
 const lockWidth=1.28;
+// A transparent overlay pivots at the centre of the printed scale.
+// Both dials share it. The countdown textures still update once a second.
+const dialNeedle=sheet(200,200,c=>{
+  c.fillStyle='#d63716';c.fillRect(96,11,8,108);
+  c.fillStyle='#182338';c.beginPath();c.arc(100,100,13,0,TAU);c.fill();
+});
 function lockDoor(outer){
   const x=outer?-12:-15, z=outer?-14:-11, yaw=outer?-PI/2:PI;
   const across=outer?'z':'x', normal=outer?'x':'z';
   const centre=outer?z:x, plane=outer?x:z;
   const halves=[];
-  const display=sheet(960,240,()=>{});
-  let lamps;
+  const inside=sheet(960,240,()=>{}), approach=sheet(960,240,()=>{});
+  let lamps,needle;
   local(x,0,z,yaw,()=>{
-    lamps=doorFrame(display);
+    lamps=doorFrame(inside,approach);
+    const unit=2.46/inside.image.width;
+    needle=card(dialNeedle,(124-480)*unit,2.92,.274,200*unit,200*unit,0,0,true);
     flush(false);
     for(const side of [-1,1]){
       shutter(side);
@@ -69,9 +78,11 @@ function lockDoor(outer){
       P.gy=groundAt(P.x,P.z,P.gy);
     }
     lamps((lock.t+(outer?0:60))%120);
+    needle.rotation.set(0,yaw,(.5-lock.pressure)*PI*1.35,'YXZ');
     const second=Math.floor(lock.t);
     if(second!==previous){
-      paintDisplay(display,outer,second);
+      paintDisplay(inside,outer,second,true);
+      paintDisplay(approach,outer,second,false);
       previous=second;
     }
   };
@@ -125,9 +136,8 @@ function chamberLining(){
   }
 }
 
-function doorFrame(display){
-  // The door seals against a rubber gasket. Both approaches carry
-  // the same instrument panel, including the side facing the surface.
+function doorFrame(inside,approach){
+  // The pressure instruments face into the chamber on both doors.
   for(const side of [-1,1]){
     box(ivory,side*2.14,1.71,0,1.72,3.42,.38);
     box(teal,side*2.14,.33,0,1.72,.44,.397);
@@ -139,7 +149,7 @@ function doorFrame(display){
   for(const face of [0,PI]) local(0,0,0,face,()=>{
     panel(alloy,0,2.92,.201,2.61,.798,.081,.128,1);
     panel(ink,0,2.92,.248,2.54,.72,.041,.087);
-    card(display,0,2.92,.272,2.46,.615);
+    card(face===0?inside:approach,0,2.92,.272,2.46,.615);
     for(const s of [-1,1]){
       box(red,s*1.7,1.01,.209,.49,.176,.027);
       for(const h of [.46,2.29]) oval(chrome,s*1.47,h,.222,.036,.036,.018,1);
@@ -187,9 +197,9 @@ function shutter(side){
   });
 }
 
-// Draw the dial, seven-segment seconds and route on the same piece of
-// glass. Update two small textures once a second, shared by both faces.
-function paintDisplay(texture,outer,t){
+// Both faces count down to the same door movement. On approach,
+// name the destination beyond the chamber, as on the promenade.
+function paintDisplay(texture,outer,t,chamber){
   const c=texture.image.getContext('2d');
   const phase=(t+(outer?0:60))%120;
   const left=phase<30?30-phase:120-phase;
@@ -205,31 +215,39 @@ function paintDisplay(texture,outer,t){
   function disk(x,y,r,colour){
     c.beginPath();c.arc(x,y,r,0,TAU);c.fillStyle=colour;c.fill();
   }
-  disk(124,120,112,'#bd8847');disk(124,120,104,cream);
-  c.save();c.translate(124,120);
-  for(let i=0;i<=20;i++){
-    c.save();c.rotate((i/20-.5)*PI*1.35);
-    line(0,-95,0,i%5?-82:-72,i%5?3:6,dark);
+  if(chamber){
+    disk(124,120,112,'#bd8847');disk(124,120,104,cream);
+    c.save();c.translate(124,120);
+    for(let i=0;i<=20;i++){
+      c.save();c.rotate((i/20-.5)*PI*1.35);
+      line(0,-95,0,i%5?-82:-72,i%5?3:6,dark);
+      c.restore();
+    }
     c.restore();
+    label('0',73,183,25,dark);label('1',175,183,25,dark);label('ATM',124,192,23,dark);
+    label(outer?'SURFACE':'INTERIOR',360,99,42);
+  }else{
+    emblem(c,111,120,86);
+    label(outer?'Interior':'Surface',359,119,76);
+    label('AIRLOCK  01',359,180,35);
+    line(531,38,531,202,4,'#a78e6a');
   }
-  c.rotate((lock.pressure-.5)*PI*1.35);
-  line(0,19,0,-89,8,'#d63716');c.restore();
-  disk(124,120,13,dark);
-  label('0',64,165,25,dark);label('1',184,165,25,dark);label('ATM',124,192,23,dark);
-  label(outer?'SURFACE':'BASE',365,99,44);
-  label(phase>=30?'OPENS IN':phase>=25?'CLOSING':'CLOSES IN',365,157,32,phase>=25&&phase<30?amber:cream);
+  label(phase>=30?'OPENS IN':phase>=25?'CLOSING':'CLOSES IN',
+    chamber?360:648,chamber?157:133,chamber?32:36,phase>=25&&phase<30?amber:cream);
   c.lineCap='round';
   for(let i=0;i<2;i++){
-    const digit=Number(String(left).padStart(2,'0')[i]), x=492+i*97;
+    const digit=Number(String(left).padStart(2,'0')[i]), x=(chamber?488:766)+i*97;
     const mask=[63,6,91,79,102,109,125,7,127,111][digit];
     const segments=[[8,44,65,44],[73,54,73,110],[73,130,73,186],[8,196,65,196],
       [0,130,0,186],[0,54,0,110],[8,120,65,120]];
     segments.forEach(([a,b,d,e],j)=>line(x+a,b,x+d,e,14,mask&(1<<j)?amber:'#453836'));
   }
-  // Two vertical gates separate the base, lock and surface.
+  texture.needsUpdate=true;
+  if(!chamber) return;
+  // Two vertical gates separate the interior, the lock and the surface.
   const inside=t>=60 && t<90, outside=t<30;
   const nextOuter=t>=60;
-  label('BASE',731,56,25);label('MOON',903,56,25);
+  label('INTERIOR',746,56,23);label('SURFACE',890,56,23);
   line(705,112,932,112,7,cream);
   disk(818,112,38,cream);disk(818,112,30,'#207975');
   label('01',818,122,27);
@@ -238,6 +256,5 @@ function paintDisplay(texture,outer,t){
     line(x,77,x,open?89:147,13,colour);
     if(open)line(x,135,x,147,13,colour);
   }
-  label(nextOuter?'MOON NEXT':'BASE NEXT',818,206,33,amber);
-  texture.needsUpdate=true;
+  label(nextOuter?'SURFACE NEXT':'INTERIOR NEXT',818,206,30,amber);
 }

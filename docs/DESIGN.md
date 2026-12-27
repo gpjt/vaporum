@@ -103,17 +103,18 @@ The train, shopfronts and equipment are static.
 
 ## Airlock 01
 
-At the foot of the ramp, look above either door. The dial shows
-chamber pressure in atmospheres. The amber seconds count down to
-that door opening or closing. The diagram shows which door opens
-next. The lamps go amber five seconds before closure and flash unless
-the visitor prefers reduced motion.
+From the ramp the sign reads **Surface**. Coming back from the
+crater it reads **Interior**. The amber seconds count down to the
+door opening or closing. Only inside the chamber do you see the
+pressure dial in atmospheres and a diagram of which door opens next.
+The lamps go amber five seconds before closure and flash unless the
+visitor prefers reduced motion.
 
 | Seconds in each two minutes | Door and chamber state |
 | --- | --- |
 | 0–30 | Surface door open, vacuum |
 | 30–60 | Both shut, filling |
-| 60–90 | Base door open, full pressure |
+| 60–90 | Interior door open, full pressure |
 | 90–120 | Both shut, pumping down |
 
 Sliding takes 1.8 seconds at each end of the open period. The door
@@ -123,7 +124,7 @@ suits halfway through pump-down and out of them halfway through refill.
 The changing facilities can wait. Voice chat still uses distance alone.
 
 Ordinary visits use the device clock. For a solo review use
-`?lock=ramp` to walk down to an open door, or `?lock=out` and
+`?lock=ramp` or `?lock=surface` to approach an open door. Use `?lock=out` and
 `?lock=in` to start inside eight seconds before closure, facing the
 exit you will take. Turn on the loudspeaker and stay in the chamber.
 The suit should be all you hear for a couple of seconds just before
