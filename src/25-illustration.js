@@ -60,7 +60,7 @@ function palette(){
       #include <begin_vertex>
       // The brush stays on the cloth when a figure moves under the lights.
       paintP=position; coating=finish;
-      worldP=(modelMatrix*vec4(position,1.)).xyz;
+      worldP=(modelMatrix*vec4(transformed,1.)).xyz;
       worldN=inverseTransformDirection(transformedNormal,viewMatrix);`);
     s.fragmentShader=vary+'uniform sampler2D grain, brush; uniform bool illustrate;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;
@@ -133,7 +133,8 @@ function flush(casts=true) {
   for(const name of ['position','normal','color','finish'])
     geo.setAttribute(name,new THREE.Float32BufferAttribute(data[name],name==='finish'?1:3));
   geo.setIndex(data.index);
-  const mesh=new THREE.Mesh(geo,pigments);
+  if(data.blades) addLeafMotion(geo,data.blades);
+  const mesh=new THREE.Mesh(geo,data.blades?leafPigments:pigments);
   mesh.castShadow=casts; mesh.receiveShadow=true;
   scene.add(mesh); data=batchData();
   return mesh;

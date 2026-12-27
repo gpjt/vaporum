@@ -17,7 +17,9 @@ The scale of the district felt right on the phone.
 Leave these two major redesigns until last. Both rooms work for the
 current phase, but need more space and detail before the site is finished.
 
-- Enlarge the greenhouse and develop the growing areas in more detail.
+- Aim for a greenhouse about twice its current size. Replace the test
+  rows of pots on shelves with a much wider variety of species and
+  ways of growing them.
 - Enlarge the Artemis Lounge, add a bar and give the rest of the room
   the same attention as the view.
 
@@ -288,6 +290,11 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
 - `src/30-promenade.js` and `src/32-fittings.js` build the hall,
   station, glazed links and furnishings. `src/41-routes.js` builds
   the garden, water gallery, tower and airlock. North is −Z.
+- Watch the plant by the Arrivals window with `?leaves=1` or see
+  the same view at rest with `?leaves=still`. A light draught flexes
+  the tips, with the longer leaves responding more slowly. The same
+  plant model is used throughout, including in the present greenhouse.
+  Reduced motion keeps the leaves still.
 - The woman at Information reads the departures on the green screen,
   shifts her weight and takes an occasional sip. The keyboard in
   `src/33-terminal.js` is within reach. She has a cup in hand and

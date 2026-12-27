@@ -37,9 +37,54 @@ function seat(x,z,a,c,y=4){
     for(const s of [-1,1]) oval(sand,s*.56,.56,-.11,.023,.072,.076,1);
   });
 }
+// Replay a draught at the east window, or compare the same view at rest.
+const leafView=new URLSearchParams(location.search).get('leaves');
+const movingLeaves=!REDUCED && leafView!=='still';
+const leafTime={value:0};
+if(movingLeaves) animated.push(t=>{
+  // All rates are hundredths of a radian per second. Wrap on a common
+  // period so the shader can use the device clock without losing precision.
+  leafTime.value=(TEST || leafView ? t : Date.now()/1000)%(100*TAU);
+});
+
+// Keep the room in one batch. Only batches with leaves need this attribute.
+// The front and back of a blade share the same flex at each cross section.
+function addLeafMotion(geo,blades){
+  const motion=new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count*4),4);
+  for(const {start,count,reach,air,angle,rate} of blades){
+    for(let i=0;i<2*count;i++){
+      const u=Math.floor((i%count)/3)/(count/3-1);
+      // The stalk reaches about a third of the way along the blade.
+      const free=Math.max(0,(u-.32)/.68);
+      motion.setXYZW(start+i,free*free*reach,air,angle,rate);
+    }
+  }
+  geo.setAttribute('blade',motion);
+}
+const leafPigments=pigments.clone();
+leafPigments.onBeforeCompile=shader=>{
+  pigments.onBeforeCompile(shader);
+  shader.uniforms.leafTime=leafTime;
+  shader.vertexShader='attribute vec4 blade; uniform float leafTime;\n'+shader.vertexShader.replace(
+    '#include <begin_vertex>',`
+    #include <begin_vertex>
+    if(blade.x>0.){
+      // Nearby leaves feel the same draught. The longer ones respond more
+      // slowly. The movement dies away between pulses of circulating air.
+      float t=leafTime, p=blade.y;
+      float air=.67*sin(.73*t+p)+.33*sin(.31*t-p);
+      float gust=smoothstep(-.06,.78,air);
+      float wave=t*blade.w+blade.z-8.*blade.x;
+      float flex=blade.x*(.045+.955*gust);
+      transformed+=flex*vec3(.56+.48*sin(wave),.48*cos(wave),.34+.31*sin(wave+p));
+    }`);
+};
+
 function plant(x,z,h,s){
   local(x,h,z,0,()=>{
     const r=s*.32;
+    const origin=frameMatrix.elements;
+    const air=1.3*origin[12]-.59*origin[14];
     drum(sand,0,.04,0,r*.72,.08,r*.78,1);
     drum(ivory,0,s*.23,0,r*.72,s*.41,r);
     drum(teal,0,s*.4,0,r*1.025,.06*s);
@@ -59,6 +104,11 @@ function plant(x,z,h,s){
         }
         const leaf=new THREE.BufferGeometry();
         leaf.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
+        if(movingLeaves){
+          const length=Math.hypot(l,e);
+          (data.blades??=[]).push({start:data.finish.length,count:v.length/3,
+            reach:.027*length,air,angle:a,rate:Math.round(390/(.7+length))/100});
+        }
         leaf.setIndex(idx);leaf.computeVertexNormals();stamp(leaf,c,new THREE.Matrix4());
         leaf.setIndex(idx.reverse());leaf.computeVertexNormals();stamp(leaf,c,new THREE.Matrix4());
       });

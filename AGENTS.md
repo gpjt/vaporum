@@ -592,6 +592,9 @@ uses what an earlier one defines.
   through 39 build the scenery and staged figures. See `docs/DESIGN.md`
   for their roles. Mark indoor finishes with `interior`. The sun shadow
   map is drawn once.
+- `plant()` in `src/32-fittings.js` serves every room. Its leaf motion
+  assumes two consecutive copies of each blade with three vertices
+  across each fold. Revisit `addLeafMotion` if changing that geometry.
 - `src/37-travellers.js` and `src/38-information.js` show how to move
   an illustrated figure. Set each joint's pivot **before** attaching
   the world-space mesh returned by `flush(false)`. Three.js preserves

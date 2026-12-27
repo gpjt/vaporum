@@ -92,6 +92,7 @@ async function main() {
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
   else if (deskView && !arrival.arrive) placeAt(...deskView);
   else if (strideView && !arrival.arrive) placeAt(...strideView.at);
+  else if (leafView && !arrival.arrive) placeAt(7.64,20.48,357,-5);
 
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });
