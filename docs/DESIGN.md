@@ -5,17 +5,17 @@ established the painted look and the walkable layout of the visitor
 district. The original courtyard is in `5135bcd` and the small painted
 study in `6b46a52`.
 
-The scale of the district felt right on the phone.
+The scale of the district felt right on the phone. Giles approved the
+[lunar landscape study](LUNAR-LANDSCAPE.md), including the view beyond
+the rim from the Artemis Lounge.
 
 ## To do
 
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
-- Give the ground and especially the crater walls a more distinctly
-  lunar character. Check the result both at walking height and from
-  the lounge.
-- Give visitors more to discover beyond the rim after the climb.
+- Check how smoothly the ordinary page runs on a phone with the new
+  landscape. The temporary comparison keeps both versions in memory.
 
 Leave these two major redesigns until last. Both rooms work for the
 current phase, but need more space and detail before the site is finished.
@@ -316,10 +316,12 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   are stored in world coordinates. Set `interior` while building warm
   indoor finishes so exterior surfaces directly above and below them
   can still take the cooler lunar fill.
-- The low sun casts a single static shadow map. Moving a caster
-  after the first frame requires updating the map. The crater,
-  sky, illustrated Earth, solar panels and distant buildings are in
-  `src/35-mare.js`. The rover is in `src/36-rover.js`.
+- `src/35-mare.js` assembles the landscape, illustrated sky, road and
+  solar field. `src/34-lunar.js` shapes the crater. `src/34-horizon.js`
+  and `src/35-districts.js` build the world beyond the rim. The low
+  Sun casts a detailed static shadow map locally and a coarser one
+  beyond the rim. Moving a caster requires refreshing the relevant
+  map. The rover is in `src/36-rover.js`.
 - `src/30-promenade.js` and `src/32-fittings.js` build the hall,
   station, glazed links and furnishings. `src/41-routes.js` builds
   the garden, water gallery, tower and airlock. North is −Z.

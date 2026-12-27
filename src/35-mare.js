@@ -89,7 +89,7 @@ function daylightTest(){
   const slice=v=>Math.floor(across.dot(v));
   const slices=new Map(),a=V(),b=V(),c=V(),hit=V(),ray=new THREE.Ray(camera.position,toSun);
   for(const mesh of scene.children){
-    if(!mesh.isMesh || !mesh.castShadow)continue;
+    if(!mesh.isMesh || !mesh.castShadow || !mesh.visible)continue;
     // The static batches from flush() are indexed in world coordinates.
     const pos=mesh.geometry.attributes.position, indices=mesh.geometry.index.array;
     for(let i=0;i<indices.length;i+=3){
@@ -130,7 +130,53 @@ function updateSky(){
 // District plan B, metres east and south of the crater centre.
 function surface(){
   sky();
+  const originalSeed=seed;
   floors.push({x0:-42,x1:42,z0:-42,z1:42,y:0,in:(x,z)=>x*x+z*z<42*42});
+  const first=(TEST?.moon ?? new URLSearchParams(location.search).get('moon'))==='before';
+  const start=scene.children.length;
+  if(!first || survey.enabled)lunarLandscape();
+  if(survey.enabled)survey.after.push(...scene.children.slice(start));
+  serviceRoad();
+  // Keep the solar cells, the greenhouse planting and the people
+  // identical when comparing the two landscapes.
+  seed=4061407059;
+  // North of the enclosing ridge. No walkable ground out here.
+  const cells=sheet(512,128,(c,w,h)=>{
+    c.fillStyle='#b8c5c6';c.fillRect(0,0,w,h);
+    for(let i=0;i<32;i++)for(let j=0;j<8;j++){
+      c.fillStyle=['#354274','#3b588e','#443778','#304377'][Math.floor(rand()*4)];
+      c.fillRect(i*16,j*16,15,15);
+    }
+  });
+  for(const z of [-82,-91,-100])for(const x of [-14,-8,-2]){
+    box(alloy,x,8.94,z,.36,.95,.4);
+    local(x,9.52,z,0,()=>{
+      box(ivory,0,0,0,5.86,1.8,.12);
+      card(cells,0,0,.066,5.75,1.7);
+    },-.58);
+  }
+  flush(false);
+  const saved=seed;
+  if(!first || survey.enabled){
+    const from=scene.children.length;
+    districts();
+    if(survey.enabled)survey.after.push(...scene.children.slice(from));
+  }
+  if(first || survey.enabled){
+    const from=scene.children.length;
+    seed=originalSeed;
+    firstCrater();
+    firstSkyline();
+    if(survey.enabled){
+      survey.before.push(...scene.children.slice(from));
+      compareMoon(first);
+    }else showMare.value=false;
+  }
+  seed=saved;
+}
+
+// Temporary comparison with the district as it stood in 400ab3f.
+function firstCrater(){
   // Closed rings share a crest. The low saddle in the south lights the tracks.
   const positions=[],indices=[],cols=[],count=164;
   const rings=[.01,8,16,24,32,39,42,43,45,47,49,50,51,54,60,67,75,82,94,105,124,151,179];
@@ -165,22 +211,8 @@ function surface(){
     stamp(stone,[0x948594,0xb6aca6,0x897f83][i%3],m,3);
   }
   flush();
-  serviceRoad();
-  // North of the enclosing ridge. No walkable ground out here.
-  const cells=sheet(512,128,(c,w,h)=>{
-    c.fillStyle='#b8c5c6';c.fillRect(0,0,w,h);
-    for(let i=0;i<32;i++)for(let j=0;j<8;j++){
-      c.fillStyle=['#354274','#3b588e','#443778','#304377'][Math.floor(rand()*4)];
-      c.fillRect(i*16,j*16,15,15);
-    }
-  });
-  for(const z of [-82,-91,-100])for(const x of [-14,-8,-2]){
-    box(alloy,x,8.94,z,.36,.95,.4);
-    local(x,9.52,z,0,()=>{
-      box(ivory,0,0,0,5.86,1.8,.12);
-      card(cells,0,0,.066,5.75,1.7);
-    },-.58);
-  }
+}
+function firstSkyline(){
   // Beyond the rim, a freight line and a few masses to test the skyline.
   for(const s of [-1,1])box(navy,-25,8.6,100*s,3,.18,81);
   for(const [x,z,r] of [[-36,89,6],[-46,96,7],[-52,89,4],[32,86,8],[48,86,6],[66,-59,6],[-78,-42,7]]){

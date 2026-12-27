@@ -185,6 +185,16 @@ the sky starless and Earth at its natural size. Even looking straight
 at the Sun, the rover and crater wall should remain legible.
 The painted study before the district is preserved in `6b46a52`.
 
+The temporary landscape comparison is a solo view at `?survey=window`.
+It keeps both landscapes in memory. Use the plain address to measure
+normal performance. See `docs/LUNAR-LANDSCAPE.md` for the camera stops,
+the shadow maps and how to retire the comparison. After changing the
+rim, check sightlines to the solar field as well as walking routes.
+
+```
+npm run shot -- landscape.json
+```
+
 ## Commands
 
 ```

@@ -114,7 +114,29 @@ body:not([data-mode="walk"]) #door { display: none; }
 /* The sheet a jump fades through. wwwad-walk.js styles it when it starts; until then it must already be clear, or the first sight of the place fades in from dark. */
 /* The readout of where you stand (wwwad-core; ask for it with #position=on) goes below the portal's sign, so the two never overlap. */
 .wwwad-where { top: 104px; }
+.survey #mark, .survey #comparison, .survey #hint { display:none !important; }
+#surveyChoice, #surveyStops { display:none; }
+body.survey[data-mode="walk"] :is(#surveyChoice,#surveyStops) {display:flex; align-items:center;
+  padding:3px; border-radius:24px; border:1px solid #fff0ce80; background:#172b41ed; color:#fff0ce; }
+#surveyChoice { top:10px; left:12px; }
+#surveyStops { bottom:max(14px,env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); }
+#surveyChoice button, #surveyStops button, #surveyChoice a { background:none; color:inherit; border:0;
+  border-radius:21px; padding:0 12px; font:650 14px/1 system-ui; height:40px; touch-action:manipulation; }
+#surveyChoice button[aria-pressed="true"] { background:#ffce6c; color:#172b41; }
+#surveyChoice a { display:grid;place-items:center; text-decoration:none; font-size:21px; }
+#surveyStops #surveyHere { min-width:190px; white-space:pre; }
+#surveyStops button:not(#surveyHere) { font-size:22px; min-width:44px; color:#ffce6c; }
+@media (max-width:398px){ #surveyChoice { top:60px; } }
 </style>
+<div id="surveyChoice" class="hud ui" role="group" aria-label="Landscape comparison">
+  <button id="beforeMoon">Before</button><button id="afterMoon">After</button>
+  <a href="./" aria-label="Return to Vaporum Base">×</a>
+</div>
+<div id="surveyStops" class="hud ui" role="group" aria-label="Landscape viewpoints">
+  <button id="surveyPrev" aria-label="Previous view">‹</button>
+  <button id="surveyHere" title="Return to this viewpoint"></button>
+  <button id="surveyNext" aria-label="Next view">›</button>
+</div>
 <div id="mark" class="hud ui">Vaporum Base</div>
 <div id="comparison" class="hud ui" role="group" aria-label="Illustration study">
   <button type="button" id="original" aria-pressed="false">Original</button>

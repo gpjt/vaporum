@@ -53,6 +53,10 @@ function palette(){
   printMaterial.uniforms.brush.value=brush;
   pigments.onBeforeCompile=s=>{
     s.uniforms.grain={value:grain};
+    s.uniforms.lunarDust=lunarDust;
+    s.uniforms.mareDepth=mareDepth;
+    s.uniforms.showMare=showMare;
+    s.uniforms.mareProjection=mareProjection;
     s.uniforms.illustrate=illustrate;
     s.uniforms.brush={value:brush};
     const vary='varying vec3 worldP, worldN, paintP; varying float coating;\n';
@@ -66,7 +70,7 @@ function palette(){
       #endif
       worldP=(modelMatrix*point).xyz;
       worldN=inverseTransformDirection(transformedNormal,viewMatrix);`);
-    s.fragmentShader=vary+'uniform sampler2D grain, brush; uniform bool illustrate;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    s.fragmentShader=vary+'uniform sampler2D grain, brush, lunarDust, mareDepth; uniform mat4 mareProjection; uniform bool illustrate, showMare;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;
       vec3 eye=normalize(cameraPosition-p);
       float facing=max(0.,dot(n,eye));
@@ -78,12 +82,26 @@ function palette(){
       light*=1.-.20*exp(-max(0.,p.y)*3.)*(1.-abs(n.y));
       light*=1.-.2*smoothstep(8.,10.,max(abs(p.x),p.z));
       vec3 painted=mix(outgoingLight,light*base,indoor);
+      if(dot(p.xz,p.xz)>4356. && finishType!=2. && showMare){
+        vec3 sunP=(mareProjection*vec4(p+n*.115,1.)).xyz*.5+.5;
+        if(sunP.z>texture2D(mareDepth,sunP.xy).r+.00042){
+          painted=min(painted,base*vec3(.135,.156,.232));
+        }
+      }
       vec2 uvP=paintP.xz+paintP.y*vec2(.43,1.);
       vec3 fleck=texture2D(grain,uvP*vec2(.31,.82)).rgb-.5;
       float wash=texture2D(grain,uvP*.024).r-.5;
       if(finishType>2.5){
         float dust=texture2D(grain,uvP*.0035).b-.5;
         painted*=1.+.42*wash+.56*dust+fleck.g*.33;
+        if(finishType>3.25){
+          // Unroll the sloping inner wall a little to keep the fine
+          // marks short even where the face is nearly vertical.
+          vec2 uv=p.xz*(1.+p.y*.014)*vec2(1.,-1.);
+          float pits=texture2D(lunarDust,uv/46.).r-.5;
+          float grit=texture2D(lunarDust,uv/9.).r-.5;
+          painted*=max(.25,1.+1.47*pits+.83*grit);
+        }
       }else if(finishType>1.5){
         painted=base;
       }else{
