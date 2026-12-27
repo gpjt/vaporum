@@ -9,6 +9,9 @@ The scale of the district felt right on the phone.
 
 ## To do
 
+- When Giles is home, add running animations for visitors. Indoors,
+  keep a familiar running motion with huge strides in lunar gravity.
+  Outside, try Apollo-style bunny hops in the pressure suit.
 - Give the ground and especially the crater walls a more distinctly
   lunar character. Check the result both at walking height and from
   the lounge.
@@ -361,9 +364,26 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   or `stop` and `t` from 1.8 to 7.7 for the stop.
   With reduced motion he stays by the north end of the walk.
   Like live visitors he can be walked through. His old fixed
-  collision circle is gone. The robot stays put. Visitors use
-  the template figures indoors and white pressure suits with their
-  own colours on the trim outside. See `src/80-visitors.js`.
+  collision circle is gone. The robot stays put.
+- The six colours on the joining panel each pick a visitor with a
+  distinct build, face and hairstyle. Indoors they wear that colour
+  as a jumpsuit with contrasting trim. They share the Arrivals figures'
+  joints and the tea drinker's stride, with both hands free. Faster
+  visitors spend more of the stride airborne. Outside they keep their
+  build and wear the colour on the neck, sleeves, legs and pack of
+  their white pressure suit. The suit has a wider stance and swings
+  its arms out to clear the pack. Its boots follow the same timing
+  through the airlock change. Watchers see the anonymous colours the
+  server assigns them. See `src/79-cast.js`, `src/79-suits.js` and
+  `src/80-visitors.js`.
+- Use `?avatars=1` for the temporary solo viewer. Pick a colour and
+  switch between Interior and Surface. Each setting starts with its
+  usual outfit. Suit swaps outfits without moving the camera to the
+  other location. Drag to turn, or use Turn for a slow rotation.
+  Front resets the angle. Close-up shows the face or helmet.
+  Walk previews the promenade pace in either outfit, unless reduced
+  motion is enabled. The viewer stays out of the live session
+  and leaves the saved colour alone. The × returns to Arrivals.
 - The surface is flat within a 42 m radius. The concourse is at
   +4 m and the lounge at +15 m. The stair uses a sloping floor for
   each turn. The optional sixth Places field limits the height when

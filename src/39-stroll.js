@@ -19,7 +19,7 @@ function strideEase(t){
 // Work in the figure's moving coordinate frame. The boot rotates around
 // its toe at push-off and around the heel at landing. The contact patch
 // has a fixed position in the hall throughout the supporting step.
-function walkingLeg(root,side){
+function walkingLeg(root,side,style){
   const boot=new THREE.Group();
   root.add(boot);
   profile(rubber,[[0,0,0,.047],[0,.063,.14,.047],[.03,.065,.141,.047]]);
@@ -36,8 +36,8 @@ function walkingLeg(root,side){
   const rings=[[.169,.073,.082],[.196,.074,.082],[.32,.074,.084],
     [.448,.066,.073],[.492,.071,.077],[.52,.072,.078],[.553,.078,.082],
     [.70,.094,.101],[.79,.098,.114],[.90,.094,.119],[.973,.079,.092]];
-  profile(0x10888a,rings);
-  for(const y of [.205,.231])profile(ivory,[[y-.006,.076,.085],[y+.006,.076,.085]]);
+  profile(style?.cloth ?? 0x10888a,rings);
+  for(const y of [.205,.231])profile(style?.band ?? ivory,[[y-.006,.076,.085],[y+.006,.076,.085]]);
   const cloth=flush(false);
   root.add(cloth);
   const geo=cloth.geometry, pos=geo.attributes.position, bind=pos.array.slice();
@@ -46,8 +46,14 @@ function walkingLeg(root,side){
   const low=V(),high=V();
 
   function place(from,to,amount,yaw,z,pitch,lift,outward=0){
-    const x=THREE.MathUtils.lerp(from.footX,to.footX,amount)-root.position.x;
-    const dz=THREE.MathUtils.lerp(from.footZ,to.footZ,amount)-z;
+    let x=THREE.MathUtils.lerp(from.footX,to.footX,amount)-root.position.x;
+    let dz=THREE.MathUtils.lerp(from.footZ,to.footZ,amount)-z;
+    if(style){
+      // Settle from the current stride into a slightly staggered stance.
+      x=THREE.MathUtils.lerp(side*.115,x,step);
+      dz=THREE.MathUtils.lerp(-side*.047,dz,step);
+      pitch*=step; lift*=step; outward*=step;
+    }
     const angle=THREE.MathUtils.lerp(from.yaw,to.yaw,amount)-yaw+side*.038;
     const pivot=pitch>0?.187:-.093, roll=pivot*(1-Math.cos(pitch));
     boot.rotation.set(pitch,angle,0,'YXZ');
@@ -79,7 +85,8 @@ function walkingLeg(root,side){
     pos.needsUpdate=true;
     geo.computeVertexNormals();
   }
-  return {place,dress};
+  let step=1;
+  return {place,dress,setStep(amount){step=amount;}};
 }
 
 // Time in the original stride, before slowing the whole movement to 80%.
@@ -129,6 +136,23 @@ function swingBoot(leg,path,i,u,yaw,z){
   leg.place(from,to,amount,yaw,z,pitch,lift,outward*arc*arc);
 }
 
+// Shared by the traveller's itinerary and a straight stride in a
+// visitor's local coordinates.
+function plantBoots(legs,path,i,u,yaw,z){
+  const stance=path[i], s=stance.side;
+  const land=flightAt(path,i), release=1-flightAt(path,i+1);
+  const loaded=legs[(1+s)/2];
+  if(u<land) swingBoot(loaded,path,i-1,u+1,yaw,z);
+  else if(u>release) swingBoot(loaded,path,i+1,u-1,yaw,z);
+  else {
+    const contact=(u-land)/(release-land);
+    const roll=-.17*stepSize(path[i-1],stance)*(1-strideEase(contact/.26))
+      +.29*stepSize(stance,path[i+1])*strideEase((contact-.53)/.47);
+    loaded.place(stance,stance,0,yaw,z,roll,0);
+  }
+  swingBoot(legs[(1-s)/2],path,i,u,yaw,z);
+}
+
 const teaBreak=teaBreakPlan();
 
 function promenadeTraveller(){
@@ -163,15 +187,7 @@ function promenadeTraveller(){
     const pass=Math.sin(PI*u), support=s*pass*active;
     const twist=s*Math.cos(PI*u)*pace;
     const land=flightAt(path,i), release=1-flightAt(path,i+1);
-    const loaded=legs[(1+s)/2];
-    if(u<land) swingBoot(loaded,path,i-1,u+1,yaw,z);
-    else if(u>release) swingBoot(loaded,path,i+1,u-1,yaw,z);
-    else {
-      const contact=(u-land)/(release-land);
-      const roll=-.17*before*(1-strideEase(contact/.26))+.29*after*strideEase((contact-.53)/.47);
-      loaded.place(stance,stance,0,yaw,z,roll,0);
-    }
-    swingBoot(legs[(1-s)/2],path,i,u,yaw,z);
+    plantBoots(legs,path,i,u,yaw,z);
 
     // Parabolic flight, then a soft knee to absorb the landing. The
     // shoulders and cup follow the pelvis without an extra bob of their own.

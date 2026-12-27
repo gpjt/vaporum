@@ -13,18 +13,19 @@ function profile(c,rings,f=0,n=16) {
   geo.setIndex(ix);geo.computeVertexNormals();
   stamp(geo,c,new THREE.Matrix4(),f);
 }
-function face(dark,rig) {
-  const skin=dark?0xa35d40:0xf0af85, tint=dark?0x743c32:0xae6041;
-  const hair=dark?0x261922:0x502922, gleam=dark?0x43252a:0x783c25;
+function face(dark,rig,style) {
+  const skin=style?.skin ?? (dark?0xa35d40:0xf0af85), tint=style?.tint ?? (dark?0x743c32:0xae6041);
+  const hair=style?.hair ?? (dark?0x261922:0x502922), gleam=style?.gleam ?? (dark?0x43252a:0x783c25);
+  const jaw=style?.jaw ?? 1;
   profile(skin,[
-    [-.116,.01,.012,.05],[-.103,.04,.055,.036],[-.078,.065,.077,.016],
-    [-.043,.08,.094,.001],[-.014,.088,.098],[.004,.088,.093],
+    [-.116,.01,.012,.05],[-.103,.04*jaw,.055,.036],[-.078,.065*jaw,.077,.016],
+    [-.043,.08*jaw,.094,.001],[-.014,.088,.098],[.004,.088,.093],
     [.031,.089,.101],[.07,.083,.091],[.115,.057,.063],[.13,0,0]
   ],0,28);
   for(const s of [-1,1]){
     oval(skin,.086*s,-.011,0,.014,.028,.019);
     oval(tint,.094*s,-.009,.008,.006,.017,.01);
-    if(!dark)oval(gold,.098*s,-.036,.01,.007,.009,.006,1);
+    if(style?style.studs:!dark)oval(gold,.098*s,-.036,.01,.007,.009,.006,1);
     // Eyes wrap back round the face, framed by an upper lid and a fine brow.
     local(s*.035,.001,.087,s*.41,()=>{
       oval(tint,0,.004,0,.025,.012,.005);
@@ -40,7 +41,9 @@ function face(dark,rig) {
   }
   oval(hair,0,.068,-.021,.106,.095,.124);
   oval(hair,0,.002,-.067,.096,.116,.072);
-  if(dark){
+  if(style){
+    visitorHair(style);
+  }else if(dark){
     for(let i=0;i<32;i++){
       const a=i*2.4;
       oval(i%3?hair:gleam,.083*Math.sin(a),.058+rand()*.05,.091*Math.cos(a)-.014,.036,.047,.034);
@@ -91,8 +94,9 @@ function standingLegs(rig,cloth,boot,band){
 }
 
 function traveller(x,z,yaw,dark,rig){
-  const skin=dark?0xa35d40:0xf0af85, cloth=dark?0x10888a:0xe2411c;
-  const band=dark?ivory:gold,boot=dark?navy:bone;
+  const style=rig.style;
+  const skin=style?.skin ?? (dark?0xa35d40:0xf0af85), cloth=style?.cloth ?? (dark?0x10888a:0xe2411c);
+  const band=style?.band ?? (dark?ivory:gold),boot=dark?navy:bone;
   if(!rig.walking) roundSolid(x,z,.29,5.8,4);
   local(x,4,z,yaw,()=>{
     if(!rig.walking) standingLegs(rig,cloth,boot,band);
@@ -119,11 +123,11 @@ function traveller(x,z,yaw,dark,rig){
     box(ivory,-.121,1.333,.111,.072,.044,.014);
     box(navy,-.121,1.328,.12,.064,.012,.004);
     rig.body.attach(flush(false));
-    local(0,1.606,.018,0,()=>face(dark,rig));
+    local(0,1.606,.018,0,()=>face(dark,rig,style));
     for(const s of [-1,1]){
-      const bent=s===1;
-      const a=[s*.197,1.35,0], b=bent?[.247,1.09,.01]:[-.238,1.086,-.023];
-      const wrist=bent?[.114,1.17,.251]:[-.239,.85,.063];
+      const bent=s===1 && !style;
+      const a=[s*.197,1.35,0], b=bent?[.247,1.09,.01]:[s*.238,1.086,-.023];
+      const wrist=bent?[.114,1.17,.251]:[s*.239,.85,.063];
       if(bent){
         rig.upper.position.set(...a);
         rig.lower.position.set(...b);
@@ -146,10 +150,10 @@ function traveller(x,z,yaw,dark,rig){
         rig.cup.attach(flush(false));
         rig.animate(V(...a),V(...b),V(...wrist));
       }else{
-        oval(skin,-.237,.801,.081,.031,.062,.041);
-        for(let i=0;i<4;i++)oval(skin,-.232,.747,.057+i*.018,.012,.043-i*.003,.012,0,0,0,-.15);
-        oval(skin,-.217,.8,.123,.016,.037,.016,0,-.49);
-        rig.free.attach(flush(false));
+        oval(skin,s*.237,.801,.081,.031,.062,.041);
+        for(let i=0;i<4;i++)oval(skin,s*.232,.747,.057+i*.018,.012,.043-i*.003,.012,0,0,0,s*.15);
+        oval(skin,s*.217,.8,.123,.016,.037,.016,0,-.49);
+        (s<0?rig.free:rig.upper).attach(flush(false));
       }
     }
   });flush(false);

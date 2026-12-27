@@ -262,6 +262,15 @@ touch and nothing about how fast a real phone is.
 before the first frame is drawn.
 
 To see how visitors are drawn, without a server or anyone signed in,
+check all six colours on the promenade from both sides. This also
+checks that the indoor figures survive a change of list order and
+leave the scene on suit changes and departures.
+
+```
+npm run shot -- avatars.json
+```
+
+For other views,
 draw some yourself. The `"cfg"` here tells the page it has no server.
 Leave it out and the page keeps trying to connect, every second or
 few, and each time it fails the figures are cleared away: in a scene
@@ -629,8 +638,15 @@ uses what an earlier one defines.
   ```
 - `src/60-portal.js` the portal: where it leads and when a visitor is
   in it.
-- `src/80-visitors.js` how other people are drawn, and the join to the
-  shared visitors code.
+- `src/79-cast.js` the six indoor avatars. Use the visitor's colour
+  for their appearance and build across visits and suit changes.
+- `src/79-suits.js` the articulated pressure suits. They share the
+  visitor's walking phase with the indoor figure through a suit change.
+  The separate running animations are deferred until Giles is home.
+  See the to-do list in `docs/DESIGN.md`.
+- `src/80-visitors.js` the outfit choice and the join to the shared
+  visitors code. `src/81-wardrobe.js` is the temporary solo viewer at
+  `?avatars=1`. It uses the same figures without connecting to presence.
 - `src/85-sound.js` the join to the shared voice chat and sound
   controls ("Voice", above).
 - `src/90-walk.js` the places, the join to the walking library, the

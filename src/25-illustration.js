@@ -144,6 +144,8 @@ function flush(casts=true) {
   return mesh;
 }
 const cube=new THREE.BoxGeometry(), globe=new THREE.SphereGeometry(1,16,10);
+const detailGlobe=new THREE.SphereGeometry(1,8,6);
+let visitorDetails=false;
 const q=new THREE.Quaternion(), temp=V(0,0,0), colour=new THREE.Color();
 function stamp(geo,c,m,f=0){
   m.premultiply(frameMatrix);
@@ -165,7 +167,8 @@ function box(c,x,y,z,w,h,d,f=0,rx=0,ry=0,rz=0){
   stamp(cube,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),f);
 }
 function oval(c,x,y,z,w,h,d,f=0,rx=0,ry=0,rz=0){
-  stamp(globe,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),f);
+  const sphere=visitorDetails && Math.min(w,h,d)<.055 ? detailGlobe : globe;
+  stamp(sphere,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),f);
 }
 const cylinders=new Map();
 function drum(c,x,y,z,r,h,top=r,f=0,rx=0,rz=0,n=24){

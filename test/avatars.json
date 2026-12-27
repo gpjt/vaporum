@@ -1,0 +1,22 @@
+{
+  "cfg":{"manual":true,"server":null},
+  "w":930,"h":470,
+  "eval":[
+    {"js":"(window.visitors=['#2ee6ff','#ff2e88','#b06bff','#3dff8e','#ffb02e','#f5f0e4'].map((colour,i)=>({x:-10.25+i*.9,y:4,z:3,yaw:Math.PI,s:1,tall:1,bob:0,colour}))).length","expect":6},
+    {"js":"window.existing=new Set(__dbg.scene.children), window.figures=()=>__dbg.scene.children.filter(node=>!existing.has(node)), figures().length","expect":0},
+    {"js":"__dbg.drawVisitors(visitors)","expect":6},
+    {"js":"figures().length","expect":6},
+    {"js":"window.first=figures()[0], __dbg.drawVisitors([...visitors].reverse()), figures().length===6 && figures().includes(first)","expect":true}
+  ],
+  "shots":[
+    {"pos":[-8,5.25,8.5],"look":[-8,4.96,3],"ui":0,"fov":32,"out":"shots/avatars.jpg"},
+    {"pos":[-8,5.25,-2.5],"look":[-8,4.96,3],"ui":0,"fov":32,"out":"shots/avatars_back.jpg"}
+  ],
+  "after":[
+    {"js":"Object.assign(visitors[0],{x:-15,y:0,z:-14}), [104.99,105,44.99,45].map(t=>{__dbg.lockAt(t);__dbg.drawVisitors(visitors);return figures().length})","expect":[6,5,5,6]},
+    {"js":"Object.assign(visitors[0],{x:21,z:19.5,speed:.8}), __dbg.drawVisitors([visitors[0]]), (window.boots=__dbg.scene.getObjectByName('suit boots')).count","expect":2},
+    {"js":"window.grounded=t=>{__dbg.lockAt(t);__dbg.drawVisitors([visitors[0]]);return [0,1].map(i=>{const m=new __dbg.THREE.Matrix4(); boots.getMatrixAt(i,m); return Math.min(...[-.118,.222].map(z=>new __dbg.THREE.Vector3(0,0,z).applyMatrix4(m).y))<.01})}, [45,45.5,46,46.5].map(grounded)","expect":[[false,false],[true,false],[false,false],[false,true]]},
+    {"js":"visitors[0].speed=0,grounded(47)","expect":[true,true]},
+    {"js":"__dbg.drawVisitors([]), [figures().length,boots.count]","expect":[0,0]}
+  ]
+}

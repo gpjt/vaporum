@@ -81,20 +81,23 @@ async function main() {
   await stage('lighting the portal', () => buildPortal());
   await stage('making room for visitors', () => buildVisitors());
   scene.updateMatrixWorld(true);
-  walker.bind(); net.bind(); bindSound();
+
   addEventListener('resize', resize);
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
-  const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
-  walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
-  net.arrive(arrival);
+  if(wardrobeView) openWardrobe();
+  else {
+    walker.bind(); net.bind(); bindSound();
+    const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
+    walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
+    net.arrive(arrival);
+    walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
+    if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+    else if (lockPreview && !arrival.arrive) placeAt(...lockPreview.at);
+    else if (deskView && !arrival.arrive) placeAt(...deskView);
+    else if (strideView && !arrival.arrive) placeAt(...strideView.at);
+    else if (leafView && !arrival.arrive) placeAt(7.64,20.48,357,-5);
+  }
   window.__boot('ready'); document.body.dataset.ready = '1';
-  walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
-  if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
-  else if (lockPreview && !arrival.arrive) placeAt(...lockPreview.at);
-  else if (deskView && !arrival.arrive) placeAt(...deskView);
-  else if (strideView && !arrival.arrive) placeAt(...strideView.at);
-  else if (leafView && !arrival.arrive) placeAt(7.64,20.48,357,-5);
-
   if (TEST) installDebug();
   if (!TEST || !TEST.manual) requestAnimationFrame((t) => { lastT = t; frame(t); });
   window.__ready = true;

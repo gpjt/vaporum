@@ -146,6 +146,51 @@ body:not([data-mode="walk"]) #door { display: none; }
   </div>
   <footer><span id="mixMaster"></span><button class="chip" type="button" id="mixReset">Reset all</button></footer>
 </details>
+<style>
+#wardrobe { --cream:#fff0ce; --blue:#172b41; --brass:#ffce6c; }
+#wardrobeTop, #wardrobeControls { position:fixed; z-index:3; display:flex; background:var(--blue);
+  color:var(--cream); border:2px solid var(--cream); box-shadow:0 3px 12px #23172f50;
+  border-radius:20px; align-items:center; box-sizing:border-box; }
+#wardrobeTop { top:12px; left:50%; transform:translateX(-50%); padding:4px; gap:4px; }
+#wardrobe button, #wardrobe a { border:0; border-radius:15px; background:none; color:inherit;
+  font:650 14px/1 system-ui; height:40px; padding:0 10px; white-space:nowrap; touch-action:manipulation; }
+#wardrobeTop button { min-width:84px; }
+#wardrobeTop #castSuit { min-width:56px; margin-left:6px; }
+#wardrobe button:disabled { opacity:.42; }
+#wardrobe button[aria-pressed="true"] { background:var(--brass); color:var(--blue); }
+#wardrobeTop a {display:grid;place-items:center; text-decoration:none; font-size:22px; }
+#wardrobeControls { flex-direction:column; left:50%; transform:translateX(-50%);
+  bottom:max(12px,env(safe-area-inset-bottom)); width:min(364px,96vw); padding:10px 9px 5px; }
+#wardrobeControls > div {width:100%; display:flex; align-items:center; justify-content:space-between;}
+#wardrobeControls header { display:flex; align-items:center; justify-content:space-between; width:92%;
+  font-size:13px; font-weight:500; color:var(--cream); }
+#castLabel { color:var(--brass); font-weight:bold; text-transform:uppercase; letter-spacing:.08em; }
+#castColours { margin:5px 0; }
+#castColours button { height:46px; flex:1; display:grid;place-items:center; padding:0; background:none !important; }
+#castColours button::before { content:""; width:30px; height:30px; background:var(--swatch); border-radius:50%; }
+#castColours button[aria-pressed="true"]::before {outline:2px solid var(--cream);outline-offset:3px;}
+#castActions { border-top:1px solid #fff2ca4a; padding-top:5px; }
+#castActions button { flex:auto; padding:0 5px; }
+@media (min-width:661px) and (max-height:559px) {
+  #wardrobeControls { right:10px; left:auto; transform:none; width:307px; }
+  #wardrobeTop { left:auto; right:10px; transform:none; width:307px; justify-content:space-between; }
+}
+</style>
+<section hidden id="wardrobe" class="ui" aria-label="Visitor preview">
+  <div id="wardrobeTop">
+    <button id="castInside">Interior</button><button id="castOutside">Surface</button>
+    <button id="castSuit" aria-label="Spacesuit">Suit</button>
+    <a href="./" aria-label="Return to Vaporum Base">×</a>
+  </div>
+  <div id="wardrobeControls">
+    <header><span id="castLabel" aria-live="polite"></span><span>Drag to turn</span></header>
+    <div id="castColours" role="group" aria-label="Jumpsuit colour"></div>
+    <div id="castActions">
+      <button id="castFront">Front</button><button id="castTurn">Turn</button>
+      <button id="castWalk">Walk</button><button id="castClose">Close-up</button>
+    </div>
+  </div>
+</section>
 <nav id="places" class="ui" aria-label="Jump to a place" hidden></nav>
 <div id="hint" class="hud ui"></div>
 <div id="door" class="ui" aria-live="polite"></div>
