@@ -159,8 +159,7 @@ function tower(){
 }
 
 function excursion(){
-  // Ramp falls north, 4 m in 12. During the blockout both thresholds
-  // are open, with fixed low jambs that never impede the through route.
+  // Ramp falls north, 4 m in 12. The inner threshold is at the foot of the ramp.
   const slope=Math.atan(1/3);
   floors.push({x0:-17,x1:-13,z0:-11,z1:1,y:(x,z)=>(z+11)/3});
   standOn(-17,-13,1,3,4);
@@ -184,14 +183,11 @@ function excursion(){
   box(ivory,-15,1.7,-17,6,3.4,.24);barrier(-15,-17,6,.24,0);
   box(ivory,-18,1.7,-14,.24,3.4,6);barrier(-18,-14,.24,6,0);
   box(ivory,-15,3.53,-14,6,.27,6);
-  for(const x of [-17.5,-12.5]){
-    box(ivory,x,1.7,-11,1,3.4,.22);barrier(x,-11,1,.22,0);
-  }
-  for(const z of [-16.22,-11.78]){
-    box(gold,-12,1.7,z,.29,3.4,1.56);barrier(-12,z,.29,1.56,0);
+  for(const side of [-1,1]){
+    barrier(-15+side*2.14,-11,1.72,.38,0,3.4);
+    barrier(-12,-14+side*2.14,.38,1.72,0,3.4);
   }
   box(teal,-15,.004,-14,6,.008,6);
-  legend('Surface','AIRLOCK   /   01',-12,3,-14,-PI/2,2.91);
-  legend('Arrivals','AIRLOCK   /   01',-11.84,3,-14,PI/2,2.91);
   flush();
+  buildLock();
 }

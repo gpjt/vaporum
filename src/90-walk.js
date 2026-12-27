@@ -90,6 +90,7 @@ async function main() {
   window.__boot('ready'); document.body.dataset.ready = '1';
   walker.land(walker.startPlace); canvas.focus({ preventScroll: true });       // straight in: there is no title card and nothing to press
   if (net.returning) { const [x, y, z, yaw] = net.returning; placeAt(x, z, yaw * 180 / PI, 0, y + 1); }       // back from signing in: put them where they stood
+  else if (lockPreview && !arrival.arrive) placeAt(...lockPreview.at);
   else if (deskView && !arrival.arrive) placeAt(...deskView);
   else if (strideView && !arrival.arrive) placeAt(...strideView.at);
   else if (leafView && !arrival.arrive) placeAt(7.64,20.48,357,-5);
@@ -103,6 +104,12 @@ async function main() {
 // Never set on the published page.
 function installDebug() {
   window.__dbg = {
+    lockAt(seconds) {
+      clock=seconds;
+      updateLock(clock);
+      return {...lock,suitHere:needsSuit(P.x,P.gy,P.z)};
+    },
+    lockPhase,
     sky: () => ({sun:sunlight.visible, glare:glare.visible}),
     teaWalk(from,to) {
       const {path}=teaRoute(teaStops[from],teaStops[to]);
@@ -110,9 +117,10 @@ function installDebug() {
     },
     // Test a continuous path across overlapping floors without resetting
     // to the highest floor at every waypoint.
-    trace(points,under) {
+    trace(points,under,lockTimes={}) {
       placeAt(...points[0],0,0,under);
       for (let i=1;i<points.length;i++){
+        if(lockTimes[i]!==undefined) updateLock(lockTimes[i]);
         const [x,z]=points[i], count=Math.ceil(Math.hypot(x-P.x,z-P.z)/.06);
         for(let j=count;j>0;j--) walker.tryMove((x-P.x)/j,(z-P.z)/j);
         if(Math.hypot(x-P.x,z-P.z)>.1)return {stopped:i,x:P.x,z:P.z,y:P.gy};

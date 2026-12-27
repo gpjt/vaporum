@@ -60,7 +60,11 @@ function palette(){
       #include <begin_vertex>
       // The brush stays on the cloth when a figure moves under the lights.
       paintP=position; coating=finish;
-      worldP=(modelMatrix*vec4(transformed,1.)).xyz;
+      vec4 point=vec4(transformed,1.);
+      #ifdef USE_INSTANCING
+        point=instanceMatrix*point;
+      #endif
+      worldP=(modelMatrix*point).xyz;
       worldN=inverseTransformDirection(transformedNormal,viewMatrix);`);
     s.fragmentShader=vary+'uniform sampler2D grain, brush; uniform bool illustrate;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;

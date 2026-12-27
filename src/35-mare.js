@@ -160,7 +160,9 @@ function surface(){
     if(Math.abs(x-24)<2.1 && z>0)continue;
     const s=.03+rand()**6*(d>39?1.06:.24);
     if(onServiceRoad(x,z))continue;
-    stamp(stone,[0x948594,0xb6aca6,0x897f83][i%3],pose(x,-.025,z,rand(),rand()*6,rand()).scale(V(s,s*.65,s*.9)),3);
+    const m=pose(x,-.025,z,rand(),rand()*6,rand()).scale(V(s,s*.65,s*.9));
+    if(x>-18.2 && x< -11.8 && z>-17.2 && z< -10.5)continue;
+    stamp(stone,[0x948594,0xb6aca6,0x897f83][i%3],m,3);
   }
   flush();
   serviceRoad();

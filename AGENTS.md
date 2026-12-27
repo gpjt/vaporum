@@ -362,8 +362,8 @@ reply. Use normal English for routine work with occasional chat.
 Giles found the rhythm of invented syllables odd. Keep the voices
 low and use radio distortion. The first trial's phase processing
 caused a pre-echo. See `docs/sound/radio-english.mp3.md` for the separate
-finishing process. While the airlock doors are static, crossing the
-outer threshold stands in for opening the door.
+finishing process. In the chamber, the radio plays only while the
+surface door is open. It stays available outside.
 
 Giles wants calm, ordinary breathing inside the helmet. Keep it faint,
 with no panting, gasps or change of pace when running. The fourth trial
@@ -375,8 +375,8 @@ and keeps more of the low end. See `docs/sound/breathing-natural.mp3.md`.
 The fifth slider controls suit ventilation. Giles approved 0.045
 at 100%, just at the edge of hearing. Keep it independent of the
 base fans and the breathing level. Compare `?sound=tune&suit=1` with
-`?sound=tune&suit=0`. The suit and breathing fade together on the ramp
-until the doors cycle. See `docs/sound/suit-air.mp3.md`.
+`?sound=tune&suit=0`. Suit airflow and breathing fade together as
+chamber pressure changes. See `docs/sound/suit-air.mp3.md`.
 
 - **Give it to the sound controls; do not add a button for it.** The
   loudspeaker at the top right is the one switch for everything a
@@ -608,6 +608,12 @@ uses what an earlier one defines.
   to the way he faces at rest so he can turn in either direction.
   The six tea walks in `test/walk.json` follow the actual step marks.
   Recheck them when moving the beds, station glass or Information.
+- `src/42-airlock.js` drives both doors, their colliders, the gauges,
+  the station sound mix and visitor suits from one two-minute cycle.
+  Keep visitor voice work separate until Giles asks. In browser tests
+  use `__dbg.lockAt(seconds)` to sample a phase. For continuous walks
+  the third argument of `__dbg.trace` maps waypoint indices to seconds
+  to advance the lock before walking to that point.
 - `src/41-routes.js` builds the garden, tower, ramp and airlock.
   The surface, deck and lounge overlap in plan. Use the optional
   height limit in Places and test walks to reach a lower floor.

@@ -28,11 +28,10 @@ const voiceRight = new THREE.Vector3();
 
 // One continuous loop of the recirculation fans. The hall opens onto the
 // promenade at z=13. The upper floors and the surface overlap in plan.
-function ventilationLevel() {
+function ventilationLevel(air) {
   const {x, gy, z} = P;
   const arrivals = .20, promenade = .17, greenhouse = .155, lounge = .145;
-  // Until the lock cycles, use the walk down the ramp as the transition.
-  if (gy < 4) return promenade * clamp(gy / 4, 0, 1);
+  if (gy < 4) return promenade * air;
   const hall = clamp((z - 7) / 6, 0, 1);
   const garden = clamp((x + 5) / 10, 0, 1) * clamp((9 - z) / 6, 0, 1);
   const tower = clamp((gy - 4) / 11, 0, 1);
@@ -78,22 +77,21 @@ if (stationLoops.includes(surfaceRadio)) {
 }
 let ambience = null;
 
-// Until the lock cycles, crossing its east threshold opens the channel.
-// The ground under the inhabited deck is outdoors too.
-function radioLevel() {
-  const { x, gy, z } = P;
-  if (gy !== 0) return 0;
-  if (x >= -18 && x < -12 && z >= -17 && z <= -11) return 0;
-  return 1;
+// Allow two seconds of just the suit at the vacuum end of either
+// pressure change. The ramp itself stays at full indoor pressure.
+function airMix(){
+  const {x,gy,z}=P;
+  if(inLock(x,gy,z)) return clamp((30*lock.pressure-2)/26,0,1);
+  return needsSuit(x,gy,z) ? 0 : 1;
 }
 
 // Equal-power fades along the connecting passages. Height distinguishes
 // the inhabited deck from the ground underneath it and the tower above.
-function roomLevels() {
+function roomLevels(air) {
   const { x, gy, z } = P;
   for (const loop of conversations) loop.level = 0;
   if (gy < 4) {
-    rampTalk.level = .15 * clamp(gy / 4, 0, 1);
+    rampTalk.level = .15 * air;
     return;
   }
   if (gy > 4) {
@@ -179,9 +177,10 @@ function nearby(loop) {
   if (loop === fans || loop.level > 1e-6) return true;
   const { x, gy, z } = P;
   if (loop === surfaceRadio) return gy < 3; // preload on the ramp
-  if (loop === breathing || loop === suitAir) return gy === 4 && x < -11 && x > -18 && z >= 0 && z <= 3;
+  if (loop === breathing || loop === suitAir) return gy < 4 || gy === 4 && x < -11 && x > -18 && z >= 0 && z <= 3;
   const slack = loop.buffer || loop.loading ? 4 : 0;
   if (loop === loungeTalk) return gy >= 8 - slack / 2;
+  if (loop === rampTalk && inLock(x,gy,z)) return true;
   if (gy < 2 || gy > 7) return false;
   if (loop === murmur) return z >= 4 - slack && x > -14 - slack;
   if (loop === corridor) return (x >= -17 - slack && x <= 2 + slack) || z >= 13;
@@ -194,11 +193,11 @@ function nearby(loop) {
 
 function updateAmbience() {
   if (!ambience) return;
-  fans.level = ventilationLevel();
-  surfaceRadio.level = radioLevel();
-  // Fade in on the ramp. No change with walking speed or radio traffic.
-  breathing.level = suitAir.level = clamp(1 - P.gy / 4, 0, 1);
-  roomLevels();
+  const air=airMix();
+  fans.level = ventilationLevel(air);
+  surfaceRadio.level = inLock(P.x,P.gy,P.z) ? Number(lock.outer>0) : 1-air;
+  breathing.level = suitAir.level = 1-air;
+  roomLevels(air);
   for (const loop of stationLoops) {
     const near = nearby(loop);
     const play = ambience.on && near;

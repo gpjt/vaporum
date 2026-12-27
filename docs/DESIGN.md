@@ -99,18 +99,50 @@ return gate beside the ticket office on the south wall.
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 
-The train, shopfronts and equipment are static. Both airlock thresholds
-are open for testing the route. Cycling doors, suits and most of the
-architectural detail are still to come.
+The train, shopfronts and equipment are static.
+
+## Airlock 01
+
+At the foot of the ramp, look above either door. The dial shows
+chamber pressure in atmospheres. The amber seconds count down to
+that door opening or closing. The diagram shows which door opens
+next. The lamps go amber five seconds before closure and flash unless
+the visitor prefers reduced motion.
+
+| Seconds in each two minutes | Door and chamber state |
+| --- | --- |
+| 0–30 | Surface door open, vacuum |
+| 30–60 | Both shut, filling |
+| 60–90 | Base door open, full pressure |
+| 90–120 | Both shut, pumping down |
+
+Sliding takes 1.8 seconds at each end of the open period. The door
+moves anyone caught in the gap onto the nearer side, picking a side
+at random for an exact tie. Other visitors change into their temporary
+suits halfway through pump-down and out of them halfway through refill.
+The changing facilities can wait. Voice chat still uses distance alone.
+
+Ordinary visits use the device clock. For a solo review use
+`?lock=ramp` to walk down to an open door, or `?lock=out` and
+`?lock=in` to start inside eight seconds before closure, facing the
+exit you will take. Turn on the loudspeaker and stay in the chamber.
+The suit should be all you hear for a couple of seconds just before
+the surface door opens and just after it shuts. Look to your right
+for a partner who turns slowly on one boot while suited. For a close
+view, `?lock=suit` starts facing them six seconds before the change.
+These timings and the partner are for solo watcher previews only.
+Reload to replay.
+
+The following sound studies record how we reached the current mix.
+The pressure cycle has replaced the early fades down the ramp.
 
 ## Sound study 01 · life support
 
 Start at Arrivals and compare the room with the loudspeaker off and
 on. Listen for air moving through the vents and the motor behind it.
 Try the promenade, garden and lounge, then walk down the ramp. The
-fans should fade to silence by the foot of the ramp. For this trial
-the fade follows height. When the doors work it should follow the
-pressure cycle inside the chamber instead. Outside is silent for now.
+fans stay audible all the way to the chamber. In the first trial
+they faded with height and the surface was silent.
 
 We halved the fan gain during the first trial, including on the ramp. The Station sounds slider adjusts fans and voices in the
 recordings together. Voice chat has its own slider.
@@ -173,7 +205,7 @@ a leaf of lemon basil. Engineers listen for air in the pipes in the
 Water Gallery. At the top of the spiral stair, friends in the Artemis
 Lounge are trying to pick out a road on the surface. The last voices
 on the way outside are people helping each other with their suits.
-Both voices and ventilation fade down the ramp.
+Both voices and ventilation fade as the chamber empties.
 
 The browser starts fetching sounds on the first interaction with sound
 enabled. Arrivals needs only the fans and two neighbouring loops.
@@ -209,26 +241,23 @@ speech an odd rhythm. The earlier `radio=1` processing spread syllables
 in time and introduced a pre-echo. Only the selected take loads.
 
 The 563,636-byte mono [radio loop](sound/radio-english.mp3.md) loads partway down
-the ramp or on arrival outside. The channel opens as you leave the
-airlock at x = −12 and closes as you come back in. When the doors
-cycle, switch this to follow the outer door. Like the room sounds the
+the ramp or on arrival outside. Inside the chamber, the channel
+opens and closes with the outer door. Like the room sounds the
 channel keeps its place by the device clock.
 
 ## Sound study 06 · breathing inside the helmet
 
 Start at `?sound=tune&breath=3#arrive=airlock` and turn on sound.
-Listen for a few quiet breaths. Walk straight out to hear the radio
-join in. Try running and stopping. Breathing should feel as calm as
+Listen for a few quiet breaths as the pressure drops. The radio
+joins in when the outer door opens. Try running and stopping. Breathing should feel as calm as
 it did standing still. Add `&mix=1` before the hash for the Breathing slider.
 The third trial slows the recordings directly, preserving more of
 the low frequencies in each breath. Compare `breath=2` for the earlier
 treble cut on the exhale, `breath=1` for the brighter first trial
 or `breath=0` for silence inside the lock.
 
-The [62-second loop](sound/breathing-natural.mp3.md) fades in down the ramp,
-holds steady through the lock and outside, and fades on the way back
-up. The ramp stands in for the pressure change until the airlock
-cycles. The earlier `breath` links omit suit ventilation for comparison.
+The [62-second loop](sound/breathing-natural.mp3.md) fades in as pressure
+drops, holds steady outside and fades during repressurisation. The earlier `breath` links omit suit ventilation for comparison.
 
 ## Checking the mix
 
@@ -250,7 +279,7 @@ surface they are 0.054 for breathing and 0.255 for radio.
 Start at `?sound=tune&suit=1#arrive=airlock`. In the pauses between
 breaths there should be a little air circulating behind your head.
 Walk out through the door. The airflow continues under the radio.
-Walk back up the ramp and the base fans gradually take over.
+Come back into the chamber and listen for the base fans during refill.
 
 The fifth slider controls [suit ventilation](sound/suit-air.mp3.md)
 alone. Giles approved a gain of 0.045, just at the edge of hearing.
@@ -331,8 +360,9 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   or `stop` and `t` from 1.8 to 7.7 for the stop.
   With reduced motion he stays by the north end of the walk.
   Like live visitors he can be walked through. His old fixed
-  collision circle is gone. The robot stays put. Live visitors
-  still use the template figures in `src/80-visitors.js`.
+  collision circle is gone. The robot stays put. Visitors use
+  the template figures indoors and white pressure suits with their
+  own colours on the trim outside. See `src/80-visitors.js`.
 - The surface is flat within a 42 m radius. The concourse is at
   +4 m and the lounge at +15 m. The stair uses a sloping floor for
   each turn. The optional sixth Places field limits the height when
