@@ -19,10 +19,7 @@ function garden(){
   drum(ivory,cx,3.53,cz,19.92,.74,r,0,0,0,96);
   drum(teal,cx,3.56,cz,20.78,.28,21.04,0,0,0,96);
   drum(red,cx,3.79,cz,21.02,.12,21.06,0,0,0,96);
-  for(let i=0;i<12;i++){
-    const a=TAU*i/12;
-    leg(cx+18*Math.cos(a),cz+18*Math.sin(a));
-  }
+  gardenFoundation(cx,cz);
   flush();
 
   // The lower panels finish exactly against each side of the passages.
@@ -78,6 +75,61 @@ function garden(){
   hoop(gold,cx,24.96,cz,1.78,.069,PI/2,0,0,48);
   flush();
   gardenLinks();
+  moretonBayFig(cx,cz);
+}
+
+// A 32 m root chamber beneath the 42 m deck. Keep the whole shaded
+// circuit clear at head height, including the link to water reclamation.
+function gardenFoundation(cx,cz){
+  const badge=sheet(640,192,c=>{
+    c.fillStyle='#175955';c.fillRect(0,0,640,192);
+    c.fillStyle='#ffbf38';c.beginPath();c.arc(94,71,47,0,TAU);c.fill();
+    c.fillStyle='#fff4cb';
+    for(const side of [-1,1]){
+      c.save();c.translate(94,157);c.scale(side,1);c.beginPath();
+      c.moveTo(3,0);c.bezierCurveTo(3,-47,30,-77,77,-80);
+      c.bezierCurveTo(72,-30,49,-7,3,0);c.fill();c.restore();
+    }
+    c.font='bold 84px sans-serif';c.fillText('Biosystems',192,100,426);
+    c.font='bold 36px monospace';c.fillText('GARDEN LIFE SUPPORT',196,155,420);
+  });
+  local(cx,0,cz,0,()=>{
+    // Turn the wall out into the underside of the overhanging deck.
+    profile(ivory,[[-.08,16,16],[2.65,16,16],[2.86,16.09,16.09],
+      [3.04,16.33,16.33],[3.18,16.94,16.94]],0,96);
+    for(const [colour,y0,y1,r] of [
+      [navy,-.06,.29,16.13],[alloy,.29,.43,16.08],[teal,.58,.86,16.03],
+      [gold,.93,.99,16.03],[teal,2.52,2.64,16.03]
+    ])profile(colour,[[y0,r,r],[y1,r,r]],0,96);
+
+    // Twenty-four ribs pick up the dome above. Alternate access panels
+    // and enamel nameplates, with the remaining bays left plain.
+    for(let i=0;i<24;i++)local(0,0,0,i*TAU/24,()=>{
+      box(alloy,0,1.52,16,.077,2.48,.105);
+      box(ivory,0,3,16.93,.36,.39,1.94);
+      box(ivory,0,3.09,18.86,.34,.23,2.18);
+      if(i%3===0){
+        box(navy,0,2.94,18.8,.51,.12,.87);
+        box(0xffe6aa,0,2.87,18.8,.38,.04,.68,2);
+      }
+    });
+    for(let i=0;i<8;i++)local(0,0,0,(i*3+.5)*TAU/24,()=>{
+      if(i%2===0){
+        panel(teal,0,1.73,15.99,2.94,1.02,.21,.17);
+        card(badge,0,1.73,16.104,2.78,.834);
+      }else{
+        panel(navy,0,1.54,16,1.86,1.53,.1,.23);
+        panel(alloy,0,1.54,16.058,1.72,1.41,.054,.19);
+        panel(ivory,0,1.54,16.084,1.57,1.26,.042,.15);
+        for(let j=0;j<5;j++)box(navy,0,1.53+.105*j,16.11,1.09,.049,.025);
+        for(const s of [-1,1]){
+          box(teal,s*.55,1.15,16.13,.24,.14,.08);
+          box(gold,s*.55,1.15,16.18,.16,.042,.04);
+        }
+      }
+    });
+  });
+  roundSolid(cx,cz,16.14,3.14);
 }
 
 function gardenLinks(){
@@ -110,7 +162,8 @@ function gardenLinks(){
   rod(gold,[6.8,4.84,7.36],[15.2,4.84,7.36],.17);
   rod(gold,[15.2,3.04,7.36],[15.2,3.04,3.6],.23);
   rod(gold,[15.2,3.04,3.6],[21,3.04,3.6],.23);
-  rod(gold,[21,3.04,3.6],[21,3.04,-3],.23);
+  rod(gold,[21,3.04,3.6],[21,3.04,-6],.23);
+  for(const z of [-4.3,-1,2.3])drum(alloy,21,3.04,z,.268,.14,.268,0,PI/2);
   flush();
 
   interior=true;

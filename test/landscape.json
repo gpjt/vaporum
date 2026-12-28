@@ -19,7 +19,7 @@
     {"out":"shots/landscape-window.jpg","ui":0,"place":1},
     {"out":"shots/landscape-glass.jpg","ui":0,"place":7},
     {"out":"shots/landscape-dome.jpg","ui":0,"place":5},
-    {"out":"shots/landscape-doors.jpg","ui":0,"walk":[30,-15],"yaw":131,"pitch":-4},
+    {"out":"shots/landscape-doors.jpg","ui":0,"walk":[28,-13],"yaw":131,"pitch":-4},
     {"out":"shots/landscape-north.jpg","ui":0,"place":10},
     {"out":"shots/landscape-west.jpg","ui":0,"walk":[-54,-30],"yaw":237,"pitch":9},
     {"out":"shots/landscape-south.jpg","ui":0,"walk":[11,52],"yaw":24,"pitch":7},

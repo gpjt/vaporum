@@ -7,7 +7,20 @@ function openSurvey(){
     const a=degrees*PI/180;
     return [towerX-13.85*Math.sin(a),towerZ-13.85*Math.cos(a),heading,pitch];
   };
-  const views=artemisView ? [
+  const views=surveyName==='foundation' ? [
+    ['foundation','Across the road',50,15,30,9,0],
+    ['road','East side',58,-17,90,8,0],
+    ['walk','Under the garden',13.6,-21,212,0,0],
+    ['water','Reclaimed water',24,4,23,11,0],
+    ['lock','From the airlock',-2,-14,275,13,0]
+  ] : surveyName==='fig' || surveyName==='shadow' ? [
+    ['fig','Moreton Bay fig',...PLACES[5].slice(1)],
+    ['roots','Between the roots',26.5,-12.1,312,12],
+    ['leaves','Under the canopy',31,-11.6,308,63],
+    ['east','From the east glass',49,-19,97,17],
+    ['above','From Artemis',...windowAt(236.25,-6,240)],
+    ['shadow','Fig shadow',50,-30,303,9,0]
+  ] : artemisView ? [
     ['bar','Artemis Lounge',...PLACES[9].slice(1)],
     ['counter','At the bar',.43,-40.9,90,-9],
     ['landing','Top of the stair',-11.26,-44.5,124,-9],
@@ -24,7 +37,7 @@ function openSurvey(){
     ['garden','Garden from Artemis',...windowAt(236.25,-6,240)],
     ['glass','Glasshouse',47,50,18,8],
     ['dome','West entrance',...PLACES[5].slice(1)],
-    ['doors','Garden exits',30,-15,131,-4],
+    ['doors','Garden exits',28,-13,131,-4],
     ['water','Water gallery',21,3.6,90,-5],
     ['rim','East wall',65,6,249,10],
     ['dust','Underfoot',36,15,262,-37],

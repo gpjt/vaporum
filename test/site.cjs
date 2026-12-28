@@ -13,7 +13,8 @@ const deck = [-8, 4, -14], below = [-8, 0, -14];
 const ramp = [-15, 1, -8], insideSill = [-15, 0, -11.87];
 const west = [-17, 0, -14], east = [-13, 0, -14], outside = [-9, 0, -14];
 const radio = { level: .6, gain: 1, direct: .6, side: 0, stereo: 0, reverb: 0, highpassHz: 300, lowpassHz: 3400 };
-const underGarden = [33, 0, -10];
+// Stand just outside the foundation and walk south across the road.
+const underGarden = [33, 0, 1];
 const between = [
   pair('along promenade', [-8, 4, 6], [-8, 4, 10], 'as usual'),
   pair('down through deck', deck, below, 'nothing'),
@@ -36,11 +37,11 @@ const between = [
   pair('refilling, helmets off', west, east, 'as usual', 180, 45),
   pair('base to surface, outer open', deck, below, 'nothing', 0, 15),
   pair('surface to base, inner open', below, deck, 'nothing', 0, 75),
-  pair('radio near', underGarden, [33, 0, -6], { ...radio, distanceLevel: .762 }, 90),
-  pair('radio far and turned', underGarden, [33, 0, 0], { ...radio, distanceLevel: .190 }, 270),
+  pair('radio near', underGarden, [33, 0, 5], { ...radio, distanceLevel: .762 }, 90),
+  pair('radio far and turned', underGarden, [33, 0, 11], { ...radio, distanceLevel: .190 }, 270),
   // Keep the speaker talking across the edge while the server is still sending.
-  pair('just inside radio range', underGarden, [33, 0, 1.9], { ...radio, distance: 11.9 }),
-  pair('just outside radio range', underGarden, [33, 0, 2.1], { distance: 12.1, direct: 0 }),
+  pair('just inside radio range', underGarden, [33, 0, 12.9], { ...radio, distance: 11.9 }),
+  pair('just outside radio range', underGarden, [33, 0, 13.1], { distance: 12.1, direct: 0 }),
 ];
 
 module.exports = {

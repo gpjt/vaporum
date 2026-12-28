@@ -100,17 +100,70 @@ view from the Artemis Lounge in the portal picture.
 
 ## The glasshouse · scale study
 
-Giles approved the empty shell and the new tower position. The
-botanical collection is the next design question.
+Giles approved the empty shell and the new tower position. The first
+planting experiment is a single Moreton Bay fig (*Ficus macrophylla*),
+inspired by the figueiras-da-Austrália in Lisbon's Jardim do Príncipe
+Real. Giles likes the shape and found it ran well on his phone.
+Build the garden around the tree.
+
+1. Giles approved the overhang. The signs pair the sprouting leaf
+   with **Biosystems** and the line **GARDEN LIFE SUPPORT**.
+   Open `?survey=foundation` on the surface. The 42 m deck still stands
+   4 m up. A 32 m cylinder replaces the twelve legs and leaves a 5 m
+   overhang. Follow the gold pipe from the water gallery into the
+   wall. Walk a lap under the deck and check the view from the road.
+2. Try a gently uneven green lawn with variations in colour, bare soil
+   round the roots and scattered fig leaves. Lose the individual round
+   surrounds. Leave some lawn open for people to gather.
+3. Give the bark more texture and refine the foliage. Keep the shape.
+4. Revisit the paths, pool and planting with Giles. Include two quiet
+   spots with tables and chairs where friends can sit and chat away
+   from the bustle of Artemis. Try pale ochre paths between them.
+
+For the surface study, `test/walk.json` follows a circle of radius
+18.5 m beneath the overhang. The four radio checks in `test/site.cjs`
+now start at (33, 1) and run south across the road. The original
+speaker position in the voice proposal is inside the foundation.
+Check the viewpoints and the radio walk with
+
+```
+npm run shot -- foundation.json
+```
+
+Open `?survey=fig` for the west entrance, buttresses, canopy, east glass,
+view from Artemis and shadow on the north-east crater wall. Start at
+`?survey=shadow` to see the last view directly. Both the shadow map
+and the check for a clear view of the Sun use the painted leaf shapes.
+The fig stands beneath the oculus. Its outermost
+leaf planes reach about 18.4 m above the floor and span roughly 28 m.
+Five groups of aerial roots have reached the ground. Walk a full circle
+between them and the main root bed. The circular soil beds are temporary
+and the rest of the floor is still bare.
+
+`src/42-fig.js` builds the wood, paints the leafy sprays and lays down
+the shade. At the same 840 × 560 view from Artemis, the empty dome took
+78 calls and 194,125 triangles and the fig study took 81 and 251,359.
+Check the roof clearance and the tour with
+
+```
+npm run shot -- fig.json
+```
+
+**Parked for later — sunlight through the fig.** Giles noticed that
+the Sun and its glare snap on and off as leaves and branches cross
+the line of sight while walking. To reproduce it on the surface, face
+the Sun (yaw 125°, pitch 12°) and walk from (55, −42) to (55, −43.5).
+These are the two viewpoints in `test/fig.json`. Revisit how the scene
+handles a partly obscured Sun while keeping the leafy crater-wall shadow.
 
 For the solo [tour](LUNAR-LANDSCAPE.md), open `?survey=garden` and
 step right. Look down from Artemis, compare both roofs from the south,
 then step into the glasshouse. The next two stops show both exits
 and the way along the water tanks. In the ordinary visit, choose **Garden**.
 
-The empty hemisphere is centred at (32, −17). Its floor is at +4 m,
+The hemisphere is centred at (32, −17). Its floor is at +4 m,
 the crown at +25 m. Twenty-four cream ribs rise to a glazed eye.
-The ring on the floor marks the centre. The traveller with the tea
+The fig covers the original centre mark. The traveller with the tea
 now stops at (19.55, −10.65). Leave his approach clear as we try
 planting. The two doors are close enough for a short circuit. Head
 east from the promenade at the Garden sign, turn right inside the

@@ -1,0 +1,14 @@
+{
+  "w":840, "h":530, "cfg":{"manual":true,"server":null,"survey":"foundation"},
+  "eval":[
+    {"js":"Array.from({length:5},()=>{const {x,gy,z}=__dbg.P; document.getElementById('surveyNext').click(); return [x,gy,z]})","expect":[[50,0,15],[58,0,-17],[13.6,0,-21],[24,0,4],[-2,0,-14]]},
+    {"js":"__dbg.trace([[33,1],[33,13.1]],0)","expect":{"stopped":null,"y":0}}
+  ],
+  "shots":[
+    {"walk":[50,15],"yaw":30,"pitch":9,"under":0,"ui":0,"out":"shots/base-south.jpg"},
+    {"walk":[58,-17],"yaw":90,"pitch":8,"under":0,"ui":0,"out":"shots/base-road.jpg"},
+    {"walk":[13.6,-21],"yaw":212,"pitch":0,"under":0,"ui":0,"out":"shots/base-walk.jpg"},
+    {"walk":[24,4],"yaw":23,"pitch":11,"under":0,"ui":0,"out":"shots/base-water.jpg"},
+    {"walk":[-2,-14],"yaw":275,"pitch":13,"under":0,"ui":0,"out":"shots/base-lock.jpg"}
+  ]
+}

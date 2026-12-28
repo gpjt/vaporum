@@ -88,10 +88,26 @@ function daylightTest(){
   const across=V(toSun.z,0,-toSun.x).normalize();
   const slice=v=>Math.floor(across.dot(v));
   const slices=new Map(),a=V(),b=V(),c=V(),hit=V(),ray=new THREE.Ray(camera.position,toSun);
+  const cutouts=new Map(),weights=V();
   for(const mesh of scene.children){
     if(!mesh.isMesh || !mesh.castShadow || !mesh.visible)continue;
-    // The static batches from flush() are indexed in world coordinates.
-    const pos=mesh.geometry.attributes.position, indices=mesh.geometry.index.array;
+    // Opaque batches from flush() are already in world coordinates.
+    // The fig's leaf planes are relative to its trunk. Read their painted
+    // mask once so clear space between leaves can't hide the solar disc.
+    const {position,uv}=mesh.geometry.attributes, indices=mesh.geometry.index.array;
+    let pos=position;
+    if(mesh.material.alphaTest>0){
+      pos=position.clone().applyMatrix4(mesh.matrixWorld);
+      const {image}=mesh.material.map, {width,height}=image;
+      const pixels=image.getContext('2d').getImageData(0,0,width,height).data;
+      cutouts.set(pos,(i,j,k)=>{
+        THREE.Triangle.getBarycoord(hit,a,b,c,weights);
+        const u=weights.x*uv.getX(i)+weights.y*uv.getX(j)+weights.z*uv.getX(k);
+        const v=weights.x*uv.getY(i)+weights.y*uv.getY(j)+weights.z*uv.getY(k);
+        const x=clamp(Math.floor(width*u),0,width-1),y=clamp(Math.floor(height*(1-v)),0,height-1);
+        return pixels[4*(y*width+x)+3]>=255*mesh.material.alphaTest;
+      });
+    }
     for(let i=0;i<indices.length;i+=3){
       a.fromBufferAttribute(pos,indices[i]);b.fromBufferAttribute(pos,indices[i+1]);c.fromBufferAttribute(pos,indices[i+2]);
       // A walker below the rails can be shaded by the ramp wall
@@ -109,7 +125,9 @@ function daylightTest(){
     for(let i=0;i<tris.length;i+=4){
       const p=tris[i];
       a.fromBufferAttribute(p,tris[i+1]);b.fromBufferAttribute(p,tris[i+2]);c.fromBufferAttribute(p,tris[i+3]);
-      if(ray.intersectTriangle(a,b,c,false,hit))return false;
+      if(!ray.intersectTriangle(a,b,c,false,hit))continue;
+      const opaque=cutouts.get(p);
+      if(!opaque || opaque(tris[i+1],tris[i+2],tris[i+3]))return false;
     }
     return true;
   };

@@ -1,0 +1,18 @@
+{
+  "w":840,"h":560,"cfg":{"manual":true,"server":null,"survey":"fig"},
+  "eval":[
+    {"js":"Array.from({length:6},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[4,4,4,4,15,0]},
+    {"js":"__dbg.scene.getObjectByName('Fig canopy').castShadow","expect":true},
+    {"js":"[-42,-43.5].map(z=>{__dbg.view({walk:[55,z],under:0,yaw:125,pitch:12});return __dbg.sky().sun})","expect":[false,true]},
+    {"js":"(()=>{const p=__dbg.scene.getObjectByName('Fig canopy').geometry.attributes.position; for(let i=0;i<p.count;i++)if(!(p.getY(i)>2.4 && Math.hypot(p.getX(i),p.getY(i),p.getZ(i))<20.5))return false; return true})()","expect":true}
+  ],
+  "shots":[
+    {"place":5,"ui":0,"out":"shots/fig-west.jpg"},
+    {"walk":[3.5,-33.3],"yaw":240,"pitch":-6,"ui":0,"out":"shots/fig-lounge.jpg"},
+    {"pos":[26.5,5.68,-12.1],"look":[32,7,-17],"ui":0,"out":"shots/fig-root.jpg"},
+    {"pos":[49,5.68,-19],"look":[32,10,-17],"ui":0,"out":"shots/fig-east.jpg"},
+    {"pos":[31,5.68,-11.6],"look":[34,16,-14],"ui":0,"out":"shots/fig-under.jpg"},
+    {"walk":[28,-13],"yaw":131,"pitch":-4,"ui":0,"out":"shots/fig-doors.jpg"},
+    {"walk":[50,-30],"under":0,"yaw":303,"pitch":9,"ui":0,"out":"shots/fig-shadow.jpg"}
+  ]
+}

@@ -187,9 +187,16 @@ Tailscale address, port 8783. It needs no build. Keep the 3D study
 available on 8782 while reviewing the plan.
 
 Plan C is at `index.html`. The current walk tries the 30 m Artemis
-Lounge at (−8, −41) and the empty 42 m glasshouse at (32, −17)
+Lounge at (−8, −41) and the 42 m glasshouse at (32, −17)
 in the 150 m crater. Use `?survey=garden` and the next four stops
-to compare the scale and the two approaches. Giles is keen on plants.
+to compare the scale and the two approaches. The first planting study
+at `?survey=fig` has just the Moreton Bay fig. Keep a walkable circuit
+inside its five prop roots. Keep a second circuit clear on the lunar
+surface under the 5 m overhang. Use a floor limit of 0 on that walk.
+Giles approved the recessed foundation at `?survey=foundation` and chose
+“Biosystems” over “GARDEN LIFE SUPPORT” for its signs.
+See the [garden sequence](docs/DESIGN.md#the-glasshouse--scale-study)
+for the two quiet seating areas. Giles is keen on plants.
 Discuss planting with him before modelling the botanical collection.
 Keep the B drawing at `b.html` working when changing
 the shared SVG helpers in `drawing.js`. For the lounge and garden,

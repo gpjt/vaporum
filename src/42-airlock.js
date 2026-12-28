@@ -53,6 +53,10 @@ function lockDoor(outer){
       const wall={y0:0,y1:2.55};
       wall[normal+'0']=plane-.105;
       wall[normal+'1']=plane+.105;
+      // Start closed, as in lockPhase(0). Walks before the first frame
+      // otherwise see a wall of unbounded width along the door plane.
+      wall[across+'0']=centre+(side<0?-lockWidth:0);
+      wall[across+'1']=centre+(side<0?0:lockWidth);
       colliders.push(wall);
       halves.push({side,mesh,wall});
     }
