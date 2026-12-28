@@ -6,7 +6,7 @@ The shared nginx listens on port 80, includes `/etc/nginx/wwwad/*.conf`
 and sits behind the HTTPS front end. Install only Vaporum's server
 block. The existing `wwwad` account and shared allowlist stay in place.
 For the common proxy settings see the pinned
-[core deployment guide](https://github.com/gpjt/wwwad-core/blob/39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323/docs/DEPLOY.md).
+[core deployment guide](https://github.com/gpjt/wwwad-core/blob/a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e/docs/DEPLOY.md).
 
 ## Checking the shared host
 

@@ -130,11 +130,14 @@ function updateSky(){
 }
 
 // District coordinates in metres east and south of the crater centre.
+function surfaceHeight(x,z){
+  return Math.abs(z-crossingZ)<1.8 ? crossingHeight(x) : 0;
+}
 function surface(){
   sky();
   floors.push({x0:-floorRadius,x1:floorRadius,z0:-floorRadius,z1:floorRadius,
     in:(x,z)=>x*x+z*z<floorRadius*floorRadius,
-    y:(x,z)=>Math.abs(z-crossingZ)<1.8 ? crossingHeight(x) : 0});
+    y:surfaceHeight});
   lunarLandscape();
   serviceRoad();
   // Keep the solar cells, the greenhouse planting and people unchanged.

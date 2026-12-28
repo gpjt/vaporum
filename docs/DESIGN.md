@@ -126,8 +126,8 @@ standing avatars. Sitting isn't required for this study.
 **12 m radius** draws the current voice radius around the selected
 point. Tap the drawing to move it. This is a horizontal distance guide.
 It ignores height, obstructions and server selection. It gives no
-assurance of privacy. The [voice plan](VOICE-BETWEEN-PLAN.md) is
-still separate from this work.
+assurance of privacy. See the [visitor voice trial](#visitor-voice-trial)
+for the rules on either side of the hull.
 
 ### Checks for the walkable study
 
@@ -251,7 +251,8 @@ Sliding takes 1.8 seconds at each end of the open period. The door
 moves anyone caught in the gap onto the nearer side, picking a side
 at random for an exact tie. Other visitors change into their temporary
 suits halfway through pump-down and out of them halfway through refill.
-The changing facilities can wait. Voice chat still uses distance alone.
+The changing facilities can wait. [Visitor voices](#visitor-voice-trial)
+have their own rules during this trial.
 
 Ordinary visits use the device clock. For a solo review use
 `?lock=ramp` or `?lock=surface` to approach an open door. Use `?lock=out` and
@@ -394,6 +395,41 @@ or `breath=0` for silence inside the lock.
 The [62-second loop](sound/breathing-natural.mp3.md) fades in as pressure
 drops, holds steady outside and fades during repressurisation. The earlier `breath` links omit suit ventilation for comparison.
 
+## Visitor voice trial
+
+The base, the chamber and the surface are three separate spaces for
+live speech. The listener's page fades out voices across each boundary.
+The server can still send those voices and they count towards the four
+nearest speakers. **There is no privacy guarantee.**
+
+Try this with two signed-in visitors in separate rooms, using headphones.
+Only the speaker needs to switch on their microphone.
+
+1. Start at Arrivals and Concourse, about 3.7 m apart. Turn the listener
+   round and check the voice follows the speaker. Try Window, then
+   Promenade. Indoor voices fade with distance and reach silence at 12 m.
+   The indoor rooms share one reverb and interior walls have no effect.
+2. Put both visitors at Under the tube and walk a few metres apart.
+   Helmet radio should stay centred, dry and steady at 60% of a nearby
+   voice through 12 m. Beyond that it should fall silent. Compare the
+   300–3,400 Hz band with `?helmet=clear#arrive=under-the-tube` on the
+   listener's device. That removes both filters at the same gain.
+3. Leave one visitor under the tube. Take the other along the Promenade
+   to the deck directly overhead at x = −8, z = −14. Try speaking both
+   ways. The deck is only 4 m up and the two should hear no live speech.
+4. Put both visitors in the Airlock. For this trial they share a separate
+   helmet channel even at full pressure. Walk one person through either
+   open door mid-sentence. Listen for a short fade and flag any whole
+   word that gets through. The recorded conversations, suit sounds and
+   work radio still follow the doors and pressure.
+
+The arrow beside the loudspeaker opens **Station sounds** and **Voices**.
+Set the indoor balance and reverb, then use **Advanced → Copy settings as
+JSON**. Give Giles's chosen numbers to `SOUND_SETTINGS` as a whole. After
+deployment, anyone who adjusted the sliders should reload and press
+**Reset the mix** and **Reset advanced**. The helmet settings in
+`voiceBetween` and `helmetRadio` are separate from that export.
+
 ## Checking the mix
 
 The five trial sliders are hidden. To revisit them, use `?mix=1` or
@@ -524,7 +560,7 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   `test/walk.json` includes continuous walks up and down the stair and
   ramp, through arrivals and round the outside of the district.
 - Chat, presence, portals, voice and walking use the existing shared
-  libraries. Voice has a 12 m radius and ignores walls and floors.
+  libraries. [Visitor voice](#visitor-voice-trial) has a 12 m radius.
   The phone preview is for watchers.
 
 ## Portal picture

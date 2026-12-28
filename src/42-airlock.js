@@ -22,7 +22,7 @@ function inLock(x,y,z){
 function needsSuit(x,y,z){
   if(y>=.3) return false;
   if(inLock(x,y,z)) return lock.suited;
-  return !(x>=-17 && x<=-13 && z>=-11 && z<=1);
+  return !onLockRamp(x,z);
 }
 
 // The outer door slides north/south, the inner east/west. In each

@@ -56,6 +56,34 @@ const rampTalk = { file: 'airlock.mp3' };
 const conversations = [murmur, corridor, platformTalk, gardenTalk, waterTalk, loungeTalk, rampTalk];
 const soundQuery = new URLSearchParams(location.search);
 const soundPreview = soundQuery.get('sound');
+
+// Visitor speech only. This changes local playback. The server still sends
+// nearby voices across the hull, so the separation provides no privacy.
+const silentPath = { gain: 0 };
+const helmetRadio = { level: .6, stereo: 0, reverb: 0 };
+// Listening comparison at the same level, independent of recorded chatter.
+if (soundQuery.get('helmet') !== 'clear') {
+  helmetRadio.highpassHz = 300;
+  helmetRadio.lowpassHz = 3400;
+}
+
+function voiceSpace([x, y, z]) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return null;
+  // Feet on all the decks, stairs and lounge seats are at least 4 m up.
+  // Allow 10 cm for the remote figure easing towards its reported position.
+  if (y >= 3.9) return 'base';
+  if (inLock(x, y, z)) return Math.abs(y) < .1 ? 'lock' : null;
+  if (onLockRamp(x, z)) return Math.abs(y - lockRamp.y(x, z)) < .1 ? 'base' : null;
+  return Math.abs(y - surfaceHeight(x, z)) < .1 ? 'surface' : null;
+}
+
+function voiceBetween({ me, them }) {
+  const here = voiceSpace(me);
+  if (!here || here !== voiceSpace(them)) return silentPath;
+  // For this trial the chamber has its own radio throughout the cycle.
+  return here === 'base' ? null : helmetRadio;
+}
+
 // Keep both earlier listening links working. Only load the selected take.
 const radioTrial = soundPreview === 'tune' ? soundQuery.get('radio') : null;
 const surfaceRadio = { mix: 'radioMix', file: radioTrial === '1' ? 'radio.mp3'
@@ -291,6 +319,7 @@ function bindSound() {
     where: (id) => { const v = net.visitors.get(id); return v ? [v.x, v.y, v.z] : null; },       // where someone else is, as they are drawn
     // The way the right-hand side of the view points: what is on the right of the screen is heard in the right ear.
     right: () => { camera.updateMatrixWorld(); voiceRight.setFromMatrixColumn(camera.matrixWorld, 0); return [voiceRight.x, voiceRight.y, voiceRight.z]; },
+    between: voiceBetween,
     tune: SOUND_SETTINGS,                                   // how this place sounds: the owner's numbers, at the top of this file
     changed: (what) => { if (sound) sound.voiceChanged(what); },
     notice: (text) => { if (sound) sound.note(text); },

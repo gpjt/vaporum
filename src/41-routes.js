@@ -68,10 +68,14 @@ function tower(){
   artemis(cx,cz,hole);
 }
 
+const lockRamp={x0:-17,x1:-13,z0:-11,z1:1,y:(x,z)=>(z+11)/3};
+function onLockRamp(x,z){
+  return x>=lockRamp.x0 && x<=lockRamp.x1 && z>=lockRamp.z0 && z<=lockRamp.z1;
+}
 function excursion(){
   // Ramp falls north, 4 m in 12. The inner threshold is at the foot of the ramp.
   const slope=Math.atan(1/3);
-  floors.push({x0:-17,x1:-13,z0:-11,z1:1,y:(x,z)=>(z+11)/3});
+  floors.push(lockRamp);
   standOn(-17,-13,1,3,4);
   box(ivory,-15,1.84,-5,4,.3,Math.hypot(4,12),0,-slope);
   box(ivory,-15,3.83,2,4,.34,2);

@@ -489,11 +489,15 @@ turn of script.)
 
 ## Voice
 
-People who have joined in can talk: each hears the others nearby,
-quieter with distance and from the side they are on. It is
-`wwwad-core`'s shared code, and
-`node_modules/wwwad-core/docs/VOICE.md` is its guide: read "The page's
-side" before changing anything here. What this site holds of it:
+Read “The page's side” and “What lies between two people” in
+`node_modules/wwwad-core/docs/VOICE.md` before changing voice. Keep
+`voiceSpace` in `src/85-sound.js` in step with the walking floors and
+the two airlock thresholds. Use feet positions, including height.
+The [first trial](docs/DESIGN.md#visitor-voice-trial) separates the
+chamber from both neighbours throughout the cycle. This changes local
+playback only. The server still sends nearby speech across boundaries
+and a silenced speaker still counts towards the four nearest voices.
+Never suggest a conversation is private.
 
 - `place.json`: `"voice": {"radius": 12}` turns it on, and says how
   many metres a voice carries. Take the entry out and there is no
@@ -509,7 +513,10 @@ side" before changing anything here. What this site holds of it:
   and `#soundBox` under it, which the shared code fills.
 - `build.mjs`: lists `wwwad-icons.js`, `wwwad-voice.js` and
   `wwwad-sound.js`, in that order.
-- `test/site.cjs`: `voice`, where the test's two visitors stand.
+- `test/site.cjs` lists the two visitors' positions in `voice.between`.
+  The long voice test runs two software renderers. Its `drawIntervalMs`
+  setting spaces out automatic redraws while movement, networking and
+  audio continue normally. Each explicit test view still renders.
 
 **Rules for voice.** These are about people's microphones, so they are
 not the owner's to waive lightly: raise it with them if a change would
@@ -530,14 +537,12 @@ touch one.
 
 **What is yours to change:**
 
-- The radius, in `place.json`. A visitor hears a voice at full within
-  a metre and a half, fading evenly to nothing at the radius. The
-  distance is a straight line and knows nothing of walls or floors:
-  someone in a room is heard by someone on its roof, or outside its
-  wall, if they are that near. Tell the owner so when they choose a
-  radius for a place with rooms above or beside one another.
-  `fullWithin` in `src/85-sound.js` changes the first number, for a
-  place whose visitors are usually further apart.
+- The radius in `place.json` limits both ordinary speech and helmet
+  radio. Indoors, voices are at full within 1.5 m and fade to zero
+  at 12 m in a straight line, including through interior partitions.
+  The radio holds its level through 12 m. Keep the two range cases
+  consecutive in `test/site.cjs` so the server is still sending at
+  12.1 m. Include both feet positions for tests on overlapping floors.
 - How the place sounds, and how loud people's voices are in it:
   `SOUND_SETTINGS` at the top of `src/85-sound.js`. **You cannot hear
   it, so these numbers are the owner's.** They move the sliders in
@@ -669,7 +674,7 @@ uses what an earlier one defines.
   Recheck them when moving the beds, station glass or Information.
 - `src/42-airlock.js` drives both doors, their colliders, the gauges,
   the station sound mix and visitor suits from one two-minute cycle.
-  Keep visitor voice work separate until Giles asks. In browser tests
+  The first visitor voice trial is independent of that clock. In browser tests
   use `__dbg.lockAt(seconds)` to sample a phase. For continuous walks
   the third argument of `__dbg.trace` maps waypoint indices to seconds
   to advance the lock before walking to that point.

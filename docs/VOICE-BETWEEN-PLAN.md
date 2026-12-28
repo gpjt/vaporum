@@ -3,20 +3,23 @@
 26 December 2026 · Follow-up to the [first review](https://github.com/gpjt/vaporum/blob/d43ebea/docs/VOICE-BETWEEN-PLAN.md)
 and [earlier feedback](VOICE-BETWEEN-FEEDBACK.md)
 
-**Review complete. Wait for Giles to request implementation.** The
-maintainer answered all eleven questions and [clarified the closing
-fade](#3-how-a-voice-fades-at-a-closed-door). Start with the approved
-static airlock below when Giles can listen with a second person.
+**28 December 2026 · First trial implemented.** See the
+[listening instructions](DESIGN.md#visitor-voice-trial),
+[playback rules](../src/85-sound.js) and [browser cases](../test/site.cjs).
+The chamber stays acoustically separate throughout the cycle. Its
+inner threshold at z = −11 belongs to the ramp, following `inLock`.
+The pressure blend below remains a proposal for a later trial.
+
+The maintainer answered all eleven questions and [clarified the closing
+fade](#3-how-a-voice-fades-at-a-closed-door).
 The [original brief](VOICE-ACOUSTICS.md) and
 [proposal feedback](VOICE-BETWEEN-FEEDBACK.md) explain the design.
 
-When implementing, pin `wwwad-core` to
-`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`
-unless Giles names a newer revision.
+The trial pins `wwwad-core` to
+`a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`.
 I read “What lies between two people”, “Not done” and the site voice
 test header at that revision. Line numbers below refer to its
-`docs/VOICE.md`. This remains a paper plan. No pin change, implementation
-or voice trial has taken place.
+`docs/VOICE.md`. The paper review follows.
 
 **This changes playback only.** The server can still send speech that
 the page silences. Nothing here provides privacy. A silenced speaker

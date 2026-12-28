@@ -46,7 +46,7 @@ const walker = wwwadWalk({
 const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
 
 // --- frame loop ------------------------------------------------------------------------
-let lastT = 0, clock = 0;
+let lastT = 0, clock = 0, lastDraw = -Infinity;
 function resize() {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
   renderer.setSize(w, h, false);
@@ -66,7 +66,12 @@ function update(dt) {
 function frame(t) {
   const dt = Math.min(0.1, (t - lastT) / 1000 || 0.016); lastT = t;
   update(dt);
-  renderStudy();
+  // Two software renderers can starve the voice test. Keep simulation
+  // running every frame. Explicit test views still draw immediately.
+  if (!TEST?.drawIntervalMs || t - lastDraw >= TEST.drawIntervalMs) {
+    renderStudy();
+    lastDraw = t;
+  }
   requestAnimationFrame(frame);
 }
 
