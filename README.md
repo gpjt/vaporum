@@ -135,37 +135,15 @@ serve` says so each time it starts, since it is easy to forget.)
 
 ## Portals
 
-The portal here leads to the Interstice: a tower with a doorway to
-every World-wide WAD site. It is there so that sites need not all be
-joined to each other. One portal to it, which you have, and one
-doorway in it that leads to you, put your site two steps from every
-other.
+Walk through the portal in Arrivals to reach the
+[Vaporum door in the Interstice](https://interstice.gpjt.dev/#arrive=vaporum-door).
+Walking back through that door or using the browser's Back button
+returns you to the [Interstice door in Arrivals](https://vaporum.gpjt.dev/#arrive=interstice-door),
+a few steps clear of the portal.
 
-**To ask for that doorway**, once your site is on the internet, open
-an issue on [gpjt/interstice](https://github.com/gpjt/interstice)
-giving:
-
-- the address of your site;
-- the name of the place people should arrive at (here, "Interstice
-  door");
-- a picture of your place for the doorway, if you can: that
-  repository's `docs/DESIGN.md`, "The portal pictures", says what
-  shape it wants and gives the command, which works here too. Without
-  one the doorway there is a sheet of moving colour.
-
-The answer will name the place in the Interstice that is beside your
-doorway. Put it in `arrive` in `src/60-portal.js` and `asks` in
-`test/site.cjs`, in place of `concourse`, so that people who leave
-here step out of your own doorway there. Until then they arrive at
-its first place, the Concourse, which works.
-
-A portal is only a link, so you can point this one, or more of them,
-at any World-wide WAD site (`src/60-portal.js`). The picture in the
-doorway is of the Interstice, and was made in that site's repository;
-for a portal to somewhere else, ask that site's owner for one, or
-leave the doorway as a sheet of light, which is what it is without a
-picture. A portal back from any other site has to be added there by
-its owner.
+The [picture in the doorway](docs/DESIGN.md#portal-picture) shows the
+Interstice's Concourse. The Interstice artist made it in that site's
+own scene. Until it loads, the doorway shows a sheet of light.
 
 ## Putting it on the internet
 

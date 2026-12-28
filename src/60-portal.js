@@ -7,7 +7,7 @@
 //
 // It leads to the Interstice: a tower with a doorway to every World-wide WAD
 // site, so that this one portal, and a doorway there to here, join this site
-// to all the others. README.md, "Portals", says how to ask for that doorway.
+// to all the others. README.md, "Portals", lists the two arrival points.
 //
 // In the doorway is a picture of the place it leads to. This page cannot draw
 // another site's scene, so the picture is a file: static/pictures/
@@ -29,8 +29,7 @@ const PORTAL_HREF = (TEST && TEST.portalHref) || {};
 const PORTALS = [
   // key: this page's name for it. label: what the visitor is told. href: the other site. arrive: the place there to appear at
   // (one of that site's arrival points, by name). back: the place here to come back to when the visitor presses Back.
-  // 'concourse' is the Interstice's first place. Once it has a doorway to your site, ask here for the place by that doorway instead.
-  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'concourse', back: 'Interstice door' },
+  { key: 'interstice', label: 'the Interstice', href: PORTAL_HREF.interstice || 'https://interstice.gpjt.dev/', arrive: 'vaporum-door', back: 'Interstice door' },
 ];
 const PORTAL_AT = { x: -1.65, z: 26.48, w: 1.8, h: 2.4 };
 const PORTAL_RIM = 0.1;                                    // how much of the light shows round the picture in it. The picture is made to fit: 1.6 m by 2.2 m, so 320 by 440

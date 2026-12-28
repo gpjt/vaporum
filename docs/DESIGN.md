@@ -11,9 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Complete the [Interstice follow-up](#interstice-follow-up) and discuss
-  the four motion ideas with Giles before returning to the greenhouse.
-
+- Discuss the [four ideas for motion](#interstice-follow-up) with Giles
+  before returning to the greenhouse.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -26,13 +25,6 @@ the rim from the Artemis Lounge.
   before building out the glasshouse.
 
 ### Interstice follow-up
-
-The Interstice now has a doorway to Vaporum Base. Our return portal
-still leads to its concourse. When scheduled, change the destination
-from `concourse` to `vaporum-door` in `arrive` in
-[`src/60-portal.js`](../src/60-portal.js) and `asks` in
-[`test/site.cjs`](../test/site.cjs). Keep our own **Interstice door**
-arrival in the hall. Update the README and check the round trip.
 
 **Ideas to discuss with Giles.** The Interstice artist gave the view
 from the Artemis Lounge a little motion. These notes describe that
@@ -631,9 +623,9 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   npm run shot -- '{"w":320,"h":440,"shots":[{"out":"shots/portal_view_for_template.jpg","ui":0,"place":0,"pitch":7,"fov":60,"t":3}]}'
   ```
 
-  and copied here. It is the view from the Interstice's first place,
-  the Concourse, which is where the portal puts people. Nothing
-  remakes it when the Interstice changes.
+  and copied here. The picture still shows the Concourse. The
+  [portal](../README.md#portals) now takes visitors to the Vaporum
+  door in the Interstice. The picture does not update automatically.
 
 ## Reviewing changes
 

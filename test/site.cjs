@@ -67,6 +67,6 @@ module.exports = {
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.
   portals: [
-    { to: 'the Interstice', key: 'interstice', start: { walk: [-1.65, 23.3], yaw: 180 }, sign: 'To the Interstice', asks: 'concourse', back: 'interstice-door', at: [-1.65, 22.35], y: 4 },
+    { to: 'the Interstice', key: 'interstice', start: { walk: [-1.65, 23.3], yaw: 180 }, sign: 'To the Interstice', asks: 'vaporum-door', back: 'interstice-door', at: [-1.65, 22.35], y: 4 },
   ],
 };

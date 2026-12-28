@@ -803,14 +803,10 @@ their own). Read the whole of the one they choose before starting.
   top says where to send it). Go through it with them first for
   anything of theirs that should not leave. You ask; the owner
   decides, and the owner sends it.
-- **When the site is up and checked, tell the owner how it gets
-  joined to the others.** The portal leads to the Interstice, which
-  has a doorway to every site; a doorway there to this site is asked
-  for with an issue on `gpjt/interstice` (`README.md`, "Portals", has
-  what to put in it). Offer to take the picture it asks for and to
-  write the issue's text. The owner opens it: it is their address
-  and their name. When the answer comes, put the place it names in
-  `arrive` (`src/60-portal.js`) and in `asks` (`test/site.cjs`).
+- **Keep the two [portal destinations](README.md#portals) in sync with
+  the Interstice.** The outward destination is `vaporum-door` in
+  `arrive` (`src/60-portal.js`) and `asks` (`test/site.cjs`). Keep the
+  local **Interstice door** arrival for the return trip and browser Back.
 
 ## Things that are easy to get wrong
 
