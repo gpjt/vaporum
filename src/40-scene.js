@@ -1,4 +1,4 @@
-// Plan B. All horizontal dimensions here are the same metres as the plan.
+// Plan C crater with the buildings still in their Plan B positions.
 // Mark the interior finishes explicitly so a tube can have sun on its roof
 // and warm reflected light inside, with a second route in shadow beneath.
 function buildScene(){

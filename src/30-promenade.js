@@ -43,6 +43,16 @@ function arrivals(){
   for(const [x,w] of [[-16,10],[2,14]])bay(x,13,w,0,4,4.6);
   box(ivory,-6,6.3,27,30,4.6,.38);barrier(-6,27,30,.38);
   box(red,-6,4.52,27,30,.39,.42);
+  // From the south walk the back of the terminal is the first
+  // landmark. Use the same insignia as the desk and station signs.
+  const name=sheet(1536,256,(c,w,h)=>{
+    emblem(c,133,128,114);
+    c.fillStyle='#283244';
+    c.font='italic 900 160px Arial, sans-serif';
+    c.letterSpacing='8px';
+    c.fillText('VAPORUM BASE',292,183,w-310);
+  });
+  card(name,-5.7,6.52,27.21,16.2,2.7,0,0,true);
   box(ivory,-8,8.06,13,6,1.18,.49);
   for(const z of [15,19,23,26])strip(-6,z,29.8,.29,8.4);
   flush();
@@ -137,12 +147,19 @@ function railway(){
   bay(-22.3,6,16,PI/2);bay(-20.15,-2,4.3);bay(-20.15,14,4.3);
   bay(-18,1.6,7.2,PI/2);bay(-18,11.4,5.2,PI/2);
   box(teal,-20.12,1.57,6,4.2,3.17,15.9);barrier(-20.12,6,4.2,15.9,0,3.2);
-  box(ink,-25,.07,0,4.47,.15,81);
-  for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,81,1);
-  for(const z of [-40,40]){
-    box(rubber,-25,2.34,z,5.97,4.7,3);
-    box(ivory,-25,4.83,z,6.28,.6,3.12);
-    for(const x of [-28, -22])box(ivory,x,2.3,z,.4,4.6,3.1);
+  box(ink,-25,.07,0,4.47,.15,155);
+  for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,155,1);
+  // Push a covered way into each hillside. The portal must be
+  // entirely in front of the foot of the slope, even at x = -28.
+  for(const s of [-1,1]){
+    box(rubber,-25,2.34,s*77,5.97,4.7,13.8);
+    box(ivory,-25,4.83,s*77,6.46,.6,14.4);
+    box(red,-25,4.81,s*69.76,6.48,.28,.14);
+    for(const x of [-28, -22]){
+      box(ivory,x,2.3,s*77,.4,4.6,14.4);
+      box(0xffaf38,x,3.72,s*69.75,.22,.52,.15,2);
+    }
+    barrier(-25,72*s,6.46,4.4,0,5);
   }
   for(const z of [2.4,9.6]){
     box(ivory,-25,1.88,z,3.57,2.98,7);
@@ -151,9 +168,47 @@ function railway(){
     for(let i=-2;i<=2;i++)box(navy,-25,2.34,z+1.3*i,3.66,1.12,1.12);
   }
   for(const x of [-27.77,-22.62]){
-    box(sand,x,.7,0,.22,1.4,78);
-    box(red,x,1.42,0,.26,.1,78);
-    barrier(x,0,.24,84,0,2);
+    box(sand,x,.7,0,.22,1.4,140);
+    box(red,x,1.42,0,.26,.1,140);
+    barrier(x,0,.24,152,0,2);
   }
   flush();
+  railwayCrossing();
+}
+
+// Two ten-metre ramps descend to an eight-metre passage under the rails.
+// Use one continuous height for the walker, paving and edge lights.
+const crossingZ=-32;
+function crossingHeight(x){
+  return -.33*clamp(14-Math.abs(x+25),0,10);
+}
+function railwayCrossing(){
+  const z=crossingZ, angle=Math.atan(.33), length=Math.hypot(10,3.3);
+  box(alloy,-25,-3.39,z,8,.18,3.6);
+  box(navy,-25,-.2,z,8,.36,3.66);
+  for(const s of [-1,1]){
+    const edge=z+s*1.91;
+    barrier(-25,edge,28,.22,-3.5,1.03);
+    box(sand,-25,-1.7,edge,28,3.48,.24);
+    box(ivory,-25,.108,edge,28,.18,.29);
+    for(let i=-7;i<=7;i++){
+      const x=-25+2*i;
+      box(ivory,x,.58,edge,.083,.92,.089);
+      box(0xffcb52,x,1.055,edge,.105,.1,.11,2);
+      box(teal,x,crossingHeight(x)+.29,edge-s*.135,.72,.205,.048);
+      box(0xffe6a3,x,crossingHeight(x)+.315,edge-s*.163,.54,.083,.02,2);
+    }
+    for(const y of [.56,1])box(red,-25,y,edge,28.08,.063,.078);
+    // Recessed strip lights run along the soffit of the bridge.
+    box(0xfff0b5,-25,-.4,z+s*1.26,7.85,.055,.16,2);
+    local(-25+9*s,-1.65,z,0,()=>{
+      box(alloy,0,-.09,0,length,.18,3.6);
+      for(const side of [-1,1])box(gold,0,.005,side*1.54,length,.012,.095);
+      for(let i=-4;i<=4;i++)box(0x697077,i,.005,0,.06,.012,2.93);
+    },0,s*angle);
+    const x=-25+s*4;
+    local(x,-1.84,z,s*PI/2,()=>frameOpening(0,0,0,3.72,3.12,.21,.53,.26,ivory));
+    legend(s>0?'West plain':'Station', 'PEDESTRIAN   /   01',x+s*.16,-.48,z,s*PI/2,2.75,'#953728');
+  }
+  flush().name='Railway crossing';
 }

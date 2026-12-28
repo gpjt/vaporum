@@ -169,16 +169,17 @@ function vessel(x,z,r,h,band=red){
 function freightLine(){
   for(const s of [-1,1]){
     const dark=s<0?teal:red;
-    box(ink,-25,8.47,87*s,4.3,.49,57);
-    for(const x of [-26,-24])box(alloy,x,8.77,87*s,.19,.23,57);
+    box(ink,-25,8.47,121*s,4.3,.49,57);
+    for(const x of [-26,-24])box(alloy,x,8.77,121*s,.19,.23,57);
     for(let i=0;i<5;i++){
-      const z=s*(57+i*2.15);
-      box(0x8c8383,-25,9,z,6.58,8.8-i*.97,2.23);
-      box(i===4?ivory:0xa99e99,-25,13.32-i*.485,z,6.74,.34,2.25);
-      box(dark,-25,13.51-i*.485,z,.64,.18,2.26);
+      const z=s*(91+i*2.15);
+      const top=s<0?11.33-i*.34:13.32-i*.485;
+      box(0x8c8383,-25,(top+4.5)/2,z,6.58,top-4.5,2.23);
+      box(i===4?ivory:0xa99e99,-25,top,z,6.74,.34,2.25);
+      box(dark,-25,top+.19,z,.64,.18,2.26);
     }
     for(let i=0;i<4;i++){
-      const z=(74+6.84*i)*s;
+      const z=(108+6.84*i)*s;
       box(navy,-25,9.47,z,3.2,1.16,6.4);
       if(!i || s>0){
         box(ivory,-25,10.99,z,3.38,2.53,6.52);
@@ -195,25 +196,26 @@ function freightLine(){
         }
       }
     }
-    box(ivory,-25,10.47,s*110,9.2,6.3,17);
-    box(navy,-25,10.89,s*101.45,5.66,4.83,.21);
-    box(dark,-25,13.41,s*110,9.56,.86,17.4);
-    for(let j=0;j<3;j++)box(alloy,-25,14,s*(104+j*5),7.8,.46,3.5);
+    box(ivory,-25,10.47,s*144,9.2,6.3,17);
+    box(navy,-25,10.89,s*135.45,5.66,4.83,.21);
+    box(dark,-25,13.41,s*144,9.56,.86,17.4);
+    for(let j=0;j<3;j++)box(alloy,-25,14,s*(138+j*5),7.8,.46,3.5);
     flush(false);
   }
-  vessel(-39,-112,6.2,4.35,teal);
-  conduit(-27,-110,-39,-112);
-  conduit(-39,-112,-56,-99);
-  conduit(-56,-99,-66,-80);
-  conduit(-66,-80,-70.72,-75.61);
-  box(ivory,-70.72,10.94,-75.61,3.14,5.67,3.34);
-  mast(-56,10.83,-99,4);
-  mast(-39,15.1,-112,6.65);
-  serviceCart(-32,8.5,-106,-.46);
+  vessel(-39,-146,6.2,4.35,teal);
+  conduit(-27,-144,-39,-146);
+  conduit(-39,-146,-56,-133);
+  conduit(-56,-133,-83,-119);
+  const x=apron[0]+5.28,z=apron[1]-8.61;
+  conduit(-83,-119,x,z);
+  box(ivory,x,10.94,z,3.14,5.67,3.34);
+  mast(-56,10.83,-133,4);
+  mast(-39,15.1,-146,6.65);
+  serviceCart(-32,8.5,-140,-.46);
   // Field substation, bus bars and low support beams.
-  box(ivory,-18,9.34,-104,3.27,1.92,4.19);
-  box(teal,-18,10.15,-104,3.35,.49,4.37);
-  for(const z of [-82,-91,-100]){
+  box(ivory,-18,9.34,-150,3.27,1.92,4.19);
+  box(teal,-18,10.15,-150,3.35,.49,4.37);
+  for(const z of solarRows){
     box(alloy,-8,8.74,z,17.96,.29,.43);
     for(const x of [-16,0])box(navy,x,8.64,z,.46,.54,.51);
   }
@@ -238,6 +240,10 @@ function aerial(x,z,r,yaw){
 }
 
 function residentialDistrict(){
+  local(0,0,34,0,southDistrict);
+  local(34,0,0,0,eastDistrict);
+}
+function southDistrict(){
   // South of the passenger station, seen above the arrivals roof.
   vessel(-46,90,7.92,5.62);
   vessel(-56,84,5.17,3.04,gold);
@@ -260,7 +266,8 @@ function residentialDistrict(){
   mast(2.65,20,84,4.3);
   serviceCart(-9,8.6,81,.2);
   flush(false);
-
+}
+function eastDistrict(){
   // The next garden is already open. An unfinished branch of the
   // promenade ends in a row of columns awaiting their next tube.
   vessel(84,4,8.31,5.15);

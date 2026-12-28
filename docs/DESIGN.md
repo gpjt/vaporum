@@ -14,20 +14,38 @@ the rim from the Artemis Lounge.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
-- Check how smoothly the ordinary page runs on a phone with the new
-  landscape. The temporary comparison keeps both versions in memory.
-
+- Check how smoothly the wider crater runs on a phone, especially
+  looking back across the base from the west plain.
 - Try a conversation in the 30 m Artemis Lounge. Review the space
   for standing friends, the window walk and the view over the seats.
-- Try the larger crater and the proposed garden envelope together
-  before moving the tower north.
+- Try the tower in its northern position with the 42 m garden shell.
+  Check the sights from the hall, lounge and surface.
+- Give the planting a design discussion of its own with Giles. He is
+  keen on plants. Choose species and what makes each recognisable
+  before building out the glasshouse.
+
+## The 150 m crater · first walk
+
+The [surface tour](LUNAR-LANDSCAPE.md) tries Plan C's crater with
+the buildings still grouped together. The service road still goes past
+the little garden. Look back from the southern plain for the name and
+insignia on the back of Arrivals. The rover is still parked on the bend.
+
+The west plain is on the other side of a fenced railway. Turn north
+after leaving the airlock and pass the tower on its west side. Turn
+east round the end of the ramp rail, then head west down the slope
+signed **West plain**. The centre of the passage moved from z = −25
+to −32 m to leave room for the approach beside the original tower.
+Two 10 m ramps descend to an 8 m crossing at −3.3 m. It stays in
+vacuum. The open ground on either side lets a group see who is
+approaching. It gives no guarantee of privacy.
 
 ## Artemis Lounge · first walkable study
 
 Giles chose 30 m to keep more of the seats close to a view. For this
 trial the new room sits on the existing tower at (−8, −24). It keeps
-the spiral stair and the +15 m deck. The wider crater, longer promenade
-and 42 m garden in the drawings are still proposals.
+the spiral stair and the +15 m deck. The longer promenade and
+42 m garden in the drawings are still proposals.
 
 Choose **Artemis Lounge** to face the curved bar. Two breaks in the
 stools make space to stand together at the counter. From the stair
@@ -55,7 +73,7 @@ above the garden link. **Airlock** and the airlock previews now need a
 height limit when picking the floor. Otherwise they land on the lounge
 deck above the chamber. Remember that overlap in the future voice tests.
 
-## District plan C · wider proposal
+## District plan C · drawings
 
 [Open the four drawings](plan/index.html). In C, north is up, distances are in metres and the
 crater centre stays at (0, 0). The room drawings use their own centres.
@@ -70,7 +88,7 @@ coming up the stair, face one another without blocking a route, or
 stand side by side looking out? Furnish for sitting but keep space for
 standing avatars. Sitting isn't required for this study.
 
-| Place | B as built | C to try |
+| Place | Original B | Plan C |
 | --- | --- | --- |
 | Level ground | 84 m diameter | 150 m, with a nominal 178 m crest diameter |
 | Artemis | 15 m at (−8, −24) | 30 m at (−8, −41), also drawn at 45 m |
@@ -89,8 +107,8 @@ standing avatars. Sitting isn't required for this study.
   beds lead to a second door. Try a short link from the water gallery
   back to the promenade so visitors can walk a circuit.
 - [The surface](plan/index.html#surface) has open ground west of the
-  railway and south of Arrivals. A proposed underpass reaches the far
-  side of the fenced tracks. The ramps would take the floor down to
+  railway and south of Arrivals. An underpass reaches the far
+  side of the fenced tracks. The ramps take the floor down to
   −3.3 m. Keep their edges well away from the gathering places.
 
 **12 m radius** draws the current voice radius around the selected
@@ -104,9 +122,9 @@ still separate from this work.
 1. Mock up both roof envelopes at their new positions. A full
    hemisphere takes the garden to +25 m. Check the eastern view, the
    solar field, Earth through the glazing and the silhouette from
-   Arrivals. Keep the existing rover and hall in place. The garden
-   road, distant districts, horizon, clipping distances and shadow maps
-   will all need attention when the crater grows.
+   Arrivals. Keep the existing rover and hall in place. Reroute the garden
+   road when the larger dome goes in. The distant districts, horizon,
+   clipping distances and shadow maps already fit the wider crater.
 2. The section uses a +12 m crest at z ≈ −88.64 m and a solar field
    at +8.5 m. From 1 m inside the north glass the line to the foot of
    the first row clears that point by 0.91 m or 1.42 m, depending on
@@ -229,8 +247,12 @@ Ordinary visits use the device clock. For a solo review use
 `?lock=ramp` or `?lock=surface` to approach an open door. Use `?lock=out` and
 `?lock=in` to start inside eight seconds before closure, facing the
 exit you will take. Turn on the loudspeaker and stay in the chamber.
-The suit should be all you hear for a couple of seconds just before
-the surface door opens and just after it shuts. Look to your right
+The ramp conversations should cut out when the interior door closes
+and return when it starts opening. While both doors are shut, listen
+for the station fans fading against the suit sounds. The suit should
+be all you hear for a couple of seconds just before the surface door
+opens and just after it shuts. For the previous mix, add
+`&sound=pressure` to either solo airlock link. Look to your right
 for a partner who turns slowly on one boot while suited. For a close
 view, `?lock=suit` starts facing them six seconds before the change.
 These timings and the partner are for solo watcher previews only.
@@ -485,7 +507,7 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   Walk previews the promenade pace in either outfit, unless reduced
   motion is enabled. The viewer stays out of the live session
   and leaves the saved colour alone. The × returns to Arrivals.
-- The surface is flat within a 42 m radius. The concourse is at
+- The surface is level within a 75 m radius except for the underpass. The concourse is at
   +4 m and the lounge at +15 m except for the pit. The stair uses a sloping floor for
   each turn. The optional sixth Places field limits the height when
   picking a floor. **Airlock** and **Under the tube** both use it.

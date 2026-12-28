@@ -177,7 +177,9 @@ Tailscale address, port 8783. It needs no build. Keep the 3D study
 available on 8782 while reviewing the plan.
 
 Plan C is at `index.html`. The current walk tries the 30 m Artemis
-Lounge on the original tower. The wider district is still a proposal.
+Lounge on the original tower in the 150 m crater. The tower move
+and larger garden are still proposals. Giles is keen on plants.
+Discuss planting with him before modelling the botanical collection.
 Keep the B drawing at `b.html` working when changing
 the shared SVG helpers in `drawing.js`. For the lounge and garden,
 check where friends can stand to chat without blocking a route.
@@ -207,11 +209,12 @@ the sky starless and Earth at its natural size. Even looking straight
 at the Sun, the rover and crater wall should remain legible.
 The painted study before the district is preserved in `6b46a52`.
 
-The temporary landscape comparison is a solo view at `?survey=window`.
-It keeps both landscapes in memory. Use the plain address to measure
-normal performance. See `docs/LUNAR-LANDSCAPE.md` for the camera stops,
-the shadow maps and how to retire the comparison. After changing the
-rim, check sightlines to the solar field as well as walking routes.
+The landscape tour is a solo view at `?survey=window`. See
+`docs/LUNAR-LANDSCAPE.md` for camera stops and shadow maps. After
+changing the rim, check solar field sightlines as well as walking
+routes. The surface includes a cut at z = −32 under the railway.
+Use `crossingHeight` there and limit the floor height when jumping
+under the lounge. The underpass is outdoors even below zero.
 
 ```
 npm run shot -- landscape.json
@@ -404,7 +407,10 @@ Giles found the rhythm of invented syllables odd. Keep the voices
 low and use radio distortion. The first trial's phase processing
 caused a pre-echo. See `docs/sound/radio-english.mp3.md` for the separate
 finishing process. In the chamber, the radio plays only while the
-surface door is open. It stays available outside.
+surface door is open. It stays available outside. Giles wants the
+recorded ramp conversations to follow the interior door in the same
+way. Both speech tracks are quiet in the sealed chamber. Only the
+fans, breathing and suit ventilation follow pressure.
 
 Giles wants calm, ordinary breathing inside the helmet. Keep it faint,
 with no panting, gasps or change of pace when running. The fourth trial

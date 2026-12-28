@@ -94,7 +94,9 @@ function daylightTest(){
     const pos=mesh.geometry.attributes.position, indices=mesh.geometry.index.array;
     for(let i=0;i<indices.length;i+=3){
       a.fromBufferAttribute(pos,indices[i]);b.fromBufferAttribute(pos,indices[i+1]);c.fromBufferAttribute(pos,indices[i+2]);
-      if(Math.max(a.y,b.y,c.y)<1.5)continue;
+      // A walker below the rails can be shaded by the ramp wall
+      // or bridge even when the entire triangle lies below grade.
+      if(mesh.name!=='Railway crossing' && Math.max(a.y,b.y,c.y)<1.5)continue;
       const A=slice(a),B=slice(b),C=slice(c);
       for(let j=Math.min(A,B,C);j<=Math.max(A,B,C);j++){
         if(!slices.has(j))slices.set(j,[]);
@@ -127,18 +129,15 @@ function updateSky(){
   glare.visible=sunlight.visible && camera.getWorldDirection(forward).dot(toSun)>.25;
 }
 
-// District plan B, metres east and south of the crater centre.
+// District coordinates in metres east and south of the crater centre.
 function surface(){
   sky();
-  const originalSeed=seed;
-  floors.push({x0:-42,x1:42,z0:-42,z1:42,y:0,in:(x,z)=>x*x+z*z<42*42});
-  const first=(TEST?.moon ?? new URLSearchParams(location.search).get('moon'))==='before';
-  const start=scene.children.length;
-  if(!first || survey.enabled)lunarLandscape();
-  if(survey.enabled)survey.after.push(...scene.children.slice(start));
+  floors.push({x0:-floorRadius,x1:floorRadius,z0:-floorRadius,z1:floorRadius,
+    in:(x,z)=>x*x+z*z<floorRadius*floorRadius,
+    y:(x,z)=>Math.abs(z-crossingZ)<1.8 ? crossingHeight(x) : 0});
+  lunarLandscape();
   serviceRoad();
-  // Keep the solar cells, the greenhouse planting and the people
-  // identical when comparing the two landscapes.
+  // Keep the solar cells, the greenhouse planting and people unchanged.
   seed=4061407059;
   // North of the enclosing ridge. No walkable ground out here.
   const cells=sheet(512,128,(c,w,h)=>{
@@ -148,7 +147,7 @@ function surface(){
       c.fillRect(i*16,j*16,15,15);
     }
   });
-  for(const z of [-82,-91,-100])for(const x of [-14,-8,-2]){
+  for(const z of solarRows)for(const x of [-14,-8,-2]){
     box(alloy,x,8.94,z,.36,.95,.4);
     local(x,9.52,z,0,()=>{
       box(ivory,0,0,0,5.86,1.8,.12);
@@ -157,70 +156,8 @@ function surface(){
   }
   flush(false);
   const saved=seed;
-  if(!first || survey.enabled){
-    const from=scene.children.length;
-    districts();
-    if(survey.enabled)survey.after.push(...scene.children.slice(from));
-  }
-  if(first || survey.enabled){
-    const from=scene.children.length;
-    seed=originalSeed;
-    firstCrater();
-    firstSkyline();
-    if(survey.enabled){
-      survey.before.push(...scene.children.slice(from));
-      compareMoon(first);
-    }else showMare.value=false;
-  }
+  districts();
   seed=saved;
-}
-
-// Temporary comparison with the district as it stood in 400ab3f.
-function firstCrater(){
-  // Closed rings share a crest. The low saddle in the south lights the tracks.
-  const positions=[],indices=[],cols=[],count=164;
-  const rings=[.01,8,16,24,32,39,42,43,45,47,49,50,51,54,60,67,75,82,94,105,124,151,179];
-  for(const [j,r] of rings.entries())for(let i=0;i<count;i++){
-    const a=TAU*i/count, edge=r>=42 && r<67;
-    const d=r+(edge?(.54*Math.sin(a*7)+.4*Math.cos(a*17)+.64*rand()):0);
-    const x=d*Math.cos(a),z=d*Math.sin(a);
-    const crest=12-5*clamp((50*Math.sin(a)-40)/6,0,1)+1.24*Math.sin(13*a)+.82*(rand()-.5);
-    let y=-.03;
-    if(r>42 && r<50)y+=Math.max(0,crest*(r-42)/8+rand()*3.1-1.42);
-    if(r>=50)y=8.5+(crest-8.5)*Math.max(0,(60-r)/10)+(r>105?rand()*5:0);
-    positions.push(x,y,z);
-    const tone=new THREE.Color(edge?0xb7a6a1:0xc9bdaf).multiplyScalar((edge?.71:.93)+(edge?.45:.1)*rand());
-    cols.push(tone.r,tone.g,tone.b);
-    if(j){
-      const k=j*count+i,l=j*count+(i+1)%count;
-      indices.push(k-count,l-count,k,l-count,l,k);
-    }
-  }
-  const geo=new THREE.BufferGeometry();
-  for(const [key,values] of [['position',positions],['color',cols]])geo.setAttribute(key,new THREE.Float32BufferAttribute(values,3));
-  geo.setIndex(indices);geo.computeVertexNormals();stamp(geo,bone,new THREE.Matrix4(),3);flush();
-  const stone=new THREE.DodecahedronGeometry(1,0);
-  stone.setIndex(Array.from({length:stone.attributes.position.count},(_,i)=>i));
-  for(let i=0;i<1580;i++){
-    const a=rand()*TAU,d=42*Math.sqrt(rand()),x=d*Math.cos(a),z=d*Math.sin(a);
-    if(Math.abs(x-24)<2.1 && z>0)continue;
-    const s=.03+rand()**6*(d>39?1.06:.24);
-    if(onServiceRoad(x,z))continue;
-    const m=pose(x,-.025,z,rand(),rand()*6,rand()).scale(V(s,s*.65,s*.9));
-    if(x>-18.2 && x< -11.8 && z>-17.2 && z< -10.5)continue;
-    stamp(stone,[0x948594,0xb6aca6,0x897f83][i%3],m,3);
-  }
-  flush();
-}
-function firstSkyline(){
-  // Beyond the rim, a freight line and a few masses to test the skyline.
-  for(const s of [-1,1])box(navy,-25,8.6,100*s,3,.18,81);
-  for(const [x,z,r] of [[-36,89,6],[-46,96,7],[-52,89,4],[32,86,8],[48,86,6],[66,-59,6],[-78,-42,7]]){
-    drum(ivory,x,12,z,r,6,r*.92);drum(red,x,13,z,r,.72);oval(bone,x,15,z,r*.93,2,r*.93);
-    rod(alloy,[x,16,z],[x,21,z],.13);
-  }
-  for(const [r,c] of [[11,ivory],[8,red],[6,alloy]])hoop(c,65,11,-83,r,1.9,PI/2);
-  flush(false);
 }
 
 // The two loading aprons join the straight run past the greenhouse

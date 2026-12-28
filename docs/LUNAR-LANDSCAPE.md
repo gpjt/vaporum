@@ -7,23 +7,24 @@ hanging from the hook.
 
 ## Walk round it
 
-Open the site with `?survey=window`. The arrows move between twelve
-spots. Walk or look around, then tap **Before** and **After** to swap
-the landscape without moving. Tap the name to return to the original
+Open the site with `?survey=window`. The arrows move between fifteen
+spots. Walk or look around. Tap the name to return to the original
 view, or **×** for the ordinary site. These are local camera stops in
 a solo preview. The Places menu and the server's arrivals are unchanged.
 
 | Start at | Look for |
 | --- | --- |
 | `window`, `road` | How the same east wall reads through glass and in the open |
+| `south` | Look back at Arrivals across the open ground |
+| `crossing`, `west` | Walk beneath the railway and turn round on the far side |
 | `rim`, `dust`, `shade` | Broken shelves, small impacts and the colour of the shadowed wall |
 | `ferry`, `rail`, `solar` | The boarding bridge, the passenger tube back to the station, the tank train and the field north of the tower |
 | `power` | The open centre of the fusion station and a service cart beside its door |
 | `crane`, `town`, `works` | The new garden, housing south of the line, the harvesting machines and the separation plant |
 
-Use the name as the query value, for instance `?survey=ferry`. For a
-second look at the old scene alone, use `?moon=before`. The baseline
-is `400ab3f`. The ordinary page builds only the new scenery.
+Use the name as the query value, for instance `?survey=ferry`. The
+old Before/After comparison and `?moon=before` live in `1c5034e`.
+The tour and the ordinary visit now use the same terrain and floors.
 
 ## What to take from the photographs
 
@@ -49,7 +50,7 @@ is `400ab3f`. The ordinary page builds only the new scenery.
 The [1968 USGS map of Mare Vaporum](https://www.usgs.gov/maps/lac-59-geologic-map-mare-vaporum-quadrangle-moon)
 sets the region. The local relief, crater and city are invented. The
 district has a graded floor and excavated faces. The distant hills are
-compressed to fit the camera's 200 m range.
+compressed to fit the camera's 300 m range.
 
 ## Drawing the city
 
@@ -76,37 +77,39 @@ npm run test:walk
 npm run test:page
 ```
 
-The landscape spec checks the floors at all twelve stops, the switch,
-and rays against the actual inner wall. It samples the upper edges of
-the solar field from 36 points around the floor and four indoor spots,
-and the lower edges from the north windows. Inspect the three pictures
-in `shots/landscape-*.jpg` for the glazing and the rest of the view.
+The landscape spec checks all fifteen stops and the floor mesh.
+The triangles must face up and cover the polygonal apron less the
+28 × 3.6 m cutting. Some original triangles ran over 130 m across the
+apron, producing a dark flickering seam from the west. `settleApron`
+swaps interior edges to improve their angles after triangulation.
 
-These are 720 × 420 Chromium renders, in order, with the old and new
-landscapes loaded separately. The first shot includes the local shadow
-pass. Each cell gives draw calls and triangles.
+The spec tests the upper edges of the solar field against the actual
+wall from 72 points around the floor and four indoor spots. It checks
+the lower edges from the north windows. The rows are at z = −128,
+−137 and −146 m. Inspect the six pictures in `shots/landscape-*.jpg`
+for the glazing, ramp, wall and views back across the district.
 
-| View | Before | After |
+These are 720 × 420 Chromium renders in order. The first shot includes
+the local shadow pass. Each cell gives draw calls and triangles.
+The 84 m scene is `1c5034e`. Both have the 30 m lounge.
+
+| View | 84 m floor | 150 m floor |
 | --- | ---: | ---: |
-| East wall from (32, 1.68, 6) | 15 / 170,182 | 39 / 173,180 |
-| Arrivals window | 30 / 136,214 | 42 / 143,918 |
-| North windows | 22 / 68,700 | 33 / 68,561 |
-| Artemis Lounge arrival | 144 / 298,880 | 161 / 316,591 |
+| East wall from (32, 1.68, 6) | 41 / 183,118 | 42 / 203,400 |
+| Arrivals window | 42 / 143,918 | 42 / 158,144 |
+| North windows | 32 / 78,549 | 32 / 91,985 |
+| Artemis Lounge arrival | 68 / 214,281 | 66 / 227,646 |
 
 The crater wall and highlands each share vertex data across eight
-sectors. The camera can skip whole sectors. Small impacts on the
-walkable ground are just surface relief. The walking plane stays at
-zero and the usable radius stays 42 m.
+sectors. Small impacts are surface relief. The walkable plane stays
+at zero except for the railway crossing. The inner wall rises from
+75 m out to a nominal crest at 89 m. The outer landscape starts at
+100 m. Keep the Sun's detailed shadow camera wide enough for the wall.
 
 The counts omit a one-time render during construction. `mareShadows`
 draws the terrain and distant districts into a 1536 × 576 depth map
 along the same sunlight as the detailed local shadows. It runs before
-the walkable buildings are added. The other new texture is a 1024 × 1024
-sheet of dust marks, sampled at two scales in world coordinates. Both
-cost GPU memory. The comparison also keeps both landscapes in memory.
-Judge frame rate on a phone at the plain address.
-
-After review, retire `src/35-survey.js`, the survey UI and start-up
-hooks, the old crater and skyline in `src/35-mare.js` and the shader's
-`showMare` switch together. Keep the solar sightline checks and remove
-the comparison-specific checks from the spec.
+the walkable buildings are added. The other texture is a 1024 × 1024
+sheet of dust marks, sampled at two scales in world coordinates.
+Try the west plain on a phone. Looking back across the entire base
+draws considerably more than looking out from the lounge.

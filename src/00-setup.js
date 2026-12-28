@@ -23,7 +23,7 @@ const SKY = 0x090816;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 
-const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 200);
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 300);
 camera.rotation.order = 'YXZ';                       // turn, then tilt: what a head does. The walking library expects it.
 
 // The low sun and the landscape are fixed. Reuse the first shadow map
@@ -32,7 +32,7 @@ scene.add(new THREE.HemisphereLight(0x9eb7ed, 0xab8988, 1.24));
 const sun = new THREE.DirectionalLight(0xffeed3, 5.3);
 sun.position.set(-98.30, 25.51, 68.83); sun.target.position.set(0,0,0); scene.add(sun.target);
 sun.castShadow=true; sun.shadow.mapSize.set(2048,2048);
-Object.assign(sun.shadow.camera,{left:-56,right:56,top:34,bottom:-26,near:35,far:202});
+Object.assign(sun.shadow.camera,{left:-101,right:101,top:42,bottom:-26,near:16,far:235});
 sun.shadow.radius=1.2; sun.shadow.normalBias=.027; sun.shadow.bias=-.00014;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;

@@ -2,19 +2,22 @@
   "w":720, "h":420,
   "cfg":{"manual":true,"server":null,"survey":"window"},
   "eval":[
-    {"js":"Array.from({length:12},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})", "expect":[4,0,0,0,0,15,15,15,15,15,15,15]},
+    {"js":"Array.from({length:15},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})", "expect":[4,0,0,0,0,0,0,0,15,15,15,15,15,15,15]},
+    {"js":"(()=>{const g=__dbg.scene.children.find(m=>m.name==='Graded floor').geometry,p=g.attributes.position,i=g.index.array;let area=0;for(let j=0;j<i.length;j+=3){const a=i[j],b=i[j+1],c=i[j+2],x=p.getX(a),z=p.getZ(a);const twice=(p.getZ(b)-z)*(p.getX(c)-x)-(p.getX(b)-x)*(p.getZ(c)-z);if(twice<=0)return false;area+=twice/2}return Math.abs(area-(75*75*192*Math.sin(Math.PI/192)-28*3.6))<.01})()", "expect":true},
     "window.walls=__dbg.scene.children.filter(node=>node.name.startsWith('Inner wall ')); void 0",
     {"js":"walls.length","expect":8},
-    {"js":"(()=>{const pos=()=>JSON.stringify(__dbg.P), at=pos(); document.getElementById('beforeMoon').click(); const hidden=walls.every(w=>!w.visible)&&at===pos(); document.getElementById('afterMoon').click(); return hidden&&walls.every(w=>w.visible)&&at===pos()})()","expect":true},
     "window.solarBlocked=([x,y,z],px,py,pz)=>{const {Vector3,Raycaster}=__dbg.THREE,eye=new Vector3(x,y,z),d=new Vector3(px,py,pz).sub(eye),len=d.length(); return new Raycaster(eye,d.normalize(),0,len).intersectObjects(walls,false).length>0}; void 0",
     "window.indoors=[[6.55,5.68,21.94],[-8,5.68,-18],[7,5.68,-8],[-20.95,5.68,10.9]]; void 0",
-    "window.perimeter=Array.from({length:36},(_,i)=>[41*Math.cos(i*Math.PI/18),1.68,41*Math.sin(i*Math.PI/18)]); void 0",
-    {"js":"[...indoors,...perimeter].filter(at=>[-16.93,-11.07,-5.07,.93].some(x=>[-82.5,-100.5].some(z=>!solarBlocked(at,x,10.28,z))))","expect":[]},
-    {"js":"[-16.93,-11.07,-5.07,.93].every(x=>[-81.5,-99.5].every(z=>!solarBlocked([-8,16.68,-37.85],x,8.76,z)))","expect":true}
+    "window.perimeter=Array.from({length:72},(_,i)=>[74.9*Math.cos(i*Math.PI/36),1.68,74.9*Math.sin(i*Math.PI/36)]); void 0",
+    {"js":"[...indoors,...perimeter].filter(at=>[-16.93,-11.07,-5.07,.93].some(x=>[-128.5,-146.5].some(z=>!solarBlocked(at,x,10.28,z))))","expect":[]},
+    {"js":"[-16.93,-11.07,-5.07,.93].every(x=>[-127.5,-145.5].every(z=>!solarBlocked([-8,16.68,-37.85],x,8.76,z)))","expect":true}
   ],
   "shots":[
-    {"out":"shots/landscape-wall.jpg","ui":0,"pos":[32,1.68,6],"look":[46,2.1,10]},
+    {"out":"shots/landscape-wall.jpg","ui":0,"pos":[65,1.68,6],"look":[79,2.1,10]},
     {"out":"shots/landscape-window.jpg","ui":0,"place":1},
-    {"out":"shots/landscape-north.jpg","ui":0,"place":10}
+    {"out":"shots/landscape-north.jpg","ui":0,"place":10},
+    {"out":"shots/landscape-west.jpg","ui":0,"walk":[-54,-30],"yaw":237,"pitch":9},
+    {"out":"shots/landscape-south.jpg","ui":0,"walk":[11,52],"yaw":24,"pitch":7},
+    {"out":"shots/landscape-crossing.jpg","ui":0,"walk":[-10,-32],"under":0,"yaw":90,"pitch":-15}
   ]
 }

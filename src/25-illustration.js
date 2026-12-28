@@ -55,7 +55,7 @@ function palette(){
     s.uniforms.grain={value:grain};
     s.uniforms.lunarDust=lunarDust;
     s.uniforms.mareDepth=mareDepth;
-    s.uniforms.showMare=showMare;
+    s.uniforms.mareStart={value:mareStart*mareStart};
     s.uniforms.mareProjection=mareProjection;
     s.uniforms.illustrate=illustrate;
     s.uniforms.brush={value:brush};
@@ -70,7 +70,7 @@ function palette(){
       #endif
       worldP=(modelMatrix*point).xyz;
       worldN=inverseTransformDirection(transformedNormal,viewMatrix);`);
-    s.fragmentShader=vary+'uniform sampler2D grain, brush, lunarDust, mareDepth; uniform mat4 mareProjection; uniform bool illustrate, showMare;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+    s.fragmentShader=vary+'uniform sampler2D grain, brush, lunarDust, mareDepth; uniform mat4 mareProjection; uniform bool illustrate; uniform float mareStart;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
       vec3 n=normalize(worldN), p=worldP;
       vec3 eye=normalize(cameraPosition-p);
       float facing=max(0.,dot(n,eye));
@@ -82,7 +82,7 @@ function palette(){
       light*=1.-.20*exp(-max(0.,p.y)*3.)*(1.-abs(n.y));
       light*=1.-.2*smoothstep(8.,10.,max(abs(p.x),p.z));
       vec3 painted=mix(outgoingLight,light*base,indoor);
-      if(dot(p.xz,p.xz)>4356. && finishType!=2. && showMare){
+      if(dot(p.xz,p.xz)>mareStart && finishType!=2.){
         vec3 sunP=(mareProjection*vec4(p+n*.115,1.)).xyz*.5+.5;
         if(sunP.z>texture2D(mareDepth,sunP.xy).r+.00042){
           painted=min(painted,base*vec3(.135,.156,.232));

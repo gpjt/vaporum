@@ -94,10 +94,10 @@ The town is already old enough for some children to have lived on the
 Moon for as long as they can remember. What would one of them save
 up their pocket money for?
 
-## A hundred metres of a much larger city
+## A corner of a much larger city
 
-Our part of Vaporum Base occupies a shallow crater roughly 100 metres
-across. It has a passenger station, a public garden, a few shops and
+Our part of Vaporum Base occupies a shallow crater with a level floor
+150 metres across. It has a passenger station, a public garden, a few shops and
 one of the best views in the city. You can spend a very pleasant hour
 here between connections.
 
@@ -153,9 +153,16 @@ Along the way you can look down into the station, turn off into the
 garden or take the ramp down to the surface airlock. You can reach
 the lounge entirely indoors.
 
-In the greenhouse, a path through tall leaves opens onto benches
-beside rows of hydroponic beds. Through a gap in the foliage you see
-bare lunar rock, only a few feet away on the other side of the glass.
+Give the garden something of the pleasure of exploring a glasshouse
+at Kew. Giles is keen on plants. Choose the collection with him and
+give visitors who share that interest something to recognise at close
+quarters. Think about how a leaf unfurls, how it joins the stem and
+how light passes through it.
+
+A path beneath the palms opens onto benches beside a lily pool.
+Friends can meet here for a long chat. Take the other path through
+the orchard to the rows of hydroponic beds. Through a gap in the
+foliage you see bare lunar rock on the other side of the glass.
 
 Here the city explains a little of how it works. Follow a pipe from
 the beds to a glazed gallery overlooking the water plant. A coloured
@@ -424,6 +431,7 @@ Tie the sound to the same cycle that drives the doors and the visible
 countdown. The change should be audible even if you stand quite still.
 
 **Going out.** Enter from the base to the familiar sound of life support.
+The distant conversations cut out as the inner door shuts.
 As the air is pumped out and the countdown runs down, let the machinery
 fade away and the suit's airflow and faint breathing come to the fore.
 For the last moments before the outer door opens, hear only the suit.
@@ -434,7 +442,8 @@ audible. The radio cuts out as the outer door closes. For a moment
 it's just you in the suit again. As the chamber fills with air and
 the countdown runs down, the sounds of life support gradually return
 and the suit sounds recede. By the time the inner door opens, you're
-back in the familiar hum of the base.
+back in the familiar hum of the base. The first movement of the inner
+door lets the sound of people talking on the ramp back in.
 
 ## The first visual study
 

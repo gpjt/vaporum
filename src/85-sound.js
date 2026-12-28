@@ -90,11 +90,11 @@ function airMix(){
 
 // Equal-power fades along the connecting passages. Height distinguishes
 // the inhabited deck from the ground underneath it and the tower above.
-function roomLevels(air) {
+function roomLevels(rampLevel) {
   const { x, gy, z } = P;
   for (const loop of conversations) loop.level = 0;
   if (gy < 4) {
-    rampTalk.level = .15 * air;
+    rampTalk.level = .15 * rampLevel;
     return;
   }
   if (gy > 4) {
@@ -197,10 +197,14 @@ function nearby(loop) {
 function updateAmbience() {
   if (!ambience) return;
   const air=airMix();
+  const chamber=inLock(P.x,P.gy,P.z);
   fans.level = ventilationLevel(air);
-  surfaceRadio.level = inLock(P.x,P.gy,P.z) ? Number(lock.outer>0) : 1-air;
+  surfaceRadio.level = chamber ? Number(lock.outer>0) : 1-air;
   breathing.level = suitAir.level = 1-air;
-  roomLevels(air);
+  // In the lock, each channel of recorded speech follows its own door.
+  // Keep the old pressure fade available for a solo listening comparison.
+  const previous = lockPreview && !net.joined && soundPreview === 'pressure';
+  roomLevels(chamber && !previous ? Number(lock.inner>0) : air);
   for (const loop of stationLoops) {
     const near = nearby(loop);
     const play = ambience.on && near;

@@ -37,7 +37,9 @@ For this pass all indoor rooms, connecting tubes, stairs and the
 Artemis Lounge share ordinary acoustics. Leave indoor bulkheads for later.
 
 The [surface](../src/35-mare.js) is at zero, even beneath the +4 m
-promenade. The [ramp and chamber](../src/41-routes.js) need explicit
+promenade, except for the [railway crossing](../src/30-promenade.js).
+Use the same outdoor radio in its cutting, down to −3.3 m.
+The [ramp and chamber](../src/41-routes.js) need explicit
 footprints. On the ramp the floor rises from zero at the inner door
 to +4 m at the landing. The chamber itself is at zero. Its east
 threshold belongs to the surface, matching the recorded radio.
@@ -69,7 +71,8 @@ function space([x, y, z]) {
     return 'lock'
   if (x >= -17 && x <= -13 && z > -11 && z <= 1 &&
       Math.abs(y - (z + 11) / 3) < 0.1) return 'base'
-  return Math.abs(y) < 0.1 ? 'surface' : 'unknown'
+  const ground = Math.abs(z - crossingZ) < 1.8 ? crossingHeight(x) : 0
+  return Math.abs(y - ground) < 0.1 ? 'surface' : 'unknown'
 }
 
 function between({ me, them, distanceLevel }) {

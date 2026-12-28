@@ -1,23 +1,11 @@
-// Temporary solo review. Only this link loads both sets of scenery.
+// Temporary solo review of the crater and lounge.
 // The arrows are local camera bookmarks, never network arrivals.
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
-const survey={before:[],after:[],enabled:!!surveyName};
-const showMare={value:true};
-function compareMoon(before){
-  for(const mesh of survey.before)mesh.visible=before;
-  for(const mesh of survey.after)mesh.visible=!before;
-  showMare.value=!before;
-  renderer.shadowMap.needsUpdate=true;
-  clearSun=null;
-  lastEye.set(Infinity,0,0);
-  $('beforeMoon').setAttribute('aria-pressed',before);
-  $('afterMoon').setAttribute('aria-pressed',!before);
-}
 function openSurvey(){
-  const windowAt=(degrees,pitch=-6)=>{
+  const windowAt=(degrees,pitch=-6,heading=degrees)=>{
     const a=degrees*PI/180;
-    return [-8-13.85*Math.sin(a),-24-13.85*Math.cos(a),degrees,pitch];
+    return [-8-13.85*Math.sin(a),-24-13.85*Math.cos(a),heading,pitch];
   };
   const views=artemisView ? [
     ['bar','Artemis Lounge',...PLACES[9].slice(1)],
@@ -32,19 +20,21 @@ function openSurvey(){
   ] : [
     ['window','Arrivals window',6.55,21.94,280,-6],
     ['road','Service road',18,25,318,-2],
-    ['rim','East wall',32,6,254,9],
-    ['dust','Underfoot',34,6,270,-33],
-    ['shade','West wall',-32,7,86,8],
-    ['ferry','Lunar ferry',...windowAt(54,-2)],
-    ['rail','Freight line',...windowAt(18)],
+    ['rim','East wall',65,6,249,10],
+    ['dust','Underfoot',36,6,262,-37],
+    ['south','South walk',11,52,24,7],
+    ['crossing','West passage',-10,crossingZ,90,-15,0],
+    ['west','West plain',-54,-30,camera.aspect<1?257:237,9],
+    ['shade','West wall',-65,7,88,9],
+    ['ferry','Lunar ferry',...windowAt(55,-2)],
+    ['rail','Freight line',...windowAt(10)],
     ['solar','Solar field',...windowAt(0)],
-    ['power','Fusion station',...windowAt(306)],
-    ['crane','Garden extension',...windowAt(252)],
+    ['power','Fusion station',...windowAt(303.75,-5,308)],
+    ['crane','Garden extension',...windowAt(258.75)],
     ['town','South district',...windowAt(180)],
-    ['works','Separation plant',...windowAt(108)]
+    ['works','Separation plant',...windowAt(101.25,-5,107)]
   ];
   document.body.classList.add('survey');
-  if(artemisView)$('surveyChoice').style.display='none';
   let i=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));
   function visit(delta){
     i=(i+views.length+delta)%views.length;
@@ -54,8 +44,6 @@ function openSurvey(){
     placeAt(...at);
     canvas.focus({preventScroll:true});
   }
-  $('beforeMoon').onclick=()=>compareMoon(true);
-  $('afterMoon').onclick=()=>compareMoon(false);
   $('surveyPrev').onclick=()=>visit(-1);
   $('surveyHere').onclick=()=>visit(0);
   $('surveyNext').onclick=()=>visit(1);

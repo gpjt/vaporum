@@ -24,7 +24,7 @@ function subway(){
   const ramp=rect(-5,-1.8,10,3.6,'url(#tube)')+
     seq(6,i=>line([[i*1.6-4.3,-1.7],[i*1.6-4.3,1.7]],ink,.2))+
     rect(4.5,-2,1.2,4,ink)+rect(4.45,-1.95,.36,3.9,gold);
-  return at(-25,-25,rect(-4.2,-1.8,8.4,3.6,'none',0,'stroke-dasharray=".7 .55" stroke-width=".34"')+
+  return at(-25,-32,rect(-4.2,-1.8,8.4,3.6,'none',0,'stroke-dasharray=".7 .55" stroke-width=".34"')+
     at(-9,0,ramp)+at(9,0,ramp,180));
 }
 function loungeRoof(){
@@ -82,7 +82,7 @@ function shade(){
   }
   return shadeCache.get(loungeR);
 }
-const walks=['M-12 -14 L-11 -20 V-25 H-49 L-54 -30','M-12 -14 H0 V11.5 H12 L14 24 L16 36 L11 52'];
+const walks=['M-12 -14 L-10 -20 V-32 H-49 L-54 -30','M-12 -14 H0 V11.5 H12 L14 24 L16 36 L11 52'];
 function district(surface){
   const roofs=at(...gardenAt,gardenRoof())+at(...towerAt,loungeRoof());
   let s=groundArt+lowGround+service()+station+subway()+group(roofs,'',surface?'opacity=".38"':'');

@@ -53,7 +53,7 @@ function plate(){
     hint:'Blue-grey marks estimated ground shadow. The dotted lines are suggested walks.',
     pins:[
       ['Airlock',-137,8,[-12,-14],'Step outside','The outer door opens towards the promenade. Keep the open ground outside it clear enough for a group to gather while the next cycle finishes.','Chamber 6 × 6 m'],
-      ['Underpass',-126,-128,[-25,-25],'Beneath the track','The existing fences cut off the whole western side. Try an open ramp on each side and a short covered passage below the rails. Keep the approaches visible from the surface.','Two 10 m ramps · 3.6 m wide · drop 3.3 m'],
+      ['Underpass',-126,-128,[-25,-32],'Beneath the track','The existing fences cut off the whole western side. Try an open ramp on each side and a short covered passage below the rails. Keep the approaches visible from the surface.','Two 10 m ramps · 3.6 m wide · drop 3.3 m'],
       ['West plain',-137,-85,[-54,-30],'Beyond the train','Look back across the flat dust at the station and tower. Keep a wide open patch all round, with low stones and small impacts nearer the edge.','About 13 m from the foot of the wall'],
       ['South walk',-72,147,[11,52],'The way back','From here the whole district is in front of you. Stand shoulder to shoulder facing the windows. The nearest bend in the road is over 20 m away.','About 22 m from the foot of the wall'],
       ['Rover',143,69,[25,15.1],'The familiar bend','Keep the parked rover in the sightline from the information desk. Bend the road east around the garden and finish north of the dome.','Road about 6 m wide'],
