@@ -122,11 +122,12 @@ function collectorAxle(){
 
 function harvesters(){
   const first=collectorBody(),axle=collectorAxle();
-  const rigs=[],cut=new THREE.Vector2();
+  const rigs=[],cut=new THREE.Vector2(),collectors=[],drivers=[];
   for(const [i,lane] of harvestLanes.entries()){
     const body=i?first.clone(false):first;
     body.name='Harvester '+(i+1);
     if(i)scene.add(body);
+    collectors.push(body);
     // Keep the lens legible at the same apparent size as the ferry's.
     body.add(vehicleLamp(body.name+' mast light',5,13.55,12,i?1.04:.68,(i+1)/3));
     rigs.push(body.position);
@@ -147,9 +148,15 @@ function harvesters(){
       if(spray)spray(seconds,d);
     }
     move(85);
-    if(!REDUCED)animated.push(t=>move(TEST?t:Date.now()/1000));
+    drivers.push(move);
   }
-  harvestGround(first.geometry,rigs,cut);
+  const tanker=gasTanker(collectors);
+  if(!REDUCED)animated.push(t=>{
+    const seconds=TEST?t:fieldStart===null?Date.now()/1000:fieldStart+t;
+    for(const drive of drivers)drive(seconds);
+    tanker.move(seconds);
+  });
+  harvestGround(first.geometry,rigs,cut,tanker);
 }
 
 // No drag or lingering cloud. Find the position of the moving chute at
@@ -206,7 +213,7 @@ function harvestDust(body,cruise){
 // Both chassis have the same silhouette. Project it down the sunlight
 // once, then slide that print across the actual relief under each rig.
 // No moving shadow pass and no second surface on top of the regolith.
-function harvestGround(chassis,rigs,cut){
+function harvestGround(chassis,rigs,cut,tanker){
   const slope=new THREE.Vector2(-toSun.x/toSun.y,-toSun.z/toSun.y);
   const shade=sheet(256,256,(c,w,h)=>{
     c.scale(w/88,h/88);c.translate(12,66);
@@ -224,7 +231,7 @@ function harvestGround(chassis,rigs,cut){
   shade.flipY=false;
   const soil=pigments.clone();
   soil.onBeforeCompile=shader=>{
-    pigments.onBeforeCompile(shader);
+    tankerShade(shader,tanker,slope);
     shader.uniforms.rigs={value:rigs};
     shader.uniforms.midpoint={value:new THREE.Vector2(...harvestLanes.map(lane=>lane.z+lane.length/2))};
     shader.uniforms.halfRun={value:new THREE.Vector2(...harvestLanes.map(lane=>lane.length/2))};
@@ -252,4 +259,7 @@ function harvestGround(chassis,rigs,cut){
       #include <opaque_fragment>`);
   };
   scene.getObjectByName('Western plain').material=soil;
+  const yard=pigments.clone();
+  yard.onBeforeCompile=shader=>tankerShade(shader,tanker,slope);
+  for(const sector of [3,4])scene.getObjectByName('Mare beyond rim '+sector).material=yard;
 }

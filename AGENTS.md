@@ -268,8 +268,13 @@ the flashes so neighbouring vehicles blink separately. Check with
 ```
 npm run shot -- harvest.json
 npm run shot -- harvest-still.json
+npm run shot -- tanker.json
 npm run shot -- spaceport.json
 ```
+
+In the solo `?survey=tanker` tour the arrows jump the field clock to
+each stage of collection. Keep that override out of the shared walk.
+Use `?survey=harvest` to see the current stage at normal scale.
 
 ## Commands
 

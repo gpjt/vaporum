@@ -1,0 +1,22 @@
+{
+  "w":1100,"h":480,"cfg":{"manual":true,"server":null},"tol":0.015,
+  "eval":[
+    "window.rig=name=>__dbg.scene.getObjectByName(name);window.truck=rig('Gas tanker');window.bay=rig('Unloading pipe');void 0",
+    "window.drive=t=>__dbg.view({pos:[-21.85,16.68,-41],look:[-145,12,-43],fov:36,t});void 0",
+    "window.atBay=t=>{drive(t);return [...truck.position.toArray(),bay.scale.y,rig('Tanker mast light').visible]};void 0",
+    {"js":"[0,0.6,165,420].map(atBay)","expect":[[-145,9.6,-23,2.02,false],[-145,9.6,-23,2.02,true],[-145,9.6,-23,2.02,false],[-145,9.6,-23,2.02,false]]},
+    "window.linked=(i,t)=>{drive(t);const h=rig('Harvester '+i),arm=h.getObjectByName('Transfer arm'),hose=arm.children[0],tip=hose.localToWorld(new __dbg.THREE.Vector3(0,-1,0)),socket=truck.localToWorld(new __dbg.THREE.Vector3(0,5.25,0));return [truck.position.x-h.position.x,truck.position.z-h.position.z,tip.distanceTo(socket),bay.scale.y]};void 0",
+    {"js":"[65,94,485].map(t=>linked(1,t))","expect":[[11.5,0,0,0.16],[11.5,0,0,0.16],[11.5,0,0,0.16]]},
+    {"js":"[258,296].map(t=>linked(2,t))","expect":[[11.5,0,0,0.16],[11.5,0,0,0.16]]},
+    {"js":"[26,129,212,340].every(t=>{drive(t);return [1,2].every(i=>rig('Harvester '+i).getObjectByName('Transfer arm').rotation.y===-Math.PI/2)})","expect":true},
+    {"js":"(()=>{const {Vector3,Raycaster}=__dbg.THREE,ground=['Mare beyond rim 3','Mare beyond rim 4','Western plain'].map(rig);let error=0;for(const t of [5,30,73,125,213,229,271,334,360,382]){drive(t);for(const x of [-2,2])for(const z of [-4.43,4.2]){const p=truck.localToWorld(new Vector3(x,0,z)),ray=new Raycaster(new Vector3(p.x,40,p.z),new Vector3(0,-1,0));error=Math.max(error,Math.abs(ray.intersectObjects(ground,false)[0].point.y-p.y))}}return error<.16})()","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/tanker-window.jpg","pos":[-21.85,16.68,-41],"look":[-145,12,-43],"fov":36,"t":320,"ui":0},
+    {"out":"shots/tanker-bay.jpg","pos":[-21.85,16.68,-41],"look":[-145,13,-23],"fov":11,"t":0.6,"ui":0},
+    {"out":"shots/tanker-out.jpg","pos":[-21.85,16.68,-41],"look":[-164,13,-58],"fov":11,"t":19,"ui":0},
+    {"out":"shots/tanker-near.jpg","pos":[-21.85,16.68,-41],"look":[-262,13,-39],"fov":8,"t":74.6,"ui":0},
+    {"out":"shots/tanker-far.jpg","pos":[-21.85,16.68,-41],"look":[-396,19,-161],"fov":7,"t":277,"ui":0},
+    {"out":"shots/tanker-coupling.jpg","pos":[-222,56,-23],"look":[-255,13,-39],"fov":25,"t":75,"ui":0}
+  ]
+}

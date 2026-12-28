@@ -48,11 +48,10 @@ function outsideHeight(x,z,r,a){
   y*=1-level;
   // Open the western saddle behind the little crater. Keep the two
   // working strips level and a low, irregular skyline beyond them.
-  const field=easeRange(-132,-141,x)*easeRange(-.43,-.68,Math.cos(a))*
-    Math.max(easeRange(36,0,z),easeRange(-190,-230,x));
+  const field=easeRange(-132,-140,x)*easeRange(-.43,-.68,Math.cos(a))*
+    Math.max(easeRange(36,10,z),easeRange(-190,-230,x));
   const lip=easeRange(-420,-450,x)*(2.6+2.2*drift+.4*grain+1.37*Math.sin(z*.12));
-  const folds=(mound((x+202)/27)+mound((x+324)/23))*(.88*drift+.21*grain+.39);
-  y+=field*(harvestHeight(x)-8.5+lip+folds-y);
+  y+=field*(fieldHeight(x,z,drift,grain)-8.5+lip-y);
   // The fusion plant sits in a reclaimed depression with a low near lip.
   const dx=x-reactor[0], dz=z-reactor[1], d=Math.hypot(dx,dz);
   y=y*easeRange(18,23,d)-1.35*easeRange(23,18,d)+
@@ -141,6 +140,7 @@ function districts(){
   fusionStation(); spaceport(); freightLine();
   local(-34,0,0,0,processingYard); residentialDistrict();
   const slab=ridgeSite && ridgeCamp();
+  tankerBay();
   mareShadows();
   // Keep the cast shadow but let the slab absorb even the reflected
   // light that normally lifts the darkest pigments above the sky.

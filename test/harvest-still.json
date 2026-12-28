@@ -10,6 +10,7 @@
     {"out":"shots/harvest-still.jpg","pos":[-21.85,16.68,-41],"look":[-142,16.68,-36.8],"t":119,"ui":1}
   ],
   "after":[
+    {"js":"(()=>{const truck=__dbg.scene.getObjectByName('Gas tanker');return [...truck.position.toArray(),truck.getObjectByName('Tanker mast light').visible]})()","expect":[-145,9.6,-23,true]},
     {"js":"parked()","expect":[[-34.8,false,true],[-153.6,false,true]]},
     {"js":"(document.getElementById('surveyNext').click(),__dbg.camera.zoom)","expect":1}
   ]

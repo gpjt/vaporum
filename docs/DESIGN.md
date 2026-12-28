@@ -11,9 +11,7 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Deploy the [helium-3 harvesters](#moving-vehicles) and the
-  [north-east ridge](#north-east-window).
-- Decide whether to try the collection tanker before the railway.
+- Discuss the [railway](#moving-vehicles), next in the proposed order.
 - Giles approved the [first garden walk](#the-glasshouse--scale-study).
   Agree on species before detailing the planting. He is keen on plants
   and wants visitors to recognise them at close quarters.
@@ -247,9 +245,14 @@ starting with the harvesters. The rest of the order is a proposal.
    fountains of dust follow the trailing end. Try the closer view at
    `?survey=harvest&zoom=2` to watch the dust fall.
 
-   A possible follow-up is a much smaller tanker
-   making occasional trips to collect gas and bring it to the
-   separation plant. Repeat the banded tanks seen on the freight line.
+   **Collection tanker.** Giles approved the two collection runs.
+   A teal eight-wheeler carries twin banded
+   tanks between the harvesters and a stand beside the dish. It slows
+   to match each machine while a boom swings out and lowers a pipe
+   onto its roof. The nearer collection runs south and the farther one
+   north. The tanker unloads at the works after each trip. For the
+   [solo tour](LUNAR-LANDSCAPE.md#the-western-field) try `?survey=tanker`.
+
    A future concourse illustration could compare all this machinery
    with the tiny consignment of helium-3 shipped to Earth.
 

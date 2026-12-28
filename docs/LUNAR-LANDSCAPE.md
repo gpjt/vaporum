@@ -91,19 +91,42 @@ The moving machines are added after `mareShadows`. Their shared
 silhouette is projected once along the sunlight. The western terrain
 samples it relative to each moving chassis, along with the rake marks.
 
+The collection tanker shares the harvesters' 420 s cycle. Its shadow
+uses a rounded footprint projected over both the western plain and the
+two sectors adjoining the unloading stand. Keep the strips under the
+transfer arms level. At each collection the roof inlet must stay under
+the pipe while both vehicles roll. Reduced motion leaves the tanker
+connected to the works.
+
+| Trip | Depart | Alongside | Back at the stand |
+| --- | ---: | ---: | ---: |
+| Near, southbound | 4 s | 54–104 s | 151 s |
+| Far, northbound | 176 s | 249–305 s | 392 s |
+
+The six stops at `?survey=tanker` jump the solo viewer to moments in
+that cycle. Tap the current label to replay a stop. The ordinary
+`?survey=harvest` view follows the same clock as the live lounge.
+
 ## Checks and costs
 
 ```
 npm run shot -- landscape.json
 npm run shot -- harvest.json
 npm run shot -- harvest-still.json
+npm run shot -- tanker.json
 npm run test:walk
 npm run test:page
 ```
 
 The harvest spec checks both directions, the pause, a repeated pass,
-the three mast lamps and the ground beneath the wheels. The still spec checks the parked
-machines and the close-up. The landscape spec checks all
+the three mast lamps and the ground beneath the wheels. The still spec
+checks the parked machines and the close-up. The tanker spec checks
+coupling at both harvesters, wheel contact, the mast flash and unloading.
+The 390 × 680 west window view at 100.75 s in `harvest.json` went
+from 31 calls and 113,697 triangles to 39 calls and 117,977 triangles
+with the tanker, loading stand and transfer arms.
+
+The landscape spec checks all
 twenty-one stops and the floor mesh.
 It casts rays at eye height through the two entrances to the dome
 and through the adjacent panes to check the openings in the glass.

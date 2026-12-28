@@ -2,6 +2,7 @@
 // The arrows are local camera bookmarks, never network arrivals.
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
+let fieldStart=null;
 function openSurvey(){
   const closeHarvest=(TEST?.zoom??new URLSearchParams(location.search).get('zoom'))==='2';
   const windowAt=(degrees,pitch=-6,heading=degrees)=>{
@@ -20,7 +21,20 @@ function openSurvey(){
     ['crops','Hydroponics',34,-5.7,124,-11],
     ['return','Water gallery path',23,-5.9,238,-11]
   ];
-  const views=surveyName==='ridge' ? [
+  // Solo review. Jump both harvesters and the tanker together, then
+  // let the collection play out in real time. Tap the label to replay.
+  const tankerViews=[
+    ['tanker','Leaving the works',5,1.8,91],
+    ['loading','Near harvester',51,3.8,90],
+    ['home','Returning with gas',103,2,100],
+    ['crossing','Crossing the plain',183,1.6,83],
+    ['distant','Far harvester',246,4.2,72],
+    ['unloading','Back at the works',372,2.4,99]
+  ];
+  const fieldTour=surveyName==='tanker';
+  const views=fieldTour ? tankerViews.map(([key,title,,,yaw])=>
+    [key,title,...windowAt(90,-2,yaw)]
+  ) : surveyName==='ridge' ? [
     ['ridge','North-east window',...windowAt(326.25,-2,323)],
     ['nearer','North-east ×3',...windowAt(326.25,-1,323)],
     ['power','Fusion station',...windowAt(303.75,-5,308)]
@@ -79,6 +93,10 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(fieldTour){
+      fieldStart=tankerViews[i][2]-clock;
+      camera.zoom=tankerViews[i][3];
+    }
     camera.updateProjectionMatrix();
     $('surveyHere').textContent=(i+1)+' / '+views.length+'   '+name;
     closePlaces();
