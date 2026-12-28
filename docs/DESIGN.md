@@ -16,6 +16,11 @@ the rim from the Artemis Lounge.
   Choose the collection with Giles before modelling it. He is keen on
   plants and wants species visitors can recognise at close quarters.
 - Then start [moving vehicles](#moving-vehicles) with the helium-3 harvesters.
+- Revisit Sara's ideas for the Artemis Lounge after the greenhouse.
+  - Add a lava lamp to the right of the bar.
+  - Try a more pronounced pattern in the lounge carpet. Giles is
+    unsure about this one, so compare it with the current carpet
+    before deciding.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
