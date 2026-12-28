@@ -489,10 +489,10 @@ turn of script.)
 
 ## Voice
 
-When Giles finishes the [listening trial](docs/VOICE-LISTENING.md),
-remind him to schedule the [Interstice follow-up](docs/DESIGN.md#interstice-follow-up)
-before resuming the greenhouse. Wait for him to schedule the portal
-change. The four motion ideas are inspiration only.
+Giles completed the [listening trial](docs/VOICE-LISTENING.md) and
+approved the revised airlock on the live site. Before resuming the
+greenhouse, discuss the [Interstice motion ideas](docs/DESIGN.md#interstice-follow-up)
+with him. They are inspiration only.
 
 Read “The page's side” and “What lies between two people” in
 `node_modules/wwwad-core/docs/VOICE.md` before changing voice. Keep

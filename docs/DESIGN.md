@@ -11,9 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-**After the [sound check](VOICE-LISTENING.md), before the greenhouse,**
-remind Giles to schedule the [Interstice follow-up](#interstice-follow-up).
-Leave the portal and scene as they are until then.
+- Complete the [Interstice follow-up](#interstice-follow-up) and discuss
+  the four motion ideas with Giles before returning to the greenhouse.
 
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
@@ -432,6 +431,11 @@ The [62-second loop](sound/breathing-natural.mp3.md) fades in as pressure
 drops, holds steady outside and fades during repressurisation. The earlier `breath` links omit suit ventilation for comparison.
 
 ## Visitor voice trial
+
+**Sound check complete.** Giles approved the mix, isolation through the
+deck, filtered radio and 12 m cutoff, then confirmed the revised airlock
+worked on the live site at `4c51d46`. Keep the [two-device checklist](VOICE-LISTENING.md)
+for future changes.
 
 The listener's page silences live speech between the base and the
 surface. A door connects the chamber to its side as soon as the panels

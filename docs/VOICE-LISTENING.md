@@ -4,11 +4,11 @@ Allow about 10–15 minutes. A is the talker. B is the listener with
 headphones. Use **Places** (the pin) for all moves unless a step says
 to walk. After each jump give the other figure a moment to settle.
 
-**For the airlock retest**, use the setup below and go straight to
-[step 4](#4--walk-both-thresholds). Giles has checked the indoor mix,
-deck, filtered radio and range. After deploying the new mix, use both
-reset buttons on any device used for tuning. The Voices slider should
-then read 100% at the chosen level.
+**Completed on the live site at `4c51d46`.** Giles approved the indoor
+mix, silence through the deck, filtered radio and 12 m cutoff. He then
+confirmed that the revised airlock worked as intended. The optional
+unfiltered comparison was unnecessary. The boxes below are for repeat
+checks. For the airlock alone, use the setup and [step 4](#4--walk-both-thresholds).
 
 ## Set up
 
@@ -113,9 +113,6 @@ Switch off A's microphone afterwards. Flag a dropout at an open sill,
 a whole word leaking through a closed door or a mistimed suit change.
 Include the listening device and direction of travel. No recording needed.
 
-## After the sound check
-
-Before returning to the greenhouse, remind Giles to schedule the
-[Interstice follow-up](DESIGN.md#interstice-follow-up). The return
-portal needs its new destination. The coffee steam, ferry vent and
-two lights are ideas to discuss.
+After deploying a new mix, reload and use **Reset the mix** and
+**Reset advanced** on each device used for tuning. The Voices slider
+should read 100% at the chosen level.
