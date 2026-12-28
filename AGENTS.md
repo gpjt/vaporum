@@ -242,8 +242,10 @@ npm run shot -- landscape.json
 
 Giles approved the [spaceport lights and vent](docs/DESIGN.md#interstice-follow-up)
 at `?survey=ferry`, with the moving cloud texture. Keep the lights steady
-and omit the jet for reduced motion. Discuss moving vehicles with Giles
-after the lounge coffee steam and before building them.
+and omit the jet for reduced motion. Giles approved the steam too.
+Give the glasshouse its first planting pass before starting the
+[moving vehicles](docs/DESIGN.md#moving-vehicles). Start with the
+helium-3 harvesters as seen from Artemis.
 
 ## Commands
 

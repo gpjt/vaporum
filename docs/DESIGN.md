@@ -11,7 +11,11 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Discuss moving vehicles with Giles before animating any.
+- Deploy the approved skyline lights, ferry vent and steam from the drinks.
+- Make a first pass at the [glasshouse](#the-glasshouse--scale-study).
+  Choose the collection with Giles before modelling it. He is keen on
+  plants and wants species visitors can recognise at close quarters.
+- Then start [moving vehicles](#moving-vehicles) with the helium-3 harvesters.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -19,9 +23,6 @@ the rim from the Artemis Lounge.
   looking back across the base from the west plain.
 - Try a conversation in the 30 m Artemis Lounge. Review the space
   for standing friends, the window walk and the view over the seats.
-- Give the planting a design discussion of its own with Giles. He is
-  keen on plants. Choose species and what makes each recognisable
-  before building out the glasshouse.
 
 ### Interstice follow-up
 
@@ -109,6 +110,58 @@ now stops at (19.55, −10.65). Leave his approach clear as we try
 planting. The two doors are close enough for a short circuit. Head
 east from the promenade at the Garden sign, turn right inside the
 dome, then take the Water gallery back west to the promenade.
+
+## Moving vehicles
+
+After the first garden pass, show visitors what made Vaporum a
+[boom town](VAPORUM-BRIEF.md#what-made-vaporum-a-boom-town). Giles liked
+starting with the harvesters. The rest of the order is a proposal.
+
+1. **Helium-3 harvesters.** Try the open mare west of the crater,
+   beyond the separation works towards the ferry. Check the view from
+   Artemis at `?survey=works` and `?survey=ferry` before settling the
+   site. We can reshape the distant ground. The two small vehicles
+   parked at the works barely register as harvesting equipment.
+
+   Try two enormous machines, 30–40 m long, working parallel strips
+   some way apart and at different stages of their runs. At first
+   glance you might take them for buildings. Give each a wide scoop,
+   several sets of independently mounted wheels, a train of processing
+   vessels and great tilted solar concentrators. A tiny raised cab
+   gives the scale. Cream and industrial yellow with red identification
+   stripes. The collectors heat the soil to release trapped gases.
+
+   Catch the low sunlight in overlapping fountains of dust. Each
+   grain follows a parabola back to the ground in lunar gravity.
+   Nothing hangs or blows away. Leave a broad swathe of worked soil
+   behind each machine, slightly different in tone and texture.
+
+   Once the scale reads from the lounge, try a much smaller tanker
+   making occasional trips to collect gas and bring it to the
+   separation plant. Repeat the banded tanks seen on the freight line.
+   A future concourse illustration could compare all this machinery
+   with the tiny consignment of helium-3 shipped to Earth.
+
+2. **Railway.** Tie the departures board to a timetable. Watch a
+   passenger train emerge from one tunnel, slow to a stop at the
+   station and leave through the opposite crater wall. Check the
+   gallery, the fenced line above the pedestrian underpass and the
+   view from Artemis. Account for the passenger and freight trains
+   already on the tracks beyond the rim. Riding can wait.
+3. **Other distant machinery.** Try small signs of work at the
+   processing plant and around the crane at the garden extension.
+   See how much movement the view still needs after the harvesters.
+4. **Surface traffic.** Try rovers and maintenance vehicles on the
+   service road, visible from Arrivals and on foot. Decide how they
+   share the road with walkers before moving the parked truck.
+5. **Space traffic.** Occasional ferry arrivals and departures.
+   Coordinate them with the gantry, beacons and tank vent at the apron.
+
+Keep quiet intervals. Use the same clock for everyone so friends at
+different windows can watch the same event. Keep the machinery silent
+in vacuum. Check reduced motion and phone views, and keep moving
+vehicles out of the baked terrain shadows so they leave no silhouettes
+behind when they move.
 
 ## The 150 m crater
 
