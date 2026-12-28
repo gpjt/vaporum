@@ -115,7 +115,12 @@ Build the garden around the tree.
 2. Try the lawn at `?survey=lawn`. Step right for fallen leaves
    and bare soil between the buttresses. Leave some lawn open for
    people to gather when laying out the beds and paths.
-3. Give the bark more texture and refine the foliage. Keep the shape.
+3. Keep the fig's shape. Check the mottled bark and creases from
+   `?survey=roots`, then the glossy leaves at `?survey=leaves`.
+   Compare with `?survey=leaves&leaves=still`. Giles wants movement
+   in the foliage. The leafy sprays flex with the circulating air,
+   with pauses and different timing across the crown. Reduced motion
+   holds them still. The fixed shadow and Sun test use the resting shape.
 4. Revisit the paths, pool and planting with Giles. Include two quiet
    spots with tables and chairs where friends can sit and chat away
    from the bustle of Artemis. Try pale ochre paths between them.

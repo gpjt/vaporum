@@ -13,7 +13,7 @@ function openSurvey(){
     ['walk','Under the garden',13.6,-21,212,0,0],
     ['water','Reclaimed water',24,4,23,11,0],
     ['lock','From the airlock',-2,-14,275,13,0]
-  ] : ['fig','lawn','shadow'].includes(surveyName) ? [
+  ] : ['fig','lawn','roots','leaves','shadow'].includes(surveyName) ? [
     ['fig','Moreton Bay fig',...PLACES[5].slice(1)],
     ['lawn','Across the lawn',25,-9,319,-10],
     ['soil','Fallen leaves',28,-13,332,-36],

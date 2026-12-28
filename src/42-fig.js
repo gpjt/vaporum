@@ -1,27 +1,34 @@
 // A Moreton Bay fig for the glasshouse. Dimensions are local to the root
 // collar. Keep this study independent of the random sequence in the rooms.
+function figRandom(state){
+  return ()=>{ state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296; };
+}
 function moretonBayFig(cx,cz,lawnRadius){
-  let state=1869;
-  function roll(){ state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296; }
+  const roll=figRandom(1869);
   const between=(a,b)=>a+roll()*(b-a);
   const radial=(a,r,h)=>V(Math.cos(a)*r,h,Math.sin(a)*r);
-  const bark=new THREE.Color(0xa58a70), wood=[], tones=[], faces=[], sprays=[];
+  const bark=new THREE.Color(0xb5a798), wood=[], tones=[], faces=[], sprays=[];
+  const grain=[],seams=[];
   const roots=[[0,0,3.35]];
   const base=V(cx,4,cz);
 
   // Sweep a fluted section along a crooked limb. Carry its axes round
   // each bend so the long ridges of the bark follow the grain.
-  function rings(count,sides,section){
+  function rings(count,sides,length,wraps,section){
+    // Offset each limb without changing the random sequence of branches.
+    const u=(wood.length*.317)%1,v=(wood.length*.237)%1;
     for(let i=0;i<=count;i++){
       const start=wood.length/3;
       const point=section(i/count);
-      for(let j=0;j<sides;j++){
-        const [p,tone]=point(TAU*j/sides);
+      seams.push([start,start+sides]);
+      for(let j=0;j<=sides;j++){
+        const [p,tone]=point(TAU*(j%sides)/sides);
         wood.push(p.x,Math.max(-.04,p.y),p.z);
         tones.push(bark.r*tone,bark.g*tone,bark.b*tone);
-        if(i){
-          const a=start+j,b=start+(j+1)%sides;
-          faces.push(a-sides,b-sides,a,b-sides,b,a);
+        grain.push(u+wraps*j/sides,v+length*i/count/4);
+        if(i && j<sides){
+          const a=start+j,b=a+1;
+          faces.push(a-sides-1,b-sides-1,a,b-sides-1,b,a);
         }
       }
     }
@@ -30,7 +37,10 @@ function moretonBayFig(cx,cz,lawnRadius){
     const curve=new THREE.CatmullRomCurve3(points);
     let axis=Math.abs(curve.getTangent(0).y)>.9?V(1,0,0):UP.clone();
     const phase=roll()*TAU, shade=between(.76,1.12);
-    rings(steps,sides,t=>{
+    const wraps=Math.max(1,Math.round(radii[1]*TAU/2.5));
+    let length=0;
+    for(let i=1;i<points.length;i++)length+=points[i].distanceTo(points[i-1]);
+    rings(steps,sides,length,wraps,t=>{
       const along=curve.getTangent(t),centre=curve.getPoint(t);
       const side=along.clone().cross(axis).normalize();
       axis=side.clone().cross(along);
@@ -40,7 +50,9 @@ function moretonBayFig(cx,cz,lawnRadius){
         const groove=Math.sin(5*a+phase+t*2)+.55*Math.cos(9*a-3*t);
         const width=r*(1+.085*groove+.08*Math.sin(2*a+t*3));
         const p=centre.clone().addScaledVector(axis,width*Math.cos(a)).addScaledVector(side,width*Math.sin(a));
-        return [p,shade*(.86+.21*groove)*(.38+.62*clamp(p.y/1.8,0,1))];
+        // The central stem sits in the shade of the fused roots.
+        const depth=easeRange(2.6,1.6,Math.hypot(p.x,p.z))*easeRange(5.4,1.8,p.y);
+        return [p,shade*(.86+.21*groove)*(.38+.62*clamp(p.y/1.8,0,1))*(1-.59*depth)];
       };
     });
     return curve;
@@ -59,14 +71,14 @@ function moretonBayFig(cx,cz,lawnRadius){
       rise*(1-t)**2.4+.29*Math.sin(PI*t)-.02);
     const tip=ridge(1);
     roots.push([tip.x,tip.z,.65+width]);
-    rings(14,12,t=>{
+    rings(14,12,reach+rise,1,t=>{
       const top=ridge(t), w=width*(1-.95*t);
       return angle=>{
         const f=.5+.5*Math.sin(angle);
         const p=top.clone();
         p.y=top.y*f-.025;
         p.addScaledVector(lateral,w*(Math.cos(angle)*(1.3-.68*f)+.46*Math.sin(f*5+t*4)));
-        return [p,.27+.71*f+.21*Math.cos(angle*5+t)];
+        return [p,(.27+.71*f+.21*Math.cos(angle*5+t))*(.62+.38*f)];
       };
     });
     const shoulder=radial(a+twist,.48,5.3+roll()*1.8);
@@ -160,17 +172,84 @@ function moretonBayFig(cx,cz,lawnRadius){
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(wood,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(tones,3));
   geometry.setIndex(faces);geometry.computeVertexNormals();
+  // The two edges of the unrolled bark meet with one smooth normal.
+  const normals=geometry.attributes.normal;
+  for(const [a,b] of seams){
+    const n=V().fromBufferAttribute(normals,a).add(V().fromBufferAttribute(normals,b)).normalize();
+    normals.setXYZ(a,n.x,n.y,n.z);normals.setXYZ(b,n.x,n.y,n.z);
+  }
   interior=true;
   stamp(geometry,0,pose(cx,4,cz,0,0,0));
   interior=false;
-  flush().name='Moreton Bay fig';
+  const tree=flush();
+  tree.name='Moreton Bay fig';
+  tree.geometry.setAttribute('uv',new THREE.Float32BufferAttribute(grain,2));
+  tree.material=pigments.clone();
+  tree.material.onBeforeCompile=pigments.onBeforeCompile;
+  tree.material.map=figBark();
   figCrown(base,sprays,roll);
   gardenLawn(base,lawnRadius,sprays,roots,roll);
 }
 
-// Paint a spray of glossy, pointed leaves once. Each twig carries a fan
-// of these on fixed planes, so walking under it reveals the gaps above.
+// Smooth fig bark. Build up silver and olive washes, then pick out
+// the curled lip of a crease with a narrow stroke of light.
+function figBark(){
+  const roll=figRandom(1957);
+  const map=sheet(512,1024,(c,w,h)=>{
+    c.fillStyle='#dbd6d1';c.fillRect(0,0,w,h);
+    function dab(x,y,rx,ry,colour){
+      c.fillStyle=colour;c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill();
+    }
+    for(let i=0;i<330;i++){
+      const x=w*roll(),y=h*roll(),r=3+roll()**2*34;
+      const colour=['#58725729','#fdfff860','#7857461c','#89948e30'][i%4];
+      for(let j=0;j<20;j++){
+        const a=roll()*TAU,d=roll()*r,s=r*(.05+.43*roll());
+        const u=(w+x+d*Math.sin(a))%w,v=(h+y+1.6*d*Math.cos(a))%h;
+        for(const px of u<s?[u,u+w]:u+s>w?[u,u-w]:[u])
+          for(const py of v<s*1.35?[v,v+h]:v+s*1.35>h?[v,v-h]:[v])
+            dab(px,py,s,s*1.35,colour);
+      }
+    }
+    c.lineCap='round';
+    for(let i=0;i<390;i++){
+      const x=roll()*w,y=roll()*h,r=9+roll()**2*109;
+      const bow=(roll()-.5)*r*.23,tilt=(roll()-.5)*r*.13;
+      const width=.52+roll()**3*2.18;
+      const line=new Path2D();
+      line.moveTo(0,0);line.bezierCurveTo(bow,r*.32,tilt-bow*.5,r*.73,tilt,r);
+      for(const u of [x,x<w/2?x+w:x-w])for(const v of y+r>h?[y,y-h]:[y]){
+        c.save();c.translate(u,v);
+        c.lineWidth=width*3;c.strokeStyle='#583b3218';c.stroke(line);
+        c.lineWidth=width;c.strokeStyle='#503d367b';c.stroke(line);
+        c.translate(width*1.1,1);c.strokeStyle='#fff9df94';c.stroke(line);
+        c.restore();
+      }
+    }
+    for(let i=0;i<4200;i++){
+      const x=roll()*w,y=roll()*h,r=.4+roll()**3*2.7;
+      dab(x,y,r,.35+r*.46,i%2?'#4837264a':'#fffedd84');
+    }
+    for(let i=0;i<13;i++){
+      c.save();c.translate(20+roll()*(w-40),32+roll()*(h-64));
+      c.rotate(roll()*.76-.38);
+      const r=2+roll()*5;
+      dab(0,2,r*1.38,r*2.32,'#fff9e379');
+      dab(0,0,r*1.35,r*2.12,'#65453173');
+      dab(1,1,r,r*1.81,'#e1c4a4');
+      dab(0,0,r*.68,r*1.46,'#825336');
+      dab(0,-1,r*.48,r*.9,'#432921');
+      c.restore();
+    }
+  });
+  map.wrapS=map.wrapT=THREE.RepeatWrapping;
+  return map;
+}
+
+// The low leaves catch the light along their folded edges. Keep the
+// leaf detail independent of the positions of the twigs and lawn marks.
 function figCrown(base,sprays,roll){
+  const fleck=figRandom(347);
   const map=sheet(512,512,c=>{
     c.lineCap='round';
     function sprig(x,y,a,l){
@@ -179,15 +258,21 @@ function figCrown(base,sprays,roll){
       c.beginPath();c.moveTo(0,0);c.lineTo(0,-l);c.stroke();
       for(let j=0;j<13;j++){
         c.save();c.translate(0,-l*j/13);c.rotate((j%2?1:-1)*(.44+roll()*.97));
-        const w=8+roll()*9,h=36+roll()*22;
-        c.fillStyle=['#9db435','#729741','#51814b','#bac664','#2f6340','#6d963c'][Math.floor(roll()*6)];
+        const w=6+roll()*12,h=29+roll()*31;
+        const curl=(fleck()-.5)*w;
+        c.fillStyle=['#9db435','#799939','#487846','#c7cf69','#245a3c','#76a048'][Math.floor(roll()*6)];
         c.beginPath();c.moveTo(0,0);
-        c.bezierCurveTo(-w*1.6,-.22*h,-w,-.77*h,0,-h);
-        c.bezierCurveTo(w,-.73*h,w*1.65,-.18*h,0,0);c.fill();
+        c.bezierCurveTo(-w*1.6,-.22*h,curl-w,-.77*h,curl,-h);
+        c.bezierCurveTo(curl+w,-.73*h,w*1.65,-.18*h,0,0);c.fill();
         c.fillStyle='#15362959';c.beginPath();c.moveTo(0,0);
-        c.bezierCurveTo(-w*1.6,-.22*h,-w,-.77*h,0,-h);c.fill();
+        c.bezierCurveTo(-w*1.6,-.22*h,curl-w,-.77*h,curl,-h);c.fill();
         c.strokeStyle='#fff9ab85';c.lineWidth=1.1;
-        c.beginPath();c.moveTo(0,0);c.lineTo(0,-h*.83);c.stroke();
+        c.beginPath();c.moveTo(0,0);c.lineTo(curl*.83,-h*.83);c.stroke();
+        if(fleck()<.24){
+          c.fillStyle='#ffffd278';c.beginPath();c.moveTo(.39*w+curl*.23,-.19*h);
+          c.quadraticCurveTo(w+curl*.5,-.4*h,curl*.79+.47*w,-.72*h);
+          c.quadraticCurveTo(.59*w+curl*.4,-.46*h,.39*w+curl*.23,-.19*h);c.fill();
+        }
         c.restore();
       }
       c.restore();
@@ -199,7 +284,7 @@ function figCrown(base,sprays,roll){
     }
     for(let j=0;j<7;j++)sprig(247+roll()*21,248+roll()*40,(j-3)*.355,144+roll()*52);
   });
-  const points=[],uv=[],colours=[],idx=[];
+  const points=[],uv=[],colours=[],idx=[],motion=[];
   for(const p of sprays){
     const brightness=.33+.63*roll()+.47*(p.y-6)/10;
     for(let j=0;j<5;j++){
@@ -210,10 +295,15 @@ function figCrown(base,sprays,roll){
       up.y=reach*Math.sin(tilt);
       const n=points.length/3;
       const light=brightness*(.73+.37*roll());
+      const warm=fleck()-.5,phase=TAU*fleck(),rate=1.3+Math.floor(fleck()*105)*.01;
+      const air=.66*p.x-.43*p.z+.21*p.y;
       for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]){
         const q=p.clone().addScaledVector(axis,2*u-1).addScaledVector(up,2*v-.63);
         const t=light*(.67+v*.54);
-        points.push(q.x,q.y,q.z);uv.push(u,v);colours.push(t*.88,t,t*.93);
+        points.push(q.x,q.y,q.z);uv.push(u,v);colours.push(t*(.88+.39*warm),t,t*(.93-.29*warm));
+        // Signed distance to the twig. Interpolation holds the stem at
+        // v=.315 still as the free end of the spray rises and falls.
+        motion.push((2*v-.63)*reach,air,phase,rate);
       }
       idx.push(n,n+1,n+2,n,n+2,n+3);
     }
@@ -227,7 +317,21 @@ function figCrown(base,sprays,roll){
   const leaves=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({
     map,vertexColors:true,side:THREE.DoubleSide,alphaTest:.39
   }));
-  // The fixed shadow map uses the same leaf cutouts as the visible crown.
+  if(movingLeaves){
+    geometry.setAttribute('spray',new THREE.Float32BufferAttribute(motion,4));
+    leaves.material.onBeforeCompile=shader=>{
+      shader.uniforms.leafTime=leafTime;
+      shader.vertexShader='attribute vec4 spray; uniform float leafTime;\n'+shader.vertexShader.replace(
+        '#include <begin_vertex>',`
+        #include <begin_vertex>
+        float t=leafTime, p=spray.y;
+        float air=.67*sin(.73*t+p)+.33*sin(.31*t-p);
+        float bend=spray.x*(.002+.021*smoothstep(-.06,.78,air));
+        float wave=t*spray.w+spray.z;
+        transformed+=bend*vec3(.55+.35*sin(wave),.68*cos(wave),.43*sin(wave+p));`);
+    };
+  }
+  // Both the crater-wall shadow and the Sun test see the crown at rest.
   leaves.castShadow=true;
   leaves.name='Fig canopy';leaves.position.copy(base);scene.add(leaves);
 }
