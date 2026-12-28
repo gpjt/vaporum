@@ -154,6 +154,16 @@ The owner keeps a local mood board in `mood-board-images/`. Use it for
 inspiration only. Keep the originals and any copies out of Git, the
 site and the preview. The directory is deliberately ignored.
 
+## Production
+
+Giles runs the server commands himself on the existing WWWAD host.
+Vaporum uses 127.0.0.1:8770 there. Port 8780 belongs to the Interstice.
+The shared nginx listens on port 80 behind the HTTPS front end.
+The public address is `https://vaporum.gpjt.dev`. Giles chose nginx
+to serve both pictures and sounds, including partial downloads.
+Keep the aliases in `deploy/nginx.conf` in sync with `place.json`.
+Keep the private watcher preview separate from production.
+
 ## Phone preview on Vivian
 
 The owner reviews work on a phone over Tailscale. The temporary user

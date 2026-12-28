@@ -107,28 +107,17 @@ two browsers against the real server.
    ```
    npm run build
    ```
-2. **Before deployment**, check for the template names "The Courtyard" and
-   `courtyard`, at the made-up address `courtyard.example.org`. The
-   names that matter to how the site runs are in:
-   - `src/page.html`: the title, the mark in the corner, the first
-     line of the log, and the label of the view
-   - `place.json`: `name`
-   - `package.json`: `name`, `description`, and the port in `serve`
-   - `test/site.cjs`: `name` and `called`
-   - `deploy/courtyard.service` (and its file name) and
-     `deploy/nginx.conf`
-   - `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` and `docs/DESIGN.md`
-
-   The word is in other places too: this file, `AGENTS.md`, the
-   comment at the top of each file in `src/`, the names of the routes
-   in `test/walk.json`. To list every line that still has it, and any
-   file in `static/` that is still named after it has gone:
+2. **Before deployment**, read [the deployment guide](docs/DEPLOY.md).
+   The production service is `deploy/vaporum.service`. The two static
+   locations in `deploy/nginx.conf` follow `place.json`. Check for
+   template placeholders and missing assets with
 
    ```
    npm run leftovers
    ```
 
-   It only lists. Run it again before the site goes on the web.
+   Review each result. The checker also finds historical mentions
+   of the template and external links containing `/static/`.
 3. **Keep the three lists of places in step**: `PLACES` in
    `src/90-walk.js`, `arrivals` in `place.json`, and the spots in
    `test/site.cjs`.

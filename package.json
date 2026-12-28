@@ -1,7 +1,7 @@
 {
-  "name": "wwwad-site-template",
+  "name": "vaporum",
   "private": true,
-  "description": "A small World-wide WAD site to start your own from: a courtyard in flat colours, with steps, a terrace and one portal.",
+  "description": "Vaporum Base, a walkable lunar city in the year 2000 as imagined in 1979.",
   "license": "Apache-2.0",
   "scripts": {
     "build": "node build.mjs",

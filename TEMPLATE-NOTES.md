@@ -27,10 +27,17 @@ with this file's entries in it is the simplest way.
 
 ## Built on
 
-(Fill in: the date this site was made from the template, and the
-commits of `wwwad-core` and `wwwad-walk` that `package.json` named
-then. The top entry of `CHANGES.md` says how new the template was.)
+23 December 2026, with the template history through 23 December.
+The initial package manifest pins `wwwad-core` at `39b4d7e` and
+`wwwad-walk` at `ebac33f`.
 
 ## Notes
 
-(none yet)
+- During deployment checks, `npm run leftovers` reported a missing
+  HTML file that occurred only in external references. The pattern
+  matches the middle of an absolute URL such as
+  `https://host/path/static/history/page.html`. Skip absolute URLs
+  when checking local static files.
+- When the check could not launch Git, it printed a diagnostic and
+  exited successfully. Return a failure status when the check itself
+  could not run, while retaining success for an ordinary list of hits.

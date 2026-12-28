@@ -1,43 +1,14 @@
-# Putting the site on the internet
+# Deploying Vaporum Base
 
-How to run this site on a machine of your own, at a name of your own,
-with Google sign-in so that you choose who may join in.
+The public site is `https://vaporum.gpjt.dev`. Giles runs the commands
+on an existing WWWAD server. Keep Vivian's watcher preview separate.
+The shared nginx listens on port 80, includes `/etc/nginx/wwwad/*.conf`
+and sits behind the HTTPS front end. Install only Vaporum's server
+block. The existing `wwwad` account and shared allowlist stay in place.
+For the common proxy settings see the pinned
+[core deployment guide](https://github.com/gpjt/wwwad-core/blob/39b4d7e9669e85c3d8d94f079737148d033976f548bd8515b56804c390714323/docs/DEPLOY.md).
 
-The general account is wwwad-core's `docs/DEPLOY.md`
-(`node_modules/wwwad-core/docs/DEPLOY.md` after `npm install`, or
-[on GitHub](https://github.com/gpjt/wwwad-core/blob/main/docs/DEPLOY.md)):
-what a deployed site is and what the web server in front of it must do.
-This note is its steps with this site's names. It is written for the
-template as it comes, called `courtyard`, at `courtyard.example.org`,
-on port 8780. **Change those three to your own throughout**, here and
-in the two files in `deploy/`.
-
-Status, as of 18 December 2026.
-
-- **Tried:** two sites made from this template, each under another
-  name, added by the steps from "Installing" on to a machine that
-  already ran sites of this kind; on Arch Linux, with a web server in
-  front of nginx providing `https`. Both worked, sign-in included,
-  from a desktop and from a phone. The second had pictures beside its
-  page, served by nginx, and was the one for which the commands under
-  "Is the machine already set up?" and the second way of step 3 were
-  written and run, once each.
-- **Not tried:** "Setting up the machine" on a new machine; its Debian
-  and Ubuntu lines; and the certificate in step 5. If one of them
-  fails, the tool's own documentation is the authority. Nor this
-  template's own picture on a deployed machine: see "The picture, and
-  other files beside the page".
-
-**Is the machine already set up?** If it already runs a World-wide WAD
-site, skip "Setting up the machine, once" and start at "Installing":
-the user, the settings folder and nginx's part are all there. Two
-things to watch for there. Choose a port that nothing else on the
-machine uses, as "Installing" says. And if `/etc/wwwad/allowed.txt`
-exists, the other sites are using it as their list of who may join
-in, and this site will share it; to give this one a list of its own,
-use another file name wherever step 3 has that one. If the machine
-runs nginx for other things and no site of this kind, read the note on
-nginx in "Setting up the machine" before running anything there.
+## Checking the shared host
 
 To see what such a machine has, before changing anything. These only
 read, and what they print is ports, public addresses and the names of
@@ -61,104 +32,44 @@ What to read from it:
   and this site's name must be added to whatever that is.
 - **Who serves the other sites' static files.** A `location` with an
   `alias` in a site's nginx file, and `WWWAD_SERVE_STATIC=no` in its
-  settings, say that nginx serves that site's. Whether this one is to
-  be the same is for you to decide, now: "The picture, and other files
-  beside the page", below, has both ways, and the choice is a line in
-  step 3 and a block in step 5.
+  settings, say that nginx serves that site's files. Vaporum includes
+  both nginx locations from the first deployment. Check both before
+  switching off the application server's static file handling.
 
 The `sudo sh -c` on the fifth line matters. Where `/etc/wwwad/` is
 closed to ordinary users, `sudo grep ... /etc/wwwad/*.env` finds
 nothing: the shell fills in the `*` before `sudo` runs, as you, and
 you cannot see into the folder.
 
-## What you need
+## Production settings
 
-- A Linux machine that the internet can reach on ports 80 and 443, on
-  which you can use `sudo`. A small virtual server is plenty.
-- A name for the site whose DNS you control, pointed at that machine:
-  `courtyard.example.org`.
-- A Google account, to make the sign-in client.
-
-## What it is
-
-| | |
+| Setting | Value |
 |---|---|
-| Address | `https://courtyard.example.org` |
-| Folder | `/opt/courtyard` |
-| Service | `courtyard`, from `deploy/courtyard.service` |
-| Port | 8780, on `127.0.0.1` (need not be the one `npm run serve` uses on your own machine) |
-| Settings | `/etc/wwwad/courtyard.env` |
+| Address | `https://vaporum.gpjt.dev` |
+| Folder | `/opt/vaporum` |
+| Service | `vaporum`, from `deploy/vaporum.service` |
+| Port | `127.0.0.1:8770` |
+| Settings | `/etc/wwwad/vaporum.env` |
 | Who may join in | `/etc/wwwad/allowed.txt` |
-| nginx | `/etc/nginx/wwwad/courtyard.conf`, from `deploy/nginx.conf` |
-| Files beside the page | `/opt/courtyard/static/pictures`, at `/static/pictures/` |
+| nginx | `/etc/nginx/wwwad/vaporum.conf`, from `deploy/nginx.conf` |
+| Portal picture | `/opt/vaporum/static/pictures`, at `/static/pictures/` |
+| Station sounds | `/opt/vaporum/static/sounds`, at `/static/sounds/` |
 
-One process serves everything: the page, the WebSocket, sign-in, and
-the files in `static/` that `place.json` lists. It is wwwad-core's
-server, which `npm ci` fetches at the commit `package.json` names.
-nginx stands in front of it and provides `https`.
-
-## Setting up the machine, once
-
-It needs `git`, Node 22 or later, `uv` and nginx. On Debian or Ubuntu:
-
-```
-sudo apt update
-sudo apt install -y git nginx curl
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt install -y nodejs
-curl -LsSf https://astral.sh/uv/install.sh | sudo env UV_INSTALL_DIR=/usr/local/bin sh
-```
-
-On Arch Linux:
-
-```
-sudo pacman -S --needed git nginx nodejs npm uv
-sudo systemctl enable --now nginx
-```
-
-A user for the server to run as, and a folder for settings. The user's
-home must not be under `/home`, which the service is not allowed to
-see:
-
-```
-sudo useradd --system --create-home --home-dir /var/lib/wwwad --shell /usr/sbin/nologin wwwad
-sudo mkdir /etc/wwwad
-```
-
-(On Arch the shell is `/usr/bin/nologin`.)
-
-nginx, set up to pass requests on as the server needs (the `Host`
-header unchanged, the WebSocket upgrade, long timeouts). **This
-replaces nginx's whole configuration, so do it only on an nginx that
-serves nothing else.** The first line keeps the configuration that was
-there, and does nothing if a copy has been kept already:
-
-```
-[ -e /etc/nginx/nginx.conf.orig ] || sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig
-sudo curl -fsS -o /etc/nginx/nginx.conf https://raw.githubusercontent.com/gpjt/wwwad-core/main/deploy/nginx.conf
-sudo mkdir -p /etc/nginx/wwwad
-sudo nginx -t && sudo systemctl reload nginx
-```
-
-On Debian and Ubuntu, change that file's `user` line first, as the file
-itself says.
-
-If this machine's nginx already serves other things, leave its
-configuration alone. wwwad-core's `docs/DEPLOY.md` says what to add to
-it ("Setting up the machine, once", at the end). That way has not been
-tried.
+The service handles the page, Google sign-in, presence at `/ws` and
+voice at `/voice`. Both static directories are public. Keep keys, the
+allowlist and private reference files out of them.
 
 ## Installing
 
-The site's server needs a port to itself. This guide uses 8780. Check
-that nothing on the machine has it:
+The Interstice uses port 8780 on this host. Check the local listeners
+before first installation. The following should show no rows.
 
 ```
-ss -ltn | grep -w 8780 || echo "port 8780 is free"
+ss -Hltn 'sport = :8770'
 ```
 
-If something does, choose another, and use it for `PORT=` in step 3
-and in `deploy/nginx.conf`.
+If the port is taken, choose a free port and change this guide and
+`deploy/nginx.conf` together before deploying.
 
 **Before step 1, on your own machine:** the site's real name, address
 and port must be in the repository, committed and pushed. Step 4
@@ -171,39 +82,45 @@ template's are left (it lists them, and should list nothing under
 npm run leftovers
 ```
 
-1. **The code, the page and the server.** Use your own repository's
-   address:
+1. **Clone and build.** Run this on the WWWAD host.
 
    ```
-   sudo git clone https://github.com/<you>/<your-site>.git /opt/courtyard
-   sudo chown -R wwwad:wwwad /opt/courtyard
-   sudo -u wwwad -H bash -c "cd /opt/courtyard && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo git clone https://github.com/gpjt/vaporum.git /opt/vaporum &&
+   sudo chown -R wwwad:wwwad /opt/vaporum &&
+   sudo -u wwwad -H bash -c "cd /opt/vaporum && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
    ```
 
-   The first line says `Cloning into '/opt/courtyard'...`. The third
-   takes a minute or so and prints three things in turn. `npm ci` ends
-   with `added 3 packages` (it may warn about a missing `.npmignore`,
-   or about a setting it does not know, `allow-git`: both harmless).
-   The build says `built dist/index.html from 6 parts and the shared
-   code`, with the size. `uv sync` may fetch a Python first, and ends
-   with `Installed 2 packages` and a line each for `websockets` and
-   `wwwad-server`. (Seen on a developer's machine, 18 December 2026;
-   the count of parts is the template's, and yours may differ.)
+   Expect the clone, production npm dependencies, a build of
+   `dist/index.html` and installation of `websockets` and `wwwad-server`.
+   An `allow-git` warning is expected with some npm versions.
 
 2. **Google sign-in.** Follow wwwad-core's `docs/SIGN-IN-SETUP.md`,
    Part 2 ("a deployed site"):
    `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, or
    [on GitHub](https://github.com/gpjt/wwwad-core/blob/main/docs/SIGN-IN-SETUP.md).
-   It walks through Google's console and ends with a client ID and a
-   client secret. The redirect address to give Google is:
+   If reusing a Google client, add Vaporum to its authorised redirect
+   URIs and keep all the other sites' entries. Use this exact URI.
 
    ```
-   https://courtyard.example.org/auth/google/callback
+   https://vaporum.gpjt.dev/auth/google/callback
    ```
 
 3. **Settings.** The secrets are typed or pasted at prompts that do
    not show them, straight into the file. They are never put in the
    repository, and never given to a coding agent.
+
+   For either method, start with a new file. Stop if it already
+   exists and inspect the service configuration before changing it.
+
+   ```
+   if sudo test -e /etc/wwwad/vaporum.env; then
+     echo "Stop here. The Vaporum settings file already exists."
+   else
+     sudo install -o root -g wwwad -m 640 /dev/null /etc/wwwad/vaporum.env && echo "New settings file ready"
+   fi
+   ```
+
+   For a shared Google client, skip to **If another site** below.
 
    **Run these three blocks one at a time**, answering each prompt
    before going on. Pasted together, a prompt can take the line after
@@ -222,29 +139,29 @@ npm run leftovers
    Then write the file, in the same terminal:
 
    ```
-   F=/etc/wwwad/courtyard.env
-   echo "PORT=8780" | sudo tee $F > /dev/null
-   echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
+   F=/etc/wwwad/vaporum.env
+   echo "PORT=8770" | sudo tee $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://vaporum.gpjt.dev" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
    unset CID CSECRET
-   sudo chown root:wwwad /etc/wwwad/courtyard.env
-   sudo chmod 640 /etc/wwwad/courtyard.env
+   sudo chown root:wwwad /etc/wwwad/vaporum.env
+   sudo chmod 640 /etc/wwwad/vaporum.env
    ```
 
    To see that the client ID went in whole, without showing anything:
 
    ```
-   sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/courtyard.env
+   sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/vaporum.env
    ```
 
    It should print `1`. If it prints `0`, a prompt took the wrong
    thing. Remove the file and do this step again:
 
    ```
-   sudo rm /etc/wwwad/courtyard.env
+   sudo rm /etc/wwwad/vaporum.env
    ```
 
    **If another site on the machine already uses the same Google
@@ -262,9 +179,9 @@ npm run leftovers
    Then:
 
    ```
-   F=/etc/wwwad/courtyard.env
-   echo "PORT=8780" | sudo tee $F > /dev/null
-   echo "WWWAD_PUBLIC_URL=https://courtyard.example.org" | sudo tee -a $F > /dev/null
+   F=/etc/wwwad/vaporum.env
+   echo "PORT=8770" | sudo tee $F > /dev/null
+   echo "WWWAD_PUBLIC_URL=https://vaporum.gpjt.dev" | sudo tee -a $F > /dev/null
    sudo grep -E '^WWWAD_GOOGLE_CLIENT_(ID|SECRET)=' /etc/wwwad/othersite.env | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
    echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
@@ -279,32 +196,24 @@ npm run leftovers
    value:
 
    ```
-   sudo sh -c 'cut -d= -f1 /etc/wwwad/courtyard.env; grep -c "apps.googleusercontent.com$" /etc/wwwad/courtyard.env; ls -l /etc/wwwad/courtyard.env'
+   sudo sh -c 'cut -d= -f1 /etc/wwwad/vaporum.env; grep -c "apps.googleusercontent.com$" /etc/wwwad/vaporum.env; ls -l /etc/wwwad/vaporum.env'
    ```
 
    It should print six names (`PORT`, `WWWAD_PUBLIC_URL`,
    `WWWAD_GOOGLE_CLIENT_ID`, `WWWAD_GOOGLE_CLIENT_SECRET`,
    `WWWAD_SESSION_SECRET`, `WWWAD_ALLOWED_EMAILS`), then `1`, then the
-   file as `-rw-r-----` and `root wwwad`. (A site whose static files
-   nginx serves has a seventh, `WWWAD_SERVE_STATIC`: see "The picture,
-   and other files beside the page".)
+   file as `-rw-r-----` and `root wwwad`. Add the seventh setting,
+   `WWWAD_SERVE_STATIC=no`, after the nginx range checks below.
 
-   Then the people who may join in, one Google account's address to a
-   line, starting with your own. The server reads this file again
-   whenever it changes:
-
-   ```
-   sudoedit /etc/wwwad/allowed.txt
-   sudo chown root:wwwad /etc/wwwad/allowed.txt
-   sudo chmod 640 /etc/wwwad/allowed.txt
-   ```
+   The shared list already exists. Leave its contents and permissions
+   unchanged.
 
 4. **The service.**
 
    ```
-   sudo cp /opt/courtyard/deploy/courtyard.service /etc/systemd/system/
+   sudo cp /opt/vaporum/deploy/vaporum.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now courtyard
+   sudo systemctl enable --now vaporum
    ```
 
    Give the server a few seconds, then read its log. `systemctl` comes
@@ -312,53 +221,33 @@ npm run leftovers
    anything: read in the same breath, the log stops at "Started".
 
    ```
-   sudo journalctl -u courtyard -n 20 --no-pager
+   sudo journalctl -u vaporum -n 20 --no-pager
    ```
 
-   The log should say `listening on http://127.0.0.1:8780/` and should
+   The log should say `listening on http://127.0.0.1:8770/` and should
    not carry a warning that no sign-in is set up. It should also say
-   `serving /static/pictures/ from /opt/courtyard/static/pictures`.
+   `serving /static/pictures/ from /opt/vaporum/static/pictures`.
 
 5. **nginx, and `https`.** First see that the file in the clone has
    your site's name and port, and not the template's:
 
    ```
-   grep -E 'server_name|proxy_pass' /opt/courtyard/deploy/nginx.conf
+   grep -E 'server_name|proxy_pass' /opt/vaporum/deploy/nginx.conf
    ```
 
-   If it says `courtyard.example.org`, stop: change it in the
-   repository, push, and update the clone ("Updating"). Then the
-   site's file:
+   Expect `vaporum.gpjt.dev` and `http://127.0.0.1:8770`. If either
+   differs, stop and correct the repository first. Then install only
+   the site's file:
 
    ```
-   sudo cp /opt/courtyard/deploy/nginx.conf /etc/nginx/wwwad/courtyard.conf
+   sudo cp /opt/vaporum/deploy/nginx.conf /etc/nginx/wwwad/vaporum.conf
    sudo nginx -t && sudo systemctl reload nginx
    ```
 
-   Then `https`. If another web server in front of this nginx provides
-   it, which is the arrangement this guide was tried in, see that it
-   does so for this site's name, and leave out the rest of this step.
-
-   Otherwise nginx provides it, with a certificate from Let's Encrypt.
-   certbot fetches one, and edits the site's file to use it and to
-   send `http` on to `https`. None of this has been tried. certbot
-   comes from the system's packages. On Debian or Ubuntu:
-
-   ```
-   sudo apt install -y certbot python3-certbot-nginx
-   ```
-
-   On Arch Linux:
-
-   ```
-   sudo pacman -S --needed certbot certbot-nginx
-   ```
-
-   Then, on either:
-
-   ```
-   sudo certbot --nginx -d courtyard.example.org
-   ```
+   Arrange DNS and HTTPS on the existing front end. Route
+   `vaporum.gpjt.dev` to this host's port 80, preserving the Host
+   header and WebSocket upgrades for both `/ws` and `/voice`.
+   Confirm the front end has a certificate covering this name.
 
 ## Checking it
 
@@ -366,36 +255,50 @@ From the inside outwards, so that a failure says which part is at
 fault. On the machine, the site's own server:
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8780/
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8770/
 ```
 
 Then nginx, asked for the site by name:
 
 ```
-curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: courtyard.example.org' http://127.0.0.1/
+curl -s -o /dev/null -w '%{http_code}\n' -H 'Host: vaporum.gpjt.dev' http://127.0.0.1/
 ```
 
-Each should print `200`. If the first does not, look at the service
-and its log (step 4); if only the second does not, at the site's nginx
-file (step 5). (Where certbot has set nginx to send `http` on to
-`https`, the second should print `301` instead. That has not been
-tried.)
+Each should print `200`. If the first fails, check the service and its
+log in step 4. If only the second fails, check the nginx file in step 5.
 
-The picture, from the site's own server:
+Check the two aliases through nginx. Run this on the host while the
+site is served over HTTP on loopback. Each response should be `206`
+and one byte. A `403` means nginx may lack access to a directory.
 
 ```
-curl -s -o /dev/null -w '%{http_code} %{content_type}\n' http://127.0.0.1:8780/static/pictures/interstice.jpg
+for file in pictures/interstice.jpg sounds/airlock.mp3; do
+  curl -sS -r 0-0 -o /dev/null -w '%{http_code} %{content_type} %{size_download}\n' -H 'Host: vaporum.gpjt.dev' "http://127.0.0.1/static/$file"
+done
 ```
 
-It should print `200 image/jpeg`. If it prints `404`, look in the
-service's log for the line about `/static/pictures/`: it says where
-the server is looking, or that it has been told not to serve them.
+After both pass, disable the duplicate static handler. Skip this if
+`WWWAD_SERVE_STATIC=no` is already set. The restart disconnects visitors.
+
+```
+echo "WWWAD_SERVE_STATIC=no" | sudo tee -a /etc/wwwad/vaporum.env > /dev/null
+sudo systemctl restart vaporum
+```
+
+Wait for startup, then check the application port. Both files should
+now give `404` here while nginx still returns `206` above.
+
+```
+for file in pictures/interstice.jpg sounds/airlock.mp3; do
+  curl -sS -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:8770/static/$file"
+done
+```
 
 Then from anywhere, the site as the world sees it:
 
 ```
-curl -s -o /dev/null -D - https://courtyard.example.org/ | head -5
-curl -s -o /dev/null -D - https://courtyard.example.org/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
+curl -s -o /dev/null -D - https://vaporum.gpjt.dev/ | head -5
+curl -s -o /dev/null -D - https://vaporum.gpjt.dev/auth/google/login | grep -i '^location' | grep -o 'redirect_uri=[^&]*'
 ```
 
 The first should answer `200` with `text/html`. The second should
@@ -403,7 +306,7 @@ print this, which is the address you gave Google in step 2 with `%3A`
 for its colon and `%2F` for each slash:
 
 ```
-redirect_uri=https%3A%2F%2Fcourtyard.example.org%2Fauth%2Fgoogle%2Fcallback
+redirect_uri=https%3A%2F%2Fvaporum.gpjt.dev%2Fauth%2Fgoogle%2Fcallback
 ```
 
 If it starts `http%3A`, `WWWAD_PUBLIC_URL` is not reaching the server:
@@ -417,7 +320,7 @@ And the files beside the page, as the world gets them. On the machine,
 where the files are to compare with:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && node node_modules/wwwad-core/scripts/static.cjs check https://courtyard.example.org"
+sudo -u wwwad -H bash -c "cd /opt/vaporum && node node_modules/wwwad-core/scripts/static.cjs check https://vaporum.gpjt.dev"
 ```
 
 It asks the site for a file from each folder and should say `ok` for
@@ -430,8 +333,9 @@ send part of one.
 
 Then in a browser:
 
-1. The page loads and you are walking in the courtyard. The doorway
-   in the east wall has a picture of a tower drawn in ink in it. If
+1. Start in Arrivals. Turn on the loudspeaker and listen for fans
+   and conversations. Look for an ink drawing of a tower in the
+   Interstice doorway on the south wall beside Tickets. If
    it is a plain sheet of moving colour, the picture is not arriving:
    the check above says what the site answers for it.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
@@ -447,14 +351,14 @@ If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
 wrong. The server's own account of it is in:
 
 ```
-sudo journalctl -u courtyard -n 50
+sudo journalctl -u vaporum -n 50
 ```
 
 ## Updating
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
-sudo systemctl restart courtyard
+sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo systemctl restart vaporum
 ```
 
 `npm ci` empties `node_modules`, which takes the server's Python
@@ -467,68 +371,22 @@ When only the page or the files in `static/` have changed
 restart:
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/courtyard && git pull && npm run build"
+sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull && npm run build"
 ```
 
-## The picture, and other files beside the page
+## Changing the static folders
 
-There are two ways to serve them, and which to use is your decision
-as the site's owner: an agent helping you should ask, and not choose
-for you. Decide before step 3, since the second way adds a line to the
-settings file and a block to the nginx file. In short: the first needs
-nothing set up and suits pictures and small models; the second is what
-a web server is for, sends big files well, and is a little more to get
-right. The outline below adds the second to a site that is already
-running, which is the order `STATIC.md` gives; a site can also be
-installed with both in place from the start, as one has been.
+Regenerate the locations on the host if the static mappings in
+`place.json` change. Review the paths and update `deploy/nginx.conf`
+in the repository before installing the updated file as in step 5.
 
-**The site's own server serves them.** This is what the steps above
-do as they stand, and nothing needs setting up: what `place.json`
-lists under `static` is served from the site's folder at the address
-given there. Adding a picture is a `git pull` on the machine, with no
-restart; adding a folder to the list in `place.json` needs the
-restart. The server sends a file whole and gives it ten seconds to go,
-which suits pictures and small models.
+```
+sudo -u wwwad -H bash -c "cd /opt/vaporum && node node_modules/wwwad-core/scripts/static.cjs nginx"
+```
 
-**nginx serves them in the server's place.** For bigger files, or
-because the machine's other sites are set up so. The account is
-wwwad-core's `docs/STATIC.md`
-(`node_modules/wwwad-core/docs/STATIC.md`, "A web server in front:
-nginx"): follow it in its order, which leaves no moment when the files
-are not served. In outline:
-
-1. Install the site as above, with its own server sending the files.
-2. Add a block for each folder to the site's `server` block in
-   `deploy/nginx.conf`, in the repository. This prints them, with the
-   folder as it is on the machine where it is run:
-
-   ```
-   sudo -u wwwad -H bash -c "cd /opt/courtyard && node node_modules/wwwad-core/scripts/static.cjs nginx"
-   ```
-
-   Push, update the clone, copy the file to nginx and reload it (step
-   5), and ask nginx for a file as `STATIC.md` shows.
-3. Only then add `WWWAD_SERVE_STATIC=no` to the settings and restart
-   the service:
-
-   ```
-   echo "WWWAD_SERVE_STATIC=no" | sudo tee -a /etc/wwwad/courtyard.env > /dev/null
-   sudo systemctl restart courtyard
-   ```
-
-   The log then says that `/static/pictures/` is not served from
-   here, and the site's own port answers `404` for a picture.
-4. Run the check of the files under "Checking it". It should say `ok`,
-   and that part of a file can be asked for.
-
-Either way, everything in a listed folder is sent to anyone who asks.
-Neither sends anything from outside those folders, or anything whose
-name starts with a dot.
-
-Status of this section: the server serving the template's picture was
-tried on a developer's machine only. Sites built on the same
-wwwad-core have been deployed with pictures served both ways, one of
-them made from this template, with nginx serving from its first day.
+See the shared `node_modules/wwwad-core/docs/STATIC.md` for the
+handover order. Adding or changing files inside an existing folder
+does not require a restart. Repeat the public file check.
 
 ## Voice
 
@@ -544,12 +402,12 @@ beside the ordinary one at `/ws`. `location /` in this site's nginx
 file covers both, and how a WebSocket is passed on is set once for
 every site, so nginx needs nothing more. (Two sites built on
 wwwad-core have run voice behind nginx set up this way since December
-2026. This template's own copy has not been deployed with voice.)
+2026. Verify Vaporum separately.)
 
 After a restart the service's log should say that voice is on:
 
 ```
-sudo journalctl -u courtyard -n 30 --no-pager | grep -i voice
+sudo journalctl -u vaporum -n 30 --no-pager | grep -i voice
 ```
 
 It should read `voice is on: heard within 12 m, at most 4 voices to a
@@ -564,10 +422,8 @@ near each other, both joined in:
 3. Walk one of them away: the voice should fade, and be gone by
    twelve metres.
 
-Someone who has not joined in sees neither button: that is as it
-should be, since only people who have joined in can speak or hear.
-(A site with a sound of its own shows its loudspeaker to everyone,
-for that sound, and the microphone only to those who have joined in.)
+Watchers see the loudspeaker for station sounds. Only visitors who
+have joined in can use the microphone or hear other visitors.
 
 **If the sound and a microphone are on and nothing is heard**, open
 the browser's developer tools on the listening page, on its Network
@@ -587,11 +443,11 @@ repository. Your part, as the site's owner, is a list of the bots you
 let in, one `Name: key` line each, and a setting that names it:
 
 ```
-sudo touch /etc/wwwad/courtyard-bots.txt
-sudo chown root:wwwad /etc/wwwad/courtyard-bots.txt
-sudo chmod 640 /etc/wwwad/courtyard-bots.txt
-echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/courtyard-bots.txt" | sudo tee -a /etc/wwwad/courtyard.env > /dev/null
-sudo systemctl restart courtyard
+sudo touch /etc/wwwad/vaporum-bots.txt
+sudo chown root:wwwad /etc/wwwad/vaporum-bots.txt
+sudo chmod 640 /etc/wwwad/vaporum-bots.txt
+echo "WWWAD_ALLOWED_BOTS=/etc/wwwad/vaporum-bots.txt" | sudo tee -a /etc/wwwad/vaporum.env > /dev/null
+sudo systemctl restart vaporum
 ```
 
 A bot's own instructions say how to add its line.
@@ -599,11 +455,11 @@ A bot's own instructions say how to add its line.
 ## Taking it down
 
 ```
-sudo systemctl disable --now courtyard
-sudo rm /etc/systemd/system/courtyard.service /etc/nginx/wwwad/courtyard.conf
+sudo systemctl disable --now vaporum
+sudo rm /etc/systemd/system/vaporum.service /etc/nginx/wwwad/vaporum.conf
 sudo systemctl daemon-reload
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-The folder `/opt/courtyard` and the settings in `/etc/wwwad/` are left
+The folder `/opt/vaporum` and the settings in `/etc/wwwad/` are left
 for you to remove.
