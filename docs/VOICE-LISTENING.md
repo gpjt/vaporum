@@ -1,0 +1,121 @@
+# Vaporum Base · two-device listening trial
+
+Allow about 10–15 minutes. A is the talker. B is the listener with
+headphones. Use **Places** (the pin) for all moves unless a step says
+to walk. After each jump give the other figure a moment to settle.
+
+**For the airlock retest**, use the setup below and go straight to
+[step 4](#4--walk-both-thresholds). Giles has checked the indoor mix,
+deck, filtered radio and range. After deploying the new mix, use both
+reset buttons on any device used for tuning. The Voices slider should
+then read 100% at the chosen level.
+
+## Set up
+
+- [ ] Reload [Vaporum Base](https://vaporum.gpjt.dev/) on both devices.
+  Sign in, join in and choose different colours. Keep both tabs visible
+  and both screens awake. Check that you can see one another.
+- [ ] Use separate rooms if possible. If you're alone, put a spoken
+  recording on repeat near A's microphone. Use something you're happy
+  for other visitors to hear. The server still sends nearby speech
+  across boundaries, even when the receiving page silences it.
+- [ ] Turn down A's device output to avoid feedback. Switch on A's
+  microphone and B's loudspeaker. Leave B's microphone off.
+- [ ] On B open the arrow beside the loudspeaker. If you've adjusted
+  this browser before, save any settings you want to keep with
+  **Advanced → Copy settings as JSON**, then use **Reset the mix**
+  and **Reset advanced** for a clean start.
+
+Use the same conversational voice each time. Pause at each full stop.
+For crossings, count steadily without pausing.
+
+> The next ferry leaves at six. I've saved you a seat by the window.
+> Shall I get us some tea? One, two, three, four, five, six, seven,
+> eight, nine, ten.
+
+At the bottom of **Advanced**, a line shows the nearest active voice's
+distance and playback settings. During silence it can disappear. If it
+says **0% direct** while A is talking, B is still receiving speech.
+
+## 1 · Set the indoor mix
+
+- [ ] **A at Arrivals, B at Concourse** (3.7 m). On B take **Voices**
+  to zero briefly. A should vanish and the fans and recorded conversations
+  should remain. Restore Voices. Keep **Station sounds** at 100% to
+  start and adjust **Voices** for comfortable conversation.
+- [ ] Face A. Under **Advanced**, compare **Reverb amount** at zero
+  with the chosen 0.1. Bring it up from zero until the voice belongs
+  in the room. Listen to the pauses. Shorten **Reverb length** if one
+  sentence runs into the next. Lower **Reverb brightness** if the
+  reflections sound hard or metallic. Change one thing at a time.
+- [ ] Turn slowly through a full circle. When A is on the left the
+  voice should favour the left ear, and likewise on the right. Try
+  **Far ear volume** if it feels pinned to one ear.
+- [ ] Leave A at Arrivals. Move B to **Window** (8.2 m, quieter),
+  **Promenade** (13 m, silent) and **Concourse** (clear again). Listen
+  for excessive echo at Window. Increasing **Reverb fades with distance**
+  towards 1 makes the echo fade more like the direct voice.
+- [ ] Try both at **Artemis Lounge**, a few metres apart. Would you
+  happily sit and chat here? It shares the indoor settings with Arrivals.
+  On B use **Advanced → Copy settings as JSON** and save the whole result.
+
+## 2 · Check the deck
+
+- [ ] **A at Under the tube, B at Promenade**. On B enable **You →
+  Show my position**. Walk straight ahead from Promenade until the
+  third coordinate reaches −14. B should be near (−8, 4, −14), directly
+  above A at (−8, 0, −14). A should be silent even as the distance
+  falls to 4 m. Check for **0% direct** while A counts.
+- [ ] Move B to **Under the tube**. The same voice should now be clear
+  on helmet radio. For the reverse check, leave B there and walk A from
+  **Promenade** to the same point overhead. Return A to **Under the tube**.
+
+## 3 · Check the radio
+
+- [ ] With A stationary at **Under the tube**, select **Under the tube**
+  on B again. Walk B straight ahead about 4 m and turn around. The voice
+  should stay in the middle with no room echo. **Advanced** should show
+  60% and the 300–3,400 Hz filters. Can you distinguish A from the
+  recorded work channel? Briefly mute **Station sounds** to check, then
+  restore the chosen value.
+- [ ] Face away from A again. Walk out to 10 m, then past 12 m and
+  back. Expect steady level, a cutoff and a clean return. Judge the
+  distance on the readout while A speaks. The server may stop sending
+  entirely outside range.
+- [ ] Optional for future tuning. On B compare [unfiltered](https://vaporum.gpjt.dev/?helmet=clear#arrive=under-the-tube)
+  and [filtered](https://vaporum.gpjt.dev/#arrive=under-the-tube) in the
+  same tab, at the same volume. Tap to resume sound if needed. Finish
+  on filtered. Only the live radio filters change.
+
+## 4 · Walk both thresholds
+
+- [ ] **A at Airlock, B at Under the tube.** Leave A in the middle of
+  the chamber counting. Turn B round to face the surface door. While
+  shut, A should be silent at 7 m. As the door opens, listen for A on
+  helmet radio before either visitor moves.
+- [ ] **Surface door open.** Walk B in, back out and in again. Radio
+  should continue without a gap or change in tone across the sill.
+  Stay in the chamber, a couple of metres from A.
+- [ ] **Refilling.** When the door shuts, recorded work chatter cuts
+  out. A continues on radio until the suit comes off halfway through
+  refill. Listen for ordinary directional speech at that moment.
+- [ ] **Interior door open.** Walk B a few steps up the ramp and back.
+  Expect ordinary speech all the way. Stay together through pump-down.
+  The recorded conversations stop when the door shuts. A switches back
+  to radio as the suit goes on.
+- [ ] **With the door between you.** Walk B outside during the next
+  opening. Stop just clear of the door. A should fade to silence when
+  it shuts and return on radio when it reopens. Repeat on the ramp
+  side for indoor speech. The voice should stay silent while the
+  opposite door is open.
+
+Switch off A's microphone afterwards. Flag a dropout at an open sill,
+a whole word leaking through a closed door or a mistimed suit change.
+Include the listening device and direction of travel. No recording needed.
+
+## After the sound check
+
+Before returning to the greenhouse, remind Giles to schedule the
+[Interstice follow-up](DESIGN.md#interstice-follow-up). The return
+portal needs its new destination. The coffee steam, ferry vent and
+two lights are ideas to discuss.

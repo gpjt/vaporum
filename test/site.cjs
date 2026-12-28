@@ -4,8 +4,8 @@
 
 // Each spot gives the actual feet we expect in the two browsers. Select a
 // floor just above those feet so we can stand underneath a deck as well.
-function pair(name, speakerAt, listenerAt, hears, yaw = 0) {
-  const spot = ([x, y, z]) => ({ walk: [x, z], under: y + 1 });
+function pair(name, speakerAt, listenerAt, hears, yaw = 0, lockTime) {
+  const spot = ([x, y, z]) => ({ walk: [x, z], under: y + 1, lockTime });
   return { name, speaker: spot(speakerAt), listener: { ...spot(listenerAt), yaw },
     speakerAt, listenerAt, metres: Math.hypot(...speakerAt.map((v, i) => v - listenerAt[i])), hears };
 }
@@ -20,11 +20,22 @@ const between = [
   pair('up through deck', below, deck, 'nothing'),
   pair('under the railway', [-25, -3.3, -32], [-19, -2.64, -32], radio),
   pair('along ramp', ramp, [-15, 2.267, -4.2], 'as usual'),
-  pair('into lock', ramp, insideSill, 'nothing'),
-  pair('back to ramp', insideSill, ramp, 'nothing'),
-  pair('together in lock', west, east, radio, 180),
-  pair('out of lock', east, outside, 'nothing'),
-  pair('back into lock', outside, east, 'nothing'),
+  // Hold the clock while core measures. Use identical spots on either
+  // side of each change so a jump can't account for the difference.
+  pair('ramp to lock, shut', ramp, insideSill, 'nothing', 0, 60),
+  pair('ramp to lock, opening', ramp, insideSill, 'as usual', 0, 60.1),
+  pair('lock to ramp, open', insideSill, ramp, 'as usual', 0, 75),
+  pair('lock to ramp, shut', insideSill, ramp, 'nothing', 0, 90),
+  pair('pumping down, before helmets', west, east, 'as usual', 180, 104.9),
+  pair('pumping down, helmets on', west, east, radio, 180, 105),
+  pair('lock to surface, shut', east, outside, 'nothing', 0, 0),
+  pair('lock to surface, opening', east, outside, radio, 0, .1),
+  pair('surface to lock, open', outside, east, radio, 0, 15),
+  pair('surface to lock, shut', outside, east, 'nothing', 0, 30),
+  pair('refilling, still suited', west, east, radio, 180, 44.9),
+  pair('refilling, helmets off', west, east, 'as usual', 180, 45),
+  pair('base to surface, outer open', deck, below, 'nothing', 0, 15),
+  pair('surface to base, inner open', below, deck, 'nothing', 0, 75),
   pair('radio near', underGarden, [33, 0, -6], { ...radio, distanceLevel: .762 }, 90),
   pair('radio far and turned', underGarden, [33, 0, 0], { ...radio, distanceLevel: .190 }, 270),
   // Keep the speaker talking across the edge while the server is still sending.

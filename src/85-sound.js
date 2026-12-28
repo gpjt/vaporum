@@ -6,21 +6,14 @@
 // this place. AGENTS.md, "Voice", says what may be changed here and what may
 // not; node_modules/wwwad-core/docs/VOICE.md is the guide.
 //
-// A visitor who has joined in hears the others who have, each quieter with
-// distance and from the side they are on, and can speak to them. Nobody else
-// hears or is heard over voice chat. The station sounds are for everyone.
+// Joined visitors hear directional speech indoors and helmet radio on
+// the surface. The chamber follows the doors and suits. Station sounds
+// are for everyone.
 // ===========================================================================
 
-// How this place sounds and how loud people's voices are in it: the owner's numbers, set by ear, and nobody else's. The
-// owner moves the sliders in the sound menu while someone talks to them, opens "Advanced", presses "Copy settings as JSON"
-// and gives you what it copied. Put that here whole, in place of the {}. The voice code takes its own numbers from it
-// (`tune`: the reverb, and how much the far ear hears of someone to one side) and the sound controls take theirs (`mix`:
-// voicesPercent, and backgroundPercent if the place has a sound of its own). Empty, the shared code's own numbers are
-// used, which suit a small open space, with voices at full. Afterwards the owner presses two buttons in their own browser,
-// which still remembers their sliders: "Reset the mix", or they hear the mix twice over, their own on top of the site's;
-// and "Reset advanced", so that their browser follows the site's numbers from now on.
-//   const SOUND_SETTINGS = {"voicesPercent":65,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.15,"reverbSeconds":1.1,"reverbBright":2200,"reverbDelayMs":15,"reverbFar":0.25};
-const SOUND_SETTINGS = {};
+// Giles's indoor listening trial. Keep the whole Advanced export together.
+// The Voices level applies to helmet radio too, which has its own filters.
+const SOUND_SETTINGS = {"backgroundPercent":100,"voicesPercent":85,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.1,"reverbSeconds":1,"reverbBright":2700,"reverbDelayMs":20,"reverbFar":0.4};
 
 let voice = null;                                          // voice chat, once the page has a connection to ask
 let sound = null;                                          // the sound controls
@@ -70,18 +63,31 @@ if (soundQuery.get('helmet') !== 'clear') {
 function voiceSpace([x, y, z]) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z)) return null;
   // Feet on all the decks, stairs and lounge seats are at least 4 m up.
-  // Allow 10 cm for the remote figure easing towards its reported position.
   if (y >= 3.9) return 'base';
-  if (inLock(x, y, z)) return Math.abs(y) < .1 ? 'lock' : null;
-  if (onLockRamp(x, z)) return Math.abs(y - lockRamp.y(x, z)) < .1 ? 'base' : null;
+  // Remote feet ease in a straight line across the bend at the bottom of
+  // the ramp. Allow 20 cm there so a late position update won't cut speech.
+  const tolerance = Math.abs(z - lockRamp.z0) < 1 ? .2 : .1;
+  if (inLock(x, y, z)) return Math.abs(y) < tolerance ? 'lock' : null;
+  if (onLockRamp(x, z)) return Math.abs(y - lockRamp.y(x, z)) < tolerance ? 'base' : null;
   return Math.abs(y - surfaceHeight(x, z)) < .1 ? 'surface' : null;
 }
 
 function voiceBetween({ me, them }) {
-  const here = voiceSpace(me);
-  if (!here || here !== voiceSpace(them)) return silentPath;
-  // For this trial the chamber has its own radio throughout the cycle.
-  return here === 'base' ? null : helmetRadio;
+  const here = voiceSpace(me), there = voiceSpace(them);
+  if (!here || !there) return silentPath;
+  if (here !== 'lock' && there !== 'lock') {
+    if (here !== there) return silentPath;
+    return here === 'base' ? null : helmetRadio;
+  }
+
+  // Use the same gap and suit change as the scene. When a hidden tab
+  // stops drawing, keep following the two-minute cycle on the device clock.
+  const phase = !TEST && document.hidden ? lockPhase(Date.now() / 1000) : lock;
+  if (here === there) return phase.suited ? helmetRadio : null;
+  const neighbour = here === 'lock' ? there : here;
+  if (neighbour === 'base' && phase.inner > 0) return null;
+  if (neighbour === 'surface' && phase.outer > 0) return helmetRadio;
+  return silentPath;
 }
 
 // Keep both earlier listening links working. Only load the selected take.

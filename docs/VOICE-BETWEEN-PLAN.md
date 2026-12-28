@@ -3,12 +3,15 @@
 26 December 2026 · Follow-up to the [first review](https://github.com/gpjt/vaporum/blob/d43ebea/docs/VOICE-BETWEEN-PLAN.md)
 and [earlier feedback](VOICE-BETWEEN-FEEDBACK.md)
 
-**28 December 2026 · First trial implemented.** See the
+**28 December 2026 · Listening decisions.** See the
 [listening instructions](DESIGN.md#visitor-voice-trial),
 [playback rules](../src/85-sound.js) and [browser cases](../test/site.cjs).
-The chamber stays acoustically separate throughout the cycle. Its
-inner threshold at z = −11 belongs to the ramp, following `inLock`.
-The pressure blend below remains a proposal for a later trial.
+Giles approved the room mix, deck isolation, filtered helmet radio and
+12 m cutoff. The first trial kept the chamber separate. The revised
+implementation connects it through each open door and switches speech
+with the suits at 45 and 105 seconds. This supersedes both the static
+trial and the continuous pressure blend in the original review below.
+The inner threshold at z = −11 belongs to the ramp, following `inLock`.
 
 The maintainer answered all eleven questions and [clarified the closing
 fade](#3-how-a-voice-fades-at-a-closed-door).

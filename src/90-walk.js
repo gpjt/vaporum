@@ -118,7 +118,7 @@ function installDebug() {
       updateLock(clock);
       return {...lock,suitHere:needsSuit(P.x,P.gy,P.z)};
     },
-    lockPhase,
+    lockPhase, voiceBetween,
     sky: () => ({sun:sunlight.visible, glare:glare.visible}),
     teaWalk(from,to) {
       const {path}=teaRoute(teaStops[from],teaStops[to]);
@@ -138,6 +138,8 @@ function installDebug() {
     },
     // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
     view(s) {
+      // Hold the same door phase in both browsers for each voice case.
+      TEST.lockTime = s.lockTime;
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
       if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }

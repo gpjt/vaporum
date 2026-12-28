@@ -489,13 +489,20 @@ turn of script.)
 
 ## Voice
 
+When Giles finishes the [listening trial](docs/VOICE-LISTENING.md),
+remind him to schedule the [Interstice follow-up](docs/DESIGN.md#interstice-follow-up)
+before resuming the greenhouse. Wait for him to schedule the portal
+change. The four motion ideas are inspiration only.
+
 Read “The page's side” and “What lies between two people” in
 `node_modules/wwwad-core/docs/VOICE.md` before changing voice. Keep
 `voiceSpace` in `src/85-sound.js` in step with the walking floors and
 the two airlock thresholds. Use feet positions, including height.
-The [first trial](docs/DESIGN.md#visitor-voice-trial) separates the
-chamber from both neighbours throughout the cycle. This changes local
-playback only. The server still sends nearby speech across boundaries
+Giles approved the [indoor mix, radio and range](docs/DESIGN.md#visitor-voice-trial).
+For live voices, a nonzero door gap connects the chamber to that side.
+With both visitors in the chamber use `lock.suited` to switch between
+indoor speech and radio. Keep pressure fades for the station sounds.
+This changes local playback only. The server still sends nearby speech across boundaries
 and a silenced speaker still counts towards the four nearest voices.
 Never suggest a conversation is private.
 
@@ -673,9 +680,10 @@ uses what an earlier one defines.
   The six tea walks in `test/walk.json` follow the actual step marks.
   Recheck them when moving the beds, station glass or Information.
 - `src/42-airlock.js` drives both doors, their colliders, the gauges,
-  the station sound mix and visitor suits from one two-minute cycle.
-  The first visitor voice trial is independent of that clock. In browser tests
-  use `__dbg.lockAt(seconds)` to sample a phase. For continuous walks
+  station sounds, visitor suits and live voice from one two-minute cycle.
+  Use `__dbg.lockAt(seconds)` to sample a phase in a manual test. A
+  `lockTime` in both visitors' test views holds that phase during the
+  two-browser voice checks. For continuous walks
   the third argument of `__dbg.trace` maps waypoint indices to seconds
   to advance the lock before walking to that point.
 - `src/42-garden.js` builds the dome, the west link and the water

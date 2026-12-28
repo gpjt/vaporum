@@ -11,6 +11,10 @@ the rim from the Artemis Lounge.
 
 ## To do
 
+**After the [sound check](VOICE-LISTENING.md), before the greenhouse,**
+remind Giles to schedule the [Interstice follow-up](#interstice-follow-up).
+Leave the portal and scene as they are until then.
+
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -21,6 +25,38 @@ the rim from the Artemis Lounge.
 - Give the planting a design discussion of its own with Giles. He is
   keen on plants. Choose species and what makes each recognisable
   before building out the glasshouse.
+
+### Interstice follow-up
+
+The Interstice now has a doorway to Vaporum Base. Our return portal
+still leads to its concourse. When scheduled, change the destination
+from `concourse` to `vaporum-door` in `arrive` in
+[`src/60-portal.js`](../src/60-portal.js) and `asks` in
+[`test/site.cjs`](../test/site.cjs). Keep our own **Interstice door**
+arrival in the hall. Update the README and check the round trip.
+
+**Ideas to discuss with Giles.** The Interstice artist gave the view
+from the Artemis Lounge a little motion. These notes describe that
+picture. The choice of effects, shapes and timings for Vaporum is open.
+
+- **Coffee steam.** On two tulip tables a warm white wisp rises straight
+  from each cup in still air. It widens from one cup width to three and
+  disappears within about 15 cm. It wavers sideways a few millimetres
+  over four seconds. The texture moves upwards without a visible repeat.
+  At most half opaque, it shows against red cushions and almost vanishes
+  against the white tabletop.
+- **Ferry vent.** A narrow, blue-white jet points out from the side of
+  an exposed tank, away from the hull and slightly upwards. Every 11 s
+  it fires for 2.5–3.5 s at a slightly different angle. It reaches about
+  one tank height in its first third, then thins and disappears in place.
+  Nothing hangs or drifts in the vacuum.
+- **Gantry beacon.** A hard orange-red point atop the ferry gantry
+  flashes twice about a third of a second apart, then stays dark for
+  the rest of a 2.6 s cycle. A faint halo spans about three times the
+  point's width.
+- **Mast light.** On the round building to the right of the ferry,
+  a similar point and halo in amber swell and fade slowly, staying
+  dark for most of a 3.7 s cycle.
 
 ## The glasshouse · scale study
 
@@ -397,10 +433,25 @@ drops, holds steady outside and fades during repressurisation. The earlier `brea
 
 ## Visitor voice trial
 
-The base, the chamber and the surface are three separate spaces for
-live speech. The listener's page fades out voices across each boundary.
-The server can still send those voices and they count towards the four
-nearest speakers. **There is no privacy guarantee.**
+The listener's page silences live speech between the base and the
+surface. A door connects the chamber to its side as soon as the panels
+part and until they meet. Crossing an open threshold keeps the same
+voice processing. The server can still send silenced voices and they
+count towards the four nearest speakers. **There is no privacy guarantee.**
+
+| Time in the two-minute cycle | People in the chamber hear each other | Also hear |
+| --- | --- | --- |
+| Surface door open (0–30 s) | Helmet radio | People outside |
+| Refilling (30–60 s) | Radio until suits come off at 45 s, then indoor speech | Nobody else |
+| Interior door open (60–90 s) | Indoor speech | People in the base |
+| Pumping down (90–120 s) | Indoor speech until suits go on at 105 s, then radio | Nobody else |
+
+These rules work both ways, within the usual 12 m radius. The recorded
+voices still follow the doors. The fans and suit sounds follow pressure.
+Giles chose 85% for visitor voices and 100% for station sounds. The
+indoor reverb amount is 0.1 with a one-second decay and 2,700 Hz
+brightness. The [listening checklist](VOICE-LISTENING.md) covers the
+door changes in step 4.
 
 Try this with two signed-in visitors in separate rooms, using headphones.
 Only the speaker needs to switch on their microphone.
@@ -411,17 +462,16 @@ Only the speaker needs to switch on their microphone.
    The indoor rooms share one reverb and interior walls have no effect.
 2. Put both visitors at Under the tube and walk a few metres apart.
    Helmet radio should stay centred, dry and steady at 60% of a nearby
-   voice through 12 m. Beyond that it should fall silent. Compare the
-   300–3,400 Hz band with `?helmet=clear#arrive=under-the-tube` on the
-   listener's device. That removes both filters at the same gain.
+   voice through 12 m. Beyond that it should fall silent. Giles approved
+   the 300–3,400 Hz band and the cutoff. The optional comparison
+   `?helmet=clear#arrive=under-the-tube` removes both filters at the same gain.
 3. Leave one visitor under the tube. Take the other along the Promenade
    to the deck directly overhead at x = −8, z = −14. Try speaking both
    ways. The deck is only 4 m up and the two should hear no live speech.
-4. Put both visitors in the Airlock. For this trial they share a separate
-   helmet channel even at full pressure. Walk one person through either
-   open door mid-sentence. Listen for a short fade and flag any whole
-   word that gets through. The recorded conversations, suit sounds and
-   work radio still follow the doors and pressure.
+4. Put one visitor in the Airlock. Walk the other through each open door
+   mid-sentence. Check for dropouts and listen for whole words getting
+   through once a door shuts between them. Stay together through the
+   suit changes and check the voice changes with the other figure.
 
 The arrow beside the loudspeaker opens **Station sounds** and **Voices**.
 Set the indoor balance and reverb, then use **Advanced → Copy settings as

@@ -103,7 +103,7 @@ function buildLock(){
     if(start===undefined) start=performance.now();
     const preview=lockPreview && !net.joined;
     const now=preview ? lockPreview.time+(performance.now()-start)/1000 : Date.now()/1000;
-    updateLock(TEST?seconds:now);
+    updateLock(TEST ? (TEST.lockTime ?? seconds) : now);
   });
 }
 
