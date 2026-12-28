@@ -1,0 +1,22 @@
+{
+  "w":990,"h":610,"tol":0.01,
+  "cfg":{"manual":true,"server":null},
+  "shots":[
+    {"out":"shots/spaceport-window.jpg","ui":0,"pos":[-19.516,16.68,-48.695],"look":[-107.81,13.19,-95.64],"t":0.43},
+    {"out":"shots/spaceport-valve.jpg","ui":0,"pos":[-19.516,16.68,-48.695],"look":[-103,17,-91],"fov":23,"t":1.1},
+    {"out":"shots/spaceport-rim.jpg","ui":0,"pos":[-54,1.68,-30],"look":[-103,20,-91],"t":0.08}
+  ],
+  "after":[
+    "window.lamps=__dbg.scene.children.filter(n=>n.isSprite).map(n=>n.material); void 0",
+    "window.atPort=t=>__dbg.view({pos:[-19.516,16.68,-48.695],look:[-103,17,-91],t}); void 0",
+    {"js":"[.1,.21,.6,.99,1.1,1.21,2.1].map(t=>{atPort(t);return __dbg.scene.getObjectByName('Ferry mast light').visible})","expect":[true,false,false,false,true,false,true]},
+    "window.beacons=__dbg.scene.children.filter(n=>n.isSprite&&n.material.name==='Gantry'); void 0",
+    {"js":"beacons.length","expect":8},
+    {"js":"beacons.every(n=>n.scale.x===1.775&&n.scale.y===1.775)","expect":true},
+    {"js":"[.08,.24,.43,.65,2.88].map(t=>{atPort(t);return __dbg.scene.getObjectByName('Ferry gantry').visible})","expect":[true,false,true,false,true]},
+    {"js":"(()=>{const flashes=beacons.map(()=>[]);for(let i=0;i<28;i++){atPort(.045+i*.1);beacons.forEach((lamp,k)=>{if(lamp.visible)flashes[k].push(i)})}return new Set(flashes.map(f=>f.join())).size===8&&flashes.every(f=>f.filter(i=>!f.includes((i+27)%28)).length===2)})()","expect":true},
+    {"js":"[.95,2.5].map(t=>{atPort(t);return lamps.filter(m=>m.name==='Apron').map(m=>m.visible?m.opacity:0)})","expect":[[0.94,0.94],[0,0]]},
+    {"js":"(()=>{const flow=__dbg.scene.getObjectByName('Ferry vent').material.uniforms.flow.value;atPort(1.2);const start=flow.clone();atPort(1.8);const moving=flow.x<start.x;atPort(1.2);return moving&&flow.equals(start)})()","expect":true},
+    {"js":"(()=>{const jet=__dbg.scene.getObjectByName('Ferry vent'); atPort(.2);const early=jet.scale.y;atPort(1.2);const full=jet.scale.y,peak=jet.material.uniforms.strength.value;atPort(2.2);const fades=jet.visible&&jet.scale.y===full&&jet.material.uniforms.strength.value<peak;atPort(4);const gone=!jet.visible;atPort(14.9);return early>0&&early<full&&fades&&gone&&jet.visible})()","expect":true}
+  ]
+}

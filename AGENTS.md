@@ -232,6 +232,11 @@ under the lounge. The underpass is outdoors even below zero.
 npm run shot -- landscape.json
 ```
 
+Giles approved the [spaceport lights and vent](docs/DESIGN.md#interstice-follow-up)
+at `?survey=ferry`, with the moving cloud texture. Keep the lights steady
+and omit the jet for reduced motion. Discuss moving vehicles with Giles
+after the lounge coffee steam and before building them.
+
 ## Commands
 
 ```
@@ -490,9 +495,7 @@ turn of script.)
 ## Voice
 
 Giles completed the [listening trial](docs/VOICE-LISTENING.md) and
-approved the revised airlock on the live site. Before resuming the
-greenhouse, discuss the [Interstice motion ideas](docs/DESIGN.md#interstice-follow-up)
-with him. They are inspiration only.
+approved the revised airlock on the live site.
 
 Read “The page's side” and “What lies between two people” in
 `node_modules/wwwad-core/docs/VOICE.md` before changing voice. Keep

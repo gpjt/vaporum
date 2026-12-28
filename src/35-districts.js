@@ -5,10 +5,26 @@ const tankSkin=new THREE.SphereGeometry(1,12,7);
 function tank(c,x,y,z,w,h,d){
   stamp(tankSkin,c,pose(x,y,z,0,0,0).scale(V(w,h,d)));
 }
-function mast(x,y,z,h){
+function mast(x,y,z,h,signal,lightScale=1){
   drum(navy,x,y+.31*h,z,.16,h*.62,.11,0,0,0,6);
   drum(ivory,x,y+.8*h,z,.075,h*.4,.043,0,0,0,6);
-  box(0xff841b,x,y+h,z,.23,.27,.23,2);
+  if(signal==='blink'){
+    // Keep the original painted lens, in its own mesh so only it blinks.
+    const rest=data;
+    data=batchData();
+    box(0xff841b,x,y+h,z,.23,.27,.23,2);
+    const lens=flush(false);
+    data=rest;
+    lens.name='Ferry mast light';
+    if(!REDUCED) animated.push(t=>{lens.visible=(TEST?t:Date.now()/1000)%1<.2;});
+  }else{
+    box(alloy,x,y+h,z,.24,.18,.24);
+    const lamp=new THREE.Sprite(signal);
+    lamp.position.set(x,y+h+.32,z).applyMatrix4(frameMatrix);
+    lamp.scale.setScalar(3.55*lightScale);
+    scene.add(lamp);
+    return lamp;
+  }
 }
 function serviceCart(x,y,z,yaw=0){
   local(x,y,z,yaw,()=>{
@@ -61,10 +77,10 @@ function fusionStation(){
       tank(ivory,x,9.2,-13.6,1.45,.9,1.45);
       drum(teal,x,8.45,-13.6,1.48,.77,1.48,0,0,0,12);
     }
-    mast(-12.2,0,-9,14);
+    gantryMast(-12.2,0,-9,14,.66);
     box(alloy,6,5,-12,6,9,4);
     box(navy,6,8.3,-12,6.17,1.1,4.13);
-    mast(7,9.5,-12,6);
+    gantryMast(7,9.5,-12,6,1.85);
     for(const h of [6.8,7.44])rod(sand,[-11,h,-13.6],[5,h,-13.6],.23);
     box(gold,6,9.44,-12,6.38,.42,4.28);
     serviceCart(9,.02,13.16,.95);
@@ -106,13 +122,17 @@ function ferry(){
   }
   drum(ivory,0,13.42,0,3.24,1.04,1.94,0,0,0,16);
   drum(navy,0,14.2,0,1.31,.59,1.31,0,0,0,12);
-  mast(-2.2,13.31,0,3.7);
+  mast(-2.2,13.31,0,3.7,'blink');
 }
 function spaceport(){
   local(apron[0],8.5,apron[1],1.02,()=>{
+    const apronEdge=signalLamp('Apron','#ffa311');
     drum(0x827d80,0,.08,0,13.3,.24,13.3,0,0,0,40);
     hoop(ivory,0,.19,0,10,.17,PI/2,0,0,40);
-    local(0,.2,0,.20,ferry);
+    local(0,.2,0,.20,()=>{
+      ferry();
+      ferryVent();
+    });
     // Boarding gallery, service lift and striped hoist.
     box(navy,10.2,6,0,2.5,12,2.15);
     box(ivory,10.2,10.46,0,3.13,3.5,3.6);
@@ -127,13 +147,14 @@ function spaceport(){
       for(let i=0;i<7;i++)box(alloy,x,1.42+i*2.17,0,.34,.21,3.1,0,.63);
     }
     box(gold,9.5,15.74,0,5.17,.54,1.52);
-    mast(11.25,15.84,0,4.15);
+    gantryMast(11.25,15.84,0,4.15,0).name='Ferry gantry';
     serviceCart(-9.6,.25,3.9,.37);
     for(let j=0;j<5;j++){
       box(j===0?red:ivory,12-j*2.4,1.07,9.94,2.25,1.72,1.91);
       box(navy,12-j*2.4,.36,9.94,2.32,.42,2.13);
     }
-    for(const x of [-14,14])mast(x,.2,6,6);
+    for(const x of [-14,14])mast(x,.2,6,6,apronEdge);
+    if(!REDUCED) animated.push(t=>signalCycle(TEST?t:Date.now()/1000,apronEdge));
   });
   flush(false);
 }
@@ -209,8 +230,8 @@ function freightLine(){
   const x=apron[0]+5.28,z=apron[1]-8.61;
   conduit(-83,-119,x,z);
   box(ivory,x,10.94,z,3.14,5.67,3.34);
-  mast(-56,10.83,-133,4);
-  mast(-39,15.1,-146,6.65);
+  gantryMast(-56,10.83,-133,4,1.04);
+  gantryMast(-39,15.1,-146,6.65,2.06);
   serviceCart(-32,8.5,-140,-.46);
   // Field substation, bus bars and low support beams.
   box(ivory,-18,9.34,-150,3.27,1.92,4.19);
@@ -262,8 +283,8 @@ function southDistrict(){
   conduit(1,84,14,86);
   conduit(1,84,10,95);
   box(sand,1,20.23,84,5.32,1.36,3.21);
-  mast(-.3,20,84,8);
-  mast(2.65,20,84,4.3);
+  gantryMast(-.3,20,84,8,.29);
+  gantryMast(2.65,20,84,4.3,1.35);
   serviceCart(-9,8.6,81,.2);
   flush(false);
 }
@@ -323,7 +344,7 @@ function processingYard(){
   }
   conduit(-94,0,-82,1);
   aerial(-90,-13,4.9,.95);
-  mast(-88,9.98,2,11.24);
+  gantryMast(-88,9.98,2,11.24,2.24);
   serviceCart(-77,8.6,6,-.6);
   for(let i=0;i<2;i++){
     local(-84-i*9,8.5,15+i*13,.51-i*.7,()=>{

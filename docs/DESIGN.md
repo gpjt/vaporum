@@ -11,8 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Discuss the [four ideas for motion](#interstice-follow-up) with Giles
-  before returning to the greenhouse.
+- Try [steam over the lounge coffee cups](#interstice-follow-up).
+  Discuss moving vehicles with him before animating any.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -26,9 +26,36 @@ the rim from the Artemis Lounge.
 
 ### Interstice follow-up
 
-**Ideas to discuss with Giles.** The Interstice artist gave the view
-from the Artemis Lounge a little motion. These notes describe that
-picture. The choice of effects, shapes and timings for Vaporum is open.
+**The view from Artemis.** Open `?survey=ferry` in the Artemis Lounge.
+The ferry mast blinks amber for 0.2 seconds every second. Keep its
+original tiny painted lens without a halo.
+The hoist and seven other masts carry small red beacons with a faint
+halo. Each flashes twice every 2.8 seconds, starting at different times.
+Going clockwise from the ferry, look for the low light over the tube
+and the high one on the round station at `?survey=rail`, two behind
+the tokamak at `?survey=power`, two above the south district at
+`?survey=town` and one by the dish at `?survey=works`.
+
+Two amber lamps mark the edges of the apron together every 4.3 seconds. Watch the
+left tank for 15 seconds to see a short vent from just above the red
+band. From the west plain the crater rim hides the vent but leaves
+the beacon visible.
+
+Giles approved the lights and the second version of the vent. Every
+13.7 seconds a jet expands from the valve and fades in place. Three
+scales of the existing paper grain move outwards through the jet,
+breaking it into patches even after it reaches full length.
+
+The lights and valve use wall time so visitors can watch together.
+Reduced motion holds the lights steady and omits the jet. To check
+the timing and see the view from both levels, run
+
+```
+npm run shot -- spaceport.json
+```
+
+**Inspiration from the Interstice.** These notes describe the artist's
+view from the Artemis Lounge in the portal picture.
 
 - **Coffee steam.** On two tulip tables a warm white wisp rises straight
   from each cup in still air. It widens from one cup width to three and
