@@ -112,9 +112,9 @@ Build the garden around the tree.
    4 m up. A 32 m cylinder replaces the twelve legs and leaves a 5 m
    overhang. Follow the gold pipe from the water gallery into the
    wall. Walk a lap under the deck and check the view from the road.
-2. Try a gently uneven green lawn with variations in colour, bare soil
-   round the roots and scattered fig leaves. Lose the individual round
-   surrounds. Leave some lawn open for people to gather.
+2. Try the lawn at `?survey=lawn`. Step right for fallen leaves
+   and bare soil between the buttresses. Leave some lawn open for
+   people to gather when laying out the beds and paths.
 3. Give the bark more texture and refine the foliage. Keep the shape.
 4. Revisit the paths, pool and planting with Giles. Include two quiet
    spots with tables and chairs where friends can sit and chat away
@@ -130,19 +130,22 @@ Check the viewpoints and the radio walk with
 npm run shot -- foundation.json
 ```
 
-Open `?survey=fig` for the west entrance, buttresses, canopy, east glass,
+Open `?survey=fig` for the west entrance, lawn, fallen leaves, buttresses, canopy, east glass,
 view from Artemis and shadow on the north-east crater wall. Start at
 `?survey=shadow` to see the last view directly. Both the shadow map
 and the check for a clear view of the Sun use the painted leaf shapes.
 The fig stands beneath the oculus. Its outermost
 leaf planes reach about 18.4 m above the floor and span roughly 28 m.
 Five groups of aerial roots have reached the ground. Walk a full circle
-between them and the main root bed. The circular soil beds are temporary
-and the rest of the floor is still bare.
+between them and the trunk.
 
-`src/42-fig.js` builds the wood, paints the leafy sprays and lays down
-the shade. At the same 840 × 560 view from Artemis, the empty dome took
-78 calls and 194,125 triangles and the fig study took 81 and 251,359.
+`src/42-fig.js` builds the wood and paints the leafy sprays.
+`src/42-lawn.js` uses their positions to paint the shade and the
+root tips to shape the patches of earth. Short tufts and folded leaves
+give the lawn texture while the walking surface stays level at 4 m.
+At 840 × 560 looking across the lawn from (25, 5.68, −9) towards
+(32, 3.54, −17), the deck with round beds took 24 draw calls and
+170,440 triangles. The lawn took 25 calls and 172,618 triangles.
 Check the roof clearance and the tour with
 
 ```

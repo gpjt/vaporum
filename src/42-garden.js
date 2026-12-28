@@ -5,11 +5,12 @@ function garden(){
   const door=(dx,dz)=>dx<0 && dz>0 && ((dz>9 && dz<13)||(-dx>9 && -dx<13));
   floors.push({x0:cx-r,x1:cx+r,z0:cz-r,z1:cz+r,y:4,
     in:(x,z)=>Math.hypot(x-cx,z-cz)<=r});
-  // The bands are part of the floor, with no overlapping faces.
+  // Keep a narrow service strip under the glazing. The lawn meets
+  // its inner edge and the two ochre thresholds cover the joins.
+  const lawnRadius=20.25;
   interior=true;
-  let inner=0;
-  for(const [outer,c] of [[2.04,0xe5ca9d],[2.12,gold],[19.1,0xe5ca9d],
-    [19.17,gold],[19.26,0xe5ca9d],[19.4,teal],[r,0xe5ca9d]]){
+  let inner=lawnRadius;
+  for(const [outer,c] of [[20.33,teal],[20.41,gold],[r,0xe5ca9d]]){
     stamp(new THREE.RingGeometry(inner,outer,96),c,pose(cx,4,cz,-PI/2,0,0));
     inner=outer;
   }
@@ -75,7 +76,7 @@ function garden(){
   hoop(gold,cx,24.96,cz,1.78,.069,PI/2,0,0,48);
   flush();
   gardenLinks();
-  moretonBayFig(cx,cz);
+  moretonBayFig(cx,cz,lawnRadius);
 }
 
 // A 32 m root chamber beneath the 42 m deck. Keep the whole shaded

@@ -1,12 +1,12 @@
 // A Moreton Bay fig for the glasshouse. Dimensions are local to the root
 // collar. Keep this study independent of the random sequence in the rooms.
-function moretonBayFig(cx,cz){
+function moretonBayFig(cx,cz,lawnRadius){
   let state=1869;
   function roll(){ state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296; }
   const between=(a,b)=>a+roll()*(b-a);
   const radial=(a,r,h)=>V(Math.cos(a)*r,h,Math.sin(a)*r);
   const bark=new THREE.Color(0xa58a70), wood=[], tones=[], faces=[], sprays=[];
-  const beds=[[0,0,4.35]];
+  const roots=[[0,0,3.35]];
   const base=V(cx,4,cz);
 
   // Sweep a fluted section along a crooked limb. Carry its axes round
@@ -57,6 +57,8 @@ function moretonBayFig(cx,cz){
     const lateral=radial(a+PI/2,1,0);
     const ridge=t=>radial(a+twist*Math.sin(5*t),.78+(reach-.78)*t,
       rise*(1-t)**2.4+.29*Math.sin(PI*t)-.02);
+    const tip=ridge(1);
+    roots.push([tip.x,tip.z,.65+width]);
     rings(14,12,t=>{
       const top=ridge(t), w=width*(1-.95*t);
       return angle=>{
@@ -79,7 +81,7 @@ function moretonBayFig(cx,cz){
     const p=bough.getPoint(t);
     const foot=p.clone().add(radial(roll()*TAU,between(.19,.89),-p.y));
     const spread=r*1.72;
-    beds.push([foot.x,foot.z,spread]);
+    roots.push([foot.x,foot.z,spread]);
     roundSolid(cx+foot.x,cz+foot.z,spread,4+p.y,4);
     const twist=between(-1.6,1.6);
     for(let i=0;i<11;i++){
@@ -160,15 +162,10 @@ function moretonBayFig(cx,cz){
   geometry.setIndex(faces);geometry.computeVertexNormals();
   interior=true;
   stamp(geometry,0,pose(cx,4,cz,0,0,0));
-  for(const [x,z,r] of beds){
-    const seg=r>1?64:32;
-    drum(0x53332a,cx+x,4.025,cz+z,r,.055,r,0,0,0,seg);
-    hoop(sand,cx+x,4.043,cz+z,r,.053,PI/2,0,0,seg);
-  }
   interior=false;
   flush().name='Moreton Bay fig';
   figCrown(base,sprays,roll);
-  figShade(base,sprays,beds,roll);
+  gardenLawn(base,lawnRadius,sprays,roots,roll);
 }
 
 // Paint a spray of glossy, pointed leaves once. Each twig carries a fan
@@ -233,29 +230,4 @@ function figCrown(base,sprays,roll){
   // The fixed shadow map uses the same leaf cutouts as the visible crown.
   leaves.castShadow=true;
   leaves.name='Fig canopy';leaves.position.copy(base);scene.add(leaves);
-}
-
-// The glasshouse deck has painted indoor lighting. Lay the canopy
-// shade and the darker contact at the roots in one transparent wash.
-function figShade(base,sprays,beds,roll){
-  const map=sheet(768,768,c=>{
-    c.translate(384,384);c.scale(20,20);
-    function wash(x,z,r,density){
-      const g=c.createRadialGradient(x,z,0,x,z,r);
-      g.addColorStop(0,'rgba(40,26,48,'+density+')');g.addColorStop(1,'rgba(40,26,48,0)');
-      c.fillStyle=g;c.fillRect(x-r,z-r,2*r,2*r);
-    }
-    wash(0,0,14,.32);
-    for(const p of sprays){
-      const x=p.x+1.6,z=p.z-1;
-      wash(x,z,2.38,.092);
-      c.fillStyle='#42294513';
-      for(let i=0;i<17;i++){
-        c.beginPath();c.ellipse(x+roll()*3-1.5,z+roll()*3-1.5,.14+roll()*.27,.14,roll()*PI,0,TAU);c.fill();
-      }
-    }
-    for(const [x,z,r] of beds)wash(x,z,r*1.9,.76);
-  });
-  const m=card(map,base.x,base.y+.011,base.z,38.4,38.4,0,-PI/2,true);
-  m.material.depthWrite=false;
 }
