@@ -120,6 +120,16 @@ function installDebug() {
     },
     lockPhase, voiceBetween,
     sky: () => ({sun:sunlight.visible, glare:glare.visible}),
+    gardenLoop(reverse) {
+      const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+      curve.setAttribute('d',gardenPaths[0]);
+      const length=curve.getTotalLength(),n=Math.ceil(length/.5);
+      const points=Array.from({length:n+1},(_,i)=>{
+        const p=curve.getPointAtLength(i*length/n);
+        return [32+p.x,-17+p.y];
+      });
+      return this.trace(reverse?points.reverse():points,4);
+    },
     teaWalk(from,to) {
       const {path}=teaRoute(teaStops[from],teaStops[to]);
       return this.trace(path.map(({x,z})=>[x,z]),4);

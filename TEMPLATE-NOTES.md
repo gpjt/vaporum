@@ -41,3 +41,7 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
 - When the check could not launch Git, it printed a diagnostic and
   exited successfully. Return a failure status when the check itself
   could not run, while retaining success for an ordinary list of hits.
+- During a render, Three reported a shader compilation error on the
+  browser console and the affected geometry was missing. The shot tool
+  printed the error but reported zero problems. Count shader compilation
+  failures as errors so a broken render cannot pass unnoticed.

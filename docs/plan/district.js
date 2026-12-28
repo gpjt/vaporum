@@ -9,8 +9,8 @@ const oldMark=(x,y,r)=>dot(x,y,r,'none','stroke="#fff9ee" stroke-width="4"')+
   dot(x,y,r,'none','stroke="#ab2c14" stroke-width="2.4" stroke-dasharray="6 4"');
 // The same floor and light for either size of lounge.
 const groundArt=scale(floorR/41.8,basin())+rect(-100,-100,200,200,'url(#grid)',0,'opacity=".72"');
-const station=railway(32)+lock()+tube(-19,7,11,3.6,-90)+tube(-8,-17,21,4,-90)+
-  tube(16,-6,9,4)+tube(-6,3.6,11,3.2,-90)+tube(-8,-38,52,6)+hall()+water();
+const station=railway(32)+lock()+tube(-19,7,11,3.6,-90)+
+  tube(-5,-6,21.3,4,-90)+tube(-5,3.6,28,3.2,-90)+tube(21,-1.3,3.3,4)+tube(-8,-38,52,6)+hall()+water();
 const road='M-12 29 H16 A9 9 0 0 0 25 20 V15 A5 5 0 0 1 30 10 H32 A27 27 0 0 0 32 -44 H5';
 function service(){
   const cart=seq(3,i=>rect(-1.83,-2.14+1.67*i,3.66,1,ink,.29))+
@@ -61,8 +61,9 @@ function inShadow(x,z){
     if((a>=-21 && a<=9 && c>=13 && c<=27 && h<9) ||
        (a>=4 && a<=18 && c>=2 && c<=10 && h<7) ||
        (h<7.5 && ((a>=-11 && a<=-5 && c>=-41 && c<=13) ||
-         (a>=-8 && a<=12 && c>=-19 && c<=-15) ||
-         (a>=-5 && a<=4 && c>=2 && c<=5.2))))return true;
+         (a>=-5 && a<=16.3 && c>=-8 && c<=-4) ||
+         (a>=19 && a<=23 && c>=-1.3 && c<=2) ||
+         (a>=-5 && a<=23 && c>=2 && c<=5.2))))return true;
   }
   return false;
 }
@@ -94,7 +95,7 @@ function district(surface){
     for(let i=0;i<3;i++)s+=at(-60+6*i,50+5*i,
       line([[-9,0],[6,0]],red,.92)+poly([[9,0],[5,-1.7],[5,1.7]],red),-35);
   }else{
-    s+=trail('M-1.65 22.35 V20 H-8 V-41')+trail('M-8 -17 H19 Q14 -12 21 -8 L16 -3 V3.6 H-8',sea);
+    s+=trail('M-1.65 22.35 V20 H-8 V-41')+trail('M-8 -6 H21 V3.6 H-8',sea);
     s+=line([[6.55,21.94],[25,15.1]],red,.56,'stroke-dasharray="1 .94"')+dot(6.55,21.94,.85,gold);
   }
   return face(s,.26);

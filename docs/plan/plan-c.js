@@ -1,6 +1,8 @@
 // Plan C is a drawing only. The size switch, places and distance tool
 // have no connection to the live site or its voice controls.
 let view='district', selected=-1, compare=false, listening=false, focusAt=null;
+let asBuilt=false;
+const tableGap=Math.hypot(fernTable[0]-orchardTable[0],fernTable[1]-orchardTable[1]);
 const sheets=['district','lounge','garden','surface'];
 const pressed=(button,on)=>button.setAttribute('aria-pressed',String(on));
 const metres=v=>v.toFixed(1)+' m';
@@ -29,21 +31,31 @@ function plate(){
       'Three 15 cm risers bring you down to the carpet. A low backrest separates the group from the window walk. The table leaves room to stand and talk while sitting remains a future possibility.']
   };
   if(view==='garden')return {
-    cap:'03 / Botanical garden',title:'A turn round the palms',
-    intro:'Arrive through the west door. A broad path divides beneath the palms. Take the long way round the pool or turn south past the beds and follow the water pipe back to the gallery.',
+    cap:'03 / Botanical garden · '+(asBuilt?'Fig only':'First walk'),
+    title:asBuilt?'Room beneath the branches':'A walk round the fig',
+    intro:asBuilt?'Five aerial roots have reached the lawn. Follow the dotted circle between them and the trunk. The rust dashes mark the edges where walkers stop.':
+      'From the promenade, take the left fork through the palms to the lily pool. Come back through the orchard and follow the pipe to the water gallery. Or step onto the grass and walk between the roots.',
     dimension:'42 m across · 1,385 m² · deck +4 m',
-    scale:7.92,unit:5,draw:()=>gardenArt,old:10,
-    hint:'The west door meets the promenade. The south-west door leads to the water gallery.',
-    pins:[
-      ['Palms',-138,-106,[-11,-10],'Under the canopy','The path disappears between tall stands of palms. Leave a gap where people can step out of the stream of walkers to look up.','Up to 18 m of planting height'],
-      ['Lily pool',-144,38,[-2,4.2],'By the water','Follow the sound of water to a bench on the south bank. Face across the pool and watch people emerge from the palms.','A clearing about 4 m across'],
-      ['East glass',139,47,[17,0],'The last tree on the Moon','The path runs right up to a low window. Leave a clear view over the bare ground towards the eastern wall.','About 19 m from the pool bench'],
-      ['Orchard',112,137,[8,8.5],'Under the fruit trees','A modest orchard beyond the pool. Let visitors get close enough to see the fruit. The path returns to the north walk through the quieter eastern side.','Two rows of three trees'],
-      ['Food beds',-66,175,[-4,9],'Lunch for the station','Low hydroponic beds fill the opening by the water gallery. Leave space between the beds to see the pipework.','Four beds · 4.5 m long'],
-      ['Fern walk',42,-180,[-1,-14],'Far from the doors','Put a bench under the fronds at the furthest turn. The loop gives walkers a second way out if friends have stopped to talk.','About 18 m from the pool bench']
+    scale:7.92,unit:5,draw:()=>asBuilt?builtGarden:gardenArt,old:10,
+    hint:'Green dashes trace the canopy overhead. Dots mark the walk on grass.'+(asBuilt?'':' Choose Fig only to lift off the proposed planting, paths and furniture.'),
+    pins:asBuilt?[
+      ['Fig',-152,-71,[0,0],'Where the branches meet','The trunk sits under the oculus. Its flared buttresses run out across the soil. The drawing shows their tips inside the circular walking limit.','8.6 m across the walking limit'],
+      ['Air roots',139,63,figFeet[0],'Five living columns','These are the positions and widths used for walking in the model. The thickest column is west of the trunk. The widest opening faces both doors.','About 1 to 2.4 m across'],
+      ['Canopy',55,-171,[3.61,-13.47],'A roof of leaves','The outline follows the outer reach of the foliage in the model. Look for pockets of open lawn between the leaves and the glass.','Roughly 28 m across · 18.4 m high'],
+      ['Promenade',-143,140,[-15.7,11],'The way in','The traveller with his tea turns north here, then stops to look back towards the promenade. Keep that short walk clear.','West door · 4 m opening'],
+      ['Water',-22,176,[-11,15.7],'Back by the tanks','Step through the south door and turn right into the water gallery. The two entrances share the same patch of lawn.','South door · 4 m opening']
+    ]:[
+      ['Fig',-157,-16,[0,0],'Among the roots','Keep the centre as open lawn. Five aerial roots frame the walk around the buttresses. The dotted circuit is already walkable.','About 34 m round on the grass'],
+      ['Palms',-146,-94,[-13.8,-7],'The shady way in','Try a stand of palms against the west glass. Keep their taller crowns in the gap between the fig and the dome.','West side · beyond the tea stop'],
+      ['Fern table',-45,-178,fernTable,'Tea beneath the ferns','A short spur leads off the north walk. Four chairs face inwards, with a glimpse of the pool through the fronds.','About '+metres(tableGap)+' from the orchard table'],
+      ['Lily pool',126,-144,poolBench,'By the water','Move the pool into the north-east crescent of open sky. Sit on the inner bank with the path behind you and look out across the lilies towards the crater wall.','Bench on the south-west bank'],
+      ['East glass',146,-23,eastBench,'The edge of the garden','Keep a gap in the planting and let the path run out to the east window. A bench faces the lunar surface.','About 3 m from the glass'],
+      ['Orchard table',135,118,orchardTable,'Tea by the orchard','The two tables sit on opposite sides of the garden. Step off the path here for a view back towards the tree, with the orchard at your shoulder.','Four chairs · 4.6 m clearing'],
+      ['Fruit trees',64,172,[8.2,16],'Under the fruit trees','Try two short rows along the curve of the glass, within picking distance of the return path. Leave room to get between the trees.','Six small trees · south-east'],
+      ['Food beds',-58,180,[-3.6,15.22],'Lunch for the station','Four low hydroponic beds catch the light beyond the fig. Follow the gold pipe west to the water gallery.','Four beds · 4.5 m long']
     ],
-    cut:['West to east · garden section','Glass above the canopy',[-22.4,-24.5,44.8,28.5],sectionGarden,
-      'Try a full hemisphere first. Its crown stands 10 m above the lounge floor. Keep the taller trees towards the west, open the view from the pool to the east and test the silhouette from the lounge before settling the roof profile.']
+    cut:['West to east · garden elevation','The fig under glass',[-22.4,-24.5,44.8,31],sectionGarden,
+      'The tallest leaves reach 18.4 m above the lawn, about 2.6 m below the top of the dome. The glasshouse overhangs its root chamber by 5 m on either side. The figures give the scale of the space beneath the branches.']
   };
   if(view==='surface')return {
     cap:'04 / Surface excursions', title:'A walk in company',
@@ -70,11 +82,11 @@ function plate(){
     hint:'Tap a place for details. Switch the lounge between 30 m and 45 m across.',
     pins:[
       ['Artemis',-96,-160,towerAt,'Above the promenade','Move the tower 17 m north along the same axis. The larger option keeps the same stair and bar. At this diameter there is '+metres(gap)+' between the outlines of the lounge and garden.','Diameter '+2*r+' m · floor +15 m','lounge'],
-      ['Garden',123,-121,gardenAt,'Two ways through','A 42 m glasshouse replaces the little test garden. Walk in from the promenade, wander through the palms and come back past the reclamation tanks.','Diameter 42 m · crown +25 m','garden'],
+      ['Garden',123,-121,gardenAt,'Two ways through','A 42 m glasshouse replaces the little test garden. Walk in from the promenade, walk under the fig and come back past the reclamation tanks.','Diameter 42 m · crown +25 m','garden'],
       ['Arrivals',-97,107,[-6,20],'Keep the first view','Leave the gate, information desk and parked rover in place. The garden grows away from the view through the east window. Check what still breaks the skyline when the rim moves.','Hall 30 × 14 m · deck +4 m'],
       ['Station',-144,34,[-21,7],'A longer view of the line','Run the rails north and south through the new floor. Keep the existing platform and glazed link to the promenade. Cross beneath the fenced line on the western walk.','Track centre x = −25 m','surface'],
       ['Airlock',-140,-37,[-15,-14],'The way out','Leave the airlock and the ramp in place. There is now room outside for a walk well away from the buildings. Try the western plain or the southern bend.','Surface at 0 m','surface'],
-      ['Water',93,85,[13,4],'The return route','Connect the second door in the garden to the east end of the water gallery. Follow the water from the beds to the tanks. A new 9 m link closes the loop back to the promenade.','Gallery floor +4 m','garden'],
+      ['Water',93,85,[13,4],'The return route','Connect the second door in the garden to the east end of the water gallery. Follow the water from the beds to the tanks. The gallery leads straight back to the promenade.','Gallery floor +4 m','garden'],
       ['Open ground',28,157,[11,52],'Out on the dust','Keep the southern ground open. Two friends can look back at the city together and see people approaching from a long way off.','About 25 m south of Arrivals','surface']
     ],
     cut:['North to south · section at x = −8 m','From the stair to Arrivals',[-73,-26,110,36],sectionDistrict,
@@ -107,7 +119,8 @@ function note(){
   const advice={
     district:['Reading the plan','Try the old footprint','B outline puts the original floor, lounge and garden back in their old positions to show where the extra room goes.'],
     lounge:['A place to meet','How close is the bar?','The pit centre is '+metres(Math.hypot(pitCentre()[0]-5.45,pitCentre()[1]+.5))+' from the middle of the counter. Choose The pit and switch on the 12 m radius to see which tables fall inside it.'],
-    garden:['The long way round','Where would you stop?','The pool, the fern walk and the eastern window each have a place for two people to talk. Try the 12 m circle at each bench.'],
+    garden:asBuilt?['On the lawn','Where would you plant?','The five small brown islands are the rooted columns. Choose Fig only again to put the proposed garden back around them.']:
+      ['Two quiet tables','Where would you stop?','The tables are '+metres(tableGap)+' apart. Select either table and try the 12 m radius to see how close the paths and benches come.'],
     surface:['Space to talk','Beyond the station','Choose West plain and try the 12 m circle. The whole circle fits between the ramp and the start of the slope.']
   }[view];
   $('#note').innerHTML=pin?'<small>'+dim+'</small><h3>'+(selected+1)+' · '+title+'</h3><p>'+txt+'</p>'+
@@ -133,6 +146,8 @@ function show(){
   document.querySelectorAll('[data-view]').forEach(btn=>pressed(btn,btn.dataset.view===view));
   document.querySelectorAll('[data-size]').forEach(btn=>pressed(btn,+btn.dataset.size===loungeR*2));
   $('.sizes').hidden=view==='garden';
+  $('#built').hidden=view!=='garden';
+  pressed($('#built'),asBuilt);
   const [cap,title,box,cut,caption]=info.cut;
   $('#sectionTitle').innerHTML=heading(cap,title);
   $('#sectionText').textContent=caption;
@@ -168,6 +183,9 @@ map.onclick=e=>{
   const k=plate().scale;
   focusAt=[x/k,y/k];selected=-1;note();tools();
 };
+$('#built').onclick=()=>{
+  asBuilt=!asBuilt;selected=-1;focusAt=null;show();
+};
 $('#range').onclick=()=>{listening=!listening;tools()};
 $('#old').onclick=()=>{compare=!compare;tools()};
 document.querySelectorAll('[data-size]').forEach(el=>el.onclick=()=>{
@@ -176,7 +194,7 @@ document.querySelectorAll('[data-size]').forEach(el=>el.onclick=()=>{
 function navigate(){
   const key=location.hash.slice(1);
   view=sheets.includes(key)?key:'district';
-  selected=-1;focusAt=null;listening=false;
+  selected=-1;focusAt=null;listening=false;asBuilt=false;
   show();window.scrollTo(0,0);
 }
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>{location.hash=el.dataset.view});

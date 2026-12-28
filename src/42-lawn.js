@@ -31,6 +31,7 @@ function gardenLawn(base,radius,sprays,roots,roll){
   const map=sheet(1024,1024,(c,w)=>{
     c.drawImage(field,0,0,w,w);
     c.translate(w/2,w/2);c.scale(w/(2*radius),w/(2*radius));
+    const paved=gardenPaving(c,radius);
     function shade(x,z,r,density){
       const g=c.createRadialGradient(x,z,0,x,z,r);
       g.addColorStop(0,'rgba(47,32,31,'+density+')');g.addColorStop(1,'rgba(47,32,31,0)');
@@ -46,6 +47,14 @@ function gardenLawn(base,radius,sprays,roots,roll){
       }
     }
     for(const [x,z,r] of roots)shade(x,z,r*1.46,.44);
+    for(const [x,z] of [...grove,...fruitTrees]){
+      shade(x,z,2.1,.48);shade(x,z,.79,.69);
+    }
+    for(const row of glassBorder)for(const [x,z] of row)shade(x,z,1.14,.59);
+    for(const [x,z] of fernBeds)shade(x,z,1.81,.61);
+    for(const [x,z,a] of gardenBenches)
+      for(let j=-1;j<=1;j++)shade(x+j*.92*Math.cos(a),z+j*.92*Math.sin(a),1.25,.46);
+    for(const x of foodRows)for(let j=-2;j<=2;j++)shade(x,15.58+j,1.59,.48);
 
     // Short strokes following the lie of the grass. Raise a few into
     // little fans of blades, especially at the edges of the bare earth.
@@ -55,7 +64,8 @@ function gardenLawn(base,radius,sprays,roots,roll){
       const x=Math.cos(a)*d,z=Math.sin(a)*d;
       const k=Math.floor(n/2+z*scale)*n+Math.floor(n/2+x*scale);
       const turf=grass[k],dx=.09*ripple(x,z),size=.025+.058*roll();
-      c.fillStyle=roll()<.54?'#25351e36':'#fff79d4a';
+      const path=paved(x,z);
+      c.fillStyle=roll()<.54?(path?'#99521923':'#25351e36'):(path?'#fffbd93a':'#fff79d4a');
       c.beginPath();
       for(let j=0;j<4;j++){
         const u=x+roll()*.12,v=z+roll()*.09;
@@ -64,7 +74,7 @@ function gardenLawn(base,radius,sprays,roots,roll){
       c.fill();
       if(turf<.22 || roll()>(turf<.93?.58:.048))continue;
       // The rectangular door sills extend a little way onto the lawn.
-      if((x< -15.5 && Math.abs(z-11)<2.2) || (z>15.5 && Math.abs(x+11)<2.2))continue;
+      if(path || (x< -15.5 && Math.abs(z-11)<2.2) || (z>15.5 && Math.abs(x+11)<2.2))continue;
       tip.set(roll()<.5?0xc1cf51:0x91ac42);
       const light=.37+.63*easeRange(3,13,d);
       for(let j=0;j<4;j++){

@@ -15,15 +15,41 @@ async function check(browser,width,height,isMobile) {
   const use=selector=>isMobile?page.locator(selector).tap():page.locator(selector).click();
   await page.goto(address+'#lounge');
   await page.waitForSelector('[data-view=lounge][aria-pressed=true]');
-  for(const [view,count] of [['district',7],['lounge',6],['garden',6],['surface',6]]){
-    await use('[data-view='+view+']');
-    await page.waitForSelector('[data-view='+view+'][aria-pressed=true]');
+  let callouts=0;
+  async function checkPins(count){
+    callouts+=count;
     assert.equal(await page.locator('.pin').count(),count);
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    assert(await page.evaluate(()=>!document.querySelector('#map').innerHTML.includes('NaN')));
     for(let i=0;i<count;i++){
       await use('.pin[data-id="'+i+'"] rect:last-of-type');
       assert.match(await page.locator('#note h3').innerText(),new RegExp('^'+(i+1)+' ·'));
+    }
+  }
+  for(const [view,count] of [['district',7],['lounge',6],['garden',8],['surface',6]]){
+    await use('[data-view='+view+']');
+    await page.waitForSelector('[data-view='+view+'][aria-pressed=true]');
+    assert.equal(await page.locator('#built').isVisible(),view==='garden');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await page.evaluate(()=>!document.querySelector('#map').innerHTML.includes('NaN')));
+    await checkPins(count);
+    if(view==='garden'){
+      // Sample the centre line every 10 cm. Allow for the width of
+      // the proposed path and for the visitor on the existing lawn walk.
+      assert(await page.evaluate(()=>{
+        const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d',gardenPaths[0]);
+        const length=path.getTotalLength();
+        const roots=[[0,0,4.3],...figFeet];
+        for(let i=0;i<length;i+=.1){
+          const {x,y}=path.getPointAtLength(i);
+          if(roots.some(([u,v,r])=>Math.hypot(u-x,v-y)<r+mainWidth/2+.14))return false;
+        }
+        return figFeet.length===5 && figFeet.every(([x,z,r])=>Math.hypot(x,z)-r>5.45+.38);
+      }));
+      await use('#built');
+      await checkPins(5);
+      assert.match(await page.locator('#caption h2').innerText(),/beneath the branches/);
+      await use('#built');
+      assert.equal(await page.locator('.pin').count(),count);
     }
     await use('#old');
     assert.equal(await page.locator('#comparison circle').count(),view==='garden'||view==='lounge'?2:6);
@@ -53,7 +79,7 @@ async function check(browser,width,height,isMobile) {
   }
   assert.equal(await page.locator('.pin').count(),8);
   assert.deepEqual(errors,[]);
-  console.log(width+' px · 25 callouts, both sizes, overlays, links and plan B passed');
+  console.log(width+' px · '+callouts+' callouts, garden clearances, both sizes, overlays, links and plan B passed');
   await page.close();
 }
 

@@ -1,0 +1,248 @@
+// Plant groups for a first walk round the garden. Work in metres from
+// the trunk. Batch the leaves by bed so each side can be culled together.
+function gardenPlanting(cx,cz){
+  const roll=figRandom(1979);
+  const pick=list=>list[Math.floor(roll()*list.length)];
+  const out=(angle,r,h)=>V(r*Math.sin(angle),h,r*Math.cos(angle));
+  const shadeGreens=[0x345f36,0x356f42,0x678739,0x568b49,0x42774c];
+  const brightGreens=[0x7d9e36,0x529342,0x91ae45,0x659939,0x83a44d];
+  const colours=new Map();
+  let points=[],tones=[],flex=[],faces=[];
+  // Give each blade or whole frond a rhythm of its own without changing
+  // the sequence used to grow the plants. Longer leaves respond more slowly.
+  const breeze=figRandom(825);
+  let air,phase,rate;
+  function rhythm(base,length){
+    air=base.x*.76-base.z*.53;
+    phase=TAU*breeze();
+    rate=Math.round((225+95*breeze())/(1+length*.43))/100;
+  }
+  function vertex(p,c,t,f=0){
+    if(!colours.has(c))colours.set(c,new THREE.Color(c));
+    const col=colours.get(c);
+    // Leave room beneath the curved panels, including during a draught.
+    const s=Math.min(1,20.56/p.length());
+    points.push(p.x*s,p.y*s,p.z*s);
+    tones.push(t*col.r,t*col.g,t*col.b);
+    if(movingLeaves)flex.push(f,air,phase,rate);
+  }
+  function finish(name){
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
+    geometry.setAttribute('color',new THREE.Float32BufferAttribute(tones,3));
+    geometry.setIndex(faces);
+    const material=new THREE.MeshBasicMaterial({side:THREE.DoubleSide,vertexColors:true});
+    if(movingLeaves){
+      geometry.setAttribute('sway',new THREE.Float32BufferAttribute(flex,4));
+      material.onBeforeCompile=shader=>{
+        shader.uniforms.leafTime=leafTime;
+        shader.vertexShader='attribute vec4 sway; uniform float leafTime;\n'+shader.vertexShader.replace(
+          '#include <begin_vertex>',`
+          #include <begin_vertex>
+          float t=leafTime, p=sway.y;
+          float air=.67*sin(.73*t+p)+.33*sin(.31*t-p);
+          float bend=sway.x*(.32+.68*smoothstep(-.3,.8,air));
+          float wave=t*sway.w+sway.z-5.*sway.x;
+          transformed+=bend*vec3(.42*air+.74*sin(wave),.68*cos(wave),.58*sin(wave+p));`);
+      };
+    }
+    const bed=new THREE.Mesh(geometry,material);
+    bed.name=name;bed.position.set(cx,4,cz);scene.add(bed);
+    points=[];tones=[];flex=[];faces=[];
+    flush(false);
+  }
+
+  // Broader leaves have a folded spine and a curved, tapering edge.
+  function blade(start,end,side,bow,c,light){
+    const k=points.length/3,length=start.distanceTo(end);
+    rhythm(start,length);
+    const reach=.011+length*.036;
+    vertex(start,c,.42*light);
+    for(const [t,w] of [[.38,.91],[.76,.86]]){
+      const mid=start.clone().lerp(end,t);mid.y+=4*bow*t*(1-t);
+      const rib=mid.clone();rib.y+=side.length()*.34*w;
+      vertex(mid.clone().addScaledVector(side,-w),c,.87*light,reach*t*t);
+      vertex(rib,c,1.31*light,reach*t*t);
+      vertex(mid.addScaledVector(side,w),c,.58*light,reach*t*t);
+    }
+    vertex(end,c,1.04*light,reach);
+    faces.push(k,k+1,k+2,k,k+2,k+3);
+    for(const j of [1,2]){
+      const i=k+j;
+      faces.push(i,i+1,i+3,i+1,i+4,i+3);
+    }
+    faces.push(k+4,k+5,k+7,k+5,k+6,k+7);
+  }
+  function rosette(p,r,h,n,palette){
+    const turn=roll()*TAU;
+    for(let i=0;i<n;i++){
+      const a=i*2.4+turn,t=i/n;
+      const end=p.clone().add(out(a,r*(.86+.25*roll())*(1-t*.77),h*(.09+.91*t)));
+      blade(p,end,out(a+PI/2,r*(.18+.16*roll()),0),h*(.54-.48*t),pick(palette),.74+roll()*.5);
+    }
+  }
+
+  // Each pair of pinnae shares a point on the bending midrib.
+  function frond(p,a,l,rise,droop,fern){
+    rhythm(p,l);
+    const n=fern?11:16,side=out(a+PI/2,1,0),dir=out(a,1,0);
+    const c=pick(fern?brightGreens:shadeGreens),light=.76+roll()*.45;
+    const reach=l*(fern?.045:.034);
+    let last=p;
+    for(let i=1;i<=n;i++){
+      const t=i/n,f=t*t*reach;
+      const q=p.clone().add(out(a,l*t,l*t*(rise-droop*t)));
+      const width=(fern?.012:.028)*(1-t*.69);
+      const k=points.length/3;
+      for(const s of [-1,1]){
+        vertex(last.clone().addScaledVector(side,width*s),0x8e9b46,1,((i-1)/n)**2*reach);
+        vertex(q.clone().addScaledVector(side,width*s),0xc7c766,1,f);
+      }
+      faces.push(k,k+1,k+2,k+1,k+2,k+3);
+      if(t>.12)for(const s of [-1,1]){
+        const spread=l*(fern?.17:.255)*Math.sin(PI*(t-.07))**.61*(.84+.24*roll());
+        const tip=q.clone().addScaledVector(side,s*spread).addScaledVector(dir,spread*(.43+.51*t));
+        tip.y+=spread*(fern?.06:-.25-roll()*.33);
+        const across=dir.clone().multiplyScalar(l*(fern?.047:.033));
+        across.y=across.length()*(rise-2*droop*t);
+        const mid=q.clone().lerp(tip,.45),j=points.length/3;
+        mid.y+=spread*.19;
+        vertex(q,c,.52*light,f);
+        vertex(mid.clone().sub(across),c,.81*light,f+spread*.017);
+        vertex(mid.add(across),c,1.33*light,f+spread*.017);
+        vertex(tip,c,light*(.78+.38*roll()),f+spread*.045);
+        faces.push(j,j+1,j+2,j+1,j+2,j+3);
+      }
+      last=q;
+    }
+  }
+  function palm(x,z,h){
+    const a=roll()*TAU;
+    const stem=t=>V(x+.44*Math.sin(t*2.7+a),h*t,z+.31*Math.cos(t*3+a));
+    const w=h*.037;
+    local(x,0,z,0,()=>{
+      const rings=[];
+      for(let i=0;i<=26;i++){
+        const t=i/26,p=stem(t),r=w*(1.15-.47*t+.4*Math.exp(-t*18));
+        rings.push([p.y,r,r,p.z-z,p.x-x]);
+        if(i%2 && i<26)drum(0x725336,p.x-x,p.y,p.z-z,r+.014,.049,r+.019,0,0,0,9);
+      }
+      profile(0xab8157,rings,0,9);
+    });
+    const foot=stem(0);
+    roundSolid(cx+foot.x,cz+foot.z,w*1.41,4+h,4);
+    for(let i=0;i<13;i++){
+      const l=Math.min(3.8,h*.59)*(.75+.34*roll());
+      frond(stem(1),a+i*2.4,l,.28+i*.105,.89+roll()*.31,false);
+    }
+    for(let j=0;j<3;j++)rosette(V(x,0,z).add(out(j*2.09,.48,0)),.73,.65+roll()*.42,9,shadeGreens);
+  }
+  function fern(x,z){
+    const p=V(x,.08,z);
+    for(let i=0;i<12;i++)frond(p,i*2.4+z*.3,1+roll()*.71,1.19+i*.125,1.12,true);
+    // An unfurling tip amongst the older fronds.
+    const h=1.28+roll()*.51;
+    rod(0x669339,[x,0,z],[x,h,z],.024,0,.013,5);
+    let last=[x,h,z];
+    for(let i=1;i<=14;i++){
+      const r=.134*(1-i/17),a=i*.57,pt=[x+.134-r*Math.cos(a),h+r*Math.sin(a),z];
+      rod(0x9ab648,last,pt,.016,0,.017,4);last=pt;
+    }
+  }
+
+  const fruit=new THREE.SphereGeometry(1,7,5);
+  function fruitTree(x,z){
+    const p=V(x,0,z),base=p.clone().add(out(roll()*TAU,.18,1.07+roll()*.34));
+    rod(0x875736,p.toArray(),base.toArray(),.174,0,.115,8);
+    roundSolid(cx+x,cz+z,.22,6.45,4);
+    for(let i=0;i<9;i++){
+      const a=i*2.4+x+roll()*.31,b=base.clone().add(out(a,.45+.26*roll(),.44+.07*i));
+      const q=b.clone().add(out(a+.24,.46,.39+.12*i+roll()*.28));
+      rod(0x765030,base.toArray(),b.toArray(),.081,0,.051,6);
+      rod(0x876037,b.toArray(),q.toArray(),.052,0,.02,5);
+      for(let j=0;j<5;j++){
+        const t=j*2.4+a,stem=q.clone().add(out(t,.28+roll()*.17,roll()*.61-.33));
+        rod(0x725537,q.toArray(),stem.toArray(),.019,0,.008,4);
+        for(let k=0;k<7;k++){
+          const dir=t+k*2.4;
+          blade(stem,stem.clone().add(out(dir,.26+roll()*.19,roll()*.51-.29)),
+            out(dir+PI/2,.087+roll()*.064,0),.087,pick(shadeGreens),.7+.66*roll());
+        }
+        if(j===0 || j===3){
+          const r=.086+roll()*.039;
+          stamp(fruit,pick([0xff9812,0xf57b09,0xffb312]),
+            pose(stem.x,stem.y-r,stem.z,0,0,0).scale(V(r,r*1.06,r)));
+        }
+      }
+    }
+  }
+  // A broken fringe against the glass with taller flowering spikes.
+  const bract=new THREE.SphereGeometry(1,5,3);
+  function border(row){
+    for(const [x,z] of row){
+      const p=V(x,0,z),h=.73+roll()*1.23;
+      rosette(p,.7+.36*roll(),h,12,roll()<.5?shadeGreens:brightGreens);
+      if(roll()<.52)continue;
+      const colour=pick([0xff7726,0xffb526,0xf14c25]);
+      for(let j=0;j<3;j++){
+        const tip=p.clone().add(out(j*2.4,.31,h*(.78+roll()*.48)));
+        rod(0x5c7738,p.toArray(),tip.toArray(),.015,0,.009,4);
+        for(let l=0;l<5;l++){
+          const b=l*2.4;
+          stamp(bract,l===4?gold:colour,
+            pose(tip.x+.05*Math.sin(b),tip.y+.058*l,tip.z+.05*Math.cos(b),.8,b,0).scale(V(.049,.114,.045)));
+        }
+      }
+    }
+  }
+  function beds(){
+    for(const [i,x] of foodRows.entries()){
+      for(const z of [13.71,17.45]){
+        box(teal,x,.385,z,.94,.77,.24);
+        box(ivory,x,.105,z,1.19,.21,.45);
+      }
+      box(ivory,x,.8,15.58,1.29,.34,4.5);
+      box(teal,x,.78,15.58,1.315,.096,4.52);
+      box(0x294844,x,.976,15.58,1.16,.025,4.38);
+      // Rest the rails on the tray at .97 m. Recess both ends a little
+      // so the end grain and the face of the tray never share a plane.
+      for(const s of [-1,1])box(sand,x+s*.61,1.0025,15.58,.075,.065,4.46);
+      for(let j=0;j<8;j++)for(const s of [-1,1]){
+        const z=13.7+j*.534,u=x+s*.28;
+        drum(0x94b2a1,u,1,z,.172,.07,.19,0,0,0,10);
+        const palette=[brightGreens,shadeGreens,[0x9c3e3b,0x773340,0xbd6d4d,0x846b42],brightGreens][i];
+        rosette(V(u,1.028,z),.17+.11*roll(),[.24,.47,.29,.34][i]+roll()*.12,14,palette);
+      }
+      rod(gold,[x,.73,17.86],[x,.38,18.05],.067);
+      drum(teal,x,.38,18.05,.14,.25);
+      panel(teal,x,.805,13.305,.97,.277,.054,.047);
+      const label=sign('Bed 0'+(i+1),'HYDROPONICS','#176d69','#fff7cf',false);
+      card(label,x,.805,13.27,.91,.209,PI);
+    }
+    rod(gold,[-5.96,.38,18.05],[.78,.38,18.05],.076);
+    rod(gold,[-5.96,.38,18.05],[-8.75,.38,15.81],.076);
+    rod(gold,[-8.75,.38,15.81],[-8.75,0,15.81],.076);
+    barrier(cx-2.6,cz+18.05,6.8,.16,4,4.55);
+    for(let i=0;i<=12;i++)roundSolid(cx-5.96-2.79*i/12,cz+18.05-2.24*i/12,.106,4.51,4);
+    for(const x of foodRows)barrier(cx+x,cz+15.58,1.3,4.5,4,5.45);
+  }
+
+  local(cx,4,cz,0,()=>{
+    for(const p of grove.slice(0,7))palm(...p);
+    for(const p of fernBeds.slice(5,9))fern(...p);
+    border(glassBorder[0]);
+    finish('Palm walk');
+    for(const p of fernBeds.slice(0,5))fern(...p);
+    border(glassBorder[1]);
+    finish('Fern garden');
+    border(glassBorder[2]);
+    finish('Pool bank');
+    palm(...grove[7]);
+    for(const p of fernBeds.slice(9))fern(...p);
+    for(const p of fruitTrees)fruitTree(...p);
+    border(glassBorder[3]);
+    finish('Orchard');
+    beds();
+    finish('Hydroponics');
+  });
+}

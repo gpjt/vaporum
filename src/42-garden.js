@@ -77,6 +77,13 @@ function garden(){
   flush();
   gardenLinks();
   moretonBayFig(cx,cz,lawnRadius);
+  const savedSeed=seed;
+  interior=true;
+  gardenSeats(cx,cz);
+  gardenPool(cx,cz);
+  gardenPlanting(cx,cz);
+  interior=false;
+  seed=savedSeed;
 }
 
 // A 32 m root chamber beneath the 42 m deck. Keep the whole shaded

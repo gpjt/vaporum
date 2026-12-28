@@ -1,4 +1,4 @@
-// Temporary solo review of the crater and lounge.
+// Temporary solo review of the crater, garden and lounge.
 // The arrows are local camera bookmarks, never network arrivals.
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
@@ -7,7 +7,19 @@ function openSurvey(){
     const a=degrees*PI/180;
     return [towerX-13.85*Math.sin(a),towerZ-13.85*Math.cos(a),heading,pitch];
   };
-  const views=surveyName==='foundation' ? [
+  const collection=[
+    ['collection','Garden walk',...PLACES[5].slice(1)],
+    ['palms','Palm walk',19.6,-12.3,6,8],
+    ['ferns','Fern table',27,-28,324,-9],
+    ['pool','Lily pool',35,-28,274,-9],
+    ['lilies','At the water',37,-28.45,300,-24],
+    ['bench','East window',50.9,-14.5,35,-14],
+    ['orchard','Orchard table',42.3,-10.2,241,-10],
+    ['fruit','Fruit trees',40,-7.8,174,3],
+    ['crops','Hydroponics',34,-5.7,124,-11],
+    ['return','Water gallery path',23,-5.9,238,-11]
+  ];
+  const views=collection.some(([name])=>name===surveyName) ? collection : surveyName==='foundation' ? [
     ['foundation','Across the road',50,15,30,9,0],
     ['road','East side',58,-17,90,8,0],
     ['walk','Under the garden',13.6,-21,212,0,0],

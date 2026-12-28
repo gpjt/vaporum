@@ -12,9 +12,9 @@ the rim from the Artemis Lounge.
 ## To do
 
 - Deploy the approved skyline lights, ferry vent and steam from the drinks.
-- Make a first pass at the [glasshouse](#the-glasshouse--scale-study).
-  Choose the collection with Giles before modelling it. He is keen on
-  plants and wants species visitors can recognise at close quarters.
+- Review the [first garden walk](#the-glasshouse--scale-study) with
+  Giles. Agree on species before detailing the planting. He is keen on
+  plants and wants visitors to recognise them at close quarters.
 - Then start [moving vehicles](#moving-vehicles) with the helium-3 harvesters.
 - Revisit Sara's ideas for the Artemis Lounge after the greenhouse.
   - Add a lava lamp to the right of the bar.
@@ -121,9 +121,41 @@ Build the garden around the tree.
    in the foliage. The leafy sprays flex with the circulating air,
    with pauses and different timing across the crown. Reduced motion
    holds them still. The fixed shadow and Sun test use the resting shape.
-4. Revisit the paths, pool and planting with Giles. Include two quiet
-   spots with tables and chairs where friends can sit and chat away
-   from the bustle of Artemis. Try pale ochre paths between them.
+4. On the [garden floorplan](plan/index.html#garden), **Fig only**
+   shows the lawn, the trunk with its eleven buttresses,
+   the five rooted columns and the two doors. The green dashes mark
+   the approximate extent of the crown. The dotted walk has a radius
+   of 5.45 m. The drawing uses the walking limits and tip positions
+   from `src/42-fig.js`, relative to the centre at (32, −17).
+   Update `figFeet`, `buttresses` and `crownRadii` in `docs/plan/rooms.js`
+   if the tree changes shape.
+
+Open `?survey=collection` for the first walk. Turn left at the west
+entrance. A pale ochre path runs about 78 m around the fig, 2.45 m
+wide. The lawn inside it stays open. The ten stops take in the palms,
+the fern table, the lily pool, the east window, the orchard table,
+six little citrus trees and four hydroponic beds. These are first
+choices to test the spaces with Giles. The two tables are 29.8 m apart.
+People can stand between the chairs to talk. Sitting is still a future
+possibility.
+
+Compare `?survey=crops` with `?survey=crops&leaves=still`. Nearby
+plants feel the same draught, but each leaf or frond has its own rhythm.
+The longer fronds respond more slowly. At `?survey=lilies` the pads
+drift with their flowers. Reduced motion holds both foliage and water still.
+
+`src/42-collection.js` lays out the paths, furniture and water.
+`src/42-planting.js` builds the plants around them. Keep the curves
+and table positions in step with `docs/plan/rooms.js`. The pool bench
+and inner bank leave room for two people to walk up to the water.
+The beds have 90 cm aisles. The old 17 m walk round the empty shell
+now meets a palm. The walking tests follow the new loop both ways and
+check two approaches at each table, the bench fronts and the inner
+circle. Check all ten stops in portrait with
+
+```
+npm run shot -- collection.json
+```
 
 For the surface study, `test/walk.json` follows a circle of radius
 18.5 m beneath the overhang. The four radio checks in `test/site.cjs`
@@ -151,7 +183,10 @@ give the lawn texture while the walking surface stays level at 4 m.
 At 840 × 560 looking across the lawn from (25, 5.68, −9) towards
 (32, 3.54, −17), the deck with round beds took 24 draw calls and
 170,440 triangles. The lawn took 25 calls and 172,618 triangles.
-Check the roof clearance and the tour with
+With the first planting pass, the view from Artemis in `fig.json`
+at 840 × 560 went from 86 calls and 254,169 triangles to 117 calls
+and 395,572 triangles. Check movement on a real phone as well as
+the roof clearance and tour in the browser test. Run the latter with
 
 ```
 npm run shot -- fig.json
@@ -303,10 +338,9 @@ standing avatars. Sitting isn't required for this study.
   uses the same stairs, pit, counter and furniture sizes. At 45 m the
   lounge and garden outlines still have 3.15 m between them.
 - [The garden](plan/index.html#garden) borrows the scale and sense of
-  discovery of a Kew glasshouse. There are benches by the lily pool,
-  at the far turn and at the east window. The orchard and hydroponic
-  beds lead to a second door. Try a short link from the water gallery
-  back to the promenade so visitors can walk a circuit.
+  discovery of a Kew glasshouse. The path loops round the fig
+  past benches at the lily pool and the east window. The orchard and
+  hydroponic beds lead to the water gallery and back to the promenade.
 - [The surface](plan/index.html#surface) has open ground west of the
   railway and south of Arrivals. An underpass reaches the far
   side of the fenced tracks. The ramps take the floor down to
