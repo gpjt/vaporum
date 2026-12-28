@@ -250,6 +250,8 @@ function figBark(){
 // leaf detail independent of the positions of the twigs and lawn marks.
 function figCrown(base,sprays,roll){
   const fleck=figRandom(347);
+  // Deep green like the figs in Príncipe Real, with a few warmer tips.
+  const greens=['#56803c','#32633a','#245a3c','#88a54e','#174631','#3b7147'];
   const map=sheet(512,512,c=>{
     c.lineCap='round';
     function sprig(x,y,a,l){
@@ -260,7 +262,7 @@ function figCrown(base,sprays,roll){
         c.save();c.translate(0,-l*j/13);c.rotate((j%2?1:-1)*(.44+roll()*.97));
         const w=6+roll()*12,h=29+roll()*31;
         const curl=(fleck()-.5)*w;
-        c.fillStyle=['#9db435','#799939','#487846','#c7cf69','#245a3c','#76a048'][Math.floor(roll()*6)];
+        c.fillStyle=greens[Math.floor(roll()*greens.length)];
         c.beginPath();c.moveTo(0,0);
         c.bezierCurveTo(-w*1.6,-.22*h,curl-w,-.77*h,curl,-h);
         c.bezierCurveTo(curl+w,-.73*h,w*1.65,-.18*h,0,0);c.fill();
