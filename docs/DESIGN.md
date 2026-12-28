@@ -11,8 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Check the live version and deploy any outstanding changes through
-  the garden and the [helium-3 harvesters](#moving-vehicles).
+- Deploy the [helium-3 harvesters](#moving-vehicles) and the
+  [north-east ridge](#north-east-window).
 - Decide whether to try the collection tanker before the railway.
 - Giles approved the [first garden walk](#the-glasshouse--scale-study).
   Agree on species before detailing the planting. He is keen on plants
@@ -212,6 +212,17 @@ now stops at (19.55, −10.65). Leave his approach clear as we try
 planting. The two doors are close enough for a short circuit. Head
 east from the promenade at the Garden sign, turn right inside the
 dome, then take the Water gallery back west to the promenade.
+
+## North-east window
+
+Giles picked the low ridge between the solar field and the fusion
+station, about 138 m from the glass at (83, −162). Compare
+`?survey=ridge` with `?survey=ridge&ridge=0`. The next stop gives
+the same view at 3×. Giles approved the [Easter egg](VAPORUM-BRIEF.md#a-possible-easter-egg)
+at its current contrast. Leave it unmarked and easy to overlook.
+Look over the red bench from the table
+on the north-east side of Artemis. The lights should catch your eye
+well before the slab does.
 
 ## Moving vehicles
 

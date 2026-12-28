@@ -2,6 +2,11 @@
 // The western plain extends beyond the nearer ring of districts.
 const reactor=[83,-96], apron=[-103,-91];
 const solarRows=[-128,-137,-146];
+// The ridge seen between the solar field and the fusion station.
+// Leave the original terrain available for the solo comparison.
+const ridgeSite=(TEST?.ridge ?? new URLSearchParams(location.search).get('ridge'))!=='0';
+const ridgeX=83.03,ridgeZ=-162.25,ridgeY=12.32;
+const ridgeYaw=-.65, floodAngles=[-.68,.54,-2.76];
 const impacts=[
   // east, south, radius, depth. Several small impacts cut older rims.
   [21,-119,11,3.8],[26,-110,4.6,1.8],[46,-147,18,3.4],
@@ -53,6 +58,19 @@ function outsideHeight(x,z,r,a){
   y=y*easeRange(18,23,d)-1.35*easeRange(23,18,d)+
     mound((d-23)/2.75)*easeRange(-16,10,dx-dz)*(2+.48*grain);
   const blend=easeRange(mareStart,mareStart+6,r);
+  if(ridgeSite && Math.abs(x-ridgeX)<26 && Math.abs(z-ridgeZ)<26){
+    const u=x-ridgeX,v=z-ridgeZ,d=Math.hypot(u,v);
+    // A rough impact lip inside a level ring for the parked carts.
+    const edge=d+.45*grain+.36*drift;
+    const rim=mound((edge-7.5)/1.85);
+    const bowl=1.6*rim-4.9*easeRange(7,2,edge);
+    y+=easeRange(26,17,d)*(ridgeY-8.5+bowl+.085*grain-y);
+    // Paint the pools of light into the ground. No beams in vacuum.
+    for(const a of floodAngles){
+      const du=u-8*Math.sin(a+ridgeYaw),dv=v-8*Math.cos(a+ridgeYaw);
+      light+=5*Math.exp(-(du*du+dv*dv)/16);
+    }
+  }
   return [8.5+y*blend,light];
 }
 function highlands(segments){
@@ -122,7 +140,11 @@ function mareShadows(){
 function districts(){
   fusionStation(); spaceport(); freightLine();
   local(-34,0,0,0,processingYard); residentialDistrict();
+  const slab=ridgeSite && ridgeCamp();
   mareShadows();
+  // Keep the cast shadow but let the slab absorb even the reflected
+  // light that normally lifts the darkest pigments above the sky.
+  if(slab)slab.material=new THREE.MeshBasicMaterial({color:0x000000});
   // The travelling machines must stay out of the fixed shadow map.
   harvesters();
 }

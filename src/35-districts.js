@@ -42,6 +42,32 @@ function serviceCart(x,y,z,yaw=0){
   });
 }
 
+// Across the ridge from Artemis. The carts face away from the work
+// lights. Only the upper part of the slab clears the near lip.
+function ridgeCamp(){
+  const lamp=signalLamp('Work light','#fff3be');
+  lamp.opacity=.92;
+  box(0x000000,ridgeX,ridgeY+.7,ridgeZ,3.55,11.4,.84,0,0,ridgeYaw+.34);
+  const slab=flush(false);
+  local(ridgeX,ridgeY,ridgeZ,ridgeYaw,()=>{
+    for(const [a,r] of [[-1.69,15.6],[-.77,14.1],[.68,13.6],[1.35,15.3]]){
+      serviceCart(r*Math.sin(a),-.04,r*Math.cos(a),a);
+    }
+    for(const a of floodAngles)local(10.3*Math.sin(a),0,10.3*Math.cos(a),a,()=>{
+      for(const s of [-1,1])rod(alloy,[s*.76,0,0],[0,2.25,0],.09,0,.07,6);
+      drum(navy,0,1.85,0,.11,3.7,.09,0,0,0,6);
+      box(navy,0,3.7,0,1.65,.85,.39,0,-.55);
+      box(0xfffbea,0,3.56,-.22,1.51,.7,.08,2,-.55);
+      const glow=new THREE.Sprite(lamp);
+      glow.position.set(0,3.72,0).applyMatrix4(frameMatrix);
+      glow.scale.setScalar(4.4);
+      scene.add(glow);
+    });
+  });
+  flush(false).name='Ridge camp';
+  return slab;
+}
+
 // The near bank of the excavation is low. The ring, its aperture,
 // the red external ribs and the radiator wings should read together.
 function fusionStation(){
