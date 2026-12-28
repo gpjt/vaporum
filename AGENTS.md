@@ -212,6 +212,14 @@ tests, then inspect the groups at the bar and in the pit with
 npm run shot -- artemis.json
 ```
 
+Use `?artemis=coffee` to compare two cups. Giles wants the steam to
+move independently on each drink. Keep the two carried teas attached
+to the cup joints. Check the window table and sip with
+
+```
+npm run shot -- steam.json
+```
+
 For the district, visitors arrive indoors facing out at the Moon.
 The Interstice designer handles the gate on that site. Keep solar
 arrays beyond the rim, visible only from the Artemis Lounge. Compare

@@ -1,0 +1,24 @@
+{
+  "w":650, "h":415,
+  "cfg":{"manual":true,"server":null,"artemis":"coffee"},
+  "eval":[
+    {"js":"[__dbg.P.x,__dbg.P.gy,__dbg.P.z]","expect":[-10.12,15,-51.97]},
+    "window.drinks=[]; __dbg.scene.traverse(n=>{if(n.name==='Coffee steam'||n.name==='Tea steam')drinks.push(n)})",
+    {"js":"drinks.filter(n=>n.name==='Coffee steam').map(n=>n.count)","expect":[2,2,21]},
+    {"js":"drinks.filter(n=>n.name==='Tea steam'&&n.parent!==__dbg.scene).length","expect":2},
+    {"js":"new Set(drinks.flatMap(n=>Array.from(n.geometry.attributes.cupNumber.array))).size","expect":27}
+  ],
+  "shots":[
+    {"out":"shots/coffee-pair.jpg","pos":[-10.12,16.51,-52.05],"look":[-10.1,16.26,-52.89],"fov":36,"t":1.3,"ui":0},
+    {"out":"shots/coffee-bar.jpg","walk":[-1.36,-42.32],"yaw":89,"pitch":-18,"ui":0},
+    {"out":"shots/coffee-arrivals.jpg","pos":[-2.8,5.68,18],"look":[-2.8,4.99,17.06],"t":2,"ui":0},
+    {"out":"shots/tea-lift.jpg","pos":[4.12,5.53,18.55],"look":[4.01,5.41,17.74],"fov":43,"t":3.05,"ui":0},
+    {"out":"shots/tea-sip.jpg","pos":[4.12,5.53,18.55],"look":[4.01,5.41,17.74],"fov":43,"t":4.35,"ui":0}
+  ],
+  "after":[
+    "window.wisps=t=>{__dbg.view({pos:[-10.12,16.51,-52.05],look:[-10.1,16.26,-52.89],fov:36,t});const gl=__dbg.renderer.getContext();return [180,430].map(x=>{const pixels=new Uint8Array(60*74*4);gl.readPixels(x,203,60,74,gl.RGBA,gl.UNSIGNED_BYTE,pixels);return pixels})};void 0",
+    {"js":"(()=>{const a=wisps(0),b=wisps(1.3);return a.map((p,i)=>p.filter((v,j)=>Math.abs(v-b[i][j])>5).length>100)})()","expect":[true,true]},
+    "window.sip=visible=>{for(const n of drinks)if(n.name==='Tea steam')n.visible=visible;__dbg.view({pos:[4.12,5.53,18.55],look:[4.01,5.41,17.74],fov:43,t:4.35});const gl=__dbg.renderer.getContext(),pixels=new Uint8Array(100*100*4);gl.readPixels(250,300,100,100,gl.RGBA,gl.UNSIGNED_BYTE,pixels);return pixels};void 0",
+    {"js":"(()=>{const a=sip(false),b=sip(true);return b.filter((v,i)=>v-a[i]>5).length>100})()","expect":true}
+  ]
+}

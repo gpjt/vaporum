@@ -11,8 +11,7 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Try [steam over the lounge coffee cups](#interstice-follow-up).
-  Discuss moving vehicles with him before animating any.
+- Discuss moving vehicles with Giles before animating any.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -52,6 +51,23 @@ the timing and see the view from both levels, run
 
 ```
 npm run shot -- spaceport.json
+```
+
+**Coffee and tea.** Giles approved the steam across all 27 drinks.
+Open `?artemis=coffee` for the pair by the north window.
+The 21 cups in Artemis, four in Arrivals and two carried teas
+share the steam shader in `src/36-steam.js`. Each cup samples a different
+part of the paper grain and has its own timing. Steam rises across
+the whole surface of each drink, gathers into wisps and disappears
+within 17 cm. The lounge uses 64% of the usual opacity.
+The whole lounge adds one draw call. Reduced motion omits the steam.
+
+At `?desk=tea` the steam keeps rising through the sip. Its base tilts
+with the cup. At `?stride=slow` it trails back a little while he walks.
+Check both window cups for motion and inspect the sip with
+
+```
+npm run shot -- steam.json
 ```
 
 **Inspiration from the Interstice.** These notes describe the artist's
@@ -124,7 +140,7 @@ The low tables and seats are solid. Visitors can stand among them.
 There is no sitting action yet.
 
 For a solo review use `?artemis=bar` or `?artemis=pit`. Tap the arrows
-for nine viewpoints or the name to return after walking. Use the plain
+for ten viewpoints or the name to return after walking. Use the plain
 address for normal shared visits. To review the room with six test
 figures, four in the pit and two at the bar, run
 

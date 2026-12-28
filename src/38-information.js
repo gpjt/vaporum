@@ -2,7 +2,8 @@
 // visits share the same choreography by wall clock, including late arrivals.
 const deskView = new Map([
   ['1',[3.69,19.5,343,-19]],
-  ['2',[3.78,18.55,315,-23]]
+  ['2',[3.78,18.55,315,-23]],
+  ['tea',[4.06,18.58,4,-17]]
 ]).get(new URLSearchParams(location.search).get('desk'));
 
 function travellerRig(x,z,yaw) {
@@ -53,6 +54,7 @@ function cupArm({upper,lower,cup},shoulder,elbow,wrist) {
 function informationDeskTraveller(x,z,yaw) {
   const rig=travellerRig(x,z,yaw);
   const {pelvis,waist,head,eyes,free,cup}=rig;
+  teaSteam(cup);
   // Only the two trouser panels flex. Keep the cuffs pinned to the boots,
   // carry the waistband with the hips and soften the unloaded knee.
   const ranges=[];

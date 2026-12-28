@@ -158,6 +158,7 @@ const teaBreak=teaBreakPlan();
 function promenadeTraveller(){
   const rig=travellerRig(0,0,0);
   const {root,pelvis,waist,head,eyes,free,cup}=rig;
+  const trailSteam=teaSteam(cup);
   const legs=[walkingLeg(root,-1),walkingLeg(root,1)];
   root.add(card(shade,0,.007,0,1.21,1.26,0,-PI/2,true));
   let carry;
@@ -183,6 +184,7 @@ function promenadeTraveller(){
     root.rotation.y=yaw;
     const before=stepSize(last,stance), after=stepSize(stance,next);
     const pace=lerp(before,after,strideEase(u));
+    trailSteam(pace);
     const active=strideEase(phase-1)*strideEase(path.length-1-phase);
     const pass=Math.sin(PI*u), support=s*pass*active;
     const twist=s*Math.cos(PI*u)*pace;

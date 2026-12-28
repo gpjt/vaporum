@@ -2,7 +2,7 @@
   "w":720,"h":420,
   "cfg":{"manual":true,"server":null,"artemis":"bar"},
   "eval":[
-    {"js":"Array.from({length:9},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[15,15,15,15,14.55,15,15,15,15]},
+    {"js":"Array.from({length:10},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[15,15,15,15,14.55,15,15,15,15,15]},
     "window.groupAtPit=[72,177,275,334].map(d=>{const a=d*Math.PI/180;return [-17.67+Math.cos(a),-39.9+Math.sin(a)]});void 0",
     {"js":"groupAtPit.every(p=>__dbg.trace([[-17.67,-39.9],p],14.55).stopped===null)","expect":true},
     "window.friends=groupAtPit.map(([x,z])=>[x,14.55,z,-17.67,-39.9]).concat([[-1,15,-41.86,-1.28,-40.95],[-.61,15,-40.77,-1,-41.86]]);void 0",

@@ -122,13 +122,16 @@ function table(x,z,y=4){
     pedestal(.735,.35);
     drum(sand,0,.737,0,.55,.047,.55,1);
     drum(bone,0,.769,0,.548,.02);
+    const drinks=[];
     for(const s of [-1,1]){
       const x=s*.275;
       drum(bone,x,.79,.07,.124,.025);
       drum(red,x,.866,.07,.058,.135,.078);
       hoop(bone,x+.077,.87,.07,.033,.011);
       drum(ink,x,.935,.07,.067,.006);
+      drinks.push(V(x,.938,.07).applyMatrix4(frameMatrix));
     }
+    steamingDrinks(drinks,.067,1);
     box(teal,.04,.79,.263,.245,.023,.185,0,0,.26);
     for(let i=0;i<4;i++) box(ivory,.05,.805,.23+i*.017,.144,.005,.009,0,0,.26);
     plant(-.05,-.2,.78,.28);

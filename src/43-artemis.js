@@ -166,10 +166,12 @@ function artemis(cx,cz,hole){
     profile(bone,[[0,r,r],[.047,r,r],[.091,r*.74,r*.74],[.15,.095,.095],[h-.15,.063,.063],[h,.16,.16]],0,12);
     drum(brass,0,.067,0,r*.91,.026,r*.86,1,0,0,12);
   }
+  const drinks=[];
   function coffee(x,y,z,c){
     drum(bone,x,y+.012,z,.113,.024,.126,0,0,0,12);
     drum(c,x,y+.08,z,.055,.12,.074,0,0,0,12);
     drum(walnut,x,y+.141,z,.062,.007,.062,0,0,0,12);
+    drinks.push(V(x,y+.1445,z).applyMatrix4(frameMatrix));
     hoop(c,x+.077,y+.084,z,.029,.01,0,0,0,8);
   }
   function tulip(x,z,r,h,y=0,style=0){
@@ -279,6 +281,7 @@ function artemis(cx,cz,hole){
     artemisBar({band,curve,arcAt,point,postAt,stopArc,pedestalAt,coffee,contact});
     chairs();
   });
+  steamingDrinks(drinks,.062,.64);
   const patches=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),
     new THREE.MeshBasicMaterial({map:shade,transparent:true,depthWrite:false}),contacts.length);
   contacts.forEach((m,i)=>patches.setMatrixAt(i,m));

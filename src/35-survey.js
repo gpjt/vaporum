@@ -16,7 +16,8 @@ function openSurvey(){
     ['ferry','Ferry window',...windowAt(56.25,-4,62)],
     ['glass','North windows',...PLACES[10].slice(1)],
     ['earth','Earth',...PLACES[11].slice(1)],
-    ['south','South windows',...windowAt(180,-18)]
+    ['south','South windows',...windowAt(180,-18)],
+    ['coffee','Coffee for two',-10.12,-51.97,0,-22]
   ] : [
     ['window','Arrivals window',6.55,21.94,280,-6],
     ['road','Service road',18,25,318,-2],
