@@ -1,6 +1,5 @@
 // The landscape is composed for an eye 1.68 m above the +15 m lounge.
-// Distances beyond the railway are compressed to fit the 300 m camera.
-// A long empty stretch of mare makes the next settlement feel further off.
+// The western plain extends beyond the nearer ring of districts.
 const reactor=[83,-96], apron=[-103,-91];
 const solarRows=[-128,-137,-146];
 const impacts=[
@@ -42,6 +41,13 @@ function outsideHeight(x,z,r,a){
     pad(...apron,21,17),pad(118,5,13,24),pad(3,120,22,12),pad(-46,124,16,15),pad(-121,10,17,26),
     pad(-40,-146,18,10));
   y*=1-level;
+  // Open the western saddle behind the little crater. Keep the two
+  // working strips level and a low, irregular skyline beyond them.
+  const field=easeRange(-132,-141,x)*easeRange(-.43,-.68,Math.cos(a))*
+    Math.max(easeRange(36,0,z),easeRange(-190,-230,x));
+  const lip=easeRange(-420,-450,x)*(2.6+2.2*drift+.4*grain+1.37*Math.sin(z*.12));
+  const folds=(mound((x+202)/27)+mound((x+324)/23))*(.88*drift+.21*grain+.39);
+  y+=field*(harvestHeight(x)-8.5+lip+folds-y);
   // The fusion plant sits in a reclaimed depression with a low near lip.
   const dx=x-reactor[0], dz=z-reactor[1], d=Math.hypot(dx,dz);
   y=y*easeRange(18,23,d)-1.35*easeRange(23,18,d)+
@@ -66,6 +72,25 @@ function highlands(segments){
     if(j)ix.push(k-segments,l-segments,k,l-segments,l,k);
   }
   lunarMesh(pos,col,ix,false,segments);
+  // Continue just the western arc. Reuse its last row exactly and
+  // taper the extension at either end so the horizon stays continuous.
+  const points=[],colours=[],indices=[];
+  const start=segments/3,end=2*start,width=end-start+1;
+  for(let j=0;j<=24;j++)for(let i=start;i<=end;i++){
+    const last=3*((rings.length-1)*segments+i);
+    const a=Math.atan2(pos[last+2],pos[last]);
+    const r=rings.at(-1)+12*j*easeRange(-.5,-.81,Math.cos(a));
+    const x=r*Math.cos(a),z=r*Math.sin(a);
+    const [y,light]=outsideHeight(x,z,r,a);
+    points.push(x,y,z);
+    tone.set(0xbcb8b4).multiplyScalar(light);
+    colours.push(tone.r,tone.g,tone.b);
+    if(j && i>start){
+      const k=j*width+i-start;
+      indices.push(k-width-1,k-width,k-1,k-width,k,k-1);
+    }
+  }
+  lunarMesh(points,colours,indices,false,0,'Western plain');
 }
 
 // The district's fine shadow map ends just beyond the rim. Take a
@@ -98,4 +123,6 @@ function districts(){
   fusionStation(); spaceport(); freightLine();
   local(-34,0,0,0,processingYard); residentialDistrict();
   mareShadows();
+  // The travelling machines must stay out of the fixed shadow map.
+  harvesters();
 }

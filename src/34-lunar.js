@@ -215,7 +215,7 @@ function lunarLandscape(){
 // Keep a single set of normals across the seams. Each sector has
 // separate indices and bounds so the phone can skip the other side
 // of the crater. Only the flat apron needs to be drawn as a whole.
-function lunarMesh(values,colours,indices,casts,segments=0){
+function lunarMesh(values,colours,indices,casts,segments=0,name='Graded floor'){
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(values,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
@@ -235,7 +235,7 @@ function lunarMesh(values,colours,indices,casts,segments=0){
     part.boundingSphere=bounds.getBoundingSphere(new THREE.Sphere());
     const mesh=new THREE.Mesh(part,pigments);
     mesh.castShadow=mesh.receiveShadow=casts;
-    mesh.name=segments?(casts?'Inner wall ':'Mare beyond rim ')+i:'Graded floor';
+    mesh.name=segments?(casts?'Inner wall ':'Mare beyond rim ')+i:name;
     scene.add(mesh);
   }
 }

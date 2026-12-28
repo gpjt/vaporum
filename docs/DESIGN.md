@@ -11,11 +11,12 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Deploy the approved skyline lights, ferry vent and steam from the drinks.
-- Review the [first garden walk](#the-glasshouse--scale-study) with
-  Giles. Agree on species before detailing the planting. He is keen on
-  plants and wants visitors to recognise them at close quarters.
-- Then start [moving vehicles](#moving-vehicles) with the helium-3 harvesters.
+- Check the live version and deploy any outstanding changes through
+  the garden and the [helium-3 harvesters](#moving-vehicles).
+- Decide whether to try the collection tanker before the railway.
+- Giles approved the [first garden walk](#the-glasshouse--scale-study).
+  Agree on species before detailing the planting. He is keen on plants
+  and wants visitors to recognise them at close quarters.
 - Revisit Sara's ideas for the Artemis Lounge after the greenhouse.
   - Add a lava lamp to the right of the bar.
   - Try a more pronounced pattern in the lounge carpet. Giles is
@@ -218,26 +219,24 @@ After the first garden pass, show visitors what made Vaporum a
 [boom town](VAPORUM-BRIEF.md#what-made-vaporum-a-boom-town). Giles liked
 starting with the harvesters. The rest of the order is a proposal.
 
-1. **Helium-3 harvesters.** Try the open mare west of the crater,
-   beyond the separation works towards the ferry. Check the view from
-   Artemis at `?survey=works` and `?survey=ferry` before settling the
-   site. We can reshape the distant ground. The two small vehicles
-   parked at the works barely register as harvesting equipment.
+1. **Helium-3 harvesters.** Start at `?survey=harvest` in Artemis.
+   The separation works are on the left and the ferry is on the right.
+   Giles approved the longer runs on the extended western plain.
+   The little impact crater remains, with a lower ridge behind it.
+   The two small vehicles remain parked beside the works.
 
-   Try two enormous machines, 30–40 m long, working parallel strips
-   some way apart and at different stages of their runs. At first
-   glance you might take them for buildings. Give each a wide scoop,
-   several sets of independently mounted wheels, a train of processing
-   vessels and great tilted solar concentrators. A tiny raised cab
-   gives the scale. Cream and industrial yellow with red identification
-   stripes. The collectors heat the soil to release trapped gases.
+   Two 35 m machines work parallel strips about 240 m and 375 m west
+   of the lounge window. The near machine travels 80 m each way and
+   the far one 112 m. The raised cabs give the scale. Their masts
+   share the ferry's short amber flash once a second, each at a
+   different moment. Tilted solar concentrators heat the soil to
+   release trapped gases. The red bands on the vessels echo the freight train.
+   Each machine has a scoop and chutes at both ends so it can work
+   in either direction. A dark swathe of raked soil and overlapping
+   fountains of dust follow the trailing end. Try the closer view at
+   `?survey=harvest&zoom=2` to watch the dust fall.
 
-   Catch the low sunlight in overlapping fountains of dust. Each
-   grain follows a parabola back to the ground in lunar gravity.
-   Nothing hangs or blows away. Leave a broad swathe of worked soil
-   behind each machine, slightly different in tone and texture.
-
-   Once the scale reads from the lounge, try a much smaller tanker
+   A possible follow-up is a much smaller tanker
    making occasional trips to collect gas and bring it to the
    separation plant. Repeat the banded tanks seen on the freight line.
    A future concourse illustration could compare all this machinery

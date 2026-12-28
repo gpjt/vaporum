@@ -1,0 +1,16 @@
+{
+  "w":390,"h":680,"reduced":true,
+  "cfg":{"manual":true,"server":null,"survey":"harvest","zoom":"2"},
+  "eval":[
+    "window.parked=()=>[1,2].map(n=>{const m=__dbg.scene.getObjectByName('Harvester '+n);return [m.position.z,!!m.getObjectByName('Falling regolith'),m.getObjectByName(m.name+' mast light').visible]}); void 0",
+    {"js":"parked()","expect":[[-34.8,false,true],[-153.6,false,true]]},
+    {"js":"__dbg.camera.zoom","expect":2}
+  ],
+  "shots":[
+    {"out":"shots/harvest-still.jpg","pos":[-21.85,16.68,-41],"look":[-142,16.68,-36.8],"t":119,"ui":1}
+  ],
+  "after":[
+    {"js":"parked()","expect":[[-34.8,false,true],[-153.6,false,true]]},
+    {"js":"(document.getElementById('surveyNext').click(),__dbg.camera.zoom)","expect":1}
+  ]
+}

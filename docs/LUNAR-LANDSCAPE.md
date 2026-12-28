@@ -7,7 +7,7 @@ pressure tube hanging from the hook.
 
 ## Walk round it
 
-Open the site with `?survey=window`. The arrows move between twenty
+Open the site with `?survey=window`. The arrows move between twenty-one
 spots. Walk or look around. Tap the name to return to the original
 view, or **×** for the ordinary site. These are local camera stops in
 a solo preview. The ordinary Places menu has a separate set of arrivals.
@@ -16,13 +16,14 @@ a solo preview. The ordinary Places menu has a separate set of arrivals.
 | --- | --- |
 | `window`, `road` | How the same east wall reads through glass and in the open |
 | `garden`, `glass` | The 42 m dome from the lounge and from behind the rover |
-| `dome`, `doors`, `water` | The empty interior, its two ways out and the return via the water tanks |
+| `dome`, `doors`, `water` | The fig, both ways out of the garden and the return via the water tanks |
 | `south` | Look back at Arrivals across the open ground |
 | `crossing`, `west` | Walk beneath the railway and turn round on the far side |
 | `rim`, `dust`, `shade` | Broken shelves, small impacts and the colour of the shadowed wall |
 | `ferry`, `rail`, `solar` | The boarding bridge, the passenger tube back to the station, the tank train and the field north of the tower |
 | `power` | The open centre of the fusion station and a service cart beside its door |
-| `crane`, `town`, `works` | The new garden, housing south of the line, the harvesting machines and the separation plant |
+| `crane`, `town`, `works` | The new garden, housing south of the line and the separation plant |
+| `harvest` | Two harvesters crossing the western plain between the dish and the ferry |
 
 Use the name as the query value, for instance `?survey=ferry`. The
 old Before/After comparison and `?moon=before` live in `1c5034e`.
@@ -51,8 +52,9 @@ The tour and the ordinary visit now use the same terrain and floors.
 
 The [1968 USGS map of Mare Vaporum](https://www.usgs.gov/maps/lac-59-geologic-map-mare-vaporum-quadrangle-moon)
 sets the region. The local relief, crater and city are invented. The
-district has a graded floor and excavated faces. The distant hills are
-compressed to fit the camera's 300 m range.
+district has a graded floor and excavated faces. The western plain
+extends the original 214 m landscape to about 502 m in that direction.
+The camera draws out to 600 m.
 
 ## Drawing the city
 
@@ -71,15 +73,38 @@ in vacuum. The fusion station and harvesting equipment belong to the
 All the geometry and surface marks are generated here. No reference
 photographs, scans or paintings ship with the page.
 
+## The western field
+
+The two strips in `src/35-harvest.js` run north to south. The near
+machine travels from z = −68 to 12 m at x = −262 m. The far machine
+travels from z = −218 to −106 m at x = −396 m. Each takes 204 s per
+pass and rests for 6 s at either end. The second runs 32 s ahead.
+Read the time directly so that late arrivals see the same pass.
+The ferry and both cabs flash for 0.2 s each second, a third of a
+second apart. Reduced motion parks both machines, keeps the lights
+steady and omits the dust. For a closer look try `?survey=harvest&zoom=2`.
+The next survey stop restores the usual field of view.
+
+Each grain starts at the chute position at launch, inherits the
+machine's speed and falls under 1.62 m/s² until it reaches the plain.
+The moving machines are added after `mareShadows`. Their shared
+silhouette is projected once along the sunlight. The western terrain
+samples it relative to each moving chassis, along with the rake marks.
+
 ## Checks and costs
 
 ```
 npm run shot -- landscape.json
+npm run shot -- harvest.json
+npm run shot -- harvest-still.json
 npm run test:walk
 npm run test:page
 ```
 
-The landscape spec checks all twenty stops and the floor mesh.
+The harvest spec checks both directions, the pause, a repeated pass,
+the three mast lamps and the ground beneath the wheels. The still spec checks the parked
+machines and the close-up. The landscape spec checks all
+twenty-one stops and the floor mesh.
 It casts rays at eye height through the two entrances to the dome
 and through the adjacent panes to check the openings in the glass.
 The triangles must face up and cover the polygonal apron less the

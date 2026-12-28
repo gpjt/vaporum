@@ -23,7 +23,8 @@ const SKY = 0x090816;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 
-const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 300);
+// The far end of the western field is visible even from the east rim.
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 600);
 camera.rotation.order = 'YXZ';                       // turn, then tilt: what a head does. The walking library expects it.
 
 // The low sun and the landscape are fixed. Reuse the first shadow map

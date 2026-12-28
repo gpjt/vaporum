@@ -3,6 +3,7 @@
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
 function openSurvey(){
+  const closeHarvest=(TEST?.zoom??new URLSearchParams(location.search).get('zoom'))==='2';
   const windowAt=(degrees,pitch=-6,heading=degrees)=>{
     const a=degrees*PI/180;
     return [towerX-13.85*Math.sin(a),towerZ-13.85*Math.cos(a),heading,pitch];
@@ -65,13 +66,16 @@ function openSurvey(){
     ['power','Fusion station',...windowAt(303.75,-5,308)],
     ['crane','Garden extension',...windowAt(326.25,0,246)],
     ['town','South district',...windowAt(180)],
+    ['harvest',closeHarvest?'Harvester ×2':'Helium-3 harvesters',...windowAt(90,closeHarvest?0:-2,closeHarvest?92:85)],
     ['works','Separation plant',...windowAt(112.5,-4,115)]
   ];
   document.body.classList.add('survey');
   let i=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));
   function visit(delta){
     i=(i+views.length+delta)%views.length;
-    const [,name,...at]=views[i];
+    const [key,name,...at]=views[i];
+    camera.zoom=key==='harvest' && closeHarvest?2:1;
+    camera.updateProjectionMatrix();
     $('surveyHere').textContent=(i+1)+' / '+views.length+'   '+name;
     closePlaces();
     placeAt(...at);

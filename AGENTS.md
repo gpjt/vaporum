@@ -258,9 +258,18 @@ npm run shot -- landscape.json
 Giles approved the [spaceport lights and vent](docs/DESIGN.md#interstice-follow-up)
 at `?survey=ferry`, with the moving cloud texture. Keep the lights steady
 and omit the jet for reduced motion. Giles approved the steam too.
-Give the glasshouse its first planting pass before starting the
-[moving vehicles](docs/DESIGN.md#moving-vehicles). Start with the
-helium-3 harvesters as seen from Artemis.
+Giles approved the first planting pass. Review the
+[moving harvesters](docs/DESIGN.md#moving-vehicles) from Artemis at
+`?survey=harvest` and `?survey=harvest&zoom=2`. Keep moving machinery
+out of the static shadow map. Giles wants moving vehicles to share the
+ferry's short amber flash once a second. Reuse `vehicleLamp` and offset
+the flashes so neighbouring vehicles blink separately. Check with
+
+```
+npm run shot -- harvest.json
+npm run shot -- harvest-still.json
+npm run shot -- spaceport.json
+```
 
 ## Commands
 

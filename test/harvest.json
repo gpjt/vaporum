@@ -1,0 +1,20 @@
+{
+  "w":390,"h":680,"cfg":{"manual":true,"server":null,"survey":"harvest"},
+  "tol":0.01,
+  "eval":[
+    {"js":"[__dbg.P.x,__dbg.P.gy,__dbg.P.z]","expect":[-21.85,15,-41]},
+    "window.rigs=[1,2].map(n=>__dbg.scene.getObjectByName('Harvester '+n)); void 0",
+    "window.atPass=t=>{__dbg.view({pos:[-21.85,16.68,-41],look:[-142,12.5,-51.5],t});return rigs.map(m=>{const spray=m.getObjectByName('Falling regolith'),g=spray.geometry,n=g.drawRange.count;let side=0;for(let i=0;i<n;i++){const p=g.attributes.position;if(!(p.getY(i)>=0 && p.getY(i)<6.5))throw Error('dust height');side+=Math.sign(p.getZ(i))}return [m.position.z,Math.sign(side),spray.visible]})}; void 0",
+    {"js":"atPass(100.75)","expect":[[-28.5,-1,true],[-144.78,-1,true]]},
+    {"js":"atPass(209)","expect":[[12,0,false],[-122.24,1,true]]},
+    {"js":"atPass(310.4)","expect":[[-27.36,1,true],[-179.024,1,true]]},
+    {"js":"atPass(520.75)","expect":[[-28.5,-1,true],[-144.78,-1,true]]},
+    {"js":"[.1,.4,.6,.75,.9,1.1,1.4,1.75].map(t=>{atPass(t);return ['Ferry','Harvester 1','Harvester 2'].map(n=>Number(__dbg.scene.getObjectByName(n+' mast light').visible)).join('')})","expect":["100","001","000","010","000","100","001","010"]},
+    {"js":"(()=>{const {Vector3,Raycaster}=__dbg.THREE,ground=__dbg.scene.getObjectByName('Western plain');let error=0;for(const [i,m] of rigs.entries())for(const side of [-1,1])for(let z=i?-230:-80;z<=(i?-94:24);z+=4){const p=m.position,ray=new Raycaster(new Vector3(p.x+side*4.43,30,z),new Vector3(0,-1,0));error=Math.max(error,Math.abs(ray.intersectObject(ground,false)[0].point.y-p.y))}return error<.12})()","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/harvest-out.jpg","pos":[-21.85,16.68,-41],"look":[-142,12.5,-51.5],"t":100.75,"ui":1},
+    {"out":"shots/harvest-back.jpg","pos":[-21.85,16.68,-41],"look":[-142,12.5,-51.5],"t":310.4,"ui":0},
+    {"out":"shots/harvest-chute.jpg","pos":[-21.85,16.68,-41],"look":[-262,16.68,-29],"fov":26,"t":100.75,"ui":0}
+  ]
+}

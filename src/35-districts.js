@@ -5,18 +5,23 @@ const tankSkin=new THREE.SphereGeometry(1,12,7);
 function tank(c,x,y,z,w,h,d){
   stamp(tankSkin,c,pose(x,y,z,0,0,0).scale(V(w,h,d)));
 }
+// A single short amber flash every second identifies a vehicle.
+// Separate the lens so the mast itself is always visible.
+function vehicleLamp(name,x,y,z,size=.23,offset=0){
+  const rest=data;
+  data=batchData();
+  box(0xff841b,x,y,z,size,size*.27/.23,size,2);
+  const lens=flush(false);
+  data=rest;
+  lens.name=name;
+  if(!REDUCED)animated.push(t=>{lens.visible=((TEST?t:Date.now()/1000)+offset)%1<.2;});
+  return lens;
+}
 function mast(x,y,z,h,signal,lightScale=1){
   drum(navy,x,y+.31*h,z,.16,h*.62,.11,0,0,0,6);
   drum(ivory,x,y+.8*h,z,.075,h*.4,.043,0,0,0,6);
   if(signal==='blink'){
-    // Keep the original painted lens, in its own mesh so only it blinks.
-    const rest=data;
-    data=batchData();
-    box(0xff841b,x,y+h,z,.23,.27,.23,2);
-    const lens=flush(false);
-    data=rest;
-    lens.name='Ferry mast light';
-    if(!REDUCED) animated.push(t=>{lens.visible=(TEST?t:Date.now()/1000)%1<.2;});
+    vehicleLamp('Ferry mast light',x,y+h,z);
   }else{
     box(alloy,x,y+h,z,.24,.18,.24);
     const lamp=new THREE.Sprite(signal);
