@@ -160,26 +160,33 @@ function surface(){
   seed=saved;
 }
 
-// The two loading aprons join the straight run past the greenhouse
-// with nine-metre bends. The vehicle stands on the centre of the road.
+// The road follows the glasshouse on a 27 m radius, then turns back
+// to the rover. Leave the paving clear when scattering lunar debris.
 function onServiceRoad(x,z){
-  if(z>=-18 && z<=20)return Math.abs(x-25)<3.15;
-  const dz=z<0?-18-z:z-20;
-  return x>16 ? Math.abs(Math.hypot(x-16,dz)-9)<3.15
-              : x>(z<0?-.25:-12.25) && Math.abs(dz-9)<3.15;
+  if(x>=32)return Math.abs(Math.hypot(x-32,z+17)-27)<3.15;
+  if(z<0)return x>4.75 && Math.abs(z+44)<3.15;
+  if(z<15)return x>=30 ? Math.abs(z-10)<3.15 : Math.abs(Math.hypot(x-30,z-15)-5)<3.15;
+  if(z<=20)return Math.abs(x-25)<3.15;
+  return x>16 ? Math.abs(Math.hypot(x-16,z-20)-9)<3.15
+              : x>-12.25 && Math.abs(z-29)<3.15;
 }
 function serviceRoad(){
   // Cross sections in travel order, with the outward normal in plan.
   const path=[];
-  for(let x=0;x<16;x+=2)path.push([x,-27,0,-1]);
-  for(let i=-12;i<0;i++)bend(i,-18);
-  for(let z=-18;z<20;z+=2)path.push([25,z,1,0]);
-  for(let i=0;i<12;i++)bend(i,20);
-  for(let x=16;x>=-12;x-=2)path.push([x,29,0,1]);
-  function bend(i,z){
-    const a=PI*i/24,c=Math.cos(a),s=Math.sin(a);
-    path.push([16+9*c,z+9*s,c,s]);
+  function bend(x,z,r,start,end,n){
+    const sign=Math.sign(end-start);
+    for(let i=0;i<n;i++){
+      const a=start+(end-start)*i/n,c=Math.cos(a),s=Math.sin(a);
+      path.push([x+r*c,z+r*s,c*sign,s*sign]);
+    }
   }
+  for(let x=5;x<32;x+=1.5)path.push([x,-44,0,-1]);
+  bend(32,-17,27,-PI/2,PI/2,48);
+  path.push([32,10,0,1]);
+  bend(30,15,5,-PI/2,-PI,8);
+  for(let i=0;i<3;i++)path.push([25,15+i*5/3,1,0]);
+  bend(16,20,9,0,PI/2,12);
+  for(let x=16;x>=-12;x-=2)path.push([x,29,0,1]);
   // Inlaid edge bands, expansion joints and gold registration marks.
   // All strips share edges in a single plane, including around bends.
   const pos=[],col=[],indices=[],tint=new THREE.Color();

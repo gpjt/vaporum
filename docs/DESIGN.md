@@ -18,34 +18,47 @@ the rim from the Artemis Lounge.
   looking back across the base from the west plain.
 - Try a conversation in the 30 m Artemis Lounge. Review the space
   for standing friends, the window walk and the view over the seats.
-- Try the tower in its northern position with the 42 m garden shell.
-  Check the sights from the hall, lounge and surface.
 - Give the planting a design discussion of its own with Giles. He is
   keen on plants. Choose species and what makes each recognisable
   before building out the glasshouse.
 
-## The 150 m crater · first walk
+## The glasshouse · scale study
 
-The [surface tour](LUNAR-LANDSCAPE.md) tries Plan C's crater with
-the buildings still grouped together. The service road still goes past
-the little garden. Look back from the southern plain for the name and
+Giles approved the empty shell and the new tower position. The
+botanical collection is the next design question.
+
+For the solo [tour](LUNAR-LANDSCAPE.md), open `?survey=garden` and
+step right. Look down from Artemis, compare both roofs from the south,
+then step into the glasshouse. The next two stops show both exits
+and the way along the water tanks. In the ordinary visit, choose **Garden**.
+
+The empty hemisphere is centred at (32, −17). Its floor is at +4 m,
+the crown at +25 m. Twenty-four cream ribs rise to a glazed eye.
+The ring on the floor marks the centre. The traveller with the tea
+now stops at (19.55, −10.65). Leave his approach clear as we try
+planting. The two doors are close enough for a short circuit. Head
+east from the promenade at the Garden sign, turn right inside the
+dome, then take the Water gallery back west to the promenade.
+
+## The 150 m crater
+
+The new service road follows the eastern side of the garden on a
+27 m radius. Look back from the southern plain for the name and
 insignia on the back of Arrivals. The rover is still parked on the bend.
 
 The west plain is on the other side of a fenced railway. Turn north
-after leaving the airlock and pass the tower on its west side. Turn
-east round the end of the ramp rail, then head west down the slope
-signed **West plain**. The centre of the passage moved from z = −25
-to −32 m to leave room for the approach beside the original tower.
-Two 10 m ramps descend to an 8 m crossing at −3.3 m. It stays in
-vacuum. The open ground on either side lets a group see who is
-approaching. It gives no guarantee of privacy.
+after leaving the airlock and follow the promenade from underneath.
+At z = −32 m, before reaching the tower, head west down the slope
+signed **West plain**. Two 10 m ramps descend to an 8 m crossing
+at −3.3 m. It stays in vacuum. The open ground on either side lets
+a group see who is approaching. It gives no guarantee of privacy.
 
 ## Artemis Lounge · first walkable study
 
 Giles chose 30 m to keep more of the seats close to a view. For this
-trial the new room sits on the existing tower at (−8, −24). It keeps
-the spiral stair and the +15 m deck. The longer promenade and
-42 m garden in the drawings are still proposals.
+trial the tower has moved 17 m north to (−8, −41). It keeps the
+spiral stair and the +15 m deck. The promenade now reaches the tower
+just beyond the railway crossing.
 
 Choose **Artemis Lounge** to face the curved bar. Two breaks in the
 stools make space to stand together at the counter. From the stair
@@ -68,10 +81,9 @@ npm run shot -- artemis.json
 The deck in `src/43-artemis.js` has two holes, one for the stair
 and one for the pit. The pit floor is at +14.55 m. The floor height
 and the treads use the same radii. The audio mix stays at the lounge
-setting throughout the room, including the pit and the area directly
-above the garden link. **Airlock** and the airlock previews now need a
-height limit when picking the floor. Otherwise they land on the lounge
-deck above the chamber. Remember that overlap in the future voice tests.
+setting throughout the room, including the pit. At the east entrance
+to the railway crossing the deck, promenade and surface overlap.
+Give the floor limit for the lower two routes when jumping there.
 
 ## District plan C · drawings
 
@@ -119,12 +131,10 @@ still separate from this work.
 
 ### Checks for the walkable study
 
-1. Mock up both roof envelopes at their new positions. A full
-   hemisphere takes the garden to +25 m. Check the eastern view, the
-   solar field, Earth through the glazing and the silhouette from
-   Arrivals. Keep the existing rover and hall in place. Reroute the garden
-   road when the larger dome goes in. The distant districts, horizon,
-   clipping distances and shadow maps already fit the wider crater.
+1. Check both roofs from the surface, then look east from Artemis.
+   The new dome fills the south-east windows. The crane is still
+   visible from the north-east windows. Check Earth through the
+   roof and the silhouette from Arrivals as the canopy fills out.
 2. The section uses a +12 m crest at z ≈ −88.64 m and a solar field
    at +8.5 m. From 1 m inside the north glass the line to the foot of
    the first row clears that point by 0.91 m or 1.42 m, depending on
@@ -211,7 +221,7 @@ return gate beside the ticket office on the south wall.
 | Concourse | Look for the way onto the promenade from the arrival hall. |
 | Promenade | Walk north to the tower. Turn right at the core and climb two and a half turns. |
 | Station | Look down at the train in the western cutting. |
-| Garden | Follow the beds round to the water gallery. |
+| Garden | Walk across the dome, then return to the promenade past the water tanks. |
 | Airlock | Walk east under the promenade, then round the dome towards the rover. |
 | Lunar surface | See how the district looks from near the eastern wall. |
 | Under the tube | Compare the walk at ground level with the view from the deck above. |
@@ -445,11 +455,11 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   map. The rover is in `src/36-rover.js`.
 - `src/30-promenade.js` and `src/32-fittings.js` build the hall,
   station, glazed links and furnishings. `src/41-routes.js` builds
-  the garden, water gallery, tower and airlock. North is −Z.
+  the tower, ramp and airlock. `src/42-garden.js` builds the glasshouse,
+  both links and the water gallery. North is −Z.
 - Watch the plant by the Arrivals window with `?leaves=1` or see
   the same view at rest with `?leaves=still`. A light draught flexes
-  the tips, with the longer leaves responding more slowly. The same
-  plant model is used throughout, including in the present greenhouse.
+  the tips, with the longer leaves responding more slowly.
   Reduced motion keeps the leaves still.
 - The woman at Information reads the departures on the green screen,
   shifts her weight and takes an occasional sip. The keyboard in
@@ -462,7 +472,7 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   sip. In a free-camera shot, try `t` of 2.5, 4.5, 10
   and 20 seconds for the downward glance, sip, hall and window.
 - The second traveller takes his tea to the greenhouse, the station
-  overlook and Information. He leans in to study a plant, looks along
+  overlook and Information. He pauses by the west door, looks along
   the train or stops for a chat. She turns away from the screen to
   acknowledge him. Open `?stride=garden`, `?stride=station` or
   `?stride=arrivals` to see the last six seconds of his approach

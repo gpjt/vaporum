@@ -114,10 +114,9 @@ on which side that person occupies.
 Keep the existing indoor `speaker`, `listener`, side checks, `cfg`
 and `ownSound` in [test/site.cjs](../test/site.cjs). Add the following
 array under `voice` once the pin changes. Positions are `[x,z]` in
-metres. `under` selects a floor. Since the 30 m lounge study the deck
-also overhangs the chamber, so the lock cases below specify the lower
-level. Turn the listener sideways where a
-centred voice might otherwise pass by accident.
+metres. `under` selects a floor. The radio cases at x = 33 now run
+beneath the glasshouse, so select ground level explicitly. Turn the
+listener sideways where a centred voice might otherwise pass by accident.
 
 ```js
 const deck = { walk: [-8, -14], under: 5 }
@@ -153,16 +152,16 @@ const between = [
     speakerAt: eastAt, listenerAt: outsideAt, metres: 4, hears: 'nothing' },
   { name: 'back into lock', speaker: outside, listener: east,
     speakerAt: outsideAt, listenerAt: eastAt, metres: 4, hears: 'nothing' },
-  { name: 'radio near', speaker: { walk: [33, -10] },
-    listener: { walk: [33, -6], yaw: 90 }, metres: 4,
+  { name: 'radio near', speaker: { walk: [33, -10], under: 1 },
+    listener: { walk: [33, -6], under: 1, yaw: 90 }, metres: 4,
     hears: { ...radio, distanceLevel: 0.762 } },
-  { name: 'radio far and turned', speaker: { walk: [33, -10] },
-    listener: { walk: [33, 0], yaw: 270 }, metres: 10,
+  { name: 'radio far and turned', speaker: { walk: [33, -10], under: 1 },
+    listener: { walk: [33, 0], under: 1, yaw: 270 }, metres: 10,
     hears: { ...radio, distanceLevel: 0.190 } },
-  { name: 'just inside radio range', speaker: { walk: [33, -10] },
-    listener: { walk: [33, 1.9] }, hears: { ...radio, distance: 11.9 } },
-  { name: 'just outside radio range', speaker: { walk: [33, -10] },
-    listener: { walk: [33, 2.1] }, hears: { distance: 12.1, direct: 0 } }
+  { name: 'just inside radio range', speaker: { walk: [33, -10], under: 1 },
+    listener: { walk: [33, 1.9], under: 1 }, hears: { ...radio, distance: 11.9 } },
+  { name: 'just outside radio range', speaker: { walk: [33, -10], under: 1 },
+    listener: { walk: [33, 2.1], under: 1 }, hears: { distance: 12.1, direct: 0 } }
 ]
 ```
 

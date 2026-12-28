@@ -15,13 +15,13 @@ const PLACES = [
   ['Promenade', -8, 11, 0, 0],
   ['Concourse', 1.4, 20.3, 65, 0],
   ['Station', -20.95, 10.9, 44, -15],
-  ['Garden', 6.6, -6.1, 310, 6],
+  ['Garden', 18, -6.1, 310, 15],
   ['Airlock', -15, -14, 270, 0, 1],
-  ['Lunar surface', 33, -10, 90, 17],
+  ['Lunar surface', 55, 9, 46, 17],
   ['Under the tube', -8, -14, 270, 0, 1],
-  ['Artemis Lounge', 3.6, -17.05, 59, -7],
-  ['North windows', -8, -37.85, 0, -5],
-  ['Earth', -7.65, -10.64, 163, 76],
+  ['Artemis Lounge', 3.6, -34.05, 59, -7],
+  ['North windows', -8, -54.85, 0, -5],
+  ['Earth', -7.65, -27.64, 163, 76],
   ['Interstice door', -1.65, 22.35, 285, -3],
 ];
 // A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at

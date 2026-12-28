@@ -1,4 +1,5 @@
-// Plan C crater with the buildings still in their Plan B positions.
+// Plan C. The promenade and the lounge share the tower centre.
+const towerX=-8,towerZ=-41;
 // Mark the interior finishes explicitly so a tube can have sun on its roof
 // and warm reflected light inside, with a second route in shadow beneath.
 function buildScene(){

@@ -20,7 +20,7 @@ module.exports = {
     cfg: { ambience: true }, ownSound: '__dbg.ventilation()' },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
-  spots: { start: [-1.65, 22.35], named: ['artemis-lounge', [3.6, -17.05]] },
+  spots: { start: [-1.65, 22.35], named: ['artemis-lounge', [3.6, -34.05]] },
 
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.

@@ -2,7 +2,7 @@
 // on a phone, with the usual walking controls and no change to Places.
 const walkRate=.8;
 const strideView=new Map([
-  ['garden',{at:[8.78,-12.67,180,-20],stop:'garden',start:0,rate:1}],
+  ['garden',{at:[19.78,-12.67,180,-20],stop:'garden',start:0,rate:1}],
   ['station',{at:[-21.74,.35,189,-20],stop:'station',start:0,rate:1}],
   ['arrivals',{at:[6.55,19.51,74,-16],stop:'arrivals',start:0,rate:1}],
   ['front',{at:[-7.18,-1.52,346,-20],start:7.15,rate:1}],

@@ -32,8 +32,7 @@ function ventilationLevel(air) {
   const {x, gy, z} = P;
   const arrivals = .20, promenade = .17, greenhouse = .155, lounge = .145;
   if (gy < 4) return promenade * air;
-  // The east side now overlaps the garden approach in plan. The
-  // sunken seats and three steps share the lounge mix.
+  // The sunken seats and three steps share the lounge mix.
   if (onLoungeDeck(x,gy,z)) return lounge;
   const hall = clamp((z - 7) / 6, 0, 1);
   const garden = clamp((x + 5) / 10, 0, 1) * clamp((9 - z) / 6, 0, 1);
@@ -106,7 +105,7 @@ function roomLevels(rampLevel) {
     if (z >= 13 || !side) murmur.level = .25 * clamp((z - 9) / 6, 0, 1);
     return;
   }
-  if (!twoRooms && z < 13 && z > -20 && side) {
+  if (!twoRooms && z < 13 && (x > -5 || z > -20) && side) {
     if (x < -11) {
       // The short passage to the ramp and the longer one to the trains.
       const platform = z > 4 || x <= -18;
@@ -116,9 +115,11 @@ function roomLevels(rampLevel) {
       else rampTalk.level = .15 * Math.sin(angle);
     } else {
       const door = clamp(side / 9, 0, 1) * Math.PI / 2;
-      // On the garden side measure from the opening, not through glass.
-      const offset = Math.max(0, Math.abs(x - 13) - 2);
-      const distance = z < 0 ? -Math.hypot(z, offset) : z;
+      // Follow each tube from the promenade. The south door turns
+      // north at x=21, so fade around the corner but not through glass.
+      const inGallery = x < 19 && z >= 2;
+      const distance = inGallery ? z - 1 + (19 - x)
+        : Math.abs(x - 21) <= 2 ? z - 1 : -2;
       const bridge = clamp((distance + 2) / 4, 0, 1) * Math.PI / 2;
       corridor.level = .18 * Math.cos(door);
       gardenTalk.level = .18 * Math.sin(door) * Math.cos(bridge);
@@ -131,7 +132,7 @@ function roomLevels(rampLevel) {
   const distance = z >= 13 ? Math.hypot(z - 13, side) : z - 13;
   const angle = clamp((distance + 4) / 8, 0, 1) * Math.PI / 2;
   const passage = z >= 13 ? 1 : clamp(1 - side / 4, 0, 1);
-  const stairs = clamp((z + 20) / 5, 0, 1);
+  const stairs = clamp((z - towerZ - 4) / 5, 0, 1);
   if (z >= 13 || !side) murmur.level = .25 * Math.sin(angle);
   corridor.level = .18 * Math.cos(angle) * passage * stairs;
 }
@@ -189,8 +190,8 @@ function nearby(loop) {
   if (loop === corridor) return (x >= -17 - slack && x <= 2 + slack) || z >= 13;
   if (loop === platformTalk) return x < -6 + slack && z > 3 - slack && z < 11 + slack;
   if (loop === rampTalk) return x < -6 + slack && x > -18 - slack && z < 5 + slack && z > -8 - slack;
-  if (loop === gardenTalk) return x > -10 - slack && z < 6 + slack && z > -12 - slack;
-  if (loop === waterTalk) return x > 6 - slack && z > -6 - slack && z < 8 + slack;
+  if (loop === gardenTalk) return x > -10 - slack && z < 6 + slack && (x > 12 - slack || z > -12 - slack);
+  if (loop === waterTalk) return x > -10 - slack && x < 28 + slack && z > -5 - slack && z < 6 + slack;
   return false;
 }
 

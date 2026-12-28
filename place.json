@@ -1,6 +1,6 @@
 {
   "name": "Vaporum Base",
-  "bounds": {"min": [-77, -4, -77], "max": [77, 22, 77]},
+  "bounds": {"min": [-77, -4, -77], "max": [77, 26, 77]},
   "max_speed": 5.6,
   "voice": {"radius": 12},
   "arrivals": [
@@ -9,13 +9,13 @@
     {"name": "Promenade", "p": [-8, 4, 11], "yaw": 0},
     {"name": "Concourse", "p": [1.4, 4, 20.3], "yaw": 65},
     {"name": "Station", "p": [-20.95, 4, 10.9], "yaw": 44},
-    {"name": "Garden", "p": [6.6, 4, -6.1], "yaw": 310},
+    {"name": "Garden", "p": [18, 4, -6.1], "yaw": 310},
     {"name": "Airlock", "p": [-15, 0, -14], "yaw": 270},
-    {"name": "Lunar surface", "p": [33, 0, -10], "yaw": 90},
+    {"name": "Lunar surface", "p": [55, 0, 9], "yaw": 46},
     {"name": "Under the tube", "p": [-8, 0, -14], "yaw": 270},
-    {"name": "Artemis Lounge", "p": [3.6, 15, -17.05], "yaw": 59},
-    {"name": "North windows", "p": [-8, 15, -37.85], "yaw": 0},
-    {"name": "Earth", "p": [-7.65, 15, -10.64], "yaw": 163},
+    {"name": "Artemis Lounge", "p": [3.6, 15, -34.05], "yaw": 59},
+    {"name": "North windows", "p": [-8, 15, -54.85], "yaw": 0},
+    {"name": "Earth", "p": [-7.65, 15, -27.64], "yaw": 163},
     {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285}
   ],
   "static": [

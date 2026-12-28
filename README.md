@@ -44,10 +44,10 @@ left thumb walks and the right looks.
 Press the loudspeaker in Arrivals. Listen for distant conversations
 over the fans. Follow the Promenade to the Station, Garden and Water
 Gallery, or climb to the Artemis Lounge. Each has its own voices.
-Both sounds fade as you descend the airlock ramp. Listen for your
-breathing over the faint flow of air inside your helmet.
-Cross the outer door to pick up the occasional
-transmission. Watchers can listen too.
+Take the ramp to the airlock. The conversation stops when the
+interior door shuts. As the chamber empties, the fans give way to
+breathing and the faint flow of air inside your helmet. When the
+surface door opens, listen for the occasional radio transmission. Watchers can listen too.
 The arrow beside the loudspeaker opens the volume menu. The five
 [mix controls](docs/DESIGN.md#checking-the-mix) are hidden by default.
 

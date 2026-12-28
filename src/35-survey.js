@@ -5,34 +5,39 @@ const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('surve
 function openSurvey(){
   const windowAt=(degrees,pitch=-6,heading=degrees)=>{
     const a=degrees*PI/180;
-    return [-8-13.85*Math.sin(a),-24-13.85*Math.cos(a),heading,pitch];
+    return [towerX-13.85*Math.sin(a),towerZ-13.85*Math.cos(a),heading,pitch];
   };
   const views=artemisView ? [
     ['bar','Artemis Lounge',...PLACES[9].slice(1)],
-    ['counter','At the bar',.43,-23.9,90,-9],
-    ['landing','Top of the stair',-11.26,-27.5,124,-9],
-    ['pit','Conversation pit',-14.3,-27.8,146,-18],
-    ['inside','In the pit',-17.67,-22.9,83,-12],
-    ['ferry','Ferry window',...windowAt(54,-4)],
+    ['counter','At the bar',.43,-40.9,90,-9],
+    ['landing','Top of the stair',-11.26,-44.5,124,-9],
+    ['pit','Conversation pit',-14.3,-44.8,146,-18],
+    ['inside','In the pit',-17.67,-39.9,83,-12],
+    ['ferry','Ferry window',...windowAt(56.25,-4,62)],
     ['glass','North windows',...PLACES[10].slice(1)],
     ['earth','Earth',...PLACES[11].slice(1)],
     ['south','South windows',...windowAt(180,-18)]
   ] : [
     ['window','Arrivals window',6.55,21.94,280,-6],
     ['road','Service road',18,25,318,-2],
+    ['garden','Garden from Artemis',...windowAt(236.25,-6,240)],
+    ['glass','Glasshouse',47,50,18,8],
+    ['dome','West entrance',...PLACES[5].slice(1)],
+    ['doors','Garden exits',30,-15,131,-4],
+    ['water','Water gallery',21,3.6,90,-5],
     ['rim','East wall',65,6,249,10],
-    ['dust','Underfoot',36,6,262,-37],
+    ['dust','Underfoot',36,15,262,-37],
     ['south','South walk',11,52,24,7],
     ['crossing','West passage',-10,crossingZ,90,-15,0],
     ['west','West plain',-54,-30,camera.aspect<1?257:237,9],
     ['shade','West wall',-65,7,88,9],
-    ['ferry','Lunar ferry',...windowAt(55,-2)],
+    ['ferry','Lunar ferry',...windowAt(56.25,-2,62)],
     ['rail','Freight line',...windowAt(10)],
     ['solar','Solar field',...windowAt(0)],
     ['power','Fusion station',...windowAt(303.75,-5,308)],
-    ['crane','Garden extension',...windowAt(258.75)],
+    ['crane','Garden extension',...windowAt(326.25,0,246)],
     ['town','South district',...windowAt(180)],
-    ['works','Separation plant',...windowAt(101.25,-5,107)]
+    ['works','Separation plant',...windowAt(112.5,-4,115)]
   ];
   document.body.classList.add('survey');
   let i=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));

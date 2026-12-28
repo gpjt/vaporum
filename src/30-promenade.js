@@ -111,20 +111,22 @@ function arrivals(){
   interior=false;
 }
 function promenade(){
-  deck(-8, -3.72,6,33.48);roof(-8,-3.72,6.06,33.5);
-  for(const x of [-10.26,-5.74])for(const z of [-18,-10,-1,9])leg(x,z);
+  const north=towerZ+3.54,length=13.02-north,mid=north+length/2;
+  deck(-8,mid,6,length);roof(-8,mid,6.06,length+.02);
+  for(const x of [-11,-5])for(let i=0;i<3;i++)bay(x,north+.06+(i+.5)*17/3,17/3,PI/2);
+  for(const x of [-10.26,-5.74])for(const z of [-35,-26,-18,-10,-1,9])leg(x,z);
   for(const [x,a,b] of [[-11,-20.4,-11],[-11,-11,0],[-11,3,5.2],[-11,8.8,13],
-    [-5,-20.4,-14],[-5,-14,-8],[-5,-4,2],[-5,2,8],[-5,8,13]])bay(x,(a+b)/2,b-a,PI/2);
-  for(const x of [-10,-6])strip(x,-3.7,.19,33.32);
-  for(let i=0;i<8;i++){
+    [-5,-20.4,-14],[-5,-14,-8],[-5,-4,2],[-5,5.2,8],[-5,8,13]])bay(x,(a+b)/2,b-a,PI/2);
+  for(const x of [-10,-6])strip(x,mid,.19,length-.16);
+  for(let i=0;i<13;i++){
     const z=11.77-i*4;
     box(sand,-8,7.19,z,6,.17,.16);
     for(const x of [-10.91,-5.09]){
-      if((x<-8&&z>-.95&&z<8.8)||(x>-8&&z>-8&&z<-4))continue;
+      if((x<-8&&z>-.95&&z<8.8)||(x>-8&&((z>-8&&z<-4)||(z>2&&z<5.2))))continue;
       box(ivory,x,5.6,z,.26,3.2,.23);
     }
   }
-  for(const [a,b,z,w] of [[-18,-11,7,3.6],[-13,-11,1.5,3],[-5,5,-6,4]]){
+  for(const [a,b,z,w] of [[-18,-11,7,3.6],[-13,-11,1.5,3]]){
     const x=(a+b)/2;
     deck(x,z,b-a,w);roof(x,z,b-a,w);
     bay(x,z-w/2,b-a);
@@ -132,13 +134,14 @@ function promenade(){
   }
   flush();
   interior=true;
-  for(const x of [-8,-8.18])box(x===-8?red:gold,x,4.006,-3.7,.085,.009,33.4);
+  for(const x of [-8,-8.18])box(x===-8?red:gold,x,4.006,mid,.085,.009,length-.08);
   legend('←  Station','OVERLOOK   /   PLATFORM 02',-8,6.85,9.43,0,3.06);
   legend('←  Surface','RAMP   /   AIRLOCK',-8,6.87,3.6,0,3.17,'#973523');
-  legend('Garden  →','HYDROPONICS   /   WATER',-8,6.87,-3.4,0,3.26,'#166756');
+  legend('Water  →','RECLAMATION   /   03',-8,6.87,5.65,0,3.04,'#166756');
+  legend('Garden  →','BOTANICAL GARDEN',-8,6.87,-3.4,0,3.26,'#166756');
   legend('Artemis  ↑','OBSERVATION LOUNGE',-8,6.87,-13,0,3.52);
   legend('Arrivals  ↑','CONCOURSE   /   INTERSTICE',-8,6.79,-3.55,PI,3.32);
-  pot(-9.97,-9.6,1.2);pot(-6.07,5,1.23);
+  pot(-9.97,-9.6,1.2);pot(-6.07,6.32,1.23);
   flush(false);
   promenadeTraveller();interior=false;
 }

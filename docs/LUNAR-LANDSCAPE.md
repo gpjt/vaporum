@@ -1,20 +1,22 @@
 # Over the rim at Vaporum
 
 The first clue is in Arrivals. Above the rover, a crane and the roof of
-another garden just clear the skyline. Upstairs in the Artemis Lounge
-you can see the row of supports and the next length of pressure tube
-hanging from the hook.
+another garden just clear the skyline. From the north-east windows of the
+Artemis Lounge you can see the row of supports and the next length of
+pressure tube hanging from the hook.
 
 ## Walk round it
 
-Open the site with `?survey=window`. The arrows move between fifteen
+Open the site with `?survey=window`. The arrows move between twenty
 spots. Walk or look around. Tap the name to return to the original
 view, or **×** for the ordinary site. These are local camera stops in
-a solo preview. The Places menu and the server's arrivals are unchanged.
+a solo preview. The ordinary Places menu has a separate set of arrivals.
 
 | Start at | Look for |
 | --- | --- |
 | `window`, `road` | How the same east wall reads through glass and in the open |
+| `garden`, `glass` | The 42 m dome from the lounge and from behind the rover |
+| `dome`, `doors`, `water` | The empty interior, its two ways out and the return via the water tanks |
 | `south` | Look back at Arrivals across the open ground |
 | `crossing`, `west` | Walk beneath the railway and turn round on the far side |
 | `rim`, `dust`, `shade` | Broken shelves, small impacts and the colour of the shadowed wall |
@@ -77,28 +79,31 @@ npm run test:walk
 npm run test:page
 ```
 
-The landscape spec checks all fifteen stops and the floor mesh.
+The landscape spec checks all twenty stops and the floor mesh.
+It casts rays at eye height through the two entrances to the dome
+and through the adjacent panes to check the openings in the glass.
 The triangles must face up and cover the polygonal apron less the
 28 × 3.6 m cutting. Some original triangles ran over 130 m across the
 apron, producing a dark flickering seam from the west. `settleApron`
 swaps interior edges to improve their angles after triangulation.
 
 The spec tests the upper edges of the solar field against the actual
-wall from 72 points around the floor and four indoor spots. It checks
+wall from 72 points around the floor and nine indoor spots. It checks
 the lower edges from the north windows. The rows are at z = −128,
-−137 and −146 m. Inspect the six pictures in `shots/landscape-*.jpg`
+−137 and −146 m. Inspect the nine pictures in `shots/landscape-*.jpg`
 for the glazing, ramp, wall and views back across the district.
 
 These are 720 × 420 Chromium renders in order. The first shot includes
 the local shadow pass. Each cell gives draw calls and triangles.
-The 84 m scene is `1c5034e`. Both have the 30 m lounge.
+All three have the 30 m lounge. The last two have a 150 m crater.
+The final column moves the tower 17 m north and enlarges the garden.
 
-| View | 84 m floor | 150 m floor |
-| --- | ---: | ---: |
-| East wall from (32, 1.68, 6) | 41 / 183,118 | 42 / 203,400 |
-| Arrivals window | 42 / 143,918 | 42 / 158,144 |
-| North windows | 32 / 78,549 | 32 / 91,985 |
-| Artemis Lounge arrival | 68 / 214,281 | 66 / 227,646 |
+| View | 84 m floor (`1c5034e`) | 150 m floor (`7af8527`) | Northern tower and glasshouse |
+| --- | ---: | ---: | ---: |
+| East wall from (32, 1.68, 6) | 41 / 183,118 | 42 / 203,400 | 48 / 263,670 |
+| Arrivals window | 42 / 143,918 | 42 / 158,144 | 53 / 188,879 |
+| North windows | 32 / 78,549 | 32 / 91,985 | 31 / 83,324 |
+| Artemis Lounge arrival | 68 / 214,281 | 66 / 227,646 | 66 / 210,433 |
 
 The crater wall and highlands each share vertex data across eight
 sectors. Small impacts are surface relief. The walkable plane stays

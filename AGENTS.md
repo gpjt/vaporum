@@ -177,8 +177,9 @@ Tailscale address, port 8783. It needs no build. Keep the 3D study
 available on 8782 while reviewing the plan.
 
 Plan C is at `index.html`. The current walk tries the 30 m Artemis
-Lounge on the original tower in the 150 m crater. The tower move
-and larger garden are still proposals. Giles is keen on plants.
+Lounge at (−8, −41) and the empty 42 m glasshouse at (32, −17)
+in the 150 m crater. Use `?survey=garden` and the next four stops
+to compare the scale and the two approaches. Giles is keen on plants.
 Discuss planting with him before modelling the botanical collection.
 Keep the B drawing at `b.html` working when changing
 the shared SVG helpers in `drawing.js`. For the lounge and garden,
@@ -191,8 +192,9 @@ node test/plan.cjs
 ```
 
 Use `?artemis=bar` for the solo lounge tour. The widened deck is
-above the airlock. Set the floor limit for any lower-level preview,
-arrival or test under the lounge. The pit steps are 15 cm high.
+above the east approach to the railway crossing. Set the floor limit
+for any lower-level preview, arrival or test under the lounge.
+The pit steps are 15 cm high.
 Check the full window circuit and pit entrance with the walking
 tests, then inspect the groups at the bar and in the pit with
 
@@ -661,7 +663,9 @@ uses what an earlier one defines.
   use `__dbg.lockAt(seconds)` to sample a phase. For continuous walks
   the third argument of `__dbg.trace` maps waypoint indices to seconds
   to advance the lock before walking to that point.
-- `src/41-routes.js` builds the garden, tower, ramp and airlock.
+- `src/42-garden.js` builds the dome, the west link and the water
+  gallery return. Keep both walking routes and the tea stop clear.
+- `src/41-routes.js` builds the tower, ramp and airlock.
   The surface, deck and lounge overlap in plan. Use the optional
   height limit in Places and test walks to reach a lower floor.
 - `src/26-print.js` switches the study between Painted (default) and

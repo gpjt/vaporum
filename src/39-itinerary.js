@@ -1,7 +1,7 @@
 // Each stop faces across the line of approach. Join the two branches
 // along the promenade, rounding the right angles before laying out boots.
 const teaStops={
-  garden:  {yaw:PI/2,  branch:[[8.55,-10.65],[8.55,-6.2],[-7.6,-6.2]]},
+  garden:  {yaw:PI/2,  branch:[[19.55,-10.65],[19.55,-6.2],[-7.6,-6.2]]},
   station: {yaw:-PI/2, branch:[[-21.08,2.4],[-21.08,6.6],[-7.6,6.6]]},
   arrivals:{yaw:PI,    branch:[[3.97,19.28],[-7.6,19.28]]}
 };

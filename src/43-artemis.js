@@ -1,7 +1,7 @@
-// Plan C lounge on the existing tower. The plan angles run clockwise
+// Plan C lounge on the northern tower. The plan angles run clockwise
 // from east. All heights and offsets below are relative to the +15 m deck.
 function onLoungeDeck(x,y,z){
-  return y>=14.54 && Math.hypot(x+8,z+24)>=3.41;
+  return y>=14.54 && Math.hypot(x-towerX,z-towerZ)>=3.41;
 }
 function artemis(cx,cz,hole){
   const level=15, radius=15, px=-9.67,pz=1.1,pitRadius=3.3;
