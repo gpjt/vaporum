@@ -1,0 +1,8 @@
+{
+  "w":390,"h":690,"noStatic":true,"cfg":{"manual":true,"server":null},
+  "eval":[
+    {"js":"__dbg.loaded().then(files=>files.some(Boolean))","expect":false},
+    {"js":"__dbg.scene.getObjectByName('Apogee kits').material.map.image.height","expect":1032}
+  ],
+  "shots":[{"out":"shots/model-without.jpg","walk":[-18.3,20.22],"yaw":180,"pitch":-1,"ui":0}]
+}

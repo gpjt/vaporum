@@ -11,6 +11,11 @@ the rim from the Artemis Lounge.
 
 ## To do
 
+- **Arrivals shops.** Review the [model shop](#model-shop) and give
+  the other three shops their own displays. In the [original brief](VAPORUM-BRIEF.md#arrivals)
+  the newsagent sells electronic newspapers and is trying out a rack
+  of postcards by the window. Work out what belongs at the coffee and
+  ticket counters too.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -728,6 +733,34 @@ return gate beside the ticket office on the south wall.
 | Earth | Look up through the lounge roof between the ribs. |
 
 The shopfronts and their equipment are static.
+
+## Model shop
+
+Look west from the Interstice gate for the little jet on the sign.
+The idea comes from Giles's memories of building Airfix kits. There
+is a moment when you have glued the legs on, painted the stripes and
+can stand the ship up for the first time. The paintbrush on the mat
+still has a little red on it.
+
+The Apogee range uses the same vehicles you can watch from Artemis.
+The 1:24 ferry on the bench has its cabin open. A finished 1:48
+harvester and 1:24 tanker stand beside it. In the solo tour start at
+`?survey=models`, step up to the bench and look at the sprue and the
+folded instructions. The last two views show the approach from the
+promenade and the gate. There is no new surface to walk on here.
+
+`tools/kits.cjs` takes the original vehicle geometry from the built
+page, lights it for the box paintings and adds the printed details.
+The lids, end labels and assembly sheet share one WebP and one draw
+call. Plain labels stand in while it loads. To repaint and check both
+versions from the repository root, run
+
+```
+npm run build
+node tools/kits.cjs
+npm run shot -- models.json
+npm run shot -- models-without.json
+```
 
 ## Airlock 01
 

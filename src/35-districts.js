@@ -123,7 +123,7 @@ function fusionStation(){
 
 // A vacuum ferry unloading alongside the tower. It has separate
 // propellant tanks, exposed thrust structure and four long legs.
-function ferry(){
+function ferry(openKit=false){
   drum(ink,0,1.37,0,1.57,1.94,.74,0,0,0,12);
   drum(sand,0,3.28,0,2.24,2.01,2.24,0,0,0,12);
   drum(rubber,0,4.19,0,3.66,.56,3.66,0,0,0,12);
@@ -146,6 +146,7 @@ function ferry(){
   drum(alloy,0,9.08,0,3.48,.65,3.48,0,0,0,16);
   drum(ivory,0,10.72,0,3.45,2.97,3.45,0,0,0,16);
   drum(red,0,10.12,0,3.49,.6,3.49,0,0,0,16);
+  if(openKit)return;
   drum(0x143349,0,12.37,0,3.51,1.13,3.13,0,0,0,16);
   for(let i=0;i<12;i++){
     const a=TAU*i/12;

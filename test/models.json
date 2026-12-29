@@ -1,0 +1,14 @@
+{
+  "w":900,"h":540,"cfg":{"manual":true,"server":null},
+  "eval":[
+    {"js":"__dbg.loaded().then(files=>files.every(Boolean))","expect":true},
+    {"js":"__dbg.scene.getObjectByName('Apogee kits').material.map.image.naturalHeight","expect":2064},
+    {"js":"__dbg.walk([-16,22.35],[-18.3,23.69]).reached","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/model-shop.jpg","walk":[-18.3,20.22],"yaw":180,"pitch":-1,"ui":0},
+    {"out":"shots/model-bench.jpg","walk":[-18.29,23.38],"yaw":180,"pitch":-17,"ui":0},
+    {"out":"shots/model-harvester.jpg","walk":[-17.08,23.04],"yaw":180,"ui":0},
+    {"out":"shots/model-tanker.jpg","walk":[-19.48,23.04],"yaw":180,"ui":0}
+  ]
+}

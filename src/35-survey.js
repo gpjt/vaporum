@@ -74,7 +74,18 @@ function openSurvey(){
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
   const earthAt=[-9.26,-29.77,Math.atan2(-toEarth.x,-toEarth.z)*180/PI,Math.asin(toEarth.y)*180/PI];
-  const views=flightTour ? flights.map(([key,title])=>
+  const shopViews=[
+    ['models','Model shop',-18.3,camera.aspect<1?19.44:20.22,180,-1],
+    ['bench','On the bench',-18.29,camera.aspect<1?22.82:23.22,180,-10],
+    ['sprue','Cabin parts',-17.96,23.69,187,-26],
+    ['instructions','Assembly sheet',-18.73,23.69,176,-35],
+    ['kitboxes','Harvester',-17.08,23.04,180,0],
+    ['tankerkit','Gas tanker',-19.48,23.04,180,0],
+    ['shopfronts','From the promenade',-8,14.4,142,0],
+    ['shoppers','From the gate',-1.65,22.35,99,0]
+  ];
+  const shops=shopViews.some(([name])=>name===surveyName);
+  const views=shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
     : surveyName==='telescope' ? [
     ['telescope','Earth telescope',-11.4,-27.9,325,-10],

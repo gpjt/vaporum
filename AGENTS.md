@@ -238,6 +238,12 @@ tests, then inspect the groups at the bar and in the pit with
 npm run shot -- artemis.json
 ```
 
+Review the [model shop](docs/DESIGN.md#model-shop) at `?survey=models`.
+If the ferry, tanker or harvester changes shape, check the scale models
+in the window and regenerate the paintings with the commands in that
+section. The ventilation tests count pictures as well as sounds in
+`__dbg.loaded()`. Update those counts when adding a picture.
+
 Check Sara's floor lamp beside the stairwell with `?survey=lava`.
 The glass shader in `src/43-lava.js` runs only over the bottle.
 Compare the moving wax and the reduced-motion pose with

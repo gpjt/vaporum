@@ -87,12 +87,18 @@ function arrivals(){
   legend('Artemis Lounge  ↑','STATION  /  SURFACE  /  GARDEN',-8,7.36,13.4,0,4.8);
   for(const [i,name] of ['Model shop','News','Coffee','Tickets'].entries()){
     const x=-18.3+i*4.12;
+    barrier(x,25.46,4,2.72);
+    if(!i){
+      flush(false);
+      local(x,4,24.12,PI,modelShop);
+      flush(false).name='Model shop';
+      continue;
+    }
     box(ivory,x,5.57,25.58,4,3.14,2.4);
     box([teal,red,gold,navy][i],x,5.51,24.34,3.76,2.6,.11);
     box(ink,x,5.6,24.26,3.42,1.62,.08);
     for(let j=0;j<4;j++)box([gold,ivory,red,teal][j],x-1.23+j*.79,5.21,24.15,.59,.63,.24);
     legend(name,'VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
-    barrier(x,25.46,4,2.72);
   }
   const board=railIndicator();
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
