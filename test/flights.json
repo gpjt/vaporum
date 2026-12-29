@@ -1,0 +1,27 @@
+{
+  "w":660,"h":400,"tol":0.01,
+  "cfg":{"manual":true,"server":null},
+  "shots":[
+    {"out":"shots/flight-window.jpg","ui":0,"pos":[-19.516,16.68,-48.695],"look":[-103,22,-91],"fov":25,"t":605},
+    {"out":"shots/flight-turn.jpg","ui":0,"pos":[-19.516,16.68,-48.695],"look":[-103,46,-91],"fov":21,"t":4208.7},
+    {"out":"shots/flight-west.jpg","ui":0,"pos":[-54,1.68,-30],"look":[-103,30,-91],"t":606},
+    {"out":"shots/flight-pass.jpg","ui":0,"pos":[-54,1.68,-30],"look":[-32,115,-47],"fov":36,"t":617},
+    {"out":"shots/flight-board.jpg","ui":0,"pos":[-15.87,16.68,-48.87],"look":[-18.06,17.68,-51.06],"fov":39,"t":4155}
+  ],
+  "after":[
+    "window.item=n=>__dbg.scene.getObjectByName(n);window.atFlight=t=>{__dbg.view({pos:[-19.516,16.68,-48.695],look:[-103,17,-91],t});return item('Lunar ferry')};void 0",
+    "window.bearing=t=>{const p=atFlight(t).position;return (360+Math.atan2(p.x+103,-p.z-91)*180/Math.PI)%360};void 0",
+    {"js":"[0,1,2,3].map(i=>bearing(616+i*1200))","expect":[121.57,193.07,263.96,28]},
+    {"js":"[0,1,2,3].map(i=>bearing(884+i*1200))","expect":[263.96,28,121.57,193.07]},
+    {"js":"[607,608.5,609.5,609.9,610.6].map(t=>{atFlight(t);return item('Attitude jets').visible})","expect":[false,true,false,true,false]},
+    "window.jetBearing=t=>{atFlight(t);const bank=item('Attitude jets');return bank.visible?(540-bank.rotation.y*180/Math.PI)%360:null};void 0",
+    {"js":"[0,1,2,3].map(i=>jetBearing(608.5+i*1200))","expect":[301.57,13.07,83.96,208]},
+    {"js":"[0,1,2,3].map(i=>jetBearing(885.7+i*1200))","expect":[263.96,28,121.57,193.07]},
+    {"js":"atFlight(605).position.toArray()","expect":[-103,25.95,-91]},
+    {"js":"[600,720,900].map(t=>atFlight(t).visible)","expect":[true,false,true]},
+    {"js":"[565,590,905,920].map(t=>{atFlight(t);return item('Boarding gallery 1').position.x})","expect":[4.19,9.94,9.94,4.19]},
+    {"js":"[586,600].map(t=>{atFlight(t);return item('Ferry vent').visible})","expect":[true,false]},
+    {"js":"[602,625,897,902].map(t=>{atFlight(t);return item('Apron dust').visible})","expect":[true,false,true,false]},
+    {"js":"[540,600,920,940].map(t=>{atFlight(t);return item('Apron service cart').position.x})","expect":[-9.6,-17.1,-17.1,-9.6]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "w":390,"h":640,"reduced":true,"tol":0.01,
+  "cfg":{"manual":true,"server":null},
+  "shots":[{"out":"shots/flight-still.jpg","ui":0,"pos":[-19.516,16.68,-48.695],"look":[-103,17,-91],"fov":34,"t":616}],
+  "after":[
+    "window.item=n=>__dbg.scene.getObjectByName(n);void 0",
+    {"js":"item('Lunar ferry').position.toArray()","expect":[-103,16.2,-91]},
+    {"js":"[item('Lunar ferry').visible,item('Boarding gallery 1').position.x,item('Apron dust').visible,!!item('Ferry vent')]","expect":[true,4.19,false,false]}
+  ]
+}

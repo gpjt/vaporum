@@ -41,7 +41,7 @@ const walker = wwwadWalk({
   alsoButtons: [$('original'), $('painted')],
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),
-  onPlace() { leaveScope(); standAside(); net.enter(); },   // step aside from anyone already there, and tell the server
+  onPlace() { stopFollowing(); leaveScope(); standAside(); net.enter(); },
 });
 const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
 
@@ -60,6 +60,7 @@ function update(dt) {
   for (const fn of animated) fn(clock, dt);
   if (walker.mode !== 'walk') return;
   walker.step(dt);                                         // move the body, and put the camera in its head
+  if(followFlight)trackFerry();
   scopeFrame();
   updateAmbience();
   net.frame(dt);                                           // tell the server where we are; ease the others to where they are; place their names

@@ -31,7 +31,15 @@ function signalCycle(t,edge){
     const flash=(phaseStart+2.8-delay)%2.8;
     lamp.visible=flash<.16 || (flash>=.36 && flash<.52);
   }
-  // Both ends of the apron light up together.
+  // Both ends of the apron light up together. A paired amber flash
+  // replaces the slow swell during the minute before a movement.
+  const dt=ferrySlot(t).dt;
+  if((dt>=-60 && dt<12) || (dt>=240 && dt<308)){
+    const beat=t%1.6;
+    edge.visible=beat<.21 || (beat>.38 && beat<.59);
+    edge.opacity=edge.visible?1:0;
+    return;
+  }
   const phase=(t%4.3)/1.9;
   edge.visible=phase<1;
   edge.opacity=edge.visible ? .94*Math.sin(PI*phase)**2 : 0;
@@ -93,9 +101,11 @@ function ferryVent(){
   const outward=V(-1,0,0).transformDirection(frameMatrix), axis=V();
   scene.add(jet);
   animated.push(seconds=>{
-    const t=TEST?seconds:Date.now()/1000;
+    const now=ferryTime(seconds), {dt}=ferrySlot(now);
+    if(dt>=-11 && dt<315){jet.visible=false;return;}
+    const t=dt>=-25 && dt<0 ? dt+15 : now;
     const cycle=Math.floor(t/13.7), duration=2.95+.34*Math.sin(cycle*1.7);
-    const age=(t%13.7)/duration;
+    const age=t<0?1:(t%13.7)/duration;
     jet.visible=age>0 && age<1;
     if(!jet.visible)return;
     axis.copy(outward);
@@ -106,4 +116,5 @@ function ferryVent(){
     spray.uniforms.flow.value.set(-age*duration*2.35,(cycle%256)*3.7);
     spray.uniforms.strength.value=.9*Math.min(1,age*8)*(1-THREE.MathUtils.smoothstep(age,.32,1));
   });
+  return jet;
 }

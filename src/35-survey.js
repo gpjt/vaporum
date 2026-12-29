@@ -3,6 +3,7 @@
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
 let fieldStart=null;
+let followFlight=false;
 let earthStudy=false;
 function fitEarth(){
   // Keep the entire disc in the short side of the screen on rotation.
@@ -61,13 +62,21 @@ function openSurvey(){
     ['extension','Artemis window',10]
   ];
   const liftTour=liftViews.some(([name])=>name===surveyName);
+  const flights=ferryRoutes.flatMap(({id,name},n)=>[
+    [id+'-out',name+' ↑',n*flightPeriod+600-7],
+    [id+'-in',name+' ↓',((n+2)%4)*flightPeriod+900-33]
+  ]);
+  flights.push(['boarding','Boarding bridge',600-55],['flights','Flight times',4200-70]);
+  const flightTour=flights.some(([key])=>key===surveyName);
   const lampViews=[
     ['lava','Lava lamp',-13.84,-39.38,233.1,-14],
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
   const earthAt=[-9.26,-29.77,Math.atan2(-toEarth.x,-toEarth.z)*180/PI,Math.asin(toEarth.y)*180/PI];
-  const views=surveyName==='telescope' ? [
+  const views=flightTour ? flights.map(([key,title])=>
+    [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
+    : surveyName==='telescope' ? [
     ['telescope','Earth telescope',-11.4,-27.9,325,-10],
     ['ocular','Eyepiece',-10.43,-28.60,341,-10],
     ['side','From the windows',-8.12,-28.21,49,-12],
@@ -231,6 +240,12 @@ function openSurvey(){
       fieldStart=tankerViews[i][2]-clock;
       camera.zoom=tankerViews[i][3];
     }
+    if(flightTour){
+      flightReview=8*3600+flights[i][2]-clock;
+      railReview=flightReview;
+      followFlight=key!=='flights' && !REDUCED && !new URLSearchParams(location.search).has('window');
+      if(key==='flights')camera.zoom=camera.aspect<1?1.12:1.55;
+    }
     camera.updateProjectionMatrix();
     $('surveyHere').textContent=(i+1)+' / '+views.length+'   '+name;
     closePlaces();
@@ -240,5 +255,39 @@ function openSurvey(){
   $('surveyPrev').onclick=()=>visit(-1);
   $('surveyHere').onclick=()=>visit(0);
   $('surveyNext').onclick=()=>visit(1);
+  if(flightTour){
+    canvas.addEventListener('pointerdown',stopFollowing);
+    addEventListener('keydown',e=>{
+      if(/^(Arrow|Key[WASD])/.test(e.code))stopFollowing();
+    });
+  }
   visit(0);
+}
+
+function stopFollowing(){
+  if(!followFlight)return;
+  followFlight=false;
+  camera.zoom=1;camera.updateProjectionMatrix();
+}
+
+// Solo replays alone use a tracking shot just above the window so
+// the roof ribs cannot swallow the ferry. Resume walking on first input.
+function trackFerry(){
+  const a=56.25*PI/180;
+  const eye=camera.position.set(towerX-15.5*Math.sin(a),21,towerZ-15.5*Math.cos(a));
+  const {dt,out,inbound}=ferrySlot(ferryTime(clock));
+  const landing=dt>150,route=landing?inbound:out;
+  const t=clamp(landing?(300-dt)*.88:dt,0,42);
+  const dx=flightCentre.x-eye.x,dz=flightCentre.z-eye.z;
+  const pitch=Math.atan2(flightCentre.y-eye.y,Math.hypot(dx,dz));
+  // Spread the near-zenith turn over several seconds instead of
+  // whipping the view through half a circle at the point of passage.
+  const over=route.id==='tranquillity';
+  const yaw=over?(63+175.43*easeRange(13.45,21.5,t))*PI/180:Math.atan2(-dx,-dz);
+  const wide=easeRange(6,14,t);
+  P.pitch=pitch*(1-(over?.18:.38)*wide);
+  P.yaw=over?yaw:yaw-.18*Math.sin(yaw-63*PI/180);
+  camera.rotation.set(P.pitch,P.yaw,0);
+  camera.zoom=2.65-(over?1.68:1.4)*wide;
+  camera.updateProjectionMatrix();
 }

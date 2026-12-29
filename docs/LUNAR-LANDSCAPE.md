@@ -29,6 +29,59 @@ Use the name as the query value, for instance `?survey=ferry`. The
 old Before/After comparison and `?moon=before` live in `1c5034e`.
 The tour and the ordinary visit now use the same terrain and floors.
 
+## Lunar ferries
+
+The indicator in Artemis and the apron use the same UTC timetable.
+The Shuttle Apron train leaves the district five minutes before each
+departure at 10, 30 and 50 minutes past the hour. Five minutes after
+lift-off another ferry lands, leaving fifteen minutes to turn it round.
+For example, at 09:10 a ship leaves for Clarke Station and at 09:15
+one arrives from Tycho. The next departure is for Tranquillity.
+Clarke is where passengers change for Earth.
+
+The three surface routes take their initial bearings clockwise from
+north at [Mare Vaporum](https://planetarynames.wr.usgs.gov/Feature/3694).
+The orbital route uses a fixed north-easterly heading. Use the same corridor in reverse for
+an arrival, with a longer braking phase. In both directions keep the
+ferry upright close to the gantry. The flight model covers the part
+of the journey visible from Vaporum.
+
+| Route | Bearing | Departure | Arrival |
+| --- | ---: | --- | --- |
+| [Tranquillity](https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html) | 121.57° | `tranquillity-out` | `tranquillity-in` |
+| [Tycho](https://planetarynames.wr.usgs.gov/SearchResults?Feature+Name=Tycho&Target=16_Moon) | 193.07° | `tycho-out` | `tycho-in` |
+| [Copernicus](https://planetarynames.wr.usgs.gov/Feature/1296) | 263.96° | `copernicus-out` | `copernicus-in` |
+| Clarke Station | 028° | `clarke-out` | `clarke-in` |
+
+Use `?survey=clarke-out` or any of the eight stops above. The solo
+camera follows from just above the Artemis windows. Move or turn to
+take control, tap the stop name to replay, or use the arrows to change
+flights. Add `&window=1` to watch from inside with a free view.
+Departures start seven seconds before lift-off, arrivals 33 seconds
+before touchdown. Stay another 18 seconds to see the bridge reconnect.
+`?survey=boarding` starts 55 seconds before the Tranquillity departure.
+`?survey=flights` shows the board just before the Clarke countdown.
+`?survey=ferry` keeps real time. Reduced motion parks the ferry and
+holds the indicator at the same time as the railway.
+
+In `src/35-flights.js` the ferry rises vertically for eight seconds.
+The thrust then tilts over five seconds, with a steeper climb for
+Clarke. Two attitude jets below the cabin windows fire together
+as the ferry tips away from the tower, followed by a shorter pulse.
+On approach the opposite pair fires as the ferry rights itself.
+Keep the exhaust short and the machinery silent. The low
+sheets of dust described in [NASA's lunar site guidance](https://www.nasa.gov/wp-content/uploads/2023/12/nasa-usg-lunar-historic-sites-reva.pdf#page=12)
+inspired the shallow ballistic streaks at the edge of the paving.
+The ferry casts a moving shadow across the apron and the ground
+shared with the train and tanker. Beyond 430 m scale the model along
+the sightline to keep it inside the 600 m camera range until it fades.
+
+```
+npm run shot -- flights.json
+npm run shot -- flights-still.json
+npm run shot -- spaceport.json
+```
+
 ## Garden crane
 
 The ordinary `?survey=crane` stop looks out from Artemis in real

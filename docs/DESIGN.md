@@ -17,8 +17,6 @@ the rim from the Artemis Lounge.
   animations will work with custom avatars before building them.
   Indoors, keep a familiar running motion with huge strides in lunar
   gravity. Outside, try Apollo-style bunny hops in the pressure suit.
-- Check how smoothly the wider crater runs on a phone, especially
-  looking back across the base from the west plain.
 - Try a conversation in the 30 m Artemis Lounge. Review the space
   for standing friends, the window walk and the view over the seats.
 
@@ -34,7 +32,9 @@ and the high one on the round station at `?survey=rail`, two behind
 the tokamak at `?survey=power`, two above the south district at
 `?survey=town` and one by the dish at `?survey=works`.
 
-Two amber lamps mark the edges of the apron together every 4.3 seconds. Watch the
+Two amber lamps mark the edges of the apron together every 4.3 seconds.
+They switch to a double flash for departures and arrivals. While the
+ferry is parked between flights, watch the
 left tank for 15 seconds to see a short vent from just above the red
 band. From the west plain the crater rim hides the vent but leaves
 the beacon visible.
@@ -415,8 +415,13 @@ starting with the harvesters. The rest of the order is a proposal.
 4. **Surface traffic.** Try rovers and maintenance vehicles on the
    service road, visible from Arrivals and on foot. Decide how they
    share the road with walkers before moving the parked truck.
-5. **Space traffic.** Occasional ferry arrivals and departures.
-   Coordinate them with the gantry, beacons and tank vent at the apron.
+5. **Space traffic.** The [lunar ferries](LUNAR-LANDSCAPE.md#lunar-ferries)
+   serve Tranquillity, Tycho, Copernicus and Clarke Station in orbit.
+   The indicator by the Artemis windows gives the next departure
+   and arrival. Look for the service cart driving clear, the boarding
+   bridge sliding into the tower and the final jet from the tank.
+   Giles approved the flights and the paired attitude jets that fire
+   as the ferry tips away from the tower and rights itself on approach.
 
 Keep quiet intervals. Use the same clock for everyone so friends at
 different windows can watch the same event. Keep the machinery silent
@@ -1136,6 +1141,10 @@ npm run shot -- '{"w":900,"h":580,"cfg":{"manual":true,"server":null},"shots":[{
 
 Headless Chromium can check layout and touch controls. Judge motion
 and lighting on the phone itself before committing to the technique.
+
+Giles checked the view across the wider crater from the west plain
+(`?survey=west`) on his phone. Motion stayed smooth even as a train
+passed.
 
 At 900 × 580 with the UI hidden and the camera at (0, 1.68, 6)
 facing north, the courtyard drew 324 triangles in 20 calls. Study

@@ -21,7 +21,7 @@ function mast(x,y,z,h,signal,lightScale=1){
   drum(navy,x,y+.31*h,z,.16,h*.62,.11,0,0,0,6);
   drum(ivory,x,y+.8*h,z,.075,h*.4,.043,0,0,0,6);
   if(signal==='blink'){
-    vehicleLamp('Ferry mast light',x,y+h,z);
+    return vehicleLamp('Ferry mast light',x,y+h,z);
   }else{
     box(alloy,x,y+h,z,.24,.18,.24);
     const lamp=new THREE.Sprite(signal);
@@ -153,23 +153,18 @@ function ferry(){
   }
   drum(ivory,0,13.42,0,3.24,1.04,1.94,0,0,0,16);
   drum(navy,0,14.2,0,1.31,.59,1.31,0,0,0,12);
-  mast(-2.2,13.31,0,3.7,'blink');
+  return mast(-2.2,13.31,0,3.7,'blink');
 }
 function spaceport(){
   local(apron[0],8.5,apron[1],1.02,()=>{
     const apronEdge=signalLamp('Apron','#ffa311');
     drum(0x827d80,0,.08,0,13.3,.24,13.3,0,0,0,40);
     hoop(ivory,0,.19,0,10,.17,PI/2,0,0,40);
-    local(0,.2,0,.20,()=>{
-      ferry();
-      ferryVent();
-    });
-    // Boarding gallery, service lift and striped hoist.
+    flush(false).name='Ferry pad';
+    // The telescopic boarding gallery slides into this lift tower.
     box(navy,10.2,6,0,2.5,12,2.15);
     box(ivory,10.2,10.46,0,3.13,3.5,3.6);
     box(red,10.2,10,0,3.2,.71,3.67);
-    box(ivory,6.64,10.4,0,7,1.98,2.53);
-    for(let i=0;i<5;i++)box(navy,3.98+i,10.68,1.26,.78,.74,.12);
     box(navy,10.2,11.31,1.8,2.95,.83,.15);
     rod(ink,[7.35,15.7,0],[7.35,13.07,0],.06);
     box(red,7.35,12.99,0,.37,.45,.34);
@@ -179,13 +174,12 @@ function spaceport(){
     }
     box(gold,9.5,15.74,0,5.17,.54,1.52);
     gantryMast(11.25,15.84,0,4.15,0).name='Ferry gantry';
-    serviceCart(-9.6,.25,3.9,.37);
     for(let j=0;j<5;j++){
       box(j===0?red:ivory,12-j*2.4,1.07,9.94,2.25,1.72,1.91);
       box(navy,12-j*2.4,.36,9.94,2.32,.42,2.13);
     }
     for(const x of [-14,14])mast(x,.2,6,6,apronEdge);
-    if(!REDUCED) animated.push(t=>signalCycle(TEST?t:Date.now()/1000,apronEdge));
+    if(!REDUCED) animated.push(t=>signalCycle(ferryTime(t),apronEdge));
   });
   flush(false);
 }
