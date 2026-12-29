@@ -89,7 +89,13 @@ function openSurvey(){
     ['espresso','Espresso',-11.02,23.04,180,-8],
     ['cuppa','Coffee for two',-9.97,23.55,180,-30],
     ['pastry','Pastéis de nata',-9.01,23.12,180,-11],
-    ['shopfronts','From the promenade',-8,14.4,151,0],
+    ['tickets','Tickets',-5.94,camera.aspect<1?19.44:20.22,180,-1],
+    ['railmap','Connecting services',-5.94,camera.aspect<1?22.82:23.12,180,0],
+    ['ferrytickets','Ferry tickets',-4.96,23.08,193,-4],
+    ['orbital','Clarke Station single',-4.565,23.74,180,-42],
+    ['machine','Railway tickets',-7.21,23.08,180,-4],
+    ['single','South Ridge single',-7.1,23.74,180,-42],
+    ['shopfronts','Across Arrivals',...(camera.aspect<1?[1.5,14.27,132,0]:[-8,14.4,161,0])],
     ['shoppers','From the gate',-1.65,22.35,99,0]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);

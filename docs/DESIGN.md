@@ -11,9 +11,6 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- **Arrivals shops.** Giles approved the [model shop](#model-shop)
-  and [News and Coffee](#news-and-coffee). The ticket office beside
-  the gate still has the placeholder front.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -730,13 +727,36 @@ return gate beside the ticket office on the south wall.
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 
-The shops are window displays. Look for the steam at the coffee
-counter and the changing stories on the newsagent's screen.
+Giles approved all four Arrivals shops. From the [ticket office](#ticket-office)
+walk past [Coffee and News](#news-and-coffee) to the [model shop](#model-shop).
+Look for the steam at the coffee counter and the changing stories on
+the newsagent's screen.
+
+## Ticket office
+
+The last counter in Arrivals, nearest the Interstice gate, has a
+two-car local painted on its front. At `?survey=railmap` the teal
+branches go north and the vermilion branches south from Platform 02.
+The map gives the four local destinations and shows where to change
+for the ferries. The destination keys use the same colours.
+
+The map sits between two dispensers. On the left at `?survey=ferrytickets`
+the three lunar landings have teal keys and the orbital flight has a gold
+one. A 120 Cr single from Shuttle Apron to Clarke Station is in the tray
+at `?survey=orbital`. On the right at `?survey=machine` someone has left
+a 2 Cr railway single to South Ridge. Look closely at `?survey=single`
+for the perforated stub. Both tickets and their displays stay put as
+the timetables turn over.
+
+Giles wants the office to be scenery for now. If we revisit
+[riding the train](#mare-vaporum-railway), consider buying a ticket
+here before boarding. The same idea might extend to the shuttles.
+No purchases or boarding checks are in the walk today.
 
 ## News and Coffee
 
-From the Interstice gate look for a cup, a newspaper and a climbing jet
-in that order. The three projecting signs share a mounting height above
+From the Interstice gate look for a pair of tickets, a cup, a newspaper
+and a climbing jet. The four projecting signs share a mounting height above
 the walkway. Compare `?survey=shoppers` from the gate with
 `?survey=shopfronts` from the promenade.
 

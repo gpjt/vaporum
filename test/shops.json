@@ -4,14 +4,19 @@
     "window.edition=t=>{__dbg.view({pos:[-13.27,5.68,22.64],look:[-13.27,5.81,24.5],t});return Math.round(__dbg.scene.getObjectByName('Vaporum Post').material.map.offset.y*3)};void 0",
     {"js":"[0,23.99,24,48,72].map(edition)","expect":[2,2,1,0,2]},
     {"js":"__dbg.scene.getObjectByName('News covers').geometry.index.count/6","expect":24},
-    {"js":"__dbg.walk([-10.06,23.65],[-14.18,23.65]).reached","expect":true}
+    {"js":"__dbg.walk([-10.06,23.65],[-14.18,23.65]).reached","expect":true},
+    {"js":"__dbg.walk([-1.65,23.65],[-10.06,23.65]).reached","expect":true},
+    {"js":"__dbg.walk([-5.94,22],[-5.94,25]).reached","expect":false}
   ],
   "shots":[
-    {"out":"shots/shops-hall.jpg","walk":[-8,14.4],"yaw":151,"ui":0},
+    {"out":"shots/shops-hall.jpg","walk":[-8,14.4],"yaw":161,"ui":0},
     {"out":"shots/shops-news.jpg","pos":[-14.18,5.68,20.22],"look":[-14.18,5.6,24.12],"t":24,"ui":0},
     {"out":"shots/shops-paper.jpg","pos":[-13.27,5.68,23.02],"look":[-13.27,5.74,24.42],"t":48,"ui":0},
     {"out":"shots/shops-cafe.jpg","walk":[-10.06,20.22],"yaw":180,"pitch":-1,"ui":0},
     {"out":"shots/shops-drinks.jpg","walk":[-9.97,23.55],"yaw":180,"pitch":-30,"ui":0},
-    {"out":"shots/shops-pastry.jpg","pos":[-8.88,5.67,23.69],"look":[-8.88,5.20,24.39],"fov":42,"ui":0}
+    {"out":"shots/shops-pastry.jpg","pos":[-8.88,5.67,23.69],"look":[-8.88,5.20,24.39],"fov":42,"ui":0},
+    {"out":"shots/shops-tickets.jpg","walk":[-5.94,20.22],"yaw":180,"pitch":-1,"ui":0},
+    {"out":"shots/shops-single.jpg","walk":[-7.1,23.74],"yaw":180,"pitch":-42,"ui":0},
+    {"out":"shots/shops-orbital.jpg","walk":[-4.565,23.74],"yaw":180,"pitch":-42,"ui":0}
   ]
 }

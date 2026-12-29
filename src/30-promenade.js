@@ -86,14 +86,14 @@ function arrivals(){
   roundSolid(6.6,23.44,.42,5.8,4);
   legend('Artemis Lounge  ↑','STATION  /  SURFACE  /  GARDEN',-8,7.36,13.4,0,4.8);
   flush(false);
-  const shops=[modelShop,()=>newsagent(editions),coffeeCounter];
-  for(const [i,build] of shops.entries()){
+  const shops=[['Model shop',modelShop],['Newsagent',()=>newsagent(editions)],
+    ['Coffee counter',coffeeCounter],['Ticket office',ticketOffice]];
+  for(const [i,[name,build]] of shops.entries()){
     const x=-18.3+i*4.12;
     barrier(x,25.46,4,2.72);
     local(x,4,24.12,PI,build);
-    flush(false).name=['Model shop','Newsagent','Coffee counter'][i];
+    flush(false).name=name;
   }
-  ticketOffice(-5.94);
   const board=railIndicator();
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
   card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';
@@ -220,13 +220,4 @@ function railwayCrossing(){
     legend(s>0?'West plain':'Station', 'PEDESTRIAN   /   01',x+s*.16,-.48,z,s*PI/2,2.75,'#953728');
   }
   flush().name='Railway crossing';
-}
-
-function ticketOffice(x){
-  barrier(x,25.46,4,2.72);
-  box(ivory,x,5.57,25.58,4,3.14,2.4);
-  box(navy,x,5.51,24.34,3.76,2.6,.11);
-  box(ink,x,5.6,24.26,3.42,1.62,.08);
-  for(let j=0;j<4;j++)box([gold,ivory,red,teal][j],x-1.23+j*.79,5.21,24.15,.59,.63,.24);
-  legend('Tickets','VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
 }

@@ -1,4 +1,4 @@
-// The three concourse windows face north. Draw from the aisle looking
+// The four concourse windows face north. Draw from the aisle looking
 // in, with x increasing to the right and the glass at z = 0.
 function printedFaces(height){
   // Keep the whole display in one draw. Each face picks out a piece of

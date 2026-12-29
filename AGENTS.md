@@ -250,6 +250,10 @@ projecting signs from the gate. The covers at News and the postcard
 stand across the hall share a sheet. Check both if changing the artwork.
 Vaporum's currency is the credit. Write prices as `3 Cr`, as on the
 Coffee menu at `?survey=pastry`.
+The [ticket office](docs/DESIGN.md#ticket-office) is scenery for now.
+Check `?survey=tickets` and `?survey=railmap` if changing local services
+or ferry routes. Use `?survey=ferrytickets` and `?survey=orbital` for
+the ferry dispenser, `?survey=machine` and `?survey=single` for rail.
 
 ```
 npm run shot -- shops.json
