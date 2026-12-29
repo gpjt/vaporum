@@ -1,0 +1,16 @@
+{
+  "w":920,"h":540,"cfg":{"manual":true,"server":null},
+  "eval":[
+    {"js":"__dbg.loaded().then(files=>files.every(Boolean))","expect":true},
+    {"js":"__dbg.scene.getObjectByName('Railway plate').material.map.name","expect":"South Ridge cutaway"}
+  ],
+  "shots":[
+    {"walk":[-15,7],"yaw":90,"pitch":-5,"ui":0,"out":"shots/platform-entry.jpg"},
+    {"walk":[-20,8.52],"yaw":0,"pitch":-3,"ui":0,"out":"shots/platform-north.jpg"},
+    {"walk":[-20,3.8],"yaw":180,"pitch":-4,"ui":0,"out":"shots/platform-south.jpg"},
+    {"walk":[-21.65,1.56],"yaw":270,"pitch":-2,"ui":0,"out":"shots/platform-wall.jpg"},
+    {"walk":[-21.38,10.94],"yaw":270,"pitch":-10,"ui":0,"out":"shots/platform-blue.jpg"},
+    {"pos":[-20.63,5.68,4.7],"look":[-19.29,5.99,9.38],"t":31305,"ui":0,"out":"shots/platform-clock.jpg"},
+    {"pos":[-21.45,5.68,6.99],"look":[-17,6.11,7],"t":105,"ui":0,"out":"shots/platform-exit.jpg"}
+  ]
+}

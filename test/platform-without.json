@@ -1,0 +1,8 @@
+{
+  "w":760,"h":456,"noStatic":true,"cfg":{"manual":true,"server":null},
+  "eval":[
+    {"js":"__dbg.loaded().then(files=>files.some(Boolean))","expect":false},
+    {"js":"__dbg.scene.getObjectByName('Railway plate').material.map.name","expect":"Docking plan"}
+  ],
+  "shots":[{"walk":[-21.36,1.53],"yaw":270,"ui":0,"out":"shots/platform-plan.jpg"}]
+}

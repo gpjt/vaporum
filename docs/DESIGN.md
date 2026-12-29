@@ -449,6 +449,36 @@ on the collection tanker. The driving cabs carry the same short
 amber flash each second as the ferry. From the gallery you can see
 the ribbed lens and its metal base between flashes.
 
+### Platform 02
+
+The station shares the shops and ticket machine in Arrivals. Turn
+back towards the promenade and the reverse of the platform sign
+points the way. A double-faced clock ticks away above three orange
+seats facing the line. The lockers and the blue case on the end
+seat come from the conversation you can overhear here. They are
+scenery. The clock takes its seconds from the departure indicator,
+including on the railway tour and with reduced motion.
+
+The gallery overlooks the sealed boarding level. Keep the glass
+side open for watching trains. Two gold marks on the floor line up
+with the sleeves below. Across the aisle, *Inside the lunar local*
+shows the leading car of the South Ridge train. Turn round and look
+down through the roof lights to find the man with his newspaper.
+
+Start at `?survey=platform` for the walk from the promenade. From
+`?survey=cutaway`, advance once for the carriage and again for the
+key and docking diagram. Try `?survey=bluecase` for the waiting end.
+These views keep ordinary railway time. Use `?survey=railway` to
+catch the South Ridge train arriving.
+
+`src/31-platform.js` draws a complete plan of the train docking
+while the picture loads, also used offline. The original illustration
+in `static/pictures/local.webp` was generated using two views of our
+own train, the three-quarter exterior and the passenger with his
+paper. Keep the 2:1 crop. The lettering, pointers, numbered key and
+small plan are painted separately in the page so they can be revised
+without changing the illustration.
+
 ### First timetable
 
 The same ten minutes repeat from each ten-minute mark UTC. The

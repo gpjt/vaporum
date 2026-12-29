@@ -100,7 +100,7 @@ function stationPlatform(){
   interior=true;
   panel(ink,-20.15,6.12,-1.7,3.58,1.32,.16,.13);
   card(railIndicator(),-20.15,6.12,-1.61,3.45,1.18).name='Platform 02 departures';
-  legend('Platform 02','MARE VAPORUM RAILWAY',-20.15,6.31,13.71,PI,3.55,'#145e60');
+  stationGallery();
   flush(false);interior=false;
 }
 
@@ -227,6 +227,9 @@ function trainShade(){
 }
 
 function startRailway(){
+  interior=true;
+  const setClock=platformClock();
+  flush(false);interior=false;
   const shade=trainShade();
   const link=railCollars();
   const destination=sheet(640,112,()=>{});
@@ -262,6 +265,7 @@ function startRailway(){
     const now=REDUCED?8*3600+41*60+45:TEST?t:railReview===null?Date.now()/1000:railReview+t;
     if(Math.floor(now)!==second){
       second=Math.floor(now);
+      setClock(second);
       const rows=departures(second),key=railHM(second)+rows[0].status;
       if(key!==boardKey){
         paintDepartures(second,rows);

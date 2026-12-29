@@ -345,6 +345,17 @@ for the ordinary timetable.
 
 Giles wants a [local railway](docs/DESIGN.md#mare-vaporum-railway)
 as scenery for now. Keep the line fenced and the gallery accessible.
+Platform 02 shares the shops and ticket machine in Arrivals. Keep
+the glass side of the gallery clear. Review the [platform](docs/DESIGN.md#platform-02)
+at `?survey=platform` and the illustration at `?survey=cutaway`.
+Check the numbered pointers if the artwork changes, and the docking
+plan with the picture held back.
+
+```
+npm run shot -- platform.json
+npm run shot -- platform-without.json
+```
+
 The concourse, platform and Information desk share a timetable.
 Only the [solo railway tour](docs/LUNAR-LANDSCAPE.md#railway-tour)
 at `?survey=railway` jumps to a chosen service. Keep the shorter

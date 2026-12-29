@@ -112,6 +112,17 @@ function openSurvey(){
     ['jumpjet','The jump jet',-17.3,17.94,0,-47],
     ['hallgate','From the promenade',-8,11,180,0]
   ];
+  const platformViews=[
+    ['platform','Platform 02',-14.15,7,90,3],
+    ['platformnorth','Departures',-20.38,8.29,349,0],
+    ['cutaway','Inside the lunar local',-21.5,1.53,270,0],
+    ['southridge','South Ridge',-20.62,.78,270,0],
+    ['sleeves','Boarding sleeves',-20.12,3.37,270,0],
+    ['stationclock','Station clock',-20.63,4.7,196,3],
+    ['bluecase','The blue case',-21.58,10.93,270,-11],
+    ['local','From the gallery',-21.68,11.8,28,-23]
+  ];
+  const platformTour=platformViews.some(([name])=>name===surveyName);
   const waterViews=[
     ['reclamation','From the garden',20.77,1.7,180,0],
     ['gallery','Water gallery',20.91,3.55,96,-7],
@@ -124,7 +135,7 @@ function openSurvey(){
     ['vessels','Outside',11,12.32,0,16,0]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=waterViews.some(([name])=>name===surveyName)?waterViews:
+  const views=platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
     hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
     : surveyName==='telescope' ? [
@@ -286,6 +297,12 @@ function openSurvey(){
     if(liftTour){
       craneStart=liftViews[i][2]-clock;
       if(key!=='extension')camera.zoom=camera.aspect>=1?5.6:key==='skyline'?3.65:4.65;
+    }
+    if(platformTour && camera.aspect<1){
+      if(key==='cutaway')camera.zoom=.55;
+      if(key==='southridge')camera.zoom=.58;
+      if(key==='sleeves')camera.zoom=.90;
+      if(key==='bluecase')camera.zoom=.68;
     }
     if(railTour){
       railReview=8*3600+40*60+railViews[i][2]-clock;
