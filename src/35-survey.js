@@ -61,7 +61,11 @@ function openSurvey(){
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
-  const views=surveyName==='fronds' ? [
+  const views=surveyName==='sun' ? [
+    ['sun','Dome ribs',65.9,-17.9,122,0,0],
+    ['canopy','Through the fig',55,-42,125,12,0],
+    ['clear','Open sky',34.2,12.9,125,12,0]
+  ] : surveyName==='fronds' ? [
     ['fronds','By the fern table',26.5,-29.47,325,-19],
     ['leaflets','From the path',29.24,-30.04,59,-22]
   ] : surveyName==='roses' ? [

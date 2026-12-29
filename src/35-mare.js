@@ -1,5 +1,6 @@
 // The sky moves with the eye. Directions and angular sizes stay fixed.
 const heavens=new THREE.Group(), toSun=sun.position.clone().normalize();
+const solarRadius=Math.tan(.265*PI/180);
 const latitude=13.2*PI/180, longitude=4.09*PI/180;
 const toEarth=V(-Math.sin(longitude),Math.cos(latitude)*Math.cos(longitude),
   Math.sin(latitude)*Math.cos(longitude)).normalize();
@@ -44,16 +45,16 @@ function sky(){
   const e=card(earth,0,0,0,size,size,0,0,true);
   e.position.copy(toEarth).multiplyScalar(136);e.setRotationFromMatrix(facing);
   heavens.add(e);
-  sunlight=new THREE.Mesh(new THREE.CircleGeometry(136*Math.tan(.265*PI/180),32),
+  sunlight=new THREE.Mesh(new THREE.CircleGeometry(136*solarRadius,32),
     new THREE.MeshBasicMaterial({color:0xfffef2,depthWrite:false}));
   sunlight.position.copy(toSun).multiplyScalar(136);sunlight.lookAt(0,0,0);
   heavens.add(sunlight);
 
-  // The actual disc is depth tested. The wash of light across the visor
-  // reaches over the foreground, but only with a clear ray to the Sun.
+  // Depth testing clips the disc itself to the foreground. Only the
+  // wash across the visor follows the fraction of the Sun in view.
   glare=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({
     transparent:true,depthWrite:false,depthTest:false,
-    uniforms:{direction:{value:toSun},eye:{value:camera.matrixWorld},inverseProjection:{value:camera.projectionMatrixInverse}},
+    uniforms:{strength:{value:0},direction:{value:toSun},eye:{value:camera.matrixWorld},inverseProjection:{value:camera.projectionMatrixInverse}},
     vertexShader:`
       uniform mat4 eye,inverseProjection;
       varying vec3 ray;
@@ -63,6 +64,7 @@ function sky(){
       }`,
     fragmentShader:`
       uniform vec3 direction;
+      uniform float strength;
       uniform mat4 eye;
       varying vec3 ray;
       void main(){
@@ -73,7 +75,7 @@ function sky(){
         float flare=min(.42,.92*exp(-19.*centre*centre)+.09*exp(-4.*centre));
         float halo=.74*exp(-13.*d)+.95*exp(-62.*d);
         float light=1.-(1.-flare)*(1.-min(1.,halo));
-        gl_FragColor=vec4(mix(vec3(1.,.79,.44),vec3(1.,1.,.985),light),light);
+        gl_FragColor=vec4(mix(vec3(1.,.79,.44),vec3(1.,1.,.985),light),light*strength);
         #include <colorspace_fragment>
       }`
   }));
@@ -81,70 +83,111 @@ function sky(){
   scene.add(glare);
 }
 
-// Bin static shadow triangles across the light direction. A single ray
-// through the eye then tests only one narrow slice of the scene, without
-// a GPU readback or a second set of approximate buildings.
+// A grid perpendicular to the sunlight. Bin the static shadow
+// triangles once so all the rays from the eye can share one short list.
 function daylightTest(){
   const across=V(toSun.z,0,-toSun.x).normalize();
-  const slice=v=>Math.floor(across.dot(v));
-  const slices=new Map(),a=V(),b=V(),c=V(),hit=V(),ray=new THREE.Ray(camera.position,toSun);
-  const cutouts=new Map(),weights=V();
+  const up=V().crossVectors(toSun,across);
+  const cells=new Map(),a=V(),b=V(),c=V(),hit=V();
+  const cell=v=>Math.floor(v/1.5);
+  // Fixed, equal-area samples in a spiral avoid flicker and rows of
+  // samples disappearing together behind a straight edge.
+  const eye=camera.position;
+  const samples=32; // One bit per ray in the blocked mask.
+  const rays=Array.from({length:samples},(_,i)=>{
+    const r=solarRadius*Math.sqrt((i+.5)/samples), angle=i*PI*(3-Math.sqrt(5));
+    const dir=toSun.clone().addScaledVector(across,r*Math.cos(angle)).addScaledVector(up,r*Math.sin(angle));
+    return new THREE.Ray(eye,dir.normalize());
+  });
+  // Even the lowest eye (in the railway cutting) is above -2 m.
+  // The bottom of the Sun gives the longest travel for a given rise.
+  const spread=solarRadius/(toSun.y-solarRadius);
+  const weights=V();
   for(const mesh of scene.children){
     if(!mesh.isMesh || !mesh.castShadow || !mesh.visible)continue;
     // Opaque batches from flush() are already in world coordinates.
-    // The fig's leaf planes are relative to its trunk. Read their painted
-    // mask once so clear space between leaves can't hide the solar disc.
+    // Leaf planes are relative to their plants. Read each painted mask
+    // once so clear space between leaves can't hide the solar disc.
     const {position,uv}=mesh.geometry.attributes, indices=mesh.geometry.index.array;
-    let pos=position;
+    let pos=position,opaque=null;
     if(mesh.material.alphaTest>0){
       pos=position.clone().applyMatrix4(mesh.matrixWorld);
       const {image}=mesh.material.map, {width,height}=image;
       const pixels=image.getContext('2d').getImageData(0,0,width,height).data;
-      cutouts.set(pos,(i,j,k)=>{
+      opaque=(i,j,k)=>{
         THREE.Triangle.getBarycoord(hit,a,b,c,weights);
         const u=weights.x*uv.getX(i)+weights.y*uv.getX(j)+weights.z*uv.getX(k);
         const v=weights.x*uv.getY(i)+weights.y*uv.getY(j)+weights.z*uv.getY(k);
         const x=clamp(Math.floor(width*u),0,width-1),y=clamp(Math.floor(height*(1-v)),0,height-1);
         return pixels[4*(y*width+x)+3]>=255*mesh.material.alphaTest;
-      });
+      };
     }
+    const batch={pos,indices,opaque};
     for(let i=0;i<indices.length;i+=3){
       a.fromBufferAttribute(pos,indices[i]);b.fromBufferAttribute(pos,indices[i+1]);c.fromBufferAttribute(pos,indices[i+2]);
       // A walker below the rails can be shaded by the ramp wall
       // or bridge even when the entire triangle lies below grade.
       if(mesh.name!=='Railway crossing' && Math.max(a.y,b.y,c.y)<1.5)continue;
-      const A=slice(a),B=slice(b),C=slice(c);
-      for(let j=Math.min(A,B,C);j<=Math.max(A,B,C);j++){
-        if(!slices.has(j))slices.set(j,[]);
-        slices.get(j).push(pos,indices[i],indices[i+1],indices[i+2]);
+      const pad=Math.max(0,Math.max(a.y,b.y,c.y)+2)*spread;
+      const ax=across.dot(a),bx=across.dot(b),cx=across.dot(c);
+      const ay=up.dot(a),by=up.dot(b),cy=up.dot(c);
+      const x0=cell(Math.min(ax,bx,cx)-pad), x1=cell(Math.max(ax,bx,cx)+pad);
+      const y0=cell(Math.min(ay,by,cy)-pad), y1=cell(Math.max(ay,by,cy)+pad);
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+        const key=y*1024+x;
+        if(!cells.has(key))cells.set(key,[]);
+        cells.get(key).push(batch,i);
       }
     }
   }
   return ()=>{
-    const tris=slices.get(slice(camera.position))||[];
-    for(let i=0;i<tris.length;i+=4){
-      const p=tris[i];
-      a.fromBufferAttribute(p,tris[i+1]);b.fromBufferAttribute(p,tris[i+2]);c.fromBufferAttribute(p,tris[i+3]);
-      if(!ray.intersectTriangle(a,b,c,false,hit))continue;
-      const opaque=cutouts.get(p);
-      if(!opaque || opaque(tris[i+1],tris[i+2],tris[i+3]))return false;
+    const x=across.dot(eye),y=up.dot(eye);
+    const tris=cells.get(cell(y)*1024+cell(x));
+    if(!tris)return 1;
+    let blocked=0, clear=rays.length;
+    for(let t=0;t<tris.length;t+=2){
+      const {pos,indices,opaque}=tris[t],i=tris[t+1];
+      a.fromBufferAttribute(pos,indices[i]);b.fromBufferAttribute(pos,indices[i+1]);c.fromBufferAttribute(pos,indices[i+2]);
+      // Discard triangles outside the cone before testing individual rays.
+      const pad=(Math.max(a.y,b.y,c.y)-eye.y)*spread;
+      if(pad<0)continue;
+      const ax=across.dot(a),bx=across.dot(b),cx=across.dot(c);
+      if(x+pad<Math.min(ax,bx,cx) || x-pad>Math.max(ax,bx,cx))continue;
+      const ay=up.dot(a),by=up.dot(b),cy=up.dot(c);
+      if(y+pad<Math.min(ay,by,cy) || y-pad>Math.max(ay,by,cy))continue;
+      for(let j=0;j<rays.length;j++){
+        if(blocked & (1<<j))continue;
+        if(!rays[j].intersectTriangle(a,b,c,false,hit))continue;
+        if(opaque && !opaque(indices[i],indices[i+1],indices[i+2]))continue;
+        blocked|=1<<j;
+        if(--clear===0)return 0;
+      }
     }
-    return true;
+    return clear/rays.length;
   };
 }
-let clearSun;
+let clearSun, sunFraction=0, lastSkyTime=0;
 const lastEye=V(Infinity,0,0), forward=V();
-function updateSky(){
+function updateSky(settle=false){
   const eye=camera.position;
   heavens.position.copy(eye);
+  const insideLock=eye.x>=-18 && eye.x<=-12 && eye.z>=-17 && eye.z<=3;
+  const outside=eye.y<3 && !insideLock;
   if(!lastEye.equals(eye)){
+    if(lastEye.distanceToSquared(eye)>1)settle=true;
     lastEye.copy(eye);
-    const insideLock=eye.x>=-18 && eye.x<=-12 && eye.z>=-17 && eye.z<=3;
-    const outside=eye.y<3 && !insideLock;
     if(outside && !clearSun)clearSun=daylightTest();
-    sunlight.visible=outside && clearSun();
+    sunFraction=outside?clearSun():0;
+    sunlight.visible=sunFraction>0;
   }
-  glare.visible=sunlight.visible && camera.getWorldDirection(forward).dot(toSun)>.25;
+  // A sliver still dazzles. Ease the wash 95% of the way in 120 ms,
+  // including when the walker has just stopped behind an obstruction.
+  const target=2*sunFraction/(1+sunFraction), strength=glare.material.uniforms.strength;
+  const dt=clock-lastSkyTime;
+  lastSkyTime=clock;
+  if(settle || !outside || dt<=0 || Math.abs(target-strength.value)<.001)strength.value=target;
+  else strength.value+=(target-strength.value)*(1-Math.exp(-dt/.04));
+  glare.visible=strength.value>0 && camera.getWorldDirection(forward).dot(toSun)>.25;
 }
 
 // District coordinates in metres east and south of the crater centre.

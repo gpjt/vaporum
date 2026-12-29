@@ -337,12 +337,13 @@ the roof clearance and tour in the browser test. Run the latter with
 npm run shot -- fig.json
 ```
 
-**Parked for later — sunlight through the fig.** Giles noticed that
-the Sun and its glare snap on and off as leaves and branches cross
-the line of sight while walking. To reproduce it on the surface, face
-the Sun (yaw 125°, pitch 12°) and walk from (55, −42) to (55, −43.5).
-These are the two viewpoints in `test/fig.json`. Revisit how the scene
-handles a partly obscured Sun while keeping the leafy crater-wall shadow.
+**Sunlight through the glasshouse.** Open `?survey=sun` and sidestep
+slowly to the right from (65.9, −17.9), yaw 122°. At 69 and 70 cm along
+this path the old central ray switched the entire wash off. Both views
+now have a partly exposed Sun. A little further on a rib covers it
+completely. At the second stop, walk north from (55, −42) to (55, −43.5)
+to watch it appear through the fig. The last stop shows the full glare
+over the rover. The fixed shadow on the crater wall is unchanged.
 
 For the solo [tour](LUNAR-LANDSCAPE.md), open `?survey=garden` and
 step right. Look down from Artemis, compare both roofs from the south,
@@ -950,8 +951,13 @@ The 72,308-byte loop loads as you approach the ramp or start outside.
 ## Light and sky
 
 The Sun is fixed 12° above the south-west horizon. The sky stays
-starless even in shadow. A ray from eye height tests the same static
-geometry that casts shadows. When the Sun is visible, the wash across
+starless even in shadow. Outside, 32 rays from eye height sample the
+0.53° solar disc against the static shadow geometry, including the
+painted gaps between leaves. A grid perpendicular to the sunlight
+gives all rays a shared list of nearby triangles, recalculated only
+when the eye moves. The disc has a sharp edge. The wash follows the
+visible fraction, reaching 95% of a change in 120 ms. When the Sun
+is visible, the wash across
 the visor stops getting brighter about 12° from the centre of the view.
 Only the halo around the disc reaches white. To check the limit, look
 directly at the Sun from (34.2, 12.9), yaw 125°, pitch 12°. You should

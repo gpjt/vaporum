@@ -183,8 +183,11 @@
 {"js": "__dbg.trace([[5,-44],[32,-44],...Array.from({length:24},(_,i)=>[32+27*Math.sin((i+1)*Math.PI/24),-17-27*Math.cos((i+1)*Math.PI/24)]),[30,10],[26.46,11.46],[23,13],[23,18],[25,20],[22.36,26.36],[16,29],[-11,29]],0)", "expect": {"stopped": null, "y": 0}},
 {"js": "(__dbg.view({place:0}),__dbg.sky())", "expect": {"sun":false,"glare":false}},
 {"js": "(__dbg.view({place:11}),__dbg.sky())", "expect": {"sun":false,"glare":false}},
-{"js": "(__dbg.view({walk:[50,-16],under:0,yaw:125,pitch:12}),__dbg.sky())", "expect": {"sun":false,"glare":false}},
-{"js": "(__dbg.view({walk:[25,21],yaw:125,pitch:12}),__dbg.sky())", "expect": {"sun":true,"glare":true}},
+{"js": "(__dbg.view({walk:[50,-16],under:0,yaw:125,pitch:12}),__dbg.sky())", "expect": {"sun":false,"glare":false,"fraction":0,"strength":0}},
+{"js": "(__dbg.view({walk:[25,21],yaw:125,pitch:12}),__dbg.sky())", "expect": {"sun":true,"glare":true,"fraction":1,"strength":1}},
+{"js": "(()=>{const [a,b]=[.69,.70].map(t=>{__dbg.view({walk:[65.9-.529919*t,-17.9-.848048*t],under:0,yaw:122});return __dbg.sky()});return [a,b].every(s=>s.fraction>0 && s.fraction<s.strength && s.strength<1) && Math.abs(a.strength-b.strength)<.15})()", "expect": true},
+{"js": "(()=>{const rib={walk:[65.36,-18.765],under:0,yaw:122,moving:true};__dbg.view(rib);const a=__dbg.sky();__dbg.view(rib);const b=__dbg.sky();return !a.sun && a.glare && b.strength>0 && b.strength<a.strength})()", "expect": true},
+{"js": "(__dbg.view({walk:[55,-43.1],under:0,yaw:125,pitch:12}),__dbg.sky().fraction>0 && __dbg.sky().fraction<1)", "expect": true},
 {"js": "(__dbg.view({walk:[25,21],yaw:305}),__dbg.sky())", "expect": {"sun":true,"glare":false}},
 {"js": "(__dbg.view({walk:[-1.65,26],yaw:180,under:1}),[__dbg.P.gy,!!__dbg.portalTaken])", "expect": [0,false]},
 {"js": "(__dbg.view({walk:[-1.65,26],yaw:90}),[__dbg.P.gy,!!__dbg.portalTaken])", "expect": [4,false]}

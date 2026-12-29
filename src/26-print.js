@@ -140,8 +140,8 @@ const pageQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),printMaterial);
 pageQuad.frustumCulled=false;
 printScene.add(pageQuad);
 renderer.info.autoReset=false;
-function renderStudy(){
-  updateSky();
+function renderStudy(settle=false){
+  updateSky(settle);
   renderer.info.reset();
   if(!illustrate.value){
     renderer.render(scene,camera);

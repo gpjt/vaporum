@@ -119,7 +119,7 @@ function installDebug() {
       return {...lock,suitHere:needsSuit(P.x,P.gy,P.z)};
     },
     lockPhase, voiceBetween,
-    sky: () => ({sun:sunlight.visible, glare:glare.visible}),
+    sky: () => ({sun:sunlight.visible, glare:glare.visible, fraction:sunFraction, strength:glare.material.uniforms.strength.value}),
     // Sample the whole width of the garden loop. Include the maximum
     // horizontal and vertical displacement of the leaf shader.
     gardenClearance(name,height) {
@@ -172,7 +172,7 @@ function installDebug() {
       else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
-      renderStudy();
+      renderStudy(!s.moving);
       const r = renderer.info.render; return { calls: r.calls, tris: r.triangles, cam: camera.position.toArray().map((v) => +v.toFixed(1)) };
     },
     walk: (from, to, speed, under) => walker.walkLine(from, to, speed, under),       // drive the real body in a straight line and report where it ends up
