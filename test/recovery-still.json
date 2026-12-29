@@ -1,0 +1,13 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"manual":true,"server":null,"lock":"recover"},
+  "eval":[
+    {"js":"[__dbg.P.x,__dbg.P.z,__dbg.P.gy]","expect":[-15,-24,0]},
+    "window.part=name=>__dbg.scene.getObjectByName('Recovery '+name);window.turn=(t,i=1)=>{__dbg.lockAt(t);return part('coupling '+i).rotation.x};window.valve=(t,id)=>{__dbg.lockAt(t);return part('valve '+id).rotation.z};void 0",
+    "window.lamp=t=>{__dbg.lockAt(t);return [0,1,2,3].filter(i=>part('lamp '+i).material.color.getHex()!==0x493333)};void 0",
+    {"js":"[0,29,30,59,60,89,90,119,120].map(lamp)","expect":[[2],[2],[3],[3],[0],[0],[1],[1],[2]]},
+    {"js":"[10,35,47,63,97,108].every(t=>turn(t)===0 && turn(t,2)===0 && valve(t,'A')===Math.PI/2 && valve(t,'B')===Math.PI/2)","expect":true}
+  ],
+  "shots":[
+    {"walk":[-15,-24],"under":0,"yaw":180,"lockTime":102,"out":"shots/recovery-still.jpg"}
+  ]
+}

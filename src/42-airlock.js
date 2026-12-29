@@ -2,6 +2,14 @@
 // The short review links are local to watchers. Joined visitors always
 // see the ordinary cycle, even if they arrived via a review link.
 const lockPreview=new Map([
+  ['recover',{at:[-15,-24,180,0,0],time:87}],
+  ['return',{at:[-15,-24,180,0,0],time:27}],
+  ['rotors',{at:[-15,-21.1,180,-1,0],time:88}],
+  ['cranks',{at:[-15,-21.1,180,-1,0],time:88}],
+  ['drive',{at:[-14.9,-19.58,180,-9,0],time:95}],
+  ['screws',{at:[-15.35,-19.58,180,-9,0],time:95}],
+  ['valves',{at:[-15,-21.2,180,11,0],time:28}],
+  ['cooling',{at:[-21,-21.5,220,1,0],time:99}],
   ['out',{at:[-16.05,-14,270,0,1],time:82,partner:[-15.7,-12.1]}],
   ['in',{at:[-15,-15.05,180,0,1],time:22,partner:[-17.08,-14.75]}],
   ['ramp',{at:[-15,-7,0,-13],time:65}],
@@ -98,9 +106,10 @@ function buildLock(){
   flush(false);
   const outer=lockDoor(true), inner=lockDoor(false);
   interior=false;
+  const recovery=airRecovery();
   updateLock=seconds=>{
     lock=lockPhase(seconds);
-    outer(); inner();
+    outer(); inner(); recovery();
   };
   let start;
   animated.push(seconds=>{

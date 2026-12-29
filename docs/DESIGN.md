@@ -11,6 +11,13 @@ the rim from the Artemis Lounge.
 
 ## To do
 
+- After the [air recovery plant](#air-recovery), continue the surface
+  walk at the foot of the Artemis tower. Look at the joint with the
+  lounge and the bare end of the service road. Then try a freight
+  handling area at the Arrivals end. Preserve the open view through
+  the legs and the name on the sunlit south wall.
+- Keep the west plain open. Consider a small scientific installation
+  close to the rim for walkers who go that far.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -979,6 +986,32 @@ for a partner who turns slowly on one boot while suited. For a close
 view, `?lock=suit` starts facing them six seconds before the change.
 These timings and the partner are for solo watcher previews only.
 Reload to replay.
+
+### Air recovery
+
+Walk north from the outer door and turn back before the west passage.
+Two rotary screw compressors sit on a rack between receivers A and B.
+The screws are sealed inside cream castings. Look through the yellow
+guards to see the striped couplings turning between the finned motors
+and the compressors. Follow the orange and teal pipes round
+the railway side to the fins of the heat exchanger. Everything is silent
+in vacuum. Four labelled lamps show the phase. Pressure dials stay inside.
+
+On pump-down the yellow flag on valve A turns through 90° in 1.4 seconds.
+At 1.5 seconds the upper motor starts and valve B begins opening. The
+lower motor follows at 3 seconds. Each runs for 25.5 seconds including
+two seconds to reach speed and two to coast to rest. The upper drive makes
+32 turns and the lower drive 30, slowed for easy viewing. Each valve
+closes after its machine stops. In this imagined plant the returning
+air drives the screws backwards on refill, with B opening first. All
+motion follows the door clock, even on a late arrival. Reduced motion
+leaves the machinery still and the four lamps continue to work.
+
+The solo links `?lock=recover` and `?lock=return` start three seconds
+before pumping down and refilling respectively. Use `?lock=rotors`
+for the start-up, `?lock=drive` for the couplings,
+`?lock=valves` for the return sequence and `?lock=cooling` to see
+the pipework round the corner.
 
 The following sound studies record how we reached the current mix.
 The pressure cycle has replaced the early fades down the ramp.

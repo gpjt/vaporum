@@ -1,0 +1,23 @@
+{
+  "w":864,"h":504,"cfg":{"manual":true,"server":null},
+  "eval":[
+    "window.part=name=>__dbg.scene.getObjectByName('Recovery '+name);window.turn=(t,i=1)=>{__dbg.lockAt(t);return part('coupling '+i).rotation.x};window.valve=(t,id)=>{__dbg.lockAt(t);return part('valve '+id).rotation.z};void 0",
+    "window.lamp=t=>{__dbg.lockAt(t);return [0,1,2,3].filter(i=>part('lamp '+i).material.color.getHex()!==0x493333)};void 0",
+    {"js":"[0,29,30,59,60,89,90,119,120].map(lamp)","expect":[[2],[2],[3],[3],[0],[0],[1],[1],[2]]},
+    {"js":"[1,2].every(i=>turn(1,i)===turn(29,i) && turn(61,i)===turn(89,i) && turn(43,i)>turn(44,i) && turn(103,i)<turn(104,i))","expect":true},
+    {"js":"[0,15,30,32.5,45,60,75,90,105,119.9].every(t=>[1,2].every(i=>Math.abs(turn(t,i)-turn(120+t,i))<1e-8 && Math.abs(turn(t,i)-turn(150-t,i))<1e-8))","expect":true},
+    {"js":"[90,90.7,91.5,92.2,93,105,119.3,120].map(t=>['A','B'].map(id=>Math.round(valve(t,id)*180/Math.PI)))","expect":[[90,90],[45,90],[0,90],[0,45],[0,0],[0,0],[90,45],[90,90]]},
+    {"js":"turn(92)>0 && turn(92,2)===0 && turn(94,2)>0 && turn(32,2)>turn(32.5,2) && turn(32)===turn(32.5)","expect":true},
+    {"js":"Array.from({length:1200},(_,i)=>i/10).every(t=>[1,2].every(i=>{const angle=turn(t,i);return angle===turn(t+.001,i) || valve(t,i===1?'A':'B')<1e-8}))","expect":true}
+  ],
+  "shots":[
+    {"walk":[-15,-24],"under":0,"yaw":172,"pitch":3,"lockTime":105,"ui":0,"out":"shots/rear.jpg"},
+    {"walk":[-15,-23],"under":0,"yaw":180,"lockTime":105,"ui":0,"out":"shots/recover.jpg"},
+    {"walk":[-15,-21],"under":0,"yaw":180,"pitch":-3,"lockTime":37,"ui":0,"out":"shots/refill.jpg"},
+    {"walk":[-15,-19.94],"under":0,"yaw":180,"pitch":-6,"lockTime":101.24,"ui":0,"out":"shots/drives.jpg"},
+    {"walk":[-15,-21.2],"yaw":180,"pitch":11,"under":0,"lockTime":30.65,"ui":0,"out":"shots/valves.jpg"},
+    {"walk":[-20,-21],"under":0,"yaw":224,"pitch":5,"lockTime":69,"ui":0,"out":"shots/end.jpg"},
+    {"walk":[-21.1,-15.7],"under":0,"yaw":297,"pitch":0,"lockTime":9,"ui":0,"out":"shots/cooling.jpg"},
+    {"walk":[-10,-14],"under":0,"yaw":90,"pitch":4,"lockTime":19,"ui":0,"out":"shots/airhome.jpg"}
+  ]
+}

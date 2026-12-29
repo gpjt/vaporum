@@ -821,6 +821,16 @@ uses what an earlier one defines.
   two-browser voice checks. For continuous walks
   the third argument of `__dbg.trace` maps waypoint indices to seconds
   to advance the lock before walking to that point.
+- `src/42-recovery.js` takes the [air recovery plant](docs/DESIGN.md#air-recovery)
+  through that same cycle. Keep the pressure dials inside and the
+  route to the west passage clear. Check both directions and the
+  stationary mechanism with
+
+  ```
+  npm run shot -- recovery.json
+  npm run shot -- recovery-still.json
+  ```
+
 - `src/42-garden.js` builds the dome, the west link and the water
   gallery return. Keep both walking routes and the tea stop clear.
 - `src/41-routes.js` builds the tower, ramp and airlock.
