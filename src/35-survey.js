@@ -54,7 +54,13 @@ function openSurvey(){
     ['extension','Artemis window',10]
   ];
   const liftTour=liftViews.some(([name])=>name===surveyName);
-  const views=liftTour ? liftViews.map(([key,title])=>
+  const lampViews=[
+    ['lava','Lava lamp',-13.84,-39.38,233.1,-14],
+    ['wax','From the stair',-12.3,-43.05,188,-8],
+    ['barend','Facing the bar',-13.6,-33,329,-8]
+  ];
+  const views=lampViews.some(([name])=>name===surveyName) ? lampViews
+    : liftTour ? liftViews.map(([key,title])=>
     [key,title,...(key==='skyline'?[6.55,21.94,289.5,5.25]:windowAt(326.25,0,252))])
     : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
     : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
@@ -118,6 +124,7 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
     if(liftTour){
       craneStart=liftViews[i][2]-clock;
       if(key!=='extension')camera.zoom=camera.aspect>=1?5.6:key==='skyline'?3.65:4.65;

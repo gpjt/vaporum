@@ -1,0 +1,9 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"survey":"lava","manual":true,"server":null},
+  "eval":[
+    {"js":"Array.from({length:3},()=>{const info=[__dbg.P.gy,__dbg.camera.zoom]; document.getElementById('surveyNext').click();return info})","expect":[[15,1.75],[15,1],[15,1]]},
+    "window.wax=()=>JSON.stringify(__dbg.scene.getObjectByName('Artemis lava lamp').material.uniforms.drops.value);window.stillWax=wax();void 0"
+  ],
+  "shots":[{"out":"shots/lava-still.jpg","pos":[-13.84,16.68,-39.38],"look":[-11.565,15.97,-37.675],"t":8,"ui":1}],
+  "after":[{"js":"wax()===stillWax","expect":true}]
+}

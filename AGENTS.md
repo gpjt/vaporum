@@ -227,6 +227,15 @@ tests, then inspect the groups at the bar and in the pit with
 npm run shot -- artemis.json
 ```
 
+Check Sara's floor lamp beside the stairwell with `?survey=lava`.
+The glass shader in `src/43-lava.js` runs only over the bottle.
+Compare the moving wax and the reduced-motion pose with
+
+```
+npm run shot -- lava.json
+npm run shot -- lava-still.json
+```
+
 Use `?artemis=coffee` to compare two cups. Giles wants the steam to
 move independently on each drink. Keep the two carried teas attached
 to the cup joints. Check the window table and sip with

@@ -16,11 +16,9 @@ the rim from the Artemis Lounge.
 - Giles approved the [first garden walk](#the-glasshouse--scale-study).
   Agree on species before detailing the planting. He is keen on plants
   and wants visitors to recognise them at close quarters.
-- Revisit Sara's ideas for the Artemis Lounge after the greenhouse.
-  - Add a lava lamp to the right of the bar.
-  - Try a more pronounced pattern in the lounge carpet. Giles is
-    unsure about this one, so compare it with the current carpet
-    before deciding.
+- Try Sara's suggestion of a more pronounced pattern in the Artemis
+  Lounge carpet. Giles is unsure about this one, so compare it with
+  the current carpet before deciding.
 - When Giles is home, add running animations for visitors. Indoors,
   keep a familiar running motion with huge strides in lunar gravity.
   Outside, try Apollo-style bunny hops in the pressure suit.
@@ -374,6 +372,15 @@ other. Look west over the seats for the ferry, then back at the enamel
 panorama around the stair. A clear path runs right round the windows.
 The low tables and seats are solid. Visitors can stand among them.
 There is no sitting action yet.
+
+Giles approved Sara's 1.83 m floor-standing lava lamp at the end of
+the bar nearest the conversation pit, halfway between the stair wall
+and the counter's outer edge. It has a spun aluminium base, amber
+liquid and orange wax. Three large drops take about half a minute to
+rise and fall. Smaller bubbles catch up with them and break away.
+The motion follows wall time, so friends can watch together. Reduced
+motion holds one arrangement. Use `?survey=lava` for a solo close-up,
+then follow the arrows for the views from the stair and facing the bar.
 
 For a solo review use `?artemis=bar` or `?artemis=pit`. Tap the arrows
 for ten viewpoints or the name to return after walking. Use the plain

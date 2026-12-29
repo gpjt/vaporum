@@ -1,0 +1,12 @@
+{
+  "w":720,"h":435,"cfg":{"manual":true,"server":null},
+  "eval":[
+    "window.waxAt=t=>{__dbg.view({pos:[-13.84,16.68,-39.38],look:[-11.565,15.97,-37.675],t});return JSON.stringify(__dbg.scene.getObjectByName('Artemis lava lamp').material.uniforms.drops.value)};void 0",
+    {"js":"(()=>{const first=waxAt(0);return first!==waxAt(8) && first===waxAt(0)})()","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/lava-stair.jpg","pos":[-12.3,16.68,-43.05],"look":[-11.565,15.97,-37.675],"fov":44,"t":0,"ui":0},
+    {"out":"shots/lava-wax.jpg","pos":[-13.84,16.68,-39.38],"look":[-11.565,15.97,-37.675],"fov":42,"t":8,"ui":0},
+    {"out":"shots/lava-bar.jpg","pos":[-13.6,16.68,-33],"look":[-11.35,16.05,-37.4],"fov":64,"t":17,"ui":0}
+  ]
+}

@@ -388,6 +388,14 @@ function artemisBar({band,curve,arcAt,point,postAt,stopArc,pedestalAt,coffee,con
     });
     if(i%4===0)flush(false);
   }
+  // Halfway from the stair wall to the lip of the counter, on the pit
+  // side of the return. The glass is a little wider than the foot.
+  const lampScale=2.4, [lampX,lampZ]=point(end+10,4.875);
+  postAt(lampX,lampZ,.294*.48*lampScale,.764*lampScale);
+  local(lampX,0,lampZ,0,()=>{
+    frameMatrix.scale(V(lampScale,lampScale,lampScale));
+    artemisLavaLamp();
+  });
   for(const a of [-52,-12,24,57,79,115])arcAt(a,5.73,()=>coffee(0,1.116,0,a%2?teal:red));
   for(const a of [-36,9,65,108])arcAt(a,5.37,()=>{
     drum(teal,0,1.245,0,.143,.26,.104,1,0,0,12);
