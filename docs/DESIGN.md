@@ -11,7 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Discuss the [railway](#moving-vehicles), next in the proposed order.
+- Decide how much more activity the [distant works](#moving-vehicles)
+  need now that the local railway is running.
 - Giles approved the [first garden walk](#the-glasshouse--scale-study).
   Agree on species before detailing the planting. He is keen on plants
   and wants visitors to recognise them at close quarters.
@@ -256,12 +257,9 @@ starting with the harvesters. The rest of the order is a proposal.
    A future concourse illustration could compare all this machinery
    with the tiny consignment of helium-3 shipped to Earth.
 
-2. **Railway.** Tie the departures board to a timetable. Watch a
-   passenger train emerge from one tunnel, slow to a stop at the
-   station and leave through the opposite crater wall. Check the
-   gallery, the fenced line above the pedestrian underpass and the
-   view from Artemis. Account for the passenger and freight trains
-   already on the tracks beyond the rim. Riding can wait.
+2. **[Mare Vaporum Railway](#mare-vaporum-railway).** Giles approved
+   the local service and through freight. Watch the next train from
+   the station gallery, the west plain or Artemis.
 3. **Other distant machinery.** Try small signs of work at the
    processing plant and around the crane at the garden extension.
    See how much movement the view still needs after the harvesters.
@@ -276,6 +274,74 @@ different windows can watch the same event. Keep the machinery silent
 in vacuum. Check reduced motion and phone views, and keep moving
 vehicles out of the baked terrain shadows so they leave no silhouettes
 behind when they move.
+
+## Mare Vaporum Railway
+
+Imagine coming off shift at East Works and finding someone on the
+train home already halfway through the evening paper. Vaporum is
+about ten years old. It has grown fast enough to justify a local
+railway between the districts, the works and the shuttle apron.
+Longer journeys across the Moon still begin with a flight.
+
+The local has two short cream pressure vessels with a broad
+vermilion stripe, orange doors, wraparound cab windows and a
+destination blind at either end. Look through the sloping roof
+lights from the gallery to see the orange seats, brass poles and
+commuters. The offside doors stay closed. Two concertina sleeves
+reach out from the sealed platform below the gallery to meet the
+vestibules while the train stands. The through freight has a teal
+motor car and three wagons of paired tanks with the red bands used
+on the collection tanker. The driving cabs carry the same short
+amber flash each second as the ferry. From the gallery you can see
+the ribbed lens and its metal base between flashes.
+
+### First timetable
+
+The same ten minutes repeat from each ten-minute mark UTC. The
+gallery and Arrivals show the same departures as the green screen
+at Information. All passenger services use Platform 02. The time
+for the gas train is when its middle passes the platform. It runs
+straight through and stays off the passenger boards.
+
+| Minute | Service | Direction through the crater |
+| --- | --- | --- |
+| 00 | Mare Central | North |
+| 02 | South Ridge | South |
+| 05 | Shuttle Apron | North |
+| 07 | East Works | South |
+| 08:15 | Gas freight | North |
+
+The local brakes for twelve seconds and stands for thirty. The
+indicator changes from **DUE** to **DOCKING** on arrival, **BOARD**
+three seconds later and **CLOSING** four seconds before departure.
+The sleeves withdraw before the train moves. The local reaches
+7.2 m/s in twelve seconds. Freight passes at 6 m/s. Leave time to
+look down an empty line between trains.
+
+The track runs north and south at x = −25. The two vestibules stop
+at z = 2 and 10. The line crosses the pedestrian underpass and
+disappears into the crater wall. The covered climb to the mare is
+implied. From Artemis, the same carriages emerge on the upper
+track and go into a train shed. The lower and upper tunnel mouths
+have nearly seven metres of visible lining and each shed has ten.
+Look for ribs and amber guide lights receding into the dark. Each
+car falls into shadow progressively, including its windows and
+destination blind. Clip the hidden ends just behind the linings.
+An eight-metre car can otherwise stick out of the blind end of
+the upper ramp when it changes level, visible from Artemis.
+Only the length in daylight casts a moving shadow. Keep the train
+out of the static shadow maps.
+
+For now the railway is scenery. Visitors stay on the gallery side
+of the glass or outside the fence. The track is silent in vacuum.
+There is no boarding action, moving floor or new arrival point.
+If we revisit riding, first agree how friends board together and
+how their positions and voices travel through the tunnels.
+
+The [solo railway tour](LUNAR-LANDSCAPE.md#railway-tour) replays
+short parts of the timetable. The shared walk follows UTC. Reduced
+motion holds the 08:42 South Ridge train at the platform at 08:41:45
+with steady lights and the sleeves extended.
 
 ## The 150 m crater
 
@@ -456,7 +522,7 @@ return gate beside the ticket office on the south wall.
 |---|---|
 | Concourse | Look for the way onto the promenade from the arrival hall. |
 | Promenade | Walk north to the tower. Turn right at the core and climb two and a half turns. |
-| Station | Look down at the train in the western cutting. |
+| Station | Read the indicator at the north end, then watch the next local from above. |
 | Garden | Walk across the dome, then return to the promenade past the water tanks. |
 | Airlock | Walk east under the promenade, then round the dome towards the rover. |
 | Lunar surface | See how the district looks from near the eastern wall. |
@@ -465,7 +531,7 @@ return gate beside the ticket office on the south wall.
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 
-The train, shopfronts and equipment are static.
+The shopfronts and their equipment are static.
 
 ## Airlock 01
 
@@ -748,6 +814,11 @@ a fixed Sun and no lunar libration or date-specific ephemeris.
   station, glazed links and furnishings. `src/41-routes.js` builds
   the tower, ramp and airlock. `src/42-garden.js` builds the glasshouse,
   both links and the water gallery. North is −Z.
+- `src/31-railway.js` runs the timetable, indicators, platform
+  connections and moving shadows. `src/31-trains.js` builds each car
+  around its own centre so it can disappear into a tunnel while the
+  next car is still in view. Keep the two platform doors aligned
+  with the car centres when changing the stopping point.
 - Watch the plant by the Arrivals window with `?leaves=1` or see
   the same view at rest with `?leaves=still`. A light draught flexes
   the tips, with the longer leaves responding more slowly.
@@ -855,3 +926,9 @@ facing north, the courtyard drew 324 triangles in 20 calls. Study
 01 drew 287,078 triangles in 78 calls on the first frame and
 192,298 in 67 calls on the second. The one-off shadow pass accounts
 for the difference. No sound adds a request at startup.
+
+The gallery view in `test/railway.json` at 840 × 470, after the
+first frame, drew 142,687 triangles in 44 calls with the original
+parked train. With the South Ridge local at the platform it draws
+189,671 in 72 calls. Both counts include the rest of the scene
+visible from the gallery.

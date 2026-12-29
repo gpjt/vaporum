@@ -1,4 +1,4 @@
-// Painted station graphics. All the legends are fixed text.
+// Painted station graphics. The railway indicators share one timetable.
 function emblem(c,x,y,r) {
   c.save(); c.translate(x,y); c.scale(r,r);
   c.fillStyle='#ed4924'; c.beginPath(); c.arc(0,0,1,0,TAU); c.fill();
@@ -94,16 +94,9 @@ function arrivals(){
     legend(name,'VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
     barrier(x,25.46,4,2.72);
   }
-  const board=sheet(1024,352,c=>{
-    c.fillStyle='#182437';c.fillRect(0,0,1024,352);
-    c.font='bold 44px monospace';c.fillStyle='#ffbd43';c.fillText('DEPARTURES     VAPORUM    14 32',42,65);
-    c.font='38px monospace';
-    for(const [i,s] of ['14 36   MARE CENTRAL       02   BOARD','14 48   SHUTTLE APRON      01   ON TIME','15 12   EAST WORKS         02   ON TIME','15 25   SOUTH RIDGE        01   ON TIME'].entries()){
-      c.fillStyle=i?'#fff5ce':'#95ddd5';c.fillText(s,42,134+i*58);
-    }
-  });
+  const board=railIndicator();
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
-  card(board,-15.86,6.26,13.53,7.47,2.55);
+  card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';
   for(const x of [-18.6,-4.1]){
     seat(x,16.4,.15,red);table(x+1.3,17);seat(x+2.6,16.4,-.4,teal);
   }
@@ -150,33 +143,38 @@ function railway(){
   bay(-22.3,6,16,PI/2);bay(-20.15,-2,4.3);bay(-20.15,14,4.3);
   bay(-18,1.6,7.2,PI/2);bay(-18,11.4,5.2,PI/2);
   box(teal,-20.12,1.57,6,4.2,3.17,15.9);barrier(-20.12,6,4.2,15.9,0,3.2);
+  flush();
   box(ink,-25,.07,0,4.47,.15,155);
+  for(let z=-76;z<=76;z++)box(0x736570,-25,.16,z,3.54,.07,.29);
+  for(const s of [-1,1])box(sand,-25+s*1.93,.19,0,.19,.16,154);
   for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,155,1);
   // Push a covered way into each hillside. The portal must be
   // entirely in front of the foot of the slope, even at x = -28.
   for(const s of [-1,1]){
-    box(rubber,-25,2.34,s*77,5.97,4.7,13.8);
+    railTunnel(s*69.97,0,s,6.8);
+    box(rubber,-25,2.34,s*80.6,5.97,4.7,7.2);
     box(ivory,-25,4.83,s*77,6.46,.6,14.4);
     box(red,-25,4.81,s*69.76,6.48,.28,.14);
     for(const x of [-28, -22]){
-      box(ivory,x,2.3,s*77,.4,4.6,14.4);
+      box(ivory,x,2.3,s*77,.92,4.6,14.4);
       box(0xffaf38,x,3.72,s*69.75,.22,.52,.15,2);
     }
     barrier(-25,72*s,6.46,4.4,0,5);
   }
-  for(const z of [2.4,9.6]){
-    box(ivory,-25,1.88,z,3.57,2.98,7);
-    box(red,-25,1.3,z,3.64,.42,7.08);
-    box(teal,-25,3.38,z,2.18,.24,5.2);
-    for(let i=-2;i<=2;i++)box(navy,-25,2.34,z+1.3*i,3.66,1.12,1.12);
-  }
   for(const x of [-27.77,-22.62]){
-    box(sand,x,.7,0,.22,1.4,140);
-    box(red,x,1.42,0,.26,.1,140);
+    // The sealed wall under the gallery takes the place of the fence
+    // at the two docking collars. Keep the whole track out of bounds.
+    function fence(lo,hi){
+      box(sand,x,.7,(lo+hi)/2,.22,1.4,hi-lo);
+      box(red,x,1.42,(lo+hi)/2,.26,.1,hi-lo);
+    }
+    if(x<-25)fence(-70,70);
+    else {fence(-70,-2);fence(14,70);}
     barrier(x,0,.24,152,0,2);
   }
-  flush();
+  flush().name='Station track';
   railwayCrossing();
+  stationPlatform();
 }
 
 // Two ten-metre ramps descend to an eight-metre passage under the rails.

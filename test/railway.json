@@ -1,0 +1,37 @@
+{
+  "w":840,"h":470,"cfg":{"manual":true,"server":null},"tol":0.005,
+  "eval":[
+    "window.railPart=name=>__dbg.scene.getObjectByName(name);window.car=railPart('Local 1');window.collar=railPart('Platform bellows');void 0",
+    "window.atTime=t=>__dbg.view({pos:[-10.4,16.68,-54.4],look:[-25,10,-112],t});void 0",
+    "window.runAt=t=>{atTime(t);return [car.visible,car.position.y,car.position.z,railPart('Local 2').position.z,collar.visible,railPart('Freight 1').visible]};void 0",
+    {"js":"[67,80,90,119,120,130,141].map(runAt)","expect":[[true,8.57,-112.4,-120.4,false,false],[true,0,-20,-28,false,false],[true,0,10,2,true,false],[true,0,10,2,true,false],[true,0,10,2,false,false],[true,0,40,32,false,false],[true,8.57,118,110,false,false]]},
+    {"js":"[90,91.5,93,116,117.5,119].map(t=>{atTime(t);return collar.scale.x})","expect":[0.03,0.315,0.6,0.6,0.315,0.03]},
+    {"js":"[585,1185,0].map(runAt)","expect":[[true,0,2,10,true,false],[true,0,2,10,true,false],[true,0,2,10,false,false]]},
+    {"js":"[494,495,496].map(t=>{atTime(t);return [car.visible,collar.visible,railPart('Freight 1').position.z,railPart('Freight 4').position.z]})","expect":[[false,false,0,24],[false,false,-6,18],[false,false,-12,12]]},
+    {"js":"[40,195,355,535].every(t=>{atTime(t);return !car.visible&&!railPart('Freight 1').visible&&!collar.visible})","expect":true},
+    "/* From Artemis the blind end of the ramp stays clear of both cars, and the ground stays clear of their shadow until they emerge. */ window.rampPixels=t=>{__dbg.view({pos:[-10.405,16.68,-54.64],look:[-25,10,-97],fov:15,t});const gl=__dbg.renderer.getContext(),pixels=new Uint8Array(520*128*4);gl.readPixels(190,188,520,128,gl.RGBA,gl.UNSIGNED_BYTE,pixels);return pixels};void 0",
+    {"js":"(()=>{const clear=rampPixels(17);return clear.some(v=>v>0)&&[18.82,19.78,19.9,70.108,71.06].every(t=>rampPixels(t).every((v,i)=>v===clear[i]))})()","expect":true},
+    "window.beacon=(name,t)=>{const lens=railPart(name+' mast light'),shape=lens.geometry;return [0,.83,1].map(dt=>{atTime(t+dt);return [lens.visible&&lens.geometry===shape,lens.material.color.getHexString()]})};void 0",
+    {"js":"beacon('Local',105)","expect":[[true,"904b41"],[true,"ffffff"],[true,"904b41"]]},
+    {"js":"beacon('Freight',495.45)","expect":[[true,"904b41"],[true,"ffffff"],[true,"904b41"]]},
+    "window.bore=(s,z,y,direction,track)=>{const {Raycaster,Vector3}=__dbg.THREE;const ray=new Raycaster(new Vector3(-25,y,s*z),new Vector3(0,0,s*direction));return ray.intersectObject(railPart(track))[0].distance};void 0",
+    {"js":"[1,-1].map(s=>{const track=s<0?'Northern track':'Southern track';return [bore(s,69.97,2,1,'Station track'),bore(s,102,10.57,-1,track),bore(s,135.6,10.57,1,track)]})","expect":[[6.8,6.9,10],[6.8,6.9,10]]},
+    "window.sign=name=>railPart(name+' departures').material.map; void 0",
+    {"js":"sign('Platform 02')===sign('Concourse')","expect":true},
+    "/* Start on East Works so both subsequent destinations require a repaint. */ atTime(405);void 0",
+    "window.words=texture=>{const c=texture.image.getContext('2d'),draw=c.fillText.bind(c),list=[];c.fillText=(text,...args)=>{list.push(text);draw(text,...args)};return list}; window.board=words(sign('Concourse'));window.desk=words(sign('Enquiries'));window.cab=words(car.children.find(m=>m.material.map?.image.width===640).material.map);void 0",
+    {"js":"[68,90,93,116,120,86399,86400].map(t=>{board.length=desk.length=0;atTime(t);return [board[2],...board.slice(3,7),board.slice(3,7).every(s=>desk[4].includes(s))]})","expect":[["00:01","00:02","SOUTH RIDGE","02","DUE",true],["00:01","00:02","SOUTH RIDGE","02","DOCKING",true],["00:01","00:02","SOUTH RIDGE","02","BOARD",true],["00:01","00:02","SOUTH RIDGE","02","CLOSING",true],["00:02","00:05","SHUTTLE APRON","02","ON TIME",true],["23:59","00:00","MARE CENTRAL","02","CLOSING",true],["00:00","00:02","SOUTH RIDGE","02","ON TIME",true]]},
+    {"js":"cab.slice(-2)","expect":["SOUTH RIDGE","MARE CENTRAL"]}
+  ],
+  "shots":[
+    {"out":"shots/rail-gallery.jpg","pos":[-21.74,5.68,0.35],"look":[-25,2,7],"t":105,"ui":0},
+    {"out":"shots/rail-reader.jpg","pos":[-21.75,5.68,10.36],"look":[-25.93,2.38,12.12],"t":105,"fov":34,"ui":0},
+    {"out":"shots/rail-approach.jpg","pos":[-33,1.68,18],"look":[-25,2.36,5],"t":87,"ui":0},
+    {"out":"shots/rail-dock.jpg","pos":[-22.83,6.1,1.2],"look":[-22.91,2.36,2],"t":105,"fov":45,"ui":0},
+    {"out":"shots/rail-bridge.jpg","pos":[-12,1.68,-30],"look":[-25,2,-32],"t":11.3,"ui":0},
+    {"out":"shots/rail-south.jpg","pos":[-8,16.68,-27.15],"look":[-25,10,115],"fov":16,"t":141,"ui":0},
+    {"out":"shots/rail-north.jpg","pos":[-10.4,16.68,-54.4],"look":[-25,10,-112],"fov":22,"t":22.6,"ui":0},
+    {"out":"shots/rail-gas.jpg","pos":[-32,1.68,-22],"look":[-25,2.3,-4],"t":495,"ui":0},
+    {"out":"shots/rail-desk.jpg","pos":[4.02,5.48,18],"look":[4.8,5.31,17.82],"fov":39,"t":105,"ui":0}
+  ]
+}

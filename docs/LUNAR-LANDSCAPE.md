@@ -20,7 +20,7 @@ a solo preview. The ordinary Places menu has a separate set of arrivals.
 | `south` | Look back at Arrivals across the open ground |
 | `crossing`, `west` | Walk beneath the railway and turn round on the far side |
 | `rim`, `dust`, `shade` | Broken shelves, small impacts and the colour of the shadowed wall |
-| `ferry`, `rail`, `solar` | The boarding bridge, the passenger tube back to the station, the tank train and the field north of the tower |
+| `ferry`, `rail`, `solar` | The boarding bridge, passenger tube, northern railway tunnel and field north of the tower |
 | `power` | The open centre of the fusion station and a service cart beside its door |
 | `crane`, `town`, `works` | The new garden, housing south of the line and the separation plant |
 | `harvest` | Two harvesters crossing the western plain between the dish and the ferry |
@@ -28,6 +28,32 @@ a solo preview. The ordinary Places menu has a separate set of arrivals.
 Use the name as the query value, for instance `?survey=ferry`. The
 old Before/After comparison and `?moon=before` live in `1c5034e`.
 The tour and the ordinary visit now use the same terrain and floors.
+
+## Railway tour
+
+Start at `?survey=railway`. The arrows jump between moments on the
+[local timetable](DESIGN.md#mare-vaporum-railway). Tap the caption
+to replay one. Each stop can also be opened directly with its own
+query value. The ordinary `?survey=rail` window keeps real time.
+
+| Stop | What to watch |
+| --- | --- |
+| `railway` | The 08:42 South Ridge local pulling in below the gallery |
+| `saloon` | A commuter reading under the roof lights |
+| `westtrain` | The platform and the arriving train from across the fence |
+| `departure` | The local moving off five seconds after you arrive |
+| `gastrain` | The through freight heading north towards the underpass |
+| `rimtrain` | A closer view from Artemis as the Mare Central train emerges on the far side of the rim |
+| `inbound` | The South Ridge train coming out of the northern shed towards the same window |
+| `timetable` | The gallery indicator going from **DUE** to **DOCKING** to **BOARD** |
+
+Check both directions, the midnight change of day, the three
+indicators, the docking sleeves and reduced motion with
+
+```
+npm run shot -- railway.json
+npm run shot -- railway-still.json
+```
 
 ## What to take from the photographs
 

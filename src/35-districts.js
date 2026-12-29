@@ -216,46 +216,32 @@ function vessel(x,z,r,h,band=red){
   }
 }
 
-// The station's track emerges at x=-25. A loaded freight consist
-// runs in from the processing yard, a passenger tube leads to the ferry.
+// Each ramp emerges onto the mare. Leave a clear run from the
+// covered way to the distant train shed in both directions.
 function freightLine(){
   for(const s of [-1,1]){
     const dark=s<0?teal:red;
     box(ink,-25,8.47,121*s,4.3,.49,57);
     for(const x of [-26,-24])box(alloy,x,8.77,121*s,.19,.23,57);
-    for(let i=0;i<5;i++){
-      const z=s*(91+i*2.15);
-      const top=s<0?11.33-i*.34:13.32-i*.485;
-      box(0x8c8383,-25,(top+4.5)/2,z,6.58,top-4.5,2.23);
-      box(i===4?ivory:0xa99e99,-25,top,z,6.74,.34,2.25);
-      box(dark,-25,top+.19,z,.64,.18,2.26);
+    box(0x82787d,-25,8.62,91.46*s,6.52,8.9,6.92);
+    box(ivory,-25,13.23,95*s,6.65,.43,14.2);
+    box(dark,-25,13.24,102.13*s,6.74,.22,.11);
+    railTunnel(102*s,8.57,-s,6.9);
+    railTunnel(135.6*s,8.57,s,10);
+    for(const side of [-1,1]){
+      box(0x82787d,-25+side*2.9,8.62,98.46*s,.72,8.9,7.08);
+      box(ivory,-25+side*2.91,10.77,102.06*s,.79,4.61,.3);
+      box(ivory,-25+side*3.57,10.47,s*144,2.06,6.3,17);
+      box(dark,-25+side*2.69,10.77,s*135.48,.35,4.6,.24);
     }
-    for(let i=0;i<4;i++){
-      const z=(108+6.84*i)*s;
-      box(navy,-25,9.47,z,3.2,1.16,6.4);
-      if(!i || s>0){
-        box(ivory,-25,10.99,z,3.38,2.53,6.52);
-        box(dark,-25,10.18,z,3.45,.57,6.58);
-        box(navy,-25,11.23,z,3.41,.84,6.61);
-        box(gold,-25,12.31,z,2.39,.33,5.69);
-      }else{
-        for(const x of [-25.81,-24.19]){
-          drum(sand,x,10.67,z,.81,5.94,.81,0,PI/2,0,10);
-          for(const direction of [-1,1]){
-            tank(ivory,x,10.67,z+direction*2.97,.81,.81,.36);
-            drum(red,x,10.67,z+direction*1.89,.84,.64,.84,0,PI/2,0,10);
-          }
-        }
-      }
-    }
-    box(ivory,-25,10.47,s*144,9.2,6.3,17);
-    box(navy,-25,10.89,s*135.45,5.66,4.83,.21);
+    box(ivory,-25,10.47,s*149.1,5.12,6.3,6.8);
+    box(ivory,-25,13.19,s*140.65,5.19,.33,10.3);
     box(dark,-25,13.41,s*144,9.56,.86,17.4);
     for(let j=0;j<3;j++)box(alloy,-25,14,s*(138+j*5),7.8,.46,3.5);
-    flush(false);
+    flush(false).name=s<0?'Northern track':'Southern track';
   }
   vessel(-39,-146,6.2,4.35,teal);
-  conduit(-27,-144,-39,-146);
+  conduit(-28.5,-144,-39,-146);
   conduit(-39,-146,-56,-133);
   conduit(-56,-133,-83,-119);
   const x=apron[0]+5.28,z=apron[1]-8.61;
@@ -300,12 +286,12 @@ function southDistrict(){
   vessel(-46,90,7.92,5.62);
   vessel(-56,84,5.17,3.04,gold);
   vessel(-44.1,77.32,4.52,3.36,teal);
-  conduit(-46,90,-25,106);
+  conduit(-46,90,-28.6,106);
   conduit(-56,84,-44,77);
   conduit(-46,90,-44,77);
   aerial(-37,88,4.57,1.34);
   flush(false);
-  conduit(-25,106,-9,91);
+  conduit(-21.4,106,-9,91);
   vessel(-9,91,5,4.77,gold);
   vessel(1,84,7.3,8.3,teal);
   vessel(14,86,4.8,4.92,teal);

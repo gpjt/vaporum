@@ -262,8 +262,10 @@ Giles approved the first planting pass. Review the
 [moving harvesters](docs/DESIGN.md#moving-vehicles) from Artemis at
 `?survey=harvest` and `?survey=harvest&zoom=2`. Keep moving machinery
 out of the static shadow map. Giles wants moving vehicles to share the
-ferry's short amber flash once a second. Reuse `vehicleLamp` and offset
-the flashes so neighbouring vehicles blink separately. Check with
+ferry's short amber flash once a second. Reuse `vehicleLamp` for distant
+vehicles and offset the flashes so neighbouring vehicles blink separately.
+For close views Giles wants a permanent housing and lens. Change the
+brightness while keeping the shape, as in `trainBeacon`. Check with
 
 ```
 npm run shot -- harvest.json
@@ -275,6 +277,18 @@ npm run shot -- spaceport.json
 In the solo `?survey=tanker` tour the arrows jump the field clock to
 each stage of collection. Keep that override out of the shared walk.
 Use `?survey=harvest` to see the current stage at normal scale.
+
+Giles wants a [local railway](docs/DESIGN.md#mare-vaporum-railway)
+as scenery for now. Keep the line fenced and the gallery accessible.
+The concourse, platform and Information desk share a timetable.
+Only the [solo railway tour](docs/LUNAR-LANDSCAPE.md#railway-tour)
+at `?survey=railway` jumps to a chosen service. Keep the shorter
+`?survey=rail` bookmark on the normal landscape tour. Check with
+
+```
+npm run shot -- railway.json
+npm run shot -- railway-still.json
+```
 
 ## Commands
 

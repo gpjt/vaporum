@@ -1,12 +1,13 @@
 // Display figures, visible even for a solo visit. Each ring of the tailor's
 // pattern is [height, half width, half depth, forward offset, lateral offset].
-function profile(c,rings,f=0,n=16) {
+function profile(c,rings,f=0,n=16,half=false) {
   const pos=[],ix=[];
   for(const [j,[y,w,d,z=0,x=0]] of rings.entries()) for(let i=0;i<n;i++){
-    const a=TAU*i/n;
+    // The railway cab uses just the front half, up to its bulkhead.
+    const a=half?PI*(i/(n-1)-.5):TAU*i/n;
     pos.push(x+w*Math.sin(a),y,z+d*Math.cos(a));
     const k=j*n+i,l=j*n+(i+1)%n;
-    if(j) ix.push(k-n,l-n,k,k,l-n,l);
+    if(j && !(half && i===n-1)) ix.push(k-n,l-n,k,k,l-n,l);
   }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));

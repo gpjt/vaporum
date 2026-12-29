@@ -150,6 +150,9 @@ function lunarLandscape(){
     let y=r<=floorRadius?-.03:wallHeight(a,r);
     const impact=imprint(x,z,r);
     y+=impact.height;
+    // Cut back the rock inside the lower tunnel lining. Leave the
+    // ridgeline and the graded floor outside the fence untouched.
+    if(Math.abs(x+25)<4.2 && Math.abs(z)<77.4)y=-.03;
     const ledge=exposure(a)*mound((y/crestHeight(a)-.61)/.21);
     const patch=ripple(x*.21,z*.21)+.52*ripple(x*1.34,z*1.34);
     const slope=easeRange(floorRadius,floorRadius+3,r)*(1-easeRange(crestRadius,mareStart-2,r));

@@ -1,21 +1,6 @@
 // The same departures as the concourse board, on a green phosphor tube.
 function informationTerminal(){
-  const screen=sheet(640,398,(c,w,h)=>{
-    c.fillStyle='#153737'; c.fillRect(0,0,w,h);
-    c.font='bold 27px monospace'; c.fillStyle=c.shadowColor='#adffbf';
-    c.shadowBlur=5;
-    const rows=['VAPORUM   /   PASSENGER ENQUIRIES',
-      '----------------------------------',
-      ' DEPARTURES                  14 32','',
-      ' 14 36   MARE CENTRAL   02   BOARD',
-      ' 14 48   SHUTTLE APRON  01',
-      ' 15 12   EAST WORKS     04',
-      ' 15 25   SOUTH RIDGE    03','',
-      ' ROUTE > ▉'];
-    rows.forEach((row,i)=>c.fillText(row,39,45+i*34));
-    c.shadowBlur=0; c.fillStyle='#11373255';
-    for(let i=0;i<h;i+=4)c.fillRect(0,i,w,1);
-  });
+  const screen=railIndicator(true);
   local(4.80,5.035,17.82,-1.32,()=>{
     shadow(0,0,1.06,.87,.003);
     box(rubber,0,.032,0,.40,.064,.33);
@@ -23,7 +8,7 @@ function informationTerminal(){
     panel(sand,0,.29,.232,.515,.402,.02,.068);
     panel(ink,0,.31,.248,.476,.32,.034,.057);
     panel(0x153737,0,.31,.268,.428,.27,.013,.042,2);
-    card(screen,0,.31,.276,.40,.249);
+    card(screen,0,.31,.276,.40,.249).name='Enquiries departures';
     for(const x of [-.284,.284])for(let i=0;i<9;i++)
       box(rubber,x,.36,i*.024-.16,.003,.121,.011);
     for(const x of [-.198,-.15])drum(ink,x,.117,.252,.016,.026,.016,0,PI/2);

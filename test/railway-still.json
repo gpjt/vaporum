@@ -1,0 +1,10 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"survey":"railway","manual":true,"server":null},
+  "eval":[
+    {"js":"Array.from({length:8},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[4,4,0,0,0,15,15,4]},
+    "window.parked=()=>['Local 1','Local 2','Freight 1','Platform bellows','Local mast light'].map(n=>{const m=__dbg.scene.getObjectByName(n);return m.visible?m.position.z:null});void 0",
+    {"js":"parked()","expect":[10,2,null,0,0]}
+  ],
+  "shots":[{"out":"shots/rail-still.jpg","pos":[-21.68,5.68,11.8],"look":[-25,2.7,5.55],"t":495,"ui":1}],
+  "after":[{"js":"parked()","expect":[10,2,null,0,0]}]
+}

@@ -31,8 +31,22 @@ function openSurvey(){
     ['distant','Far harvester',246,4.2,72],
     ['unloading','Back at the works',372,2.4,99]
   ];
+  // Seconds after 08:40 UTC. Each stop starts its own replay, with
+  // the indicators, train and docking collars on the same clock.
+  const railViews=[
+    ['railway','Station gallery',80,-21.68,11.8,28,-23],
+    ['saloon','Roof lights',96,-21.75,10.36,113,-38],
+    ['westtrain','South Ridge local',81,-33,18,330,3,0],
+    ['departure','Departure',115,-31,22,333,2,0],
+    ['gastrain','Gas freight',489,-31,-22,199,3,0],
+    ['rimtrain','Beyond the rim',16,...windowAt(10,-6,14)],
+    ['inbound','From the shed',61,...windowAt(10,-6,14)],
+    ['timetable','Departures',86,-20.15,3.8,0,4]
+  ];
+  const railTour=railViews.some(([name])=>name===surveyName);
   const fieldTour=surveyName==='tanker';
-  const views=fieldTour ? tankerViews.map(([key,title,,,yaw])=>
+  const views=railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
+    : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
     [key,title,...windowAt(90,-2,yaw)]
   ) : surveyName==='ridge' ? [
     ['ridge','North-east window',...windowAt(326.25,-2,323)],
@@ -79,7 +93,7 @@ function openSurvey(){
     ['west','West plain',-54,-30,camera.aspect<1?257:237,9],
     ['shade','West wall',-65,7,88,9],
     ['ferry','Lunar ferry',...windowAt(56.25,-2,62)],
-    ['rail','Freight line',...windowAt(10)],
+    ['rail','Mare Vaporum Railway',...windowAt(10)],
     ['solar','Solar field',...windowAt(0)],
     ['power','Fusion station',...windowAt(303.75,-5,308)],
     ['crane','Garden extension',...windowAt(326.25,0,246)],
@@ -93,6 +107,10 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(railTour){
+      railReview=8*3600+40*60+railViews[i][2]-clock;
+      if(key==='rimtrain' || key==='inbound')camera.zoom=2.6;
+    }
     if(fieldTour){
       fieldStart=tankerViews[i][2]-clock;
       camera.zoom=tankerViews[i][3];

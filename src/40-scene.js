@@ -5,6 +5,7 @@ const towerX=-8,towerZ=-41;
 function buildScene(){
   palette(); surface(); rover(); railway();
   arrivals(); promenade(); garden(); tower(); excursion();
+  startRailway();
 }
 function groundAt(x,z,y){return walker.floorAt(x,z,y);}
 function barrier(x,z,w,d,y=4,top=y+3.4){
