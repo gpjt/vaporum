@@ -4,9 +4,10 @@
   "eval":[
     {"js":"[__dbg.P.x,__dbg.P.gy,__dbg.P.z]","expect":[-10.12,15,-51.97]},
     "window.drinks=[]; __dbg.scene.traverse(n=>{if(n.name==='Coffee steam'||n.name==='Tea steam')drinks.push(n)})",
-    {"js":"drinks.filter(n=>n.name==='Coffee steam').map(n=>n.count)","expect":[2,2,21]},
+    {"js":"drinks.filter(n=>n.name==='Coffee steam').map(n=>n.count)","expect":[2,2,2,2,21,2]},
+    {"js":"drinks.filter(n=>n.name==='Coffee steam'&&n.count===2).map(n=>{const a=n.instanceMatrix.array;return [a[12]+a[28],a[14]+a[30]].map(v=>Math.round(v*5)/10)})","expect":[[-17.3,17.1],[-2.8,17.1],[31.2,-33.5],[46.2,-7.8],[-10,24.3]]},
     {"js":"drinks.filter(n=>n.name==='Tea steam'&&n.parent!==__dbg.scene).length","expect":2},
-    {"js":"new Set(drinks.flatMap(n=>Array.from(n.geometry.attributes.cupNumber.array))).size","expect":27}
+    {"js":"new Set(drinks.flatMap(n=>Array.from(n.geometry.attributes.cupNumber.array))).size","expect":33}
   ],
   "shots":[
     {"out":"shots/coffee-pair.jpg","pos":[-10.12,16.51,-52.05],"look":[-10.1,16.26,-52.89],"fov":36,"t":1.3,"ui":0},

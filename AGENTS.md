@@ -244,6 +244,18 @@ in the window and regenerate the paintings with the commands in that
 section. The ventilation tests count pictures as well as sounds in
 `__dbg.loaded()`. Update those counts when adding a picture.
 
+For the [other Arrivals shops](docs/DESIGN.md#news-and-coffee), use
+`?survey=shopfronts` to see the row and `?survey=shoppers` to check the
+projecting signs from the gate. The covers at News and the postcard
+stand across the hall share a sheet. Check both if changing the artwork.
+Vaporum's currency is the credit. Write prices as `3 Cr`, as on the
+Coffee menu at `?survey=pastry`.
+
+```
+npm run shot -- shops.json
+npm run shot -- shops-still.json
+```
+
 Check Sara's floor lamp beside the stairwell with `?survey=lava`.
 The glass shader in `src/43-lava.js` runs only over the bottle.
 Compare the moving wax and the reduced-motion pose with

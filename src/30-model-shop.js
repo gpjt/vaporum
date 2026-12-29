@@ -1,25 +1,8 @@
 // The concourse window. Coordinates are in metres, measured from the
 // glass, with positive x to the right as seen from the hall.
 function kitPrints(){
-  // Keep the whole display in one draw. Each face picks out a piece of
-  // the same printed sheet, even the two halves of the instructions.
-  const positions=[],indices=[],uv=[];
-  const height=2064;
-  function label(x,y,z,w,h,top,rows,rx=0,left=0,right=1){
-    const m=frameMatrix.clone().multiply(pose(x,y,z,rx,0,0));
-    const i=positions.length/3;
-    for(const dy of [-1,1])for(const dx of [-1,1]){
-      const p=V(dx*w/2,dy*h/2,0).applyMatrix4(m);
-      positions.push(p.x,p.y,p.z);
-      uv.push(dx<0?left+.003:right-.003,1-(top+(dy<0?rows-2:2))/height);
-    }
-    indices.push(i,i+1,i+2,i+1,i+3,i+2);
-  }
-  function finish(){
-    const geo=new THREE.BufferGeometry();
-    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
-    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
-    geo.setIndex(indices);
+  const height=2064,{label,finish}=printedFaces(height);
+  function mount(){
     const stock=sheet(384,height/2,c=>{
       c.fillStyle='#ffedcc';c.fillRect(0,0,384,height/2);
       ['Lunar Ferry','Helium-3 Harvester','Gas Tanker'].forEach((name,i)=>{
@@ -28,17 +11,15 @@ function kitPrints(){
         c.fillStyle='#212238';c.fillText(name,15,686+56*i,350);
       });
     });
-    const m=new THREE.MeshBasicMaterial({map:stock});
-    const print=new THREE.Mesh(geo,m);
-    print.name='Apogee kits';scene.add(print);
+    const m=finish('Apogee kits',stock);
     picture('kits.webp').then(map=>{
       map.anisotropy=4;m.map=map;stock.dispose();
     },()=>{});
   }
-  return {label,finish};
+  return {label,finish:mount};
 }
 
-function shopSign(){
+function modelShopSign(){
   // A jet climbing out of three coloured trails. Carry the mark around
   // the corner on a small projecting sign visible from the portal.
   function jet(c){
@@ -52,23 +33,7 @@ function shopSign(){
     c.fillStyle='#fff3c9';
     c.fill(new Path2D('M238 10 L209 69 L227 143 L213 156 L178 98 L137 128 L117 148 L96 148 L106 120 L75 126 L80 109 L112 96 L151 68 L84 37 L103 24 L180 46 Z'));
   }
-  const header=sheet(1280,236,c=>{
-    c.fillStyle='#143e49';c.fillRect(0,0,1280,236);
-    c.save();c.translate(0,20);jet(c);c.restore();
-    c.font='italic 900 184px sans-serif';c.fillStyle='#fff3c9';
-    c.fillText('Model shop',274,170,978);
-  });
-  panel(ink,0,2.955,-.03,3.99,.84,.22,.11);
-  panel(sand,0,2.955,.084,3.94,.79,.05,.083,1);
-  card(header,0,2.955,.115,3.83,.705);
-  const blade=sheet(256,224,c=>{
-    c.fillStyle='#163a45';c.fillRect(0,0,256,224);c.translate(0,15);jet(c);
-  });
-  local(-1.85,2.955,.53,PI/2,()=>{
-    panel(ink,0,0,0,.883,.78,.128,.09);
-    panel(gold,0,0,0,.853,.74,.145,.081);
-    for(const s of [-1,1])card(blade,0,0,s*.076,.79,.69,s>0?0:PI);
-  });
+  shopSign('Model shop','#143e49',jet);
 }
 
 function modelShop(){
@@ -92,7 +57,7 @@ function modelShop(){
   frameOpening(0,1.657,-.041,3.76,1.695,.022,.13,.115,sand,1);
   box(0xffedb5,0,2.411,-.65,3.61,.033,.78,2);
   card(sheen,0,1.655,-.033,3.565,1.55,0,0,true);
-  shopSign();
+  modelShopSign();
 
   // Box lids face out on the middle shelf. On the levels above and
   // below, show the printed ends of the stacked kits.

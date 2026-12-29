@@ -1,0 +1,8 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"manual":true,"server":null},
+  "shots":[{"out":"shots/shops-still.jpg","pos":[-13.27,5.68,22.64],"look":[-13.27,5.74,24.42],"t":48,"ui":0}],
+  "after":[
+    {"js":"Math.round(__dbg.scene.getObjectByName('Vaporum Post').material.map.offset.y*3)","expect":2},
+    {"js":"!!__dbg.scene.getObjectByName('Coffee steam')","expect":false}
+  ]
+}

@@ -6,6 +6,7 @@ function buildScene(){
   palette(); surface(); rover(); railway();
   arrivals(); promenade(); garden(); tower(); excursion();
   startRailway();
+  steamingDrinks(counterDrinks,.064,.86);
   ferryService(); // The ferry shadow shares ground with the railway and tanker.
 }
 function groundAt(x,z,y){return walker.floorAt(x,z,y);}

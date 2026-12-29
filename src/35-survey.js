@@ -81,7 +81,15 @@ function openSurvey(){
     ['instructions','Assembly sheet',-18.73,23.69,176,-35],
     ['kitboxes','Harvester',-17.08,23.04,180,0],
     ['tankerkit','Gas tanker',-19.48,23.04,180,0],
-    ['shopfronts','From the promenade',-8,14.4,142,0],
+    ['news','News',-14.18,camera.aspect<1?19.44:20.22,180,-1],
+    ['post','The Vaporum Post',-13.27,camera.aspect<1?22.64:23.02,180,1],
+    ['magazines','On the shelves',-15.09,camera.aspect<1?22.34:23.04,180,0],
+    ['postcards','By the window',5.49,23.30,262,-20],
+    ['cafe','Coffee',-10.06,camera.aspect<1?19.44:20.22,180,-1],
+    ['espresso','Espresso',-11.02,23.04,180,-8],
+    ['cuppa','Coffee for two',-9.97,23.55,180,-30],
+    ['pastry','Pastéis de nata',-9.01,23.12,180,-11],
+    ['shopfronts','From the promenade',-8,14.4,151,0],
     ['shoppers','From the gate',-1.65,22.35,99,0]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);

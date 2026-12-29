@@ -11,11 +11,9 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- **Arrivals shops.** Review the [model shop](#model-shop) and give
-  the other three shops their own displays. In the [original brief](VAPORUM-BRIEF.md#arrivals)
-  the newsagent sells electronic newspapers and is trying out a rack
-  of postcards by the window. Work out what belongs at the coffee and
-  ticket counters too.
+- **Arrivals shops.** Giles approved the [model shop](#model-shop)
+  and [News and Coffee](#news-and-coffee). The ticket office beside
+  the gate still has the placeholder front.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -57,9 +55,9 @@ the timing and see the view from both levels, run
 npm run shot -- spaceport.json
 ```
 
-**Coffee and tea.** Giles approved the steam across all 27 drinks.
+**Coffee and tea.** Giles approved the steam across the first 27 drinks.
 Open `?artemis=coffee` for the pair by the north window.
-The 21 cups in Artemis, four in Arrivals and two carried teas
+The 21 cups in Artemis, four in the garden, six in Arrivals and two carried teas
 share the steam shader in `src/36-steam.js`. Each cup samples a different
 part of the paper grain and has its own timing. Steam rises across
 the whole surface of each drink, gathers into wisps and disappears
@@ -732,7 +730,37 @@ return gate beside the ticket office on the south wall.
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 
-The shopfronts and their equipment are static.
+The shops are window displays. Look for the steam at the coffee
+counter and the changing stories on the newsagent's screen.
+
+## News and Coffee
+
+From the Interstice gate look for a cup, a newspaper and a climbing jet
+in that order. The three projecting signs share a mounting height above
+the walkway. Compare `?survey=shoppers` from the gate with
+`?survey=shopfronts` from the promenade.
+
+At `?survey=news` the local paper comes on a cartridge. The big colour
+tube at `?survey=post` shows each of three pages for 24 seconds by
+the device clock. Reduced motion keeps the garden page in view.
+The newsagent is trying out the first tourist postcards by the east
+window as described in the [brief](VAPORUM-BRIEF.md#arrivals).
+Their designs come from the twelve magazine covers. Compare
+`?survey=magazines` and `?survey=postcards`.
+
+The marmalade in the garden story is for sale next door at
+`?survey=cafe`. On the menu above the pastéis de nata look for coffee
+from Kenya and India and tea from Sri Lanka. A pastel de nata costs
+3 Cr. The credit is the local currency. See `?survey=pastry` for the
+menu and the caramelised custard under the glass. The two cups on the tray
+use the existing steam effect. Their wisps are added last in
+`buildScene` to preserve the timings of the other drinks.
+
+```
+npm run shot -- shops.json
+npm run shot -- shops-still.json
+npm run shot -- steam.json
+```
 
 ## Model shop
 

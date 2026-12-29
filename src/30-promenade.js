@@ -72,34 +72,28 @@ function arrivals(){
   informationTerminal();
   legend('Information','ARRIVALS   /   VAPORUM',5.38,6.6,18.12,-PI/2,2.6,'#146664');
   pot(7.84,17.12,1.27);pot(8,25.62,1.5);
+  const editions=newsIllustrations();
   local(6.6,4,23.44,-1.7,()=>{
-    pedestal(.89,.37);panel(ivory,0,1.26,0,.84,1.04,.21,.08);
+    pedestal(.78,.37);panel(ivory,0,1.26,0,.84,1.04,.21,.08);
     card(sign('Postcards','MARE VAPORUM','#b73e21'),0,1.66,.111,.79,.18);
     for(let i=-1;i<=1;i++)for(let j=0;j<4;j++){
       const y=.89+j*.175,x=i*.25;
       box(bone,x,y,.13,.24,.16,.02);
-      box([navy,teal,red][(i+j+1)%3],x,y,.144,.223,.142,.01);
-      oval(j%2?gold:bone,x+.04,y+.02,.153,.045,.045,.008);
-      box(sand,0,y-.06,.161,.8,.025,.02);
+      editions.postcard(i+1+3*j,x,y,.144,.226);
+      if(i===0)box(sand,0,y-.066,.161,.8,.018,.02);
     }
   });
   roundSolid(6.6,23.44,.42,5.8,4);
   legend('Artemis Lounge  ↑','STATION  /  SURFACE  /  GARDEN',-8,7.36,13.4,0,4.8);
-  for(const [i,name] of ['Model shop','News','Coffee','Tickets'].entries()){
+  flush(false);
+  const shops=[modelShop,()=>newsagent(editions),coffeeCounter];
+  for(const [i,build] of shops.entries()){
     const x=-18.3+i*4.12;
     barrier(x,25.46,4,2.72);
-    if(!i){
-      flush(false);
-      local(x,4,24.12,PI,modelShop);
-      flush(false).name='Model shop';
-      continue;
-    }
-    box(ivory,x,5.57,25.58,4,3.14,2.4);
-    box([teal,red,gold,navy][i],x,5.51,24.34,3.76,2.6,.11);
-    box(ink,x,5.6,24.26,3.42,1.62,.08);
-    for(let j=0;j<4;j++)box([gold,ivory,red,teal][j],x-1.23+j*.79,5.21,24.15,.59,.63,.24);
-    legend(name,'VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
+    local(x,4,24.12,PI,build);
+    flush(false).name=['Model shop','Newsagent','Coffee counter'][i];
   }
+  ticketOffice(-5.94);
   const board=railIndicator();
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
   card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';
@@ -226,4 +220,13 @@ function railwayCrossing(){
     legend(s>0?'West plain':'Station', 'PEDESTRIAN   /   01',x+s*.16,-.48,z,s*PI/2,2.75,'#953728');
   }
   flush().name='Railway crossing';
+}
+
+function ticketOffice(x){
+  barrier(x,25.46,4,2.72);
+  box(ivory,x,5.57,25.58,4,3.14,2.4);
+  box(navy,x,5.51,24.34,3.76,2.6,.11);
+  box(ink,x,5.6,24.26,3.42,1.62,.08);
+  for(let j=0;j<4;j++)box([gold,ivory,red,teal][j],x-1.23+j*.79,5.21,24.15,.59,.63,.24);
+  legend('Tickets','VAPORUM   /   CONCOURSE',x,6.91,24.22,PI,3.6);
 }
