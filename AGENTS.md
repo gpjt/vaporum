@@ -278,6 +278,11 @@ In the solo `?survey=tanker` tour the arrows jump the field clock to
 each stage of collection. Keep that override out of the shared walk.
 Use `?survey=harvest` to see the current stage at normal scale.
 
+Giles wants ten quiet minutes with the tube on the rack between
+[garden crane](docs/LUNAR-LANDSCAPE.md#garden-crane) lifts. Use
+`?survey=lift` to replay the work immediately and `?survey=crane`
+for the ordinary timetable.
+
 Giles wants a [local railway](docs/DESIGN.md#mare-vaporum-railway)
 as scenery for now. Keep the line fenced and the gallery accessible.
 The concourse, platform and Information desk share a timetable.

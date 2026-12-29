@@ -29,6 +29,40 @@ Use the name as the query value, for instance `?survey=ferry`. The
 old Before/After comparison and `?moon=before` live in `1c5034e`.
 The tour and the ordinary visit now use the same terrain and floors.
 
+## Garden crane
+
+The ordinary `?survey=crane` stop looks out from Artemis in real
+time. Start the solo replay at `?survey=lift`. Tap the name to
+repeat a stage or use the arrows to move between them.
+
+| Stop | What to watch |
+| --- | --- |
+| `lift` | The hoist taking the tube clear of its cradle |
+| `slew` | The cab and counterweight turning as the trolley runs in |
+| `fit` | The tube settling onto two saddles just short of the end plate |
+| `lower` | The return swing and descent onto the rack |
+| `skyline` | The same lift from the window in Arrivals |
+| `extension` | The full view from Artemis at ordinary magnification |
+
+The 736-second cycle in `src/35-crane.js` uses the device clock.
+The tube rests on the piers from 59 to 78 seconds. It returns to
+the rack at 136 seconds and stays there for ten minutes before the
+next lift. A small damped pendulum follows
+the trolley under lunar gravity. Calculate the swing once at 30 Hz
+and interpolate by time so it survives a replay or a slow frame.
+Reduced motion holds the tube aloft at 25 seconds.
+
+Only the mast, rack and piers go into the mare shadow map. Project
+the moving arm and tube onto the terrain separately. At 800 × 460
+and 60° vertical field of view, the Artemis window frame in the
+first test drew 368,833 triangles in 78 calls, up from 367,157 in
+73 with the old stationary crane.
+
+```
+npm run shot -- crane.json
+npm run shot -- crane-still.json
+```
+
 ## Railway tour
 
 Start at `?survey=railway`. The arrows jump between moments on the

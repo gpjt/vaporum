@@ -1,0 +1,19 @@
+{
+  "w":800,"h":460,"cfg":{"manual":true,"server":null},"tol":0.001,
+  "eval":[
+    "window.cranePart=n=>__dbg.scene.getObjectByName(n);window.loadTube=cranePart('Garden pressure tube');window.hoist=cranePart('Crane trolley');window.cable=cranePart('Hoist ropes');void 0",
+    "window.hoistAt=t=>{__dbg.view({pos:[-0.305,16.68,-52.52],look:[119,16,-14],fov:13,t});return [...loadTube.position.toArray(),loadTube.rotation.y]};void 0",
+    {"js":"[0,60,78,136,150].map(hoistAt)","expect":[[114,10.28,-24.25,0.79],[118,11.6,-12.55,0],[118,11.6,-12.55,0],[114,10.28,-24.25,0.79],[114,10.28,-24.25,0.79]]},
+    {"js":"(()=>{const rest=hoistAt(0);return [136,174,436,735.99,736].every(t=>hoistAt(t).every((v,i)=>v===rest[i]))})()","expect":true},
+    {"js":"(()=>{const a=hoistAt(24);hoistAt(130);return [a[1],hoistAt(760).every((v,i)=>Math.abs(a[i]-v)<.00001)]})()","expect":[15.16,true]},
+    {"js":"(()=>{const {Vector3}=__dbg.THREE;let gap=0,swing=0;for(const t of [0,14,24,36,47,59,90,103,116,125,140]){hoistAt(t);const top=hoist.localToWorld(new Vector3(0,19.75,0)),bottom=loadTube.localToWorld(new Vector3(0,3.13,0));gap=Math.max(gap,top.distanceTo(cable.localToWorld(new Vector3(0,1,0))),bottom.distanceTo(cable.position));swing=Math.max(swing,Math.hypot(top.x-bottom.x,top.z-bottom.z))}return [gap,swing>.02&&swing<.5]})()","expect":[0,true]},
+    {"js":"[loadTube,hoist,cable,hoist.parent].every(m=>!m.castShadow)","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/crane-rack.jpg","pos":[-0.305,16.68,-52.52],"look":[119,16,-14],"fov":13,"ui":0,"t":436},
+    {"out":"shots/crane-cross.jpg","pos":[-0.305,16.68,-52.52],"look":[119,16,-14],"fov":13,"ui":0,"t":22},
+    {"out":"shots/crane-seat.jpg","pos":[-0.305,16.68,-52.52],"look":[119,16,-14],"fov":13,"ui":0,"t":64},
+    {"out":"shots/crane-return.jpg","pos":[6.55,5.68,21.94],"look":[121,16,-14],"fov":18,"ui":0,"t":105},
+    {"out":"shots/crane-window.jpg","pos":[-0.305,16.68,-52.52],"look":[119,16,-14],"fov":60,"ui":0,"t":26}
+  ]
+}

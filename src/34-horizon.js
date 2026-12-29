@@ -141,10 +141,12 @@ function districts(){
   local(-34,0,0,0,processingYard); residentialDistrict();
   const slab=ridgeSite && ridgeCamp();
   tankerBay();
+  craneBase();
   mareShadows();
   // Keep the cast shadow but let the slab absorb even the reflected
   // light that normally lifts the darkest pigments above the sky.
   if(slab)slab.material=new THREE.MeshBasicMaterial({color:0x000000});
   // The travelling machines must stay out of the fixed shadow map.
   harvesters();
+  gardenCrane();
 }

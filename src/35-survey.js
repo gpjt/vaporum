@@ -45,7 +45,18 @@ function openSurvey(){
   ];
   const railTour=railViews.some(([name])=>name===surveyName);
   const fieldTour=surveyName==='tanker';
-  const views=railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
+  const liftViews=[
+    ['lift','Lifting the tube',1],
+    ['slew','Across the piers',15],
+    ['fit','Trial fit',44],
+    ['lower','Back to the rack',99],
+    ['skyline','From Arrivals',8],
+    ['extension','Artemis window',10]
+  ];
+  const liftTour=liftViews.some(([name])=>name===surveyName);
+  const views=liftTour ? liftViews.map(([key,title])=>
+    [key,title,...(key==='skyline'?[6.55,21.94,289.5,5.25]:windowAt(326.25,0,252))])
+    : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
     : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
     [key,title,...windowAt(90,-2,yaw)]
   ) : surveyName==='ridge' ? [
@@ -107,6 +118,10 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(liftTour){
+      craneStart=liftViews[i][2]-clock;
+      if(key!=='extension')camera.zoom=camera.aspect>=1?5.6:key==='skyline'?3.65:4.65;
+    }
     if(railTour){
       railReview=8*3600+40*60+railViews[i][2]-clock;
       if(key==='rimtrain' || key==='inbound')camera.zoom=2.6;

@@ -1,0 +1,9 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"survey":"lift","manual":true,"server":null},
+  "eval":[
+    {"js":"Array.from({length:6},()=>{const info=[__dbg.P.gy,__dbg.camera.zoom]; document.getElementById('surveyNext').click();return info})","expect":[[15,4.65],[15,4.65],[15,4.65],[15,4.65],[4,3.65],[15,1]]},
+    "window.poseNow=()=>['Garden crane jib','Crane trolley','Hoist ropes','Garden pressure tube'].map(n=>{const m=__dbg.scene.getObjectByName(n);return [m.position.toArray(),m.quaternion.toArray(),m.scale.toArray()]});window.startPose=JSON.stringify(poseNow()); void 0"
+  ],
+  "shots":[{"out":"shots/crane-still.jpg","pos":[-0.305,16.68,-52.52],"look":[119,16,-14],"t":60,"ui":1}],
+  "after":[{"js":"JSON.stringify(poseNow())===startPose","expect":true}]
+}

@@ -11,8 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Decide how much more activity the [distant works](#moving-vehicles)
-  need now that the local railway is running.
+- Decide whether the separation works need more activity. Giles
+  feels there is already plenty going on outside.
 - Giles approved the [first garden walk](#the-glasshouse--scale-study).
   Agree on species before detailing the planting. He is keen on plants
   and wants visitors to recognise them at close quarters.
@@ -260,9 +260,12 @@ starting with the harvesters. The rest of the order is a proposal.
 2. **[Mare Vaporum Railway](#mare-vaporum-railway).** Giles approved
    the local service and through freight. Watch the next train from
    the station gallery, the west plain or Artemis.
-3. **Other distant machinery.** Try small signs of work at the
-   processing plant and around the crane at the garden extension.
-   See how much movement the view still needs after the harvesters.
+3. **Other distant machinery.** Giles approved the garden crane.
+   The [crane](LUNAR-LANDSCAPE.md#garden-crane) lifts a section of
+   pressure tube from a rack, turns it to line up the red stripe and
+   lowers it onto the piers for a trial fit. After a pause the crew
+   take it back to the rack. Leave ten minutes between lifts so the
+   work is an occasional sight from Artemis.
 4. **Surface traffic.** Try rovers and maintenance vehicles on the
    service road, visible from Arrivals and on foot. Decide how they
    share the road with walkers before moving the parked truck.
