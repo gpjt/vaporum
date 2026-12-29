@@ -108,6 +108,8 @@ function openSurvey(){
     ['relay','Earth relay',5.94,24.65,180,-7],
     ['trolleys','By departures',-11.98,17.4,0,-22],
     ['tycho','By the seats',-13.86,19.5,17,-23],
+    ['letter','Lunar mail',-17.3,18.57,0,-29],
+    ['jumpjet','The jump jet',-17.3,17.94,0,-47],
     ['hallgate','From the promenade',-8,11,180,0]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);
@@ -259,6 +261,7 @@ function openSurvey(){
     earthStudy=surveyName==='earth' && key==='earth';
     if(earthStudy)fitEarth();
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
+    if(key==='jumpjet')camera.zoom=camera.aspect>=1?2.85:1.78;
     if(surveyName==='koi'){
       koiStart=(i===3?1:0)-clock;
       if(i===0)camera.zoom=camera.aspect>=1?1.6:1.9;

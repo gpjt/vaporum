@@ -2,7 +2,8 @@
   "w":840,"h":470,"cfg":{"manual":true,"server":null},
   "eval":[
     {"js":"__dbg.loaded().then(files=>files.every(Boolean))","expect":true},
-    {"js":"__dbg.scene.getObjectByName('Mare Vaporum chart').material.map.name","expect":"USGS I-548"}
+    {"js":"__dbg.scene.getObjectByName('Mare Vaporum chart').material.map.name","expect":"USGS I-548"},
+    {"js":"__dbg.scene.getObjectByName('How to become an astronaut').visible","expect":true}
   ],
   "shots":[
     {"place":0,"ui":0,"out":"shots/hall-start.jpg"},
@@ -15,6 +16,8 @@
     {"walk":[1.91,26.06],"yaw":12,"pitch":-41,"ui":0,"out":"shots/hall-stripes.jpg"},
     {"walk":[1.11,19.59],"yaw":349,"pitch":-30,"ui":0,"out":"shots/hall-luggage.jpg"},
     {"walk":[-11.98,17.4],"yaw":0,"pitch":-22,"ui":0,"out":"shots/hall-carts.jpg"},
+    {"walk":[-17.3,18.57],"yaw":0,"pitch":-29,"ui":0,"out":"shots/hall-post.jpg"},
+    {"pos":[-17.3,5.68,17.94],"look":[-17.3,4.79,17.11],"fov":24,"ui":0,"out":"shots/hall-letter.jpg"},
     {"pos":[1.18,5.633,24.84],"look":[1.18,5.633,26.47],"fov":60,"ui":0,"out":"shots/hall-guide.jpg"},
     {"pos":[5.847,5.625,24.935],"look":[5.847,5.625,25.915],"fov":35,"t":3,"ui":0,"out":"shots/hall-front.jpg"},
     {"pos":[5.847,5.625,24.935],"look":[5.847,5.625,25.915],"fov":35,"t":8.08,"ui":0,"out":"shots/hall-limb.jpg"},

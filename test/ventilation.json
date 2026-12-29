@@ -3,10 +3,10 @@
   "cfg":{"manual":true,"server":null,"ambience":true,"tune":true},
   "eval":[
     {"js":"document.getElementById('mixTrial').hidden", "expect":false},
-    {"js":"__dbg.loaded()", "expect":[true,true,true,true]},
+    {"js":"__dbg.loaded()", "expect":[true,true,true,true,true]},
     {"js":"Array.from(document.querySelectorAll('#mixTrial output'), o=>o.value)", "expect":["100%","100%","100%","100%","100%"]},
     {"js":"[__dbg.ventilation(),__dbg.murmur(),__dbg.corridor()]", "expect":[0,0,0]},
-    {"js":"window.dispatchEvent(new Event('pointerup')); document.querySelector('.wwwad-sound-on').click(); __dbg.loaded()", "expect":[true,true,true,true,true,true,true]},
+    {"js":"window.dispatchEvent(new Event('pointerup')); document.querySelector('.wwwad-sound-on').click(); __dbg.loaded()", "expect":[true,true,true,true,true,true,true,true]},
     "window.levelsAt = async (view,...expected) => { __dbg.view(view); if(!(await __dbg.loaded()).every(Boolean)) return 'load failed'; for(let n=0;n<100;n++){ const gains=__dbg.stationGains(); if(gains.length===11 && gains.every((g,i)=>Math.abs(g-(expected[i]??0))<.001))return true; await new Promise(resolve=>setTimeout(resolve,50)); } return __dbg.stationGains(); }",
     {"js":"levelsAt({place:0},.0875,.089375)", "expect":true},
     {"js":"levelsAt({walk:[-8,15]},.0875,.08257,.02463)", "expect":true},

@@ -11,8 +11,6 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- During the graphic design pass, find a home in the [Arrivals hall](#arrivals-hall)
-  for the five childhood drawings in the [brief](VAPORUM-BRIEF.md#arrivals).
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -780,6 +778,24 @@ mkdir -p shots
 curl -fsSL https://pubs.usgs.gov/imap/0548/plate-1.pdf -o shots/i548-plate.pdf
 pdftoppm -scale-to 2738 -x 193 -y 110 -W 1238 -H 1008 -jpeg -jpegopt quality=85 -singlefile shots/i548-plate.pdf static/pictures/mare-vaporum
 ```
+
+### Lunar mail
+
+Giles approved the letter opposite the model shop.
+The [five drawings](VAPORUM-BRIEF.md#arrivals) are on a single sheet
+of paper, unfolded between two cups.
+There is a clue in the [Arrivals conversation](sound/concourse.mp3.md#drawing).
+One of the friends recognises himself in the lander window by his hat.
+In the solo tour, `?survey=letter` looks across the table and
+`?survey=jumpjet` gives a closer look. Leave it unmarked in the hall.
+
+The original drawings haven't survived. The new crayon picture was
+generated from Giles's recollection of the five steps to becoming an
+astronaut. In reading order they are a hang glider, a propeller plane,
+a jet, a jump jet with long spidery legs to jump with, and an Apollo
+lunar module. The 960 × 640 WebP loads after the scene starts.
+`src/30-letter.js` makes the folds, shadow and stamped envelope.
+The envelope stays on its own if the picture is missing.
 
 ## Ticket office
 

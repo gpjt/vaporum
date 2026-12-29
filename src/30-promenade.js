@@ -99,7 +99,7 @@ function arrivals(){
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
   card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';
   for(const x of [-18.6,-4.1]){
-    seat(x,16.4,.15,red);table(x+1.3,17);seat(x+2.6,16.4,-.4,teal);
+    seat(x,16.4,.15,red);table(x+1.3,17,4,x===-18.6);seat(x+2.6,16.4,-.4,teal);
   }
   flush(false);informationDeskTraveller(3.84,17.78,1.45);robot(-5.4,17.1);
   interior=false;

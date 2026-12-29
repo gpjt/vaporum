@@ -2,10 +2,12 @@
   "w":390,"h":700,"noStatic":true,"reduced":true,"cfg":{"manual":true,"server":null},
   "eval":[
     {"js":"__dbg.loaded().then(files=>files.some(Boolean))","expect":false},
-    {"js":"__dbg.scene.getObjectByName('Mare Vaporum chart').material.map.name","expect":""}
+    {"js":"__dbg.scene.getObjectByName('Mare Vaporum chart').material.map.name","expect":""},
+    {"js":"__dbg.scene.getObjectByName('How to become an astronaut').visible","expect":false}
   ],
   "shots":[
     {"walk":[3.46,24.05],"yaw":180,"pitch":-2,"ui":0,"out":"shots/hall-moon.jpg"},
+    {"walk":[-17.3,17.94],"yaw":0,"pitch":-47,"ui":0,"out":"shots/hall-envelope.jpg"},
     {"pos":[5.89,5.68,24.76],"look":[5.84,5.52,25.89],"t":6,"ui":0,"out":"shots/hall-still.jpg"}
   ],
   "after":[
