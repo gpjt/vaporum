@@ -83,16 +83,16 @@ function gardenPlanting(cx,cz){
   }
 
   // Each pair of pinnae shares a point on the bending midrib.
-  function frond(p,a,l,rise,droop,fern){
+  function palmFrond(p,a,l,rise,droop){
     rhythm(p,l);
-    const n=fern?11:16,side=out(a+PI/2,1,0),dir=out(a,1,0);
-    const c=pick(fern?brightGreens:shadeGreens),light=.76+roll()*.45;
-    const reach=l*(fern?.045:.034);
+    const n=16,side=out(a+PI/2,1,0),dir=out(a,1,0);
+    const c=pick(shadeGreens),light=.76+roll()*.45;
+    const reach=l*.034;
     let last=p;
     for(let i=1;i<=n;i++){
       const t=i/n,f=t*t*reach;
       const q=p.clone().add(out(a,l*t,l*t*(rise-droop*t)));
-      const width=(fern?.012:.028)*(1-t*.69);
+      const width=.028*(1-t*.69);
       const k=points.length/3;
       for(const s of [-1,1]){
         vertex(last.clone().addScaledVector(side,width*s),0x8e9b46,1,((i-1)/n)**2*reach);
@@ -100,10 +100,10 @@ function gardenPlanting(cx,cz){
       }
       faces.push(k,k+1,k+2,k+1,k+2,k+3);
       if(t>.12)for(const s of [-1,1]){
-        const spread=l*(fern?.17:.255)*Math.sin(PI*(t-.07))**.61*(.84+.24*roll());
+        const spread=l*.255*Math.sin(PI*(t-.07))**.61*(.84+.24*roll());
         const tip=q.clone().addScaledVector(side,s*spread).addScaledVector(dir,spread*(.43+.51*t));
-        tip.y+=spread*(fern?.06:-.25-roll()*.33);
-        const across=dir.clone().multiplyScalar(l*(fern?.047:.033));
+        tip.y+=spread*(-.25-roll()*.33);
+        const across=dir.clone().multiplyScalar(l*.033);
         across.y=across.length()*(rise-2*droop*t);
         const mid=q.clone().lerp(tip,.45),j=points.length/3;
         mid.y+=spread*.19;
@@ -133,13 +133,55 @@ function gardenPlanting(cx,cz){
     roundSolid(cx+foot.x,cz+foot.z,w*1.41,4+h,4);
     for(let i=0;i<13;i++){
       const l=Math.min(3.8,h*.59)*(.75+.34*roll());
-      frond(stem(1),a+i*2.4,l,.28+i*.105,.89+roll()*.31,false);
+      palmFrond(stem(1),a+i*2.4,l,.28+i*.105,.89+roll()*.31);
     }
     for(let j=0;j<3;j++)rosette(V(x,0,z).add(out(j*2.09,.48,0)),.73,.65+roll()*.42,9,shadeGreens);
   }
-  function fern(x,z){
-    const p=V(x,.08,z);
-    for(let i=0;i<12;i++)frond(p,i*2.4+z*.3,1+roll()*.71,1.19+i*.125,1.12,true);
+  const fernMap=fernSheet();
+  function ferns(name,beds){
+    const pos=[],uv=[],tints=[],index=[],motion=[];
+    function frond(p,a,l,rise,byPath){
+      rhythm(p,l);
+      const cell=Math.floor(roll()*3),light=.76+roll()*.45;
+      const side=out(a+PI/2,1,0);
+      for(let i=0;i<=11;i++){
+        const t=i/11,k=pos.length/3;
+        const mid=p.clone().add(out(a,l*t,l*t*(rise-1.12*t)));
+        // The two long fronds above the path edge arch back towards
+        // the crown. Keep their height and the full width of the walk.
+        if(byPath)mid.z-=Math.max(0,l*Math.cos(a)-1)*t*t;
+        // Trim the transparent corners without stretching the tip.
+        const span=Math.min(1,.22+5*(1-t));
+        for(const s of [-1,0,1]){
+          // Keep the same two pairs of samples at each branching point.
+          // The next frond and the fiddlehead must stay where they were.
+          const width=s && i>1 ? .94+.12*roll() : 1;
+          const tint=s && i>1 ? .89+.22*roll() : 1;
+          const q=mid.clone().addScaledVector(side,s*span*l*.211*width);
+          q.y+=s*span*l*.052*(Math.sin(a+2*t)-.58*s);
+          q.multiplyScalar(Math.min(1,20.56/q.length()));
+          pos.push(q.x,q.y,q.z);
+          uv.push((cell+.5+s*span*.49)/3,t);
+          const b=light*tint*(.79+.39*t+.13*s);
+          tints.push(b,b,b);
+          motion.push(1.95*l*t*t,air,phase,rate);
+        }
+        if(i)index.push(k-3,k-2,k,k,k-2,k+1,k-2,k-1,k+1,k+1,k-1,k+2);
+      }
+    }
+    for(const bed of beds){
+      const [x,z]=bed;
+      const p=V(x,.08,z);
+      for(let i=0;i<12;i++)frond(p,i*2.4+z*.3,1+roll()*.71,1.19+i*.125,bed===fernBeds[1]);
+      fiddlehead(x,z);
+    }
+    const leaves=addCrown(name,V(cx,4,cz),fernMap,pos,uv,tints,index,motion);
+    // Keep the low ferns out of the crater shadow map as before.
+    // Retain the fine stems when the texture is reduced at a distance.
+    leaves.castShadow=false;
+    leaves.material.alphaTest=.28;
+  }
+  function fiddlehead(x,z){
     // An unfurling tip amongst the older fronds.
     const h=1.28+roll()*.51;
     rod(0x669339,[x,0,z],[x,h,z],.024,0,.013,5);
@@ -237,11 +279,11 @@ function gardenPlanting(cx,cz){
     roll=figRandom(3538683346);breeze=figRandom(2564503369);
     palm(...grove[1]);
     roll=figRandom(2656087144);breeze=figRandom(3198416105);
-    fern(...fernBeds[5]);
+    ferns('West ferns',[fernBeds[5]]);
     border(glassBorder[0]);
     finish('Palm walk');
     roll=figRandom(781995189);breeze=figRandom(1672703569);
-    for(const p of fernBeds.slice(0,5))fern(...p);
+    ferns('Table ferns',fernBeds.slice(0,5));
     border(glassBorder[1]);
     finish('Fern garden');
     border(glassBorder[2]);
@@ -249,7 +291,7 @@ function gardenPlanting(cx,cz){
     japaneseGarden(cx,cz,blade);
     finish('Pool bank');
     roll=figRandom(1911442269);breeze=figRandom(4256447721);
-    for(const p of fernBeds.slice(6))fern(...p);
+    ferns('Orchard ferns',fernBeds.slice(6));
     for(const p of fruitTrees)fruitTree(...p);
     border(glassBorder[3]);
     finish('Orchard');

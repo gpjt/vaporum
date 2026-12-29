@@ -340,4 +340,5 @@ function addCrown(name,base,map,points,uv,colours,idx,motion){
   // Both the crater-wall shadow and the Sun test see the crown at rest.
   leaves.castShadow=true;
   leaves.name=name;leaves.position.copy(base);scene.add(leaves);
+  return leaves;
 }

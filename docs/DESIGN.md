@@ -13,9 +13,6 @@ the rim from the Artemis Lounge.
 
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
-- **Discuss the ferns with Giles before changing them.** Open
-  `?survey=fronds&leaves=still` for two fixed views of the same
-  plant by the table. The first shows the curled tip against a chair.
 - **On hold until custom avatars are ready.** Check how running
   animations will work with custom avatars before building them.
   Indoors, keep a familiar running motion with huge strides in lunar
@@ -171,6 +168,23 @@ views, the dome and the space around the table with
 
 ```
 npm run shot -- laurel.json
+```
+
+**Ferns.** Giles approved the finer leaflets. Compare the two views at
+`?survey=fronds&leaves=still` and `?survey=fronds` to see the effect
+of the breeze. The curled tip against the chair is unchanged. Each
+open frond carries 16 to 20 pairs of side branches, each with its own
+vein and smaller leaflets. `fernSheet` draws three variants on one
+shared texture. Eleven folds along the midrib let the frond bend in
+the draught. The two longest fronds by the path arch back a little
+to leave the paving clear.
+
+The 108 open fronds went from 62 to 44 triangles apiece. At 390 × 700
+the first view went from 632,796 triangles in 84 calls to 631,716 in
+85. The second went from 428,868 in 87 to 427,788 in 88.
+
+```
+npm run shot -- fronds.json
 ```
 
 **Japanese garden.** Giles approved the level sand and denser bamboo.

@@ -1,0 +1,15 @@
+{
+  "w":390,"h":700,"cfg":{"manual":true,"server":null,"survey":"fronds"},
+  "eval":[
+    {"js":"Array.from({length:2},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})","expect":[[26.5,-29.47,4],[29.24,-30.04,4]]},
+    {"js":"['West ferns','Table ferns','Orchard ferns'].map(n=>__dbg.scene.getObjectByName(n).geometry.index.count/3)","expect":[528,2640,1584]},
+    {"js":"[\"West ferns\",\"Table ferns\",\"Orchard ferns\"].map(n=>__dbg.gardenClearance(n,2))","expect":[true,true,true]}
+  ],
+  "shots":[
+    {"walk":[26.5,-29.47],"yaw":325,"pitch":-19,"ui":0,"out":"shots/fronds-chair.jpg"},
+    {"walk":[29.24,-30.04],"yaw":59,"pitch":-22,"ui":0,"out":"shots/fronds-path.jpg"},
+    {"walk":[27,-28],"yaw":324,"pitch":-9,"ui":0,"out":"shots/fronds-table.jpg"},
+    {"walk":[32.26,-31.32],"yaw":306,"pitch":-21,"ui":0,"out":"shots/fronds-pool.jpg"},
+    {"pos":[28.52,5.62,-30.31],"look":[27.58,5.37,-31.06],"fov":51,"ui":0,"out":"shots/fronds-detail.jpg"}
+  ]
+}

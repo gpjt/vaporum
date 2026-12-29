@@ -150,3 +150,63 @@ function fernCorner(cx,cz,out){
   flush(false);
   addCrown('Laurel and ivy',V(cx,4,cz),fernCornerSheet(),points,uv,colours,idx,motion);
 }
+
+// Three variations on a twice-divided frond. Paint the small leaflets
+// along each pinna, then lay the whole pattern over a folded midrib.
+function fernSheet(){
+  const roll=figRandom(1882);
+  return sheet(1024,1024,c=>{
+    c.lineCap='round';
+    function vein(x,y,u,v,width,ink){
+      c.strokeStyle=ink;c.lineWidth=width;
+      c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
+    }
+    function pinna(x,y,length,angle,spacing){
+      c.save();c.translate(x,y);c.rotate(-angle);
+      const n=Math.max(4,Math.round(length/10));
+      const curve=length*(.046+.08*roll());
+      const axis=t=>-curve*t*t;
+      for(let j=0;j<n;j++)for(const side of [-1,1]){
+        const t=(j+(side>0?.23:.49))/n,u=t*length;
+        const h=Math.min(length*.24,spacing*.52)*(.96+.15*roll())*
+          Math.pow(1-t*t,.65)*(.79+.21*Math.min(1,t*6));
+        const w=length/n*(.58+.12*roll())*(1-.31*t);
+        c.save();c.translate(u,axis(t));c.rotate(-2*curve*t/length);
+        c.scale(1,side);c.rotate(-.27-t*.53);
+        c.beginPath();c.moveTo(-w*.54,-1);
+        c.bezierCurveTo(-w*1.1,h*.68,-w*.96,h*.97,w*.12,h);
+        c.bezierCurveTo(w*.92,h*.94,w*.87,h*.5,w*.38,-1);
+        c.closePath();
+        c.fillStyle=['#7caf39','#67962d','#88af3a','#66962e','#539134'][Math.floor(roll()*5)];
+        c.fill();c.strokeStyle='#254d24';c.lineWidth=.85;c.stroke();
+        c.beginPath();c.moveTo(0,0);c.lineTo(.12*w,h);
+        c.quadraticCurveTo(-w,h,-w*.54,0);c.closePath();
+        c.fillStyle='#153e2166';c.fill();
+        vein(0,0,.1*w,h*.75,.86,'#e1dd7299');
+        c.restore();
+      }
+      c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(length*.5,0,length,-curve);
+      c.lineWidth=5;c.strokeStyle='#3a6621';c.stroke();
+      c.lineWidth=1.8;c.strokeStyle='#bbc65c';c.stroke();
+      c.restore();
+    }
+    for(let i=0;i<3;i++){
+      c.save();c.translate((i+.5)*1024/3,1020);
+      const pairs=16+i*2,step=831/pairs;
+      for(let k=0;k<pairs;k++)for(const side of [-1,1]){
+        const t=(k+.5)/pairs;
+        const span=143*Math.pow(1-t*t,.82)*(.72+.28*Math.min(t*6,1));
+        c.save();c.scale(side,1);
+        pinna(0,-134-(k+(side>0?.28:.05))*step,span*(.94+.14*roll()),
+          .22+.46*t+.09*roll(),step);
+        c.restore();
+      }
+      pinna(0,-951,59,PI/2,step*.55);
+      for(const [w,ink] of [[7,'#355022'],[4.4,'#a6b646'],[1.9,'#ede491']]){
+        c.fillStyle=ink;c.beginPath();c.moveTo(-w,4);c.lineTo(-w*.54,-967);
+        c.lineTo(w*.45,-967);c.lineTo(w,4);c.fill();
+      }
+      c.restore();
+    }
+  });
+}
