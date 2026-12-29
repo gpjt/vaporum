@@ -41,7 +41,7 @@ const walker = wwwadWalk({
   alsoButtons: [$('original'), $('painted')],
   elements: { placesBtn: $('placesBtn'), places: $('places'), fsBtn: $('fsBtn'), hint: $('hint'), fade: $('fade'), joy: $('joy'), knob: $('knob') },
   canChat: () => net.present, openChat: () => net.chat.open(),
-  onPlace() { standAside(); net.enter(); },                 // step aside from anyone already there, and tell the server
+  onPlace() { leaveScope(); standAside(); net.enter(); },   // step aside from anyone already there, and tell the server
 });
 const { P, keys, placeAt, resolve, goTo, closePlaces } = walker;
 
@@ -52,6 +52,7 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.fov = camera.aspect >= 1.2 ? 62 : clamp(2 * Math.atan(Math.tan(27.5 * PI / 180) / camera.aspect) * 180 / PI, 60, 84);       // keep the width of view on a tall phone
+  if(earthStudy)fitEarth();
   camera.updateProjectionMatrix();
 }
 function update(dt) {
@@ -59,6 +60,7 @@ function update(dt) {
   for (const fn of animated) fn(clock, dt);
   if (walker.mode !== 'walk') return;
   walker.step(dt);                                         // move the body, and put the camera in its head
+  scopeFrame();
   updateAmbience();
   net.frame(dt);                                           // tell the server where we are; ease the others to where they are; place their names
   portalFrame();
@@ -91,7 +93,7 @@ async function main() {
   if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
   if(wardrobeView) openWardrobe();
   else {
-    walker.bind(); net.bind(); bindSound();
+    walker.bind(); net.bind(); bindSound(); bindTelescope();
     const arrival = wwwadArrival();                           // did the link that brought them here say where to appear, or who they are?
     walker.startPlace = Math.max(0, PLACES.findIndex((p) => wwwadSlug(p[0]) === arrival.arrive));
     net.arrive(arrival);

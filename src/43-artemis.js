@@ -297,6 +297,7 @@ function artemis(cx,cz,hole){
     conversationPit();
     artemisBar({band,curve,arcAt,point,postAt,stopArc,pedestalAt,coffee,contact});
     chairs();
+    earthTelescope(contact,postAt);
   });
   steamingDrinks(drinks,.062,.64);
   const patches=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),

@@ -540,6 +540,29 @@ The motion follows wall time, so friends can watch together. Reduced
 motion holds one arrangement. Use `?survey=lava` for a solo close-up,
 then follow the arrows for the views from the stair and facing the bar.
 
+**Earth telescope.** At the south windows, between the bench and
+the armchairs, look for the orange tube on a cream pedestal. Giles's
+own Celestron NexStar 6SE inspired the short, broad Schmidt-Cassegrain
+tube and single-arm mount. The eyepiece faces the windows, at standing
+height. The telescope stays trained on Earth without any GoTo controls.
+
+Open `?survey=telescope` for the solo review. Within three metres,
+tap the instrument or choose **Look at Earth**. Tap again, press Escape
+or walk away to leave the eyepiece. The view looks through the actual
+roof from just above the corrector plate. The visitor's position and
+voice stay on the lounge floor. Keep the path around the windows clear
+and check the line of sight between the roof ribs if the pedestal moves
+from (−10.05, −29.85). The original `?survey=earth` study compares the
+magnified and unaided views standing beside the instrument.
+
+To check the controls with touch and mouse and the route past the base,
+run
+
+```
+npm run test:walk
+node test/telescope.cjs
+```
+
 For a solo review use `?artemis=bar` or `?artemis=pit`. Tap the arrows
 for ten viewpoints or the name to return after walking. Use the plain
 address for normal shared visits. To review the room with six test
@@ -957,8 +980,8 @@ painted gaps between leaves. A grid perpendicular to the sunlight
 gives all rays a shared list of nearby triangles, recalculated only
 when the eye moves. The disc has a sharp edge. The wash follows the
 visible fraction, reaching 95% of a change in 120 ms. When the Sun
-is visible, the wash across
-the visor stops getting brighter about 12° from the centre of the view.
+is visible, the wash across the visor stops getting brighter about
+12° from the centre of the view.
 Only the halo around the disc reaches white. To check the limit, look
 directly at the Sun from (34.2, 12.9), yaw 125°, pitch 12°. You should
 still be able to pick out the road markings and the wheels of the rover.
@@ -969,6 +992,26 @@ longitude, Earth lies about 76° up, 17° west of south. Its diameter
 is about 1.9° using [NASA's diameter and mean distance](https://science.nasa.gov/earth/facts/).
 The direction stays constant as you walk. This is a mean view with
 a fixed Sun and no lunar libration or date-specific ephemeris.
+
+The same painted Earth appears through the roof and in the eyepiece
+study. The shader lights the curved surface from the scene's Sun.
+The map is a fixed illustration centred over the Atlantic at 12° N,
+32° W with north tipped 13° clockwise. This puts Africa, the South
+Atlantic and a spiral of cloud in the illuminated crescent. The
+coastlines come from [Natural Earth land polygons at 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/).
+The colours, ice and weather are invented. The page shows the original
+sketch until the detailed WebP arrives and keeps it if the file is lost.
+
+To repaint the texture offline from the public-domain land data and
+check the framing on a portrait screen, run the following from the
+repository root after installing the test browser. Only the finished
+painting goes in the public folder.
+
+```
+curl -fsSL https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson -o /tmp/vaporum-ne-land.geojson
+node tools/earth.mjs /tmp/vaporum-ne-land.geojson
+npm run shot -- earth.json
+```
 
 ## How it works
 

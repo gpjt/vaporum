@@ -141,6 +141,10 @@ pageQuad.frustumCulled=false;
 printScene.add(pageQuad);
 renderer.info.autoReset=false;
 function renderStudy(settle=false){
+  if(!scopeView.hidden)return renderThroughScope(settle);
+  drawStudy(settle);
+}
+function drawStudy(settle){
   updateSky(settle);
   renderer.info.reset();
   if(!illustrate.value){

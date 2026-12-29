@@ -1,0 +1,13 @@
+{
+  "w":390,"h":810,"touch":true,"mobile":true,
+  "cfg":{"manual":true,"server":null,"survey":"earth"},
+  "eval":[
+    {"js":"__dbg.scene.getObjectByName('Earth').material.uniforms.painting.value.image.width","expect":1024},
+    {"js":"Array.from({length:3},()=>{const {P,camera}=__dbg; const here=[P.gy,camera.zoom>10]; document.getElementById('surveyNext').click();return here})","expect":[[15,true],[15,false],[15,false]]},
+    {"js":"(()=>{const {P,camera,scene}=__dbg; __dbg.view({walk:[P.x,P.z],yaw:P.yaw*180/Math.PI,pitch:P.pitch*180/Math.PI});const earth=scene.getObjectByName('Earth'),centre=earth.getWorldPosition(new __dbg.THREE.Vector3()); const edge=earth.localToWorld(new __dbg.THREE.Vector3(earth.geometry.parameters.width*.5*494/512,0,0));centre.project(camera);return Math.hypot(centre.x,centre.y)<.001 && Math.abs(edge.project(camera).x-.76)<.002})()","expect":true}
+  ],
+  "shots":[{"walk":[-9.26,-29.77],"yaw":162.61265,"pitch":76.19163,"out":"shots/earth-close.jpg"}],
+  "after":[
+    {"js":"document.getElementById('surveyNext').click();__dbg.camera.zoom","expect":1}
+  ]
+}

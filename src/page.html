@@ -126,7 +126,20 @@ body.survey[data-mode="walk"] :is(#surveyChoice,#surveyStops) {display:flex; ali
 #surveyStops #surveyHere { min-width:190px; white-space:pre; }
 #surveyStops button:not(#surveyHere) { font-size:22px; min-width:44px; color:#ffce6c; }
 @media (max-width:398px){ #surveyChoice { top:60px; } }
+#scopeView { position:fixed; inset:0; width:100%; height:100%; border:0; padding:0;
+  background:radial-gradient(circle,transparent 42vmin, #06050c55 44vmin, #080810 45vmin,
+    #1c1b27 45.4vmin, #090910 46vmin, #07070d 52vmin); touch-action:manipulation; }
+#scopeView span, #scopeHint { position:fixed; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font:600 14px system-ui; color:#fff0ce; }
+#scopeView span { bottom:max(12px,env(safe-area-inset-bottom)); text-shadow:0 1px 5px #000; }
+#scopeHint { top:60px; padding:10px 16px; border:1px solid #fff0ce88; border-radius:24px;
+  background:#172b41da; touch-action:manipulation; }
+@media (max-width:620px) { #scopeHint { top:104px; } }
+.atScope :is(#labels,#hint,#surveyStops,#surveyChoice,#mark,#comparison),
+body:not([data-mode="walk"]) #scopeHint, body:has(#places:not([hidden])) #scopeHint { display:none !important; }
 </style>
+<button id="scopeView" hidden><span>Return to Artemis</span></button>
+<button id="scopeHint" class="ui" hidden>Look at Earth</button>
 <div id="surveyChoice" class="hud ui" role="group" aria-label="Exit tour">
   <a href="./" aria-label="Return to Vaporum Base">×</a>
 </div>

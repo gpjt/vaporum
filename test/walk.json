@@ -1,6 +1,8 @@
 {"cfg":{"manual":true,"server":null},"shots":[],"eval":[
 {"js": "['gate to east glass',__dbg.walk([-1.65, 22.35],[11, 22.35])]", "expect": ["gate to east glass", {"reached": false}]},
 {"js": "['desk',__dbg.walk([5, 21],[5, 17])]", "expect": ["desk", {"reached": false}]},
+{"js": "['telescope',__dbg.walk([-10.05,-27.8],[-10.05,-30.3])]", "expect": ["telescope", {"x":-10.05,"y":15,"z":-29.105,"reached":false}]},
+{"js": "__dbg.trace([[-11.4,-27.9],[-10.43,-28.6],[-8.12,-28.21],[-7.65,-27.64]],15)", "expect":{"stopped":null,"y":15}},
 {"js": "['postcards',__dbg.walk([6.6, 22],[6.6, 24])]", "expect": ["postcards", {"reached": false}]},
 {"js": "['gate to concourse',__dbg.walk([-1.65, 22.35],[-8, 22.35])]", "expect": ["gate to concourse", {"reached": true}]},
 {"js": "['concourse across the hall',__dbg.walk([4, 20],[-8, 20])]", "expect": ["concourse across the hall", {"reached": true}]},

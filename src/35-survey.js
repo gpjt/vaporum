@@ -3,6 +3,11 @@
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
 let fieldStart=null;
+let earthStudy=false;
+function fitEarth(){
+  // Keep the entire disc in the short side of the screen on rotation.
+  camera.zoom=.76*Math.min(1,camera.aspect)*Math.tan(camera.fov*PI/360)*2*384400/12756;
+}
 function openSurvey(){
   const closeHarvest=(TEST?.zoom??new URLSearchParams(location.search).get('zoom'))==='2';
   const windowAt=(degrees,pitch=-6,heading=degrees)=>{
@@ -61,7 +66,17 @@ function openSurvey(){
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
-  const views=surveyName==='sun' ? [
+  const earthAt=[-9.26,-29.77,Math.atan2(-toEarth.x,-toEarth.z)*180/PI,Math.asin(toEarth.y)*180/PI];
+  const views=surveyName==='telescope' ? [
+    ['telescope','Earth telescope',-11.4,-27.9,325,-10],
+    ['ocular','Eyepiece',-10.43,-28.60,341,-10],
+    ['side','From the windows',-8.12,-28.21,49,-12],
+    ['sky','Unaided eye',...earthAt]
+  ] : surveyName==='earth' ? [
+    ['earth','Eyepiece',...earthAt],
+    ['roof','Unaided eye',...earthAt],
+    ['floor','South windows',-11.4,-27.9,325,-19]
+  ] : surveyName==='sun' ? [
     ['sun','Dome ribs',65.9,-17.9,122,0,0],
     ['canopy','Through the fig',55,-42,125,12,0],
     ['clear','Open sky',34.2,12.9,125,12,0]
@@ -191,9 +206,12 @@ function openSurvey(){
   document.body.classList.add('survey');
   let i=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));
   function visit(delta){
+    leaveScope();
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    earthStudy=surveyName==='earth' && key==='earth';
+    if(earthStudy)fitEarth();
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
     if(surveyName==='koi'){
       koiStart=(i===3?1:0)-clock;

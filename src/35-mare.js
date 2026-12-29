@@ -15,7 +15,8 @@ function sky(){
   const size=136*12756/384400*512/494;
   const facing=new THREE.Matrix4().lookAt(V(0,0,0),toEarth,UP);
   const localSun=toSun.clone().transformDirection(facing.clone().invert());
-  // A small painted Earth seen steeply overhead from the mare.
+  // Keep the original sketch while the detailed painting is on its way,
+  // including when the page is opened directly from disk.
   const earth=sheet(512,512,(c,w,h)=>{
     c.beginPath();c.arc(256,256,247,0,TAU);c.clip();
     const g=c.createRadialGradient(90,160,20,256,256,253);
@@ -32,17 +33,46 @@ function sky(){
       c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+28,y-27,x+rand()*74,y-34*Math.cos(x*.014));c.stroke();
     }
     c.fillStyle='#f9fff9';c.fillRect(0,0,w,52);c.fillRect(0,461,w,55);
-    // Paint the terminator in the direction of the same low Sun.
-    c.translate(256,256);c.rotate(Math.atan2(-localSun.y,localSun.x));
-    c.fillStyle='#04071bed';c.beginPath();c.arc(0,0,247,PI/2,3*PI/2);
-    for(let i=0;i<=100;i++){
-      const a=i*PI/100;
-      c.lineTo(-247*localSun.z*Math.sin(a),-247*Math.cos(a));
-    }
-    c.fill();
-    c.strokeStyle='#a1eaff';c.lineWidth=7;c.beginPath();c.arc(0,0,244,-1.47,1.47);c.stroke();
   });
-  const e=card(earth,0,0,0,size,size,0,0,true);
+  // The map is already projected onto the globe. Recover its normal
+  // to light the clouds and trace the terminator with the scene's Sun.
+  const e=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    uniforms:{painting:{value:earth},extent:{value:494/512},lightDir:{value:localSun}},
+    vertexShader:`
+      varying vec2 disc;
+      void main(){
+        disc=(uv-.5)*(2.*512./494.);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 disc;
+      uniform sampler2D painting;
+      uniform float extent;
+      uniform vec3 lightDir;
+      void main(){
+        float r=length(disc), z=sqrt(max(0.,1.-r*r));
+        float mu=dot(vec3(disc,z),lightDir);
+        float day=smoothstep(-.044,.12,mu);
+        vec3 surface=texture2D(painting,.5+.5*extent*disc).rgb;
+        vec3 night=vec3(.0018,.003,.009)+surface*.004;
+        vec3 lit=surface*(.3+.95*sqrt(max(0.,mu)));
+        lit=mix(lit,vec3(.30,.73,1.),.66*pow(1.-z,3.));
+        vec3 col=mix(night,lit,day);
+        float limb=exp(-abs(1.-r)*180.)*smoothstep(-.16,.33,mu);
+        col+=vec3(.27,.58,.76)*limb;
+        float edge=max(.001,.5*fwidth(r));
+        float alpha=1.-smoothstep(1.-edge,1.+edge,r);
+        gl_FragColor=vec4(col,max(alpha,limb*.65));
+        #include <colorspace_fragment>
+      }`
+  }));
+  e.name='Earth';
+  picture('earth.webp').then(map=>{
+    e.material.uniforms.painting.value=map;
+    e.material.uniforms.extent.value=1;
+    earth.dispose();
+  },()=>{}); // The painted sketch stays in the sky.
   e.position.copy(toEarth).multiplyScalar(136);e.setRotationFromMatrix(facing);
   heavens.add(e);
   sunlight=new THREE.Mesh(new THREE.CircleGeometry(136*solarRadius,32),
