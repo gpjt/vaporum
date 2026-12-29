@@ -98,8 +98,20 @@ function openSurvey(){
     ['shopfronts','Across Arrivals',...(camera.aspect<1?[1.5,14.27,132,0]:[-8,14.4,161,0])],
     ['shoppers','From the gate',-1.65,22.35,99,0]
   ];
+  const hallViews=[
+    ['hall','Arrivals',...PLACES[0].slice(1)],
+    ['bags','Just arrived',1.11,19.59,349,-30],
+    ['directory','Directory',2.32,camera.aspect<1?20.99:22.42,180,1],
+    ['chart','Mare Vaporum',3.46,camera.aspect<1?24.05:24.48,180,-2],
+    ['guide','Visitor district',1.18,camera.aspect<1?24.05:24.48,180,-2],
+    ['videophone','Videophone',...(camera.aspect<1?[5.64,23.26,187,-2]:[5.96,22.44,180,-4])],
+    ['relay','Earth relay',5.94,24.65,180,-7],
+    ['trolleys','By departures',-11.98,17.4,0,-22],
+    ['tycho','By the seats',-13.86,19.5,17,-23],
+    ['hallgate','From the promenade',-8,11,180,0]
+  ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=shops ? shopViews : flightTour ? flights.map(([key,title])=>
+  const views=hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
     : surveyName==='telescope' ? [
     ['telescope','Earth telescope',-11.4,-27.9,325,-10],

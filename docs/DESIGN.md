@@ -11,6 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
+- During the graphic design pass, find a home in the [Arrivals hall](#arrivals-hall)
+  for the five childhood drawings in the [brief](VAPORUM-BRIEF.md#arrivals).
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -731,6 +733,53 @@ Giles approved all four Arrivals shops. From the [ticket office](#ticket-office)
 walk past [Coffee and News](#news-and-coffee) to the [model shop](#model-shop).
 Look for the steam at the coffee counter and the changing stories on
 the newsagent's screen.
+
+## Arrivals hall
+
+Start the solo tour at `?survey=hall`. The open view between Information
+and the postcards still belongs to the Moon. The yellow case on the
+trolley by the desk has a Lisboa sticker. Someone waiting for the
+train has come from Tycho. Two empty trolleys stand in the marked bay
+at the foot of the departures board.
+
+On the south wall between the gate and the videophone, the directory
+answers the two questions in the [brief](VAPORUM-BRIEF.md#arrivals).
+
+- **Where have I landed?** At `?survey=chart` the base sits at our
+  adopted coordinates of 13.20° N, 4.09° E. The background is the map
+  panel of D. E. Wilhelms, 1968, [Geologic map of the Mare Vaporum
+  quadrangle of the Moon, LAC-59](https://doi.org/10.3133/i548),
+  U.S. Geological Survey I-548. The [USGS catalogue](https://www.usgs.gov/media/images/usgs-imap-548-lac-59-geologic-map-mare-vaporum-quadrangle-moon)
+  marks the map public domain. The base marker and caption are ours.
+  The simplified near side of the Moon stands in until the JPEG arrives
+  and stays there if the file is unavailable.
+- **How do I get up there?** At `?survey=guide` the north-up floor plan
+  uses the walking dimensions, including both garden entrances and the
+  paths around the fig. Turn round and follow the red and gold stripes
+  from the floor marker. Dashes show the last stretch of promenade
+  beneath the Artemis Lounge, up to the spiral stair.
+
+The public videophone is scenery. See `?survey=videophone` for the
+orange hood and `?survey=relay` for the handset and dial. A single
+point orbits every twelve seconds. Earth hides the far arc and clips
+the moving point as it passes behind the globe. Reduced motion holds
+it still. The phone has no connection to voice chat.
+
+At 840 × 470 the first Arrivals frame in `test/hall.json` went from
+213 calls and 1,092,056 triangles to 226 calls and 1,102,790 triangles
+with the hall furnished. These counts include the first shadow map.
+Check the feel of moving through the hall on a real phone.
+
+To reproduce the 350 kB chart, render just the map panel of the
+[USGS plate](https://pubs.usgs.gov/imap/0548/plate-1.pdf) with Poppler.
+The base marker is drawn in `src/30-directory.js` at pixel (861, 191)
+on this 1238 × 1008 crop, using the printed graticule.
+
+```
+mkdir -p shots
+curl -fsSL https://pubs.usgs.gov/imap/0548/plate-1.pdf -o shots/i548-plate.pdf
+pdftoppm -scale-to 2738 -x 193 -y 110 -W 1238 -H 1008 -jpeg -jpegopt quality=85 -singlefile shots/i548-plate.pdf static/pictures/mare-vaporum
+```
 
 ## Ticket office
 

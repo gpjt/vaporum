@@ -59,10 +59,7 @@ function arrivals(){
   interior=true;
   for(let i=-20;i<=8;i++)box(0xc5ac86,i,4.001,20,.012,.002,14);
   for(let i=14;i<27;i++)box(0xc5ac86,-6,4.001,i,30,.002,.012);
-  for(const [c,dx] of [[red,0],[gold,.18]]){
-    box(c,-3,4.005,20+dx,10,.006,.085);
-    box(c,-8-dx,4.005,16.5+dx/2,.085,.006,7+dx);
-  }
+  directoryStripes();
   // The desk, gate and postcard stand frame three sides of the first view.
   drum(teal,5.38,4.47,17.44,1.11,.94,1.23);
   drum(gold,5.38,4.68,17.44,1.21,.085);
@@ -94,6 +91,10 @@ function arrivals(){
     local(x,4,24.12,PI,build);
     flush(false).name=name;
   }
+  visitorDirectory();videophone();
+  flush(false).name='South wall fittings';
+  baggage();
+  flush(false).name='Baggage trolleys';
   const board=railIndicator();
   panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
   card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';

@@ -244,6 +244,15 @@ in the window and regenerate the paintings with the commands in that
 section. The ventilation tests count pictures as well as sounds in
 `__dbg.loaded()`. Update those counts when adding a picture.
 
+Review the [Arrivals hall](docs/DESIGN.md#arrivals-hall) at `?survey=hall`.
+Keep the directory diagram and floor stripes in step with the walking
+routes. Check the USGS chart and its offline Moon locator with
+
+```
+npm run shot -- hall.json
+npm run shot -- hall-without.json
+```
+
 For the [other Arrivals shops](docs/DESIGN.md#news-and-coffee), use
 `?survey=shopfronts` to see the row and `?survey=shoppers` to check the
 projecting signs from the gate. The covers at News and the postcard
