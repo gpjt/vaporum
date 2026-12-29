@@ -236,6 +236,15 @@ npm run shot -- lava.json
 npm run shot -- lava-still.json
 ```
 
+In the garden, `?survey=koi` replays a surface ripple after 3.5 seconds.
+If the pool outline changes, check the routes in `src/42-koi.js` against
+the new shore. Keep the water and the fish on the same ripple clock.
+
+```
+npm run shot -- koi.json
+npm run shot -- koi-still.json
+```
+
 Use `?artemis=coffee` to compare two cups. Giles wants the steam to
 move independently on each drink. Keep the two carried teas attached
 to the cup joints. Check the window table and sip with

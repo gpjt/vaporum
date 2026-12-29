@@ -139,6 +139,13 @@ plants feel the same draught, but each leaf or frond has its own rhythm.
 The longer fronds respond more slowly. At `?survey=lilies` the pads
 drift with their flowers. Reduced motion holds both foliage and water still.
 
+Six koi swim beneath the lilies. Three circle the whole pool, slowing
+in a gap between the pads near the bench. One comes to the surface
+every 44 seconds. The other three stay in the broader ends. The water
+reflects the dome over the fish, and their colours fade with depth.
+Use `?survey=koi` for four views. Tap the first caption to replay the
+red-and-white koi's visit. Shared visits use wall time.
+
 `src/42-collection.js` lays out the paths, furniture and water.
 `src/42-planting.js` builds the plants around them. Keep the curves
 and table positions in step with `docs/plan/rooms.js`. The pool bench

@@ -104,11 +104,18 @@ function gardenPool(cx,cz){
   });
   const lake=new THREE.ShapeGeometry(new THREE.Shape(shore)).rotateX(PI/2);
   lake.translate(cx,4.31,cz);
+  // The bed closes the pool above the garden deck. Keep the reflections
+  // and the paper grain on the surface, even where a fish passes below.
+  const ripple=gardenKoi(cx,cz);
+  const bed=new THREE.Mesh(lake,new THREE.MeshBasicMaterial({color:0x295e58,side:THREE.BackSide}));
+  bed.position.y=-.29;
+  scene.add(bed);
   const water=new THREE.Mesh(lake,new THREE.ShaderMaterial({
-    side:THREE.DoubleSide,uniforms:{clock:leafTime},
+    transparent:true,side:THREE.BackSide,uniforms:{clock:leafTime,ripple},
     vertexShader:`varying vec2 p;
       void main(){p=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
     fragmentShader:`varying vec2 p; uniform float clock;
+      uniform vec3 ripple;
       void main(){
         float t=clock*.7;
         vec2 q=p+.08*vec2(sin(4.*p.y+sin(2.3*p.x+t)+t),cos(3.*p.x-t));
@@ -118,7 +125,13 @@ function gardenPool(cx,cz){
         // Fragments of the pale ribs of the dome, broken up by ripples.
         float rib=abs(sin(q.x*.68+q.y*.95+.035*folds));
         hue+=vec3(.16,.18,.13)*(1.-smoothstep(.0,.08,rib))*smoothstep(-1.,1.4,folds);
-        gl_FragColor=vec4(hue+vec3(.46,.51,.38)*smoothstep(2.23,2.9,folds),1.);
+        float d=distance(p,ripple.xy)-.31*ripple.z;
+        float rings=exp(-110.*d*d)*(.5+.5*cos(68.*d))*(1.-smoothstep(.15,2.7,ripple.z));
+        float glint=smoothstep(2.23,2.9,folds);
+        float facing=normalize(cameraPosition-vec3(p.x,4.31,p.y)).y;
+        hue+=vec3(.46,.51,.38)*(glint+.65*rings);
+        float veil=.22+.48*pow(1.-clamp(facing,0.,1.),2.);
+        gl_FragColor=vec4(hue,min(1.,veil+.72*glint+.38*rings+.22*abs(light-.5)));
         #include <colorspace_fragment>
       }`
   }));
@@ -146,7 +159,7 @@ function gardenPool(cx,cz){
   const petal=new THREE.SphereGeometry(1,6,4);
   const clumps=[];
   local(cx,4,cz,0,()=>{
-    band([[.13,0],[.13,.37],[-.13,.37],[-.13,.29]],teal);
+    band([[.13,0],[.13,.37],[-.13,.37],[-.13,0]],teal);
     band([[.13,.34],[.17,.368],[.17,.425],[.14,.45],[-.14,.45],[-.17,.425],[-.17,.368],[-.13,.34]],ivory);
     for(const [x,z] of [[4,-14.4],[5.3,-13.7],[6.3,-14.2],[11,-11.3],[13.2,-9.6],[14,-8.6],[14.5,-6.8],[9.4,-12.7],[7.7,-14.8]]){
       clumps.push([data.finish.length,x*.68+z*.95]);

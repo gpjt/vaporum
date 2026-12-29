@@ -1,0 +1,15 @@
+{
+  "w":700,"h":460,"cfg":{"manual":true,"server":null},"tol":0.001,
+  "eval":[
+    "window.fish=__dbg.scene.getObjectByName('Lily pool koi');window.ring=__dbg.scene.getObjectByName('Lily pool').material.uniforms.ripple;void 0",
+    {"js":"[fish.count,fish.material.uniforms.ripple===ring]","expect":[6,true]},
+    "window.dip=t=>{__dbg.view({pos:[38.9,5.68,-28.31],look:[39.04,4.31,-30],t});return JSON.stringify([fish.instanceMatrix.array,fish.geometry.attributes.swim.array,ring.value])};void 0",
+    {"js":"(()=>{const a=dip(2);return a!==dip(6)&&a===dip(2)})()","expect":true},
+    {"js":"[3.5,47.5,91.5,135.5].map(t=>{dip(t);const i=fish.instanceMatrix.array;return [ring.value.z,[0,2,5].find(j=>-i[16*j+13]<.1)]})","expect":[[0,0],[0,5],[0,2],[0,0]]},
+    {"js":"(()=>{const t=1800000000;dip(t);const phase=fish.geometry.attributes.swim.getX(0);dip(t+.05);return Math.abs(phase)<63 && Math.abs(phase-fish.geometry.attributes.swim.getX(0))>.01})()","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/koi-surface.jpg","pos":[38.9,5.68,-28.31],"look":[39.04,4.31,-30],"fov":37,"t":4.8,"ui":0},
+    {"out":"shots/koi-bench.jpg","pos":[40,5.68,-27.65],"look":[38.85,4.31,-30.2],"fov":62,"t":4.1,"ui":0}
+  ]
+}

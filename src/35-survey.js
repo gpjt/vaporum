@@ -59,7 +59,12 @@ function openSurvey(){
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
-  const views=surveyName==='carpet' ? [
+  const views=surveyName==='koi' ? [
+    ['koi','At the surface',38.9,-28.31,355,-39],
+    ['lilies','Under the lilies',37,-28.45,300,-25],
+    ['seat','By the bench',40,-27.65,22,-26],
+    ['turn','Far end',44,-22,300,-32]
+  ] : surveyName==='carpet' ? [
     ['carpet','Facing the bar',-.6,-34.2,47,-21],
     ['stairs','From the stair',-12.3,-43.05,188,-22],
     ['pit','Conversation pit',-14.3,-44.8,146,-27],
@@ -131,6 +136,10 @@ function openSurvey(){
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
+    if(surveyName==='koi'){
+      koiStart=(i===3?1:0)-clock;
+      if(i===0)camera.zoom=camera.aspect>=1?1.6:1.9;
+    }
     if(liftTour){
       craneStart=liftViews[i][2]-clock;
       if(key!=='extension')camera.zoom=camera.aspect>=1?5.6:key==='skyline'?3.65:4.65;

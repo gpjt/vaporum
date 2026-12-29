@@ -58,7 +58,7 @@ function gardenLawn(base,radius,sprays,roots,roll){
 
     // Short strokes following the lie of the grass. Raise a few into
     // little fans of blades, especially at the edges of the bare earth.
-    const tip=new THREE.Color();
+    const tip=new THREE.Color(),pool=new Path2D(lilyPool);
     for(let i=0;i<26000;i++){
       const a=roll()*TAU,d=(radius-.13)*Math.sqrt(roll());
       const x=Math.cos(a)*d,z=Math.sin(a)*d;
@@ -77,12 +77,16 @@ function gardenLawn(base,radius,sprays,roots,roll){
       if(path || (x< -15.5 && Math.abs(z-11)<2.2) || (z>15.5 && Math.abs(x+11)<2.2))continue;
       tip.set(roll()<.5?0xc1cf51:0x91ac42);
       const light=.37+.63*easeRange(3,13,d);
+      // The clear water reveals the bed. Keep the same random draws
+      // for submerged tufts so the rest of the lawn stays in place.
+      const submerged=ctx.isPointInPath(pool,x,z);
       for(let j=0;j<4;j++){
         const b=roll()*TAU,u=.013*Math.sin(b),v=.013*Math.cos(b);
-        const px=x+.04*roll(),pz=z+.04*roll();
+        const px=x+.04*roll(),pz=z+.04*roll(),h=size*(.58+roll());
+        if(submerged)continue;
         vertex(px-u,0,pz-v,tip,.23*light);
         vertex(px+u,0,pz+v,tip,.32*light);
-        vertex(px+dx*.5+v*3,size*(.58+roll()),pz-u*3,tip,1.52*light);
+        vertex(px+dx*.5+v*3,h,pz-u*3,tip,1.52*light);
       }
     }
 

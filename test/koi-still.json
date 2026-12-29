@@ -1,0 +1,9 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"survey":"koi","manual":true,"server":null},
+  "eval":[
+    {"js":"Array.from({length:4},()=>{const p=[__dbg.P.gy,__dbg.camera.zoom]; document.getElementById('surveyNext').click();return p})","expect":[[4,1.9],[4,1],[4,1],[4,1]]},
+    "window.fish=__dbg.scene.getObjectByName('Lily pool koi');window.pose=()=>JSON.stringify([fish.instanceMatrix.array,fish.geometry.attributes.swim.array,fish.material.uniforms.ripple.value]);window.still=pose();void 0"
+  ],
+  "shots":[{"out":"shots/koi-still.jpg","pos":[38.9,5.68,-28.31],"look":[39.04,4.31,-30],"t":4.8,"ui":1}],
+  "after":[{"js":"pose()===still && fish.material.uniforms.ripple.value.z>3","expect":true}]
+}
