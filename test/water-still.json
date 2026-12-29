@@ -1,0 +1,9 @@
+{
+  "w":390,"h":700,"reduced":true,"cfg":{"manual":true,"server":null},
+  "shots":[
+    {"pos":[4.23,5.68,3.46],"look":[4.23,5.38,4.59],"t":2,"ui":0,"out":"shots/w-still.jpg"}
+  ],
+  "after":[
+    {"js":"[2,4].map(t=>{__dbg.view({pos:[4.23,5.68,3.46],look:[4.23,5.38,4.59],t});const hand=__dbg.scene.getObjectByName('Garden return');return Math.round((.5-hand.rotation.clone().reorder('YXZ').z/4.2)*1000)/100})","expect":[6.4,6.4]}
+  ]
+}

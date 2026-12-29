@@ -1,0 +1,23 @@
+{
+  "w":800,"h":480,"cfg":{"manual":true,"server":null},
+  "eval":[
+    {"js":"['Garden circuit','Water plant numbers','Return flow','Water meters'].every(name=>__dbg.scene.getObjectByName(name)?.visible)","expect":true}
+  ],
+  "shots":[
+    {"walk":[4.23,2.61],"yaw":180,"pitch":-12,"ui":0,"out":"shots/w-console.jpg"},
+    {"walk":[4.23,3.65],"yaw":180,"pitch":-16,"ui":0,"out":"shots/w-rtc.jpg"},
+    {"walk":[9,2.53],"yaw":180,"pitch":-18,"ui":0,"out":"shots/w-guide.jpg"},
+    {"walk":[20.77,2.91],"yaw":180,"pitch":0,"ui":0,"out":"shots/w-print.jpg"},
+    {"walk":[11,2.7],"yaw":180,"pitch":-13,"ui":0,"out":"shots/w-plant.jpg"},
+    {"walk":[21,3.6],"yaw":90,"pitch":-7,"ui":0,"out":"shots/w-long.jpg"},
+    {"pos":[11,1.68,12.4],"look":[11,3.4,7],"ui":0,"out":"shots/w-street.jpg"},
+    {"walk":[21,-5],"yaw":183,"pitch":-10,"ui":0,"out":"shots/w-garden.jpg"},
+    {"walk":[15.2,3.6],"yaw":180,"pitch":-7,"ui":0,"out":"shots/w-filter.jpg"},
+    {"walk":[6.8,3.5],"yaw":180,"pitch":-3,"ui":0,"out":"shots/w-coil.jpg"},
+    {"pos":[24.8,5.68,1.14],"look":[27,4.6,0.9],"ui":0,"out":"shots/w-beds.jpg"},
+    {"pos":[18.93,1.68,7.23],"look":[18,2.7,3.4],"ui":0,"out":"shots/w-pipes.jpg"}
+  ],
+  "after":[
+    {"js":"[0,1,20*Math.PI].map(t=>{__dbg.view({pos:[4.23,5.68,2.61],look:[4.23,5.4,4.6],t});const hand=__dbg.scene.getObjectByName('Garden return');return Math.round((.5-hand.rotation.clone().reorder('YXZ').z/4.2)*1000)/100})","expect":[6.4,6.52,6.4]}
+  ]
+}

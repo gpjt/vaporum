@@ -732,6 +732,43 @@ walk past [Coffee and News](#news-and-coffee) to the [model shop](#model-shop).
 Look for the steam at the coffee counter and the changing stories on
 the newsagent's screen.
 
+## Water reclamation gallery
+
+Giles approved the gallery, machinery and instruments.
+Take the path past the hydroponic beds. The gold drain and blue
+supply run together along the foot of the trays, then disappear
+under the floor. A poster faces you as you come through the garden
+doors. Turn right and follow the handrail towards the promenade.
+
+The [brief](VAPORUM-BRIEF.md#the-promenade) asks for a diagram you
+can compare with the real machinery by looking up. Facing south,
+the filter housings, the still with its heating rings and the blue
+condenser coil read from left to right. The numbers repeat on the
+surface side, where you see the tanks in reverse order.
+
+The garden return dial reads around 6.4 litres a minute, a nod to
+the [conversation in the gallery](sound/gallery.mp3.md#gauge).
+The right edge of the green trace gives the same reading. The last
+twenty seconds scroll past to the left. The two needles and trace
+share wall time and stay still with reduced motion. The switches
+and operating figures are scenery.
+
+Looking along the gallery from (21, 3.6) at 800 × 480, yaw 90° and
+pitch −7°, the first pass took the scene from 287 draw calls and
+388,616 triangles to 299 calls and 409,848 triangles. The lettering,
+poster and diagram are painted on the page with no extra downloads.
+
+The solo tour starts at `?survey=reclamation`. Jump to the rail
+at `?survey=circuit`, the desk at `?survey=meters` or the flow
+recorder at `?survey=trace`. To check the gallery and the dial
+readings with and without motion, run
+
+```
+npm run shot -- water.json
+npm run shot -- water-still.json
+npm run test:walk
+```
+
 ## Arrivals hall
 
 Start the solo tour at `?survey=hall`. The open view between Information

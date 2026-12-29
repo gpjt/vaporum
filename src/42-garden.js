@@ -161,18 +161,7 @@ function gardenLinks(){
   strip(8.95,3.6,27.56,.18);
   strip(21,1.1,.18,4.23);
   leg(5,3.6);leg(17,3.6);
-  for(const x of [6.8,11,15.2]){
-    drum(teal,x,1.93,7.36,1.84,3.76);
-    oval(alloy,x,3.73,7.36,1.84,.62,1.84,1);
-    drum(ivory,x,3.61,7.36,1.88,.29);
-    roundSolid(x,7.36,1.86,4.2);
-    rod(gold,[x,4.3,7.36],[x,4.84,7.36],.17);
-  }
-  rod(gold,[6.8,4.84,7.36],[15.2,4.84,7.36],.17);
-  rod(gold,[15.2,3.04,7.36],[15.2,3.04,3.6],.23);
-  rod(gold,[15.2,3.04,3.6],[21,3.04,3.6],.23);
-  rod(gold,[21,3.04,3.6],[21,3.04,-6],.23);
-  for(const z of [-4.3,-1,2.3])drum(alloy,21,3.04,z,.268,.14,.268,0,PI/2);
+  reclamationPlant();
   flush();
 
   interior=true;
@@ -187,5 +176,6 @@ function gardenLinks(){
       legend('Garden','BOTANICAL COLLECTION',0,2.95,-.27,PI,2.94,'#156965');
     });
   }
-  flush(false);interior=false;
+  waterGallery();
+  flush(false).name='Water gallery fittings';interior=false;
 }

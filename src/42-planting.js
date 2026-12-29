@@ -267,6 +267,12 @@ function gardenPlanting(cx,cz){
     rod(gold,[-5.96,.38,18.05],[.78,.38,18.05],.076);
     rod(gold,[-5.96,.38,18.05],[-8.75,.38,15.81],.076);
     rod(gold,[-8.75,.38,15.81],[-8.75,0,15.81],.076);
+    // The blue supply follows the gold drain inside the same low rail.
+    const supply=waterStages[2].band;
+    rod(supply,[-8.75,.18,15.81],[-8.75,0,15.81],.058);
+    rod(supply,[-8.75,.18,15.81],[-5.96,.18,18.05],.058);
+    rod(supply,[-5.96,.18,18.05],[.78,.18,18.05],.058);
+    for(const x of foodRows)rod(supply,[x,.18,18.05],[x,.32,17.52],.051);
     barrier(cx-2.6,cz+18.05,6.8,.16,4,4.55);
     for(let i=0;i<=12;i++)roundSolid(cx-5.96-2.79*i/12,cz+18.05-2.24*i/12,.106,4.51,4);
     for(const x of foodRows)barrier(cx+x,cz+15.58,1.3,4.5,4,5.45);

@@ -112,8 +112,20 @@ function openSurvey(){
     ['jumpjet','The jump jet',-17.3,17.94,0,-47],
     ['hallgate','From the promenade',-8,11,180,0]
   ];
+  const waterViews=[
+    ['reclamation','From the garden',20.77,1.7,180,0],
+    ['gallery','Water gallery',20.91,3.55,96,-7],
+    ['strainers','Garden return',15.2,3.25,180,-9],
+    ['circuit','Garden circuit',9,2.53,180,-18],
+    ['boiler','Still',11,3.25,180,1],
+    ['condenser','Condenser',7.05,3,179,-9],
+    ['meters','Control desk',4.23,2.61,180,-12],
+    ['trace','Flow recorder',4.23,3.65,180,-16],
+    ['vessels','Outside',11,12.32,0,16,0]
+  ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
+  const views=waterViews.some(([name])=>name===surveyName)?waterViews:
+    hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
     : surveyName==='telescope' ? [
     ['telescope','Earth telescope',-11.4,-27.9,325,-10],
@@ -262,6 +274,11 @@ function openSurvey(){
     if(earthStudy)fitEarth();
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
     if(key==='jumpjet')camera.zoom=camera.aspect>=1?2.85:1.78;
+    if(camera.aspect<1){
+      if(key==='circuit')camera.zoom=.74;
+      if(key==='meters')camera.zoom=.61;
+      if(key==='trace')camera.zoom=.81;
+    }
     if(surveyName==='koi'){
       koiStart=(i===3?1:0)-clock;
       if(i===0)camera.zoom=camera.aspect>=1?1.6:1.9;

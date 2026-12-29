@@ -84,6 +84,8 @@
 {"js": "['fern table',__dbg.walk([30.23,-32.05],[31.2,-33.6],2.7,4)]", "expect": ["fern table", {"reached": false, "y": 4}]},
 {"js": "['orchard table',__dbg.walk([45.23,-6.35],[46.2,-7.9],2.7,4)]", "expect": ["orchard table", {"reached": false, "y": 4}]},
 {"js": "['gallery rail',__dbg.walk([13, 4],[13, 7])]", "expect": ["gallery rail", {"reached": false}]},
+{"js":"['gallery fittings', [4.23,9,15.2,20.77].map(x=>{const p=__dbg.walk([x,3.55],[x,5.1],2.7,4);return [p.reached,p.z]})]","expect":["gallery fittings",[[false,3.73],[false,3.88],[false,4.515],[false,4.43]]]},
+{"js":"['past the engineer and the diagram',__dbg.trace([[21,-4],[21,3.55],[15,3.55],[9,2.53],[4.23,2.61],[4.23,3.65],[-8,3.65]],4)]","expect":["past the engineer and the diagram",{"stopped":null,"y":4}]},
 {"js": "['garden link',__dbg.walk([8,-6],[8,-10])]", "expect": ["garden link", {"reached":false,"y":4}]},
 {"js": "['west jamb',__dbg.walk([16,-6],[16,-3])]", "expect": ["west jamb", {"reached":false,"y":4}]},
 {"js": "['south jamb',__dbg.walk([21,-1],[18,-1])]", "expect": ["south jamb", {"reached":false,"y":4}]},
