@@ -90,14 +90,31 @@ function artemis(cx,cz,hole){
     // Dye the stripes into the carpet. Average over the width of a
     // pixel so the narrow bands fade smoothly across the far side.
     const carpet=pigments.clone();
+    // Stagger the gold links across a 5.76 m repeat. The last row
+    // and column finish the loops cut by the edges of the tile.
+    const links=sheet(512,512,(c,w,h)=>{
+      c.fillStyle='#'+honey.toString(16);
+      c.fillRect(0,0,w,h);
+      for(let i=0;i<=4;i++)for(let j=i%2;j<=4;j+=2){
+        c.beginPath();
+        c.roundRect(i*128-85,j*128-85,170,170,49);
+        for(const [width,colour] of [[21,'#cd9450'],[12,'#efbd76'],[7,'#d59d58']]){
+          c.lineWidth=width;c.strokeStyle=colour;c.stroke();
+        }
+      }
+    });
+    links.wrapS=links.wrapT=THREE.RepeatWrapping;
     carpet.onBeforeCompile=shader=>{
       pigments.onBeforeCompile(shader);
       shader.uniforms.deckCentre={value:new THREE.Vector2(cx,cz)};
+      shader.uniforms.links={value:links};
       shader.uniforms.stripes={value:[claret,ivory,brass].map(c=>new THREE.Color(c))};
-      shader.fragmentShader='uniform vec2 deckCentre; uniform vec3 stripes[3];\n'+
+      shader.fragmentShader='uniform vec2 deckCentre; uniform vec3 stripes[3]; uniform sampler2D links;\n'+
         shader.fragmentShader.replace('#include <color_fragment>',`
           #include <color_fragment>
           float r=length(worldP.xz-deckCentre);
+          vec3 yarn=texture2D(links,(worldP.xz-deckCentre)/5.76).rgb;
+          diffuseColor.rgb=mix(yarn,diffuseColor.rgb,smoothstep(13.02,13.07,r));
           float width=max(.002,fwidth(r));
           vec3 start=vec3(13.03,13.17,13.25);
           vec3 end=start+vec3(.095,.052,.04);

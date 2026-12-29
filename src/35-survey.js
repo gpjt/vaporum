@@ -59,7 +59,13 @@ function openSurvey(){
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
-  const views=lampViews.some(([name])=>name===surveyName) ? lampViews
+  const views=surveyName==='carpet' ? [
+    ['carpet','Facing the bar',-.6,-34.2,47,-21],
+    ['stairs','From the stair',-12.3,-43.05,188,-22],
+    ['pit','Conversation pit',-14.3,-44.8,146,-27],
+    ['carpetedge','Window border',-8,-54.85,180,-47],
+    ['detail','By the lamp',-13.84,-39.38,233,-40]
+  ] : lampViews.some(([name])=>name===surveyName) ? lampViews
     : liftTour ? liftViews.map(([key,title])=>
     [key,title,...(key==='skyline'?[6.55,21.94,289.5,5.25]:windowAt(326.25,0,252))])
     : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
