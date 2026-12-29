@@ -78,8 +78,47 @@ async function check(browser,width,height,isMobile) {
     assert.equal(await page.locator('#map').getAttribute('data-layer'),layer);
   }
   assert.equal(await page.locator('.pin').count(),8);
+  await page.goto(new URL('planting.html',address).href);
+  await page.waitForSelector('#key button');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await page.locator('.pin').count(),10);
+  for(let i=0;i<10;i++){
+    await use('.pin[data-i="'+i+'"] circle[fill="transparent"]');
+    assert.equal(await page.locator('#key button').nth(i).getAttribute('aria-pressed'),'true');
+  }
+  await use('#zoom');
+  assert.equal(await page.locator('#largerTitle').innerText(),'Mint and rosemary');
+  await use('dialog button');
+  await use('#now');
+  assert.equal(await page.locator('#labels').isVisible(),false);
+  await use('#key button:nth-child(2)');
+  assert.equal(await page.locator('#title').innerText(),'The holly');
+  assert.equal(await page.locator('#labels').isVisible(),true);
+  // Use the entire width of the crown at 8 m as a conservative fit.
+  // Leave the existing through path and the koi's opening clear.
+  assert(await page.evaluate(()=>{
+    if(Math.hypot(Math.hypot(...holly)+spread,8)>=20.8)return false;
+    const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d',gardenPaths[0]);
+    const edges=[[...holly,spread],...roses.map(([x,y])=>[x,y,.79]),
+      ...herbBanks.flat().map(p=>[...p,.85]),...posts.map(p=>[...p,.16])];
+    for(let i=0;i<line.getTotalLength();i+=.08){
+      const {x,y}=line.getPointAtLength(i);
+      if(edges.some(([u,v,r])=>Math.hypot(x-u,y-v)<r+mainWidth/2))return false;
+    }
+    const pool=new Path2D(lilyPool),ctx=document.createElement('canvas').getContext('2d');
+    for(const [x,y,r] of pads){
+      if(Math.hypot(x-7.08,y+12.94)<r+.95)return false;
+      for(let j=0;j<360;j+=5){
+        const [u,v]=polar(j,r+.2);
+        if(!ctx.isPointInPath(pool,x+u,y+v))return false;
+      }
+    }
+    for(let a=-50;a<=-28;a+=.25)if(ctx.isPointInPath(pool,...polar(a,18.47-.2)))return false;
+    return true;
+  }));
   assert.deepEqual(errors,[]);
-  console.log(width+' px · '+callouts+' callouts, garden clearances, both sizes, overlays, links and plan B passed');
+  console.log(width+' px · '+(callouts+10)+' callouts, planting, garden clearances, both sizes, overlays, links and plan B passed');
   await page.close();
 }
 

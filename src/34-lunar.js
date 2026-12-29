@@ -116,6 +116,9 @@ function basaltPieces(){
   }
   return (x,y,z,rx,ry,rz,w,h,d,c)=>{
     const slab=pieces[Math.floor(rand()*pieces.length)];
+    // The interpolated hillside spans the openings cut out below.
+    // Omit loose rock there after drawing it from the random sequence.
+    if(Math.abs(x+25)<3.25+w && Math.abs(z)>tunnelMouth && Math.abs(z)<tunnelEnd && y-h<5.13)return;
     stamp(w<.145?chip:slab,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),3);
   };
 }
@@ -150,9 +153,13 @@ function lunarLandscape(){
     let y=r<=floorRadius?-.03:wallHeight(a,r);
     const impact=imprint(x,z,r);
     y+=impact.height;
-    // Cut back the rock inside the lower tunnel lining. Leave the
-    // ridgeline and the graded floor outside the fence untouched.
-    if(Math.abs(x+25)<4.2 && Math.abs(z)<77.4)y=-.03;
+    // At the covered way the rock meets the roof. Behind it keep
+    // the natural ridge, with headroom over the full length of track.
+    if(Math.abs(x+25)<4.2 && Math.abs(z)<tunnelEnd+1){
+      // Seat the first row above the opening within the roof slab.
+      // Let the slope rise away from it even on the taller north rim.
+      y=Math.abs(z)<77.4?-.03:4.95+Math.max(0,y-4.95)*easeRange(78.4,81,Math.abs(z));
+    }
     const ledge=exposure(a)*mound((y/crestHeight(a)-.61)/.21);
     const patch=ripple(x*.21,z*.21)+.52*ripple(x*1.34,z*1.34);
     const slope=easeRange(floorRadius,floorRadius+3,r)*(1-easeRange(crestRadius,mareStart-2,r));
@@ -169,6 +176,16 @@ function lunarLandscape(){
     const r=rings[j], k=j*segments+i,l=j*segments+(i+1)%segments;
     sample(TAU*i/segments,r);
     if(j)indices.push(k-segments,l-segments,k,l-segments,l,k);
+  }
+  // Open the steep step between floor and roof inside the lining.
+  // Keep the index slots so the eight sectors still start on a spoke.
+  for(let i=0;i<indices.length;i+=3){
+    const k=3*indices[i];
+    if(Math.abs(values[k]+25)>4.2 || Math.abs(Math.abs(values[k+2])-77.4)>1.5)continue;
+    const tri=[k,3*indices[i+1],3*indices[i+2]];
+    if(tri.every(j=>Math.abs(values[j]+25)<3.22) &&
+       tri.some(j=>values[j+1]<0) && tri.some(j=>values[j+1]>4.6))
+      indices[i+1]=indices[i+2]=indices[i];
   }
   lunarMesh(values,colours,indices,true,segments);
   const pits=gradedFloor(segments,stone);
@@ -201,7 +218,7 @@ function lunarLandscape(){
         fragment(a+(rand()-.5)*.24,floorRadius+.22+rand()*(r-floorRadius+.4),.065+rand()**3*.62*strength);
       }
     }
-    flush();
+    flush().name='Rim fragments';
   }
   for(let i=0;i<2000;i++){
     const a=TAU*rand(),r=(floorRadius-.02)*Math.sqrt(rand()),x=r*Math.cos(a),z=r*Math.sin(a);

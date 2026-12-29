@@ -138,21 +138,21 @@ function promenade(){
   flush(false);
   promenadeTraveller();interior=false;
 }
+const tunnelMouth=69.97,tunnelEnd=86;
 function railway(){
   deck(-20.15,6,4.3,16);roof(-20.15,6,4.45,16);
   bay(-22.3,6,16,PI/2);bay(-20.15,-2,4.3);bay(-20.15,14,4.3);
   bay(-18,1.6,7.2,PI/2);bay(-18,11.4,5.2,PI/2);
   box(teal,-20.12,1.57,6,4.2,3.17,15.9);barrier(-20.12,6,4.2,15.9,0,3.2);
   flush();
-  box(ink,-25,.07,0,4.47,.15,155);
-  for(let z=-76;z<=76;z++)box(0x736570,-25,.16,z,3.54,.07,.29);
-  for(const s of [-1,1])box(sand,-25+s*1.93,.19,0,.19,.16,154);
-  for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,155,1);
+  box(ink,-25,.07,0,4.47,.15,2*tunnelEnd);
+  for(let z=1-tunnelEnd;z<tunnelEnd;z++)box(0x736570,-25,.16,z,3.54,.07,.29);
+  for(const s of [-1,1])box(sand,-25+s*1.93,.19,0,.19,.16,2*tunnelEnd);
+  for(const x of [-26,-24])box(alloy,x,.19,0,.14,.24,2*tunnelEnd,1);
   // Push a covered way into each hillside. The portal must be
   // entirely in front of the foot of the slope, even at x = -28.
   for(const s of [-1,1]){
-    railTunnel(s*69.97,0,s,6.8);
-    box(rubber,-25,2.34,s*80.6,5.97,4.7,7.2);
+    railTunnel(s*tunnelMouth,0,s,tunnelEnd-tunnelMouth);
     box(ivory,-25,4.83,s*77,6.46,.6,14.4);
     box(red,-25,4.81,s*69.76,6.48,.28,.14);
     for(const x of [-28, -22]){
@@ -189,17 +189,25 @@ function railwayCrossing(){
   box(navy,-25,-.2,z,8,.36,3.66);
   for(const s of [-1,1]){
     const edge=z+s*1.91;
-    barrier(-25,edge,28,.22,-3.5,1.03);
-    box(sand,-25,-1.7,edge,28,3.48,.24);
-    box(ivory,-25,.108,edge,28,.18,.29);
+    // The retaining wall continues under the deck. Only the two
+    // open ramps need a kerb, posts and handrails above ground.
+    barrier(-25,edge,8,.22,-3.5,-.02);
+    box(sand,-25,-1.73,edge,8,3.42,.24);
+    for(const x of [-34,-16]){
+      barrier(x,edge,10,.22,-3.5,1.03);
+      box(sand,x,-1.7,edge,10,3.48,.24);
+      box(ivory,x,.108,edge,10,.18,.29);
+      for(const y of [.56,1])box(red,x,y,edge,10.08,.063,.078);
+    }
     for(let i=-7;i<=7;i++){
       const x=-25+2*i;
-      box(ivory,x,.58,edge,.083,.92,.089);
-      box(0xffcb52,x,1.055,edge,.105,.1,.11,2);
+      if(Math.abs(i)>=2){
+        box(ivory,x,.58,edge,.083,.92,.089);
+        box(0xffcb52,x,1.055,edge,.105,.1,.11,2);
+      }
       box(teal,x,crossingHeight(x)+.29,edge-s*.135,.72,.205,.048);
       box(0xffe6a3,x,crossingHeight(x)+.315,edge-s*.163,.54,.083,.02,2);
     }
-    for(const y of [.56,1])box(red,-25,y,edge,28.08,.063,.078);
     // Recessed strip lights run along the soffit of the bridge.
     box(0xfff0b5,-25,-.4,z+s*1.26,7.85,.055,.16,2);
     local(-25+9*s,-1.65,z,0,()=>{

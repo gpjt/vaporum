@@ -80,6 +80,8 @@ query value. The ordinary `?survey=rail` window keeps real time.
 | `rimtrain` | A closer view from Artemis as the Mare Central train emerges on the far side of the rim |
 | `inbound` | The South Ridge train coming out of the northern shed towards the same window |
 | `timetable` | The gallery indicator going from **DUE** to **DOCKING** to **BOARD** |
+| `tunnel` | From the south end of the gallery, watch the tail lights recede past the amber lamps |
+| `guards` | From beneath the indicator, watch the train cross the pedestrian passage between the two sets of handrails |
 
 Check both directions, the midnight change of day, the three
 indicators, the docking sleeves and reduced motion with

@@ -198,7 +198,18 @@ Giles approved the recessed foundation at `?survey=foundation` and chose
 “Biosystems” over “GARDEN LIFE SUPPORT” for its signs.
 See the [garden sequence](docs/DESIGN.md#the-glasshouse--scale-study)
 for the two quiet seating areas. Giles is keen on plants.
-Discuss species with him before refining the first planting pass.
+Giles approved the wisteria arch and the hidden spiral into the holly
+in the [planting study](docs/plan/planting.html). Keep the entrance on
+the glass side and the mown path through the country garden clear.
+Check both approaches in `?survey=holly` and `?survey=country`.
+Giles approved the level sand and denser bamboo at `?survey=japan`.
+Leave the ferns for discussion. Check the grassy route through the
+roses, all three picking aisles and the gap in the herb borders with
+the walking tests. Review the new planting on a phone at
+`?survey=roses` and `?survey=kitchen`.
+The palms can go where space is needed.
+Keep the wisteria posts in step with that plan and check the full
+2.5 m of headroom in the [arch tour](docs/DESIGN.md#the-glasshouse--scale-study).
 Keep the paths, pool and furniture in `src/42-collection.js` in step
 with `docs/plan/rooms.js`. Check the ten stops with
 
@@ -306,7 +317,10 @@ as scenery for now. Keep the line fenced and the gallery accessible.
 The concourse, platform and Information desk share a timetable.
 Only the [solo railway tour](docs/LUNAR-LANDSCAPE.md#railway-tour)
 at `?survey=railway` jumps to a chosen service. Keep the shorter
-`?survey=rail` bookmark on the normal landscape tour. Check with
+`?survey=rail` bookmark on the normal landscape tour. Review the
+lower tunnel from `?survey=tunnel` and the ramp guards from
+`?survey=guards`. Keep the terrain and loose rock clear of both
+lower bores when changing the rim. Check with
 
 ```
 npm run shot -- railway.json
@@ -786,7 +800,8 @@ uses what an earlier one defines.
   for their appearance and build across visits and suit changes.
 - `src/79-suits.js` the articulated pressure suits. They share the
   visitor's walking phase with the indoor figure through a suit change.
-  The separate running animations are deferred until Giles is home.
+  Giles wants to revisit running animations once custom avatar
+  support is ready.
   See the to-do list in `docs/DESIGN.md`.
 - `src/80-visitors.js` the outfit choice and the join to the shared
   visitors code. `src/81-wardrobe.js` is the temporary solo viewer at

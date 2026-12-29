@@ -311,6 +311,10 @@ function figCrown(base,sprays,roll){
     }
   }
   function radialVector(a,r){return V(Math.cos(a)*r,0,Math.sin(a)*r);}
+  addCrown('Fig canopy',base,map,points,uv,colours,idx,motion);
+}
+
+function addCrown(name,base,map,points,uv,colours,idx,motion){
   const geometry=new THREE.BufferGeometry();
   geometry.setAttribute('position',new THREE.Float32BufferAttribute(points,3));
   geometry.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
@@ -335,5 +339,5 @@ function figCrown(base,sprays,roll){
   }
   // Both the crater-wall shadow and the Sun test see the crown at rest.
   leaves.castShadow=true;
-  leaves.name='Fig canopy';leaves.position.copy(base);scene.add(leaves);
+  leaves.name=name;leaves.position.copy(base);scene.add(leaves);
 }

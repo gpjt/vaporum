@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The glasshouse · Vaporum Base</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3440;--paper:#fff6dd;--red:#b8381c;--green:#00695e;--rule:#c5b794}
+body{margin:0;color:var(--ink);background:#ded3b6;font:16px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:1140px;margin:auto;background:var(--paper);padding:18px 3% 26px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer{font-weight:bold;font-size:13px;border-top:2px solid;padding-top:7px}
+header span,small{font-size:12px;color:var(--green);font-weight:bold;letter-spacing:.1em;text-transform:uppercase}
+a{color:var(--green)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.055em;line-height:1.04}
+h2{font-size:26px;letter-spacing:-.03em;line-height:1.1;margin:4px 0 7px}
+.row{margin:16px 0 8px}
+button{color:inherit;font:inherit;border:0;background:transparent;cursor:pointer;font-weight:bold}
+#toggle{display:flex;border:1px solid var(--ink);border-radius:5px;overflow:hidden}
+#toggle button{padding:10px 15px;font-size:15px}
+#toggle [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.grid{display:grid;grid-template-columns:58% 1fr;gap:3%;align-items:start}
+svg{display:block;width:100%;overflow:visible}
+#map{touch-action:manipulation}
+.pin{cursor:pointer;outline:none}
+.pin:focus-visible circle,.pin:hover circle{stroke:var(--red)}
+#key{display:grid;grid-template-columns:1fr 1fr;gap:1px 5px}
+#key button{font-size:15px;display:flex;align-items:center;padding:6px 0;text-align:left;gap:7px;line-height:1.1;min-height:42px}
+#key [aria-pressed=true]{color:var(--red)}
+#key b{display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--green);color:white;font-size:13px}
+#key [aria-pressed=true] b{background:var(--red)}
+#focus{margin:8px 0 10px;padding:12px 0;border-block:1px solid var(--rule);display:grid;align-items:center;grid-template-columns:32% auto;gap:4%}
+#note{font-size:16px}
+#zoom{position:relative;padding:0;border-radius:50%}
+#zoom::after{content:'+';position:absolute;bottom:1%;right:1%;background:var(--ink);color:white;width:26px;height:26px;border-radius:50%;font:21px/26px Arial}
+#inset,#enlarged{background:#e5dab4;border:1px solid var(--rule);border-radius:50%;overflow:hidden}
+dialog{width:min(600px,95vw,80vh);border:0;background:var(--paper);color:var(--ink);padding:14px}
+dialog::backdrop{background:#102130b8}
+dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+dialog button{width:42px;height:42px;font-size:26px;background:var(--ink);color:white;border-radius:50%}
+dialog p{margin:12px 0 0}
+.section{display:grid;grid-template-columns:50% auto;align-items:center;gap:4%;border-top:1px solid var(--rule);margin:18px 0;padding-top:12px}
+.section p{max-width:45ch}
+#arch{overflow:hidden;border-radius:4px}
+footer{font-weight:normal}
+@media(max-width:850px){
+ main{max-width:610px;padding:12px}
+ .grid,.section{display:block}
+ #toggle button{font-size:14px;padding:10px 9px}
+ #key button{font-size:14px}
+ .row{margin:9px 0 1px}
+ h2{font-size:22px}
+ #focus{margin:2px 0 6px}
+ #note{font-size:15px}
+ #cutaway,#arch{margin:4px auto 10px;max-width:470px}
+}
+@media(max-width:369px){h1{font-size:23px}#toggle button{padding:8px 6px}header span{font-size:10px}#key button{font-size:13px;gap:4px}}
+</style>
+<main>
+<header><span>Vaporum Base &nbsp; / &nbsp; Biosystems</span>42 m dome</header>
+<div class="row"><h1>The glasshouse</h1>
+<div id="toggle" role="group" aria-label="Planting plan"><button id="now" aria-pressed="false">Map</button><button id="next" aria-pressed="true">Guide</button></div></div>
+<div class="grid">
+<svg id="map" viewBox="-25.5 -25.5 51 51" aria-label="Garden plan, north at the top"></svg>
+<aside>
+<div id="focus"><button id="zoom" aria-label="Enlarge this part of the plan" aria-haspopup="dialog"><svg id="inset" aria-hidden="true"></svg></button>
+<div aria-live="polite"><small id="where"></small><h2 id="title"></h2><p id="note"></p></div></div>
+<div id="key" role="group" aria-label="Explore the planting"></div>
+</aside>
+</div>
+<div class="section">
+<svg id="cutaway" viewBox="-1 -1 22 12" role="img" aria-label="Section through the hollow of the holly, with a person standing beneath the branches"></svg>
+<div><small>West side &nbsp; / &nbsp; section</small><h2>Inside the holly</h2>
+<p>Low branches screen the hollow from the walk. Follow the worn grass round the back of the tree and turn in past the fork. Look up through the leaves for a glimpse of the fig.</p></div>
+</div>
+<div class="section" id="wisteria">
+<svg id="arch" viewBox="0 0 640 440" role="img" aria-label="Looking north along the west walk under white wisteria, with the holly on the left"></svg>
+<div><small>West walk &nbsp; / &nbsp; looking north</small><h2>Under the wisteria</h2>
+<p>Short sprays of white flowers grow from the twisting trunks. Overhead, clusters hang up to <b>50 cm</b> below the <b>3 m</b> trellis, leaving <b>2.5 m</b> clear above the walk. Walk past the holly before turning left to find the way in.</p></div>
+</div>
+<footer><span>Planting study · Dimensions in metres</span><a href="index.html#garden">District plan →</a></footer>
+</main>
+<dialog aria-labelledby="largerTitle"><form method="dialog"><h2 id="largerTitle"></h2><button aria-label="Close">×</button></form>
+<svg id="enlarged" aria-hidden="true"></svg><p></p></dialog>
+<script src="drawing.js"></script>
+<script src="district.js"></script>
+<script src="rooms.js"></script>
+<script src="planting.js"></script>
+</html>

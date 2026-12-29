@@ -41,7 +41,9 @@ function openSurvey(){
     ['gastrain','Gas freight',489,-31,-22,199,3,0],
     ['rimtrain','Beyond the rim',16,...windowAt(10,-6,14)],
     ['inbound','From the shed',61,...windowAt(10,-6,14)],
-    ['timetable','Departures',86,-20.15,3.8,0,4]
+    ['timetable','Departures',86,-20.15,3.8,0,4],
+    ['tunnel','South tunnel',132,-21.4,12.6,176.4,-3.3],
+    ['guards','West passage',73,-21.2,1.1,6.55,-8.5]
   ];
   const railTour=railViews.some(([name])=>name===surveyName);
   const fieldTour=surveyName==='tanker';
@@ -59,7 +61,60 @@ function openSurvey(){
     ['wax','From the stair',-12.3,-43.05,188,-8],
     ['barend','Facing the bar',-13.6,-33,329,-8]
   ];
-  const views=surveyName==='koi' ? [
+  const views=surveyName==='fronds' ? [
+    ['fronds','By the fern table',26.5,-29.47,325,-19],
+    ['leaflets','From the path',29.24,-30.04,59,-22]
+  ] : surveyName==='roses' ? [
+    ['roses','Four roses',43.66,-13.7,251,-11],
+    ['crimson','Crimson',45.13,-14,238,-17],
+    ['white','White',47.33,-12.58,315,-21],
+    ['pink','Pink',47.77,-11.55,283,-29],
+    ['yellow','Yellow',46.74,-12.06,161,-26]
+  ] : surveyName==='kitchen' ? [
+    ['kitchen','Kitchen garden',29.5,-6.52,180,-10],
+    ['herbs','Mint and rosemary',27.2,-4.8,146,-27],
+    ['jalapenos','Jalapeños',27.2,-2.14,235,-24],
+    ['tomatoes','Tomatoes',29.4,-1.34,135,2],
+    ['raspberries','Raspberries',29.4,-3.66,220,-12],
+    ['beans','Runner beans',31.6,-1.47,127,7],
+    ['potatoes','Potatoes',31.6,-4.7,210,-28],
+    ['lawnedge','Along the lawn',23.32,-6.57,338,-19],
+    ['westedge','By the trellis',17.04,-14.5,171,-12]
+  ] : surveyName==='japan' ? [
+    ['japan','Japanese garden',40.66,-26.85,328,1],
+    ['pads','Giant water lilies',37.52,-28.43,356,-22],
+    ['bamboo','Through the bamboo',35.26,-34.24,255,-6],
+    ['maple','Beneath the maple',41.74,-33.5,238,25],
+    ['stones','Sand and stone',42.46,-25.13,319,-10],
+    ['azalea','White azaleas',49.05,-25.03,35,-22],
+    ['across','Along the pool',43.44,-22.87,340,-4]
+  ] : surveyName==='laurel' ? [
+    ['laurel','Cherry laurel',24.32,-27.3,343,9],
+    ['spikes','New leaves',23.69,-31.44,302,9],
+    ['ivy','Devil’s ivy',29.24,-31.32,9,1],
+    ['trail','Trailing stems',30.05,-34.53,71,10],
+    ['across','Across the table',32.22,-32.96,74,1]
+  ] : surveyName==='country' ? [
+    ['country','Country garden',23.25,-25.72,47,-10],
+    ['join','Beside the holly',19.75,-21.6,56,-11],
+    ['mown','The mown path',17.81,-25.47,325,-13],
+    ['bells','Foxgloves',21.5,-29.65,66,-12],
+    ['fernend','Looking back',24.8,-30.46,92,-7],
+    ['oxeyes','Towards the fig',18.08,-25.55,229,-19]
+  ] : surveyName==='holly' ? [
+    ['holly','Past the holly',19.75,-20.3,96,-10],
+    ['behind','By the glass',14.12,-20.32,165,-11],
+    ['curl','Round the trunk',13.28,-17.24,238,-13],
+    ['inside','Into the hollow',14.34,-16.02,325,-7],
+    ['glimpse','Through the leaves',15.65,-17.8,263,22],
+    ['fork','The fork',16.32,-17.72,96,-12],
+    ['tree','From the lawn',23.6,-17,84,15]
+  ] : surveyName==='wisteria' ? [
+    ['wisteria','West walk',20.94,-4.55,9,5],
+    ['canopy','Under the flowers',19.85,-11.2,0,45],
+    ['trunk','Flowering shoots',22.25,-9.05,17,3],
+    ['back','Towards the entrance',19.6,-17.4,182,6]
+  ] : surveyName==='koi' ? [
     ['koi','At the surface',38.9,-28.31,355,-39],
     ['lilies','Under the lilies',37,-28.45,300,-25],
     ['seat','By the bench',40,-27.65,22,-26],
@@ -147,6 +202,8 @@ function openSurvey(){
     if(railTour){
       railReview=8*3600+40*60+railViews[i][2]-clock;
       if(key==='rimtrain' || key==='inbound')camera.zoom=2.6;
+      if(key==='tunnel')camera.zoom=camera.aspect<1?5.8:4.7;
+      if(key==='guards')camera.zoom=camera.aspect<1?2.75:2.1;
     }
     if(fieldTour){
       fieldStart=tankerViews[i][2]-clock;

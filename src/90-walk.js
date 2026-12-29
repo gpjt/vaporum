@@ -120,6 +120,23 @@ function installDebug() {
     },
     lockPhase, voiceBetween,
     sky: () => ({sun:sunlight.visible, glare:glare.visible}),
+    // Sample the whole width of the garden loop. Include the maximum
+    // horizontal and vertical displacement of the leaf shader.
+    gardenClearance(name,height) {
+      const {position:p,sway,spray}=scene.getObjectByName(name).geometry.attributes;
+      const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
+      curve.setAttribute('d',gardenPaths[0]);
+      const path=[],length=curve.getTotalLength();
+      for(let d=0;d<length;d+=.04)path.push(curve.getPointAtLength(d));
+      for(let i=0;i<p.count;i++){
+        // addCrown bends by at most .023 times the spray weight.
+        const f=sway?sway.getX(i):spray?.023*spray.getX(i):0;
+        if(p.getY(i)-.68*f>=height)continue;
+        const x=p.getX(i),z=p.getZ(i),r=mainWidth/2+1.4*f;
+        if(path.some(q=>(q.x-x)**2+(q.y-z)**2<r*r))return false;
+      }
+      return true;
+    },
     gardenLoop(reverse) {
       const curve=document.createElementNS('http://www.w3.org/2000/svg','path');
       curve.setAttribute('d',gardenPaths[0]);

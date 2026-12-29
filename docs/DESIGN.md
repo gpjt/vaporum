@@ -13,12 +13,13 @@ the rim from the Artemis Lounge.
 
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
-- Giles approved the [first garden walk](#the-glasshouse--scale-study).
-  Agree on species before detailing the planting. He is keen on plants
-  and wants visitors to recognise them at close quarters.
-- When Giles is home, add running animations for visitors. Indoors,
-  keep a familiar running motion with huge strides in lunar gravity.
-  Outside, try Apollo-style bunny hops in the pressure suit.
+- **Discuss the ferns with Giles before changing them.** Open
+  `?survey=fronds&leaves=still` for two fixed views of the same
+  plant by the table. The first shows the curled tip against a chair.
+- **On hold until custom avatars are ready.** Check how running
+  animations will work with custom avatars before building them.
+  Indoors, keep a familiar running motion with huge strides in lunar
+  gravity. Outside, try Apollo-style bunny hops in the pressure suit.
 - Check how smoothly the wider crater runs on a phone, especially
   looking back across the base from the west plain.
 - Try a conversation in the 30 m Artemis Lounge. Review the space
@@ -95,6 +96,134 @@ view from the Artemis Lounge in the portal picture.
 
 ## The glasshouse · scale study
 
+The [planting guide](plan/planting.html) shows ten stops around the
+glasshouse. Tap the numbers for details and the circular inset to
+enlarge them. Choose Map to hide the labels. The cutaway explores
+an 8 m holly with a walk-in hollow. On the west walk, the
+[white wisteria](plan/planting.html#wisteria) climbs four posts and
+spreads over the 3 m trellis. Allow 50 cm for hanging flowers across
+the whole arch, leaving 2.5 m of headroom. Short flowering shoots
+emerge at intervals along the trunks, the lowest ones facing the lawn.
+Giles approved the arch. It is part of the ordinary garden walk.
+The palms can give way as the remaining planting goes in.
+
+Open `?survey=wisteria` for the west approach, the view up into the
+flowers, one trunk and the reverse view towards the Water gallery.
+`src/42-wisteria.js` uses the garden's breeze for the compound leaves
+and hanging clusters. From (20.55, −6.8), yaw 8°, pitch 7° at 540 × 740,
+the arch took the view from 126 calls and 574,604 triangles to 128
+calls and 625,479 triangles. Check all four views and the clearance
+over the path with
+
+```
+npm run shot -- wisteria.json
+```
+
+**The hollow holly.** Giles approved the spiral entrance.
+One palm at (−17, −2) relative to the fig has given
+way to the holly at (−16.35, −0.8). Open `?survey=holly` and follow
+the worn grass round the north side towards the glass. The low
+branches spiral round the trunk, hiding the entrance from the main
+walk. Turn left with the trail. The fifth stop looks up at the fig
+through a gap above eye level. The last looks back from the lawn.
+`src/42-holly.js` draws four painted sprays with spiny, folded leaves
+and occasional red berries. They share the fig's breeze. The low
+branches and the trunk are solid. The walk tests include getting
+in and back out again, meeting the trunk and checking the old opening
+is closed. Check the seven stops, height and dome clearance with
+
+```
+npm run shot -- holly.json
+```
+
+**The country garden.** Giles approved the mown path and planting.
+Three palms on the north-west side have given
+way to tall grass, red poppies, oxeye daisies, buttercups, cornflowers
+and pink and white foxgloves. Follow the mown path from the holly
+through the flowers and back to the paving near the fern table.
+Leave the clearing by the glass for the laurel.
+
+Open `?survey=country` for six views. In `src/42-country.js` the grass
+and flowers follow the same curve as the mower. The taller spikes sway
+with the rest of the garden. From (23.25, −25.72), yaw 47°, pitch −10°
+at 600 × 720, the view stayed at 80 draw calls and went from 272,056
+to 309,292 triangles. Check the tour and dome clearance with
+
+```
+npm run shot -- country.json
+```
+
+**The fern table.** Giles approved the larger laurel and the ivy.
+Open `?survey=laurel` for the clearing at the end
+of the mown path. A single cherry laurel at (−5.9, −15.9) has pale
+new growth and white flower spikes. Its crown now reaches 5.7 m high
+and spreads about 4.1 m across the grass, twice the original height
+and half as wide again. Devil’s ivy climbs a coir pole at
+(−3.35, −18.3) and trails back down between the ferns. Keep the view
+across the table clear. The walk tests check the bush, the pole and
+the gap between them.
+
+`src/42-fern.js` paints both plants on one sheet. Each leaf bends along
+its midrib and moves in the same breeze as the fig. From (29.24, −31.32)
+at 25° yaw and 3° pitch, the 520 × 630 view went from 43 calls and
+216,492 triangles to 45 calls and 275,660 triangles. Check all five
+views, the dome and the space around the table with
+
+```
+npm run shot -- laurel.json
+```
+
+**Japanese garden.** Giles approved the level sand and denser bamboo.
+Open `?survey=japan` for seven views. Start
+by the pool bench, follow the bamboo behind the giant pads to the maple,
+then look across the water at the sand and along it from the east.
+The raised sand bed occupies the far bank between −50° and −28° in
+plan coordinates. The sand is level at 48 cm above the lawn. Three mossy
+rocks sit between white azaleas. Each bamboo grove has 48 stems in three
+staggered rows. The bed ends the walk along the glass on each side.
+Keep the inner shore open for the full length of the pool.
+
+`src/42-pool-bank.js` builds the bank and the two giant pads. They are
+1.7 m and 1.5 m across and drift with the smaller lilies. Leave open
+water around the koi's surfacing spot at (7.08, −12.94) relative to the
+fig. Check both the plants and the fish after changes to this bank.
+Looking across the sand from (42.46, −25.13), yaw 319°, pitch −10°
+at 600 × 440, the view went from 33 calls and 138,926 triangles to
+35 calls and 220,654 triangles.
+
+```
+npm run shot -- japan.json
+npm run shot -- koi.json
+```
+
+**Roses and kitchen garden.** Giles approved the four roses, the
+kitchen beds and the herb borders. The east palm has given way to four
+rose bushes. Enter from the bench and pick a way through the middle
+to the orchard table. The five stops at `?survey=roses` take in all
+four colours. The white bush stands tallest. `src/42-roses.js`
+builds the buds and open flowers one petal at a time.
+
+The nine stops at `?survey=kitchen` start between the two wire frames.
+From the water pipe eastwards the four beds hold mint and rosemary,
+jalapeños and tomatoes, raspberries and runner beans, then potatoes
+in a deeper tray. `src/42-kitchen.js` draws a shared sheet of leaves
+and flowers. The fruit, pods, canes and supports are solid shapes.
+The herbs also grow in low banks beside the west trellis and on the
+lawn. A second palm made room for the bank by the glass. Leave the
+gap between the mint and rosemary open for a walk towards the fig.
+
+At 540 × 420, the view from (44.1, −13.7), yaw 282°, pitch −16°,
+went from 73 calls and 520,525 triangles to 77 calls and 601,309.
+Looking down the middle aisle from (29.5, −5.55), yaw 180°,
+pitch −13°, it went from 292,812 to 346,616 triangles in 57 calls.
+
+```
+npm run shot -- roses.json
+npm run shot -- kitchen.json
+```
+
+### Earlier studies
+
 Giles approved the empty shell and the new tower position. The first
 planting experiment is a single Moreton Bay fig (*Ficus macrophylla*),
 inspired by the figueiras-da-Austrália in Lisbon's Jardim do Príncipe
@@ -151,7 +280,7 @@ red-and-white koi's visit. Shared visits use wall time.
 and table positions in step with `docs/plan/rooms.js`. The pool bench
 and inner bank leave room for two people to walk up to the water.
 The beds have 90 cm aisles. The old 17 m walk round the empty shell
-now meets a palm. The walking tests follow the new loop both ways and
+now meets the roses. The walking tests follow the new loop both ways and
 check two approaches at each table, the bench fronts and the inner
 circle. Check all ten stops in portrait with
 
@@ -327,15 +456,20 @@ The track runs north and south at x = −25. The two vestibules stop
 at z = 2 and 10. The line crosses the pedestrian underpass and
 disappears into the crater wall. The covered climb to the mare is
 implied. From Artemis, the same carriages emerge on the upper
-track and go into a train shed. The lower and upper tunnel mouths
-have nearly seven metres of visible lining and each shed has ten.
-Look for ribs and amber guide lights receding into the dark. Each
-car falls into shadow progressively, including its windows and
-destination blind. Clip the hidden ends just behind the linings.
-An eight-metre car can otherwise stick out of the blind end of
-the upper ramp when it changes level, visible from Artemis.
+track and go into a train shed. Each lower bore now runs 16.03 m
+into the hillside, from |z| = 69.97 to 86. The upper bores have
+6.9 m of lining and the sheds have ten. The tail lights linger
+after the cab falls into shadow. Clip the ends behind the linings
+and change elevation while the whole car is out of sight.
 Only the length in daylight casts a moving shadow. Keep the train
 out of the static shadow maps.
+
+Giles saw the previous shallow south tunnel from (−21.4, 4, 12.6),
+yaw 165°, and handrails crossing the track from (−21.2, 4, 1.1),
+yaw 16°. The last two [tour stops](LUNAR-LANDSCAPE.md#railway-tour)
+zoom in from those spots. Giles approved both fixes.
+The ramp guards stop at the bridge.
+The retaining walls and low lights continue underneath it.
 
 For now the railway is scenery. Visitors stay on the gallery side
 of the glass or outside the fence. The track is silent in vacuum.

@@ -13,13 +13,23 @@ const gardenPaths=[
 const lilyPool='M2.4 -14.5 C3 -18.3 8.8 -17 12 -13.4 S17.85 -6 15.6 -4.5 C12.3 -2.3 12.8 -6.6 10.7 -8.7 Q8.55 -12.18 4.8 -12.45 Q2.1 -13 2.4 -14.5Z';
 const gardenTables=[fernTable,orchardTable];
 const gardenBenches=[[...poolBench,40*PI/180],[...eastBench,PI/2]];
-const grove=[[-16,3,6.6],[-17,-2,5.3],[-14,-7,7.2],[-11,-11,6.2],
-  [-7.8,-14.5,5.5],[-8,-5.7,3.8],[-15,6.1,4.7],[16.4,4.8,4.45]];
+// West walk, in the same order as the posts in the planting study.
+const trellisPosts=[[-14.15,3.35],[-10.35,3.35],[-14.15,6.65],[-10.35,6.65]];
+const hollyCentre=[-16.35,-.8];
+const laurelCentre=[-5.9,-15.9],ivyPole=[-3.35,-18.3];
+const grove=[[-16,3,6.6],[-8,-5.7,3.8]];
+const roses=[[14,3.55],[15.98,3.37],[16.65,5.25],[14.56,5.86]];
+// Low broken drifts, leaving the gallery entrance and tea stop open.
+const herbBanks=[
+  [[-15.5,8],[-15.98,6.4],[-16.35,4.9]],
+  [[-8.86,8.25],[-8.4,7.23],[-7.65,6.41]],
+  [[-6.34,7.36],[-5.15,8.31]]
+];
 const fruitTrees=[[4.5,14.1],[7.2,13.4],[9.9,12.25],[5.2,16.9],[8.2,16],[11,14.66]];
 const foodRows=[-5.9,-3.7,-1.5,.7];
 // Bearing clockwise from north. Break the border at the doors and at
 // the east window, and leave the sightline across the water clear.
-const glassBorder=[[248,338],[339,366],[8,77],[100,115]].map(([from,to])=>{
+const glassBorder=[[248,262],[339,366],[8,15],[100,115],[76,80]].map(([from,to])=>{
   const roll=figRandom(from),row=[];
   for(let i=from;i<to;i+=2.6){
     const a=i*PI/180,d=18.94+roll()*.43;
@@ -27,8 +37,8 @@ const glassBorder=[[248,338],[339,366],[8,77],[100,115]].map(([from,to])=>{
   }
   return row;
 });
-const fernBeds=[[-5,-16.1],[-4.8,-14.2],[1.9,-17.8],[1.76,-15.7],[-2.8,-18.5],
-  [-15.6,-5],[-12.7,-10],[-17.7,1.3],[-9.6,-15.5],[14,12.1],[16.8,7.3],[16.9,9.3]];
+const fernBeds=[[-4.16,-17.26],[-4.45,-14.07],[1.9,-17.8],[1.76,-15.7],[-2.45,-18.99],
+  [-17.7,3.4],[14,12.1],[16.8,7.3],[16.9,9.3]];
 
 // Paint the paths into the same sheet as the lawn. A small mask keeps
 // grass out of the paving, including the junctions and seating bays.
@@ -161,11 +171,17 @@ function gardenPool(cx,cz){
   local(cx,4,cz,0,()=>{
     band([[.13,0],[.13,.37],[-.13,.37],[-.13,0]],teal);
     band([[.13,.34],[.17,.368],[.17,.425],[.14,.45],[-.14,.45],[-.17,.425],[-.17,.368],[-.13,.34]],ivory);
-    for(const [x,z] of [[4,-14.4],[5.3,-13.7],[6.3,-14.2],[11,-11.3],[13.2,-9.6],[14,-8.6],[14.5,-6.8],[9.4,-12.7],[7.7,-14.8]]){
+    for(const [x,z,r] of greatPads){
+      clumps.push([data.finish.length,x*.68+z*.95]);
+      greatLily(x,z,r);
+    }
+    for(const [x,z] of [[3.85,-14.32],[5.3,-13.76],[9.4,-12.7],[11,-11.3],[13.2,-9.6],[14,-8.6],[14.5,-6.8]]){
       clumps.push([data.finish.length,x*.68+z*.95]);
       for(let i=0;i<6;i++){
         const a=i*2.4,r=i===0?.37:.16+.12*roll(),d=i===0?0:.58+roll()*.24;
         const u=x+d*Math.cos(a),v=z+d*Math.sin(a);
+        if(greatPads.some(([px,pz,R])=>Math.hypot(u-px,v-pz)<R+r+.08))continue;
+        if(Math.hypot(u-7.08,v+12.94)<r+.78)continue;
         if(!surface.isPointInPath(outline,u,v) || shore.some(p=>(p.x-u)**2+(p.y-v)**2<(r+.15)**2))continue;
         local(u,.32+.012*roll(),v,roll()*TAU,()=>{
           stamp(new THREE.CircleGeometry(r*1.065,15),0x16483d,pose(.022,-.007,.014,-PI/2,0,0));

@@ -128,15 +128,17 @@ function railTunnel(z,y,direction,depth){
       box(0x323143,s*2.56,2.26,depth/2,.12,4.52,depth,2);
       box(0x443c44,s*2.29,.35,depth/2,.45,.46,depth,2);
     }
-    for(const [i,d] of [0,2.1,4.2,6.3,8.4].entries()){
+    const beams=[0x86818a,0x575361,0x484555,0x403d4d,0x363544,0x2d2c3b,0x242331,0x1b1925];
+    const lamps=[0xffcd6c,0xffbb4e,0xffab43,0xef9240,0xdf7835,0xb45630,0x853825,0x49252a];
+    for(const [i,beam] of beams.entries()){
+      const d=i*2.1,lamp=lamps[i];
       if(d>=depth)break;
-      const beam=[0x86818a,0x575361,0x403e4c,0x2d2c3b,0x242331][i];
-      const lamp=[0xffcd6c,0xe29d4a,0x995639,0x633829,0x472d28][i];
       box(beam,0,4.374,d,3.8,.21,.23,2);
       for(const s of [-1,1]){
         box(beam,s*2.393,2,d,.239,3.78,.23,2);
         box(beam,s*2.09,4.07,d,.24,1.005,.23,2,0,0,s*.784);
         box(lamp,s*2.18,2.99,d-.04,.225,.124,.23,2);
+        if(y===0)box(lamp,s*1.72,4.23,d-.08,.37,.11,.14,2);
       }
     }
   });
@@ -154,8 +156,9 @@ function railCar(car,offset,reverse=false){
   return (z,dir)=>{
     const centre=z+dir*offset,d=Math.abs(centre);
     // Hide the car only after the last four metres clear the back wall.
-    car.visible=d<81 || (d>90 && d<151);
-    car.position.set(-25,8.57*easeRange(81,90,d),centre);
+    const below=d<tunnelEnd+4;
+    car.visible=below || (d>91 && d<151);
+    car.position.set(-25,below?0:8.57,centre);
     car.rotation.y=(dir<0)!==reverse?PI:0;
   };
 }
@@ -167,14 +170,18 @@ function railLighting(shader){
     #include <project_vertex>`);
   shader.fragmentShader='varying float railZ;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
     float zRail=abs(railZ);
-    // A car is longer than the solid rock behind the lining. Clip
-    // the hidden end just beyond each back wall so it cannot poke
-    // out towards Artemis when the car changes levels.
-    if((zRail>76.8 && zRail<95.05) || zRail>145.65)discard;
-    float depth=max(min(zRail-69.97,102.-zRail),zRail-135.6);
-    float dark=smoothstep(-.25,2.1,depth);
+    // Clip the hidden ends behind the back walls, including the
+    // upper ramp as seen from Artemis.
+    if((zRail>${tunnelEnd+.03} && zRail<95.05) || zRail>145.65)discard;
+    bool lower=zRail<90.;
+    float depth=lower?zRail-${tunnelMouth}:max(102.-zRail,zRail-135.6);
+    // Let the lamps recede past a succession of ribs after the cab
+    // has gone into shadow. The upper bores have a shorter run.
+    float lit=${this.isMeshLambertMaterial?'float(lower && finishType==2.)':'0.'};
+    float dark=smoothstep(-.25,lower?3.7:2.1,depth)*(1.-lit*.82);
     outgoingLight*=mix(vec3(1.),vec3(.22,.25,.37),dark);
-    outgoingLight=mix(outgoingLight,vec3(.009,.006,.014),smoothstep(.85,6.6,depth));
+    float fade=lower?smoothstep(3.+lit*6.,${tunnelEnd-tunnelMouth-.25},depth):smoothstep(.85,6.6,depth);
+    outgoingLight=mix(outgoingLight,vec3(.005,.004,.01),fade);
     #include <opaque_fragment>`);
 }
 
@@ -190,6 +197,10 @@ function trainShade(){
     shader.fragmentShader='uniform vec3 consist; uniform vec2 castSlope;\n'+
       shader.fragmentShader.replace('#include <opaque_fragment>',`
         float trackX=p.x+25., trackZ=p.z-consist.x;
+        if(abs(trackX)<2.06 && p.y<.34 && abs(p.z)<90.){
+          float depth=smoothstep(${tunnelMouth},${tunnelEnd}.0,abs(p.z));
+          outgoingLight=mix(outgoingLight,vec3(.005,.004,.01),depth);
+        }
         if(trackX > -2. && trackX < 21. && abs(trackZ)<32. && finishType!=2.){
           float upper=step(90.,abs(p.z));
           float height=consist.z+upper*8.57-p.y;

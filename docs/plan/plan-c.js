@@ -34,7 +34,7 @@ function plate(){
     cap:'03 / Botanical garden · '+(asBuilt?'Fig only':'First walk'),
     title:asBuilt?'Room beneath the branches':'A walk round the fig',
     intro:asBuilt?'Five aerial roots have reached the lawn. Follow the dotted circle between them and the trunk. The rust dashes mark the edges where walkers stop.':
-      'From the promenade, take the left fork through the palms to the lily pool. Come back through the orchard and follow the pipe to the water gallery. Or step onto the grass and walk between the roots.',
+      'From the promenade, take the left fork under the wisteria and past the holly to the lily pool. Come back through the orchard and follow the pipe to the water gallery. Or step onto the grass and walk between the roots.',
     dimension:'42 m across · 1,385 m² · deck +4 m',
     scale:7.92,unit:5,draw:()=>asBuilt?builtGarden:gardenArt,old:10,
     hint:'Green dashes trace the canopy overhead. Dots mark the walk on grass.'+(asBuilt?'':' Choose Fig only to lift off the proposed planting, paths and furniture.'),
@@ -46,13 +46,13 @@ function plate(){
       ['Water',-22,176,[-11,15.7],'Back by the tanks','Step through the south door and turn right into the water gallery. The two entrances share the same patch of lawn.','South door · 4 m opening']
     ]:[
       ['Fig',-157,-16,[0,0],'Among the roots','Keep the centre as open lawn. Five aerial roots frame the walk around the buttresses. The dotted circuit is already walkable.','About 34 m round on the grass'],
-      ['Palms',-146,-94,[-13.8,-7],'The shady way in','Try a stand of palms against the west glass. Keep their taller crowns in the gap between the fig and the dome.','West side · beyond the tea stop'],
+      ['Flowers',-146,-94,[-13.85,-9.41],'The country garden','Leave the paving by the holly and walk through poppies and foxgloves. The mown path curls back towards the fern table.','West side · beyond the tea stop'],
       ['Fern table',-45,-178,fernTable,'Tea beneath the ferns','A short spur leads off the north walk. Four chairs face inwards, with a glimpse of the pool through the fronds.','About '+metres(tableGap)+' from the orchard table'],
-      ['Lily pool',126,-144,poolBench,'By the water','Move the pool into the north-east crescent of open sky. Sit on the inner bank with the path behind you and look out across the lilies towards the crater wall.','Bench on the south-west bank'],
-      ['East glass',146,-23,eastBench,'The edge of the garden','Keep a gap in the planting and let the path run out to the east window. A bench faces the lunar surface.','About 3 m from the glass'],
+      ['Lily pool',126,-144,poolBench,'By the water','Watch the koi surface in the gap between the lilies. Across the pool, a red maple and two white azaleas frame the raked sand and mossy rocks.','Bench on the south-west bank'],
+      ['East glass',146,-23,eastBench,'The edge of the garden','The east bench faces the lunar surface. Walk south through four roses to the orchard table.','About 3 m from the glass'],
       ['Orchard table',135,118,orchardTable,'Tea by the orchard','The two tables sit on opposite sides of the garden. Step off the path here for a view back towards the tree, with the orchard at your shoulder.','Four chairs · 4.6 m clearing'],
       ['Fruit trees',64,172,[8.2,16],'Under the fruit trees','Try two short rows along the curve of the glass, within picking distance of the return path. Leave room to get between the trees.','Six small trees · south-east'],
-      ['Food beds',-58,180,[-3.6,15.22],'Lunch for the station','Four low hydroponic beds catch the light beyond the fig. Follow the gold pipe west to the water gallery.','Four beds · 4.5 m long']
+      ['Food beds',-58,180,[-3.6,15.22],'Lunch for the station','Mint, rosemary, jalapeños, tomatoes, raspberries, runner beans and potatoes grow in four beds. Follow the gold pipe west to the water gallery.','Four beds · 4.5 m long']
     ],
     cut:['West to east · garden elevation','The fig under glass',[-22.4,-24.5,44.8,31],sectionGarden,
       'The tallest leaves reach 18.4 m above the lawn, about 2.6 m below the top of the dome. The glasshouse overhangs its root chamber by 5 m on either side. The figures give the scale of the space beneath the branches.']

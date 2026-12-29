@@ -1,0 +1,14 @@
+{
+  "w":390,"h":700,"cfg":{"manual":true,"server":null,"survey":"laurel"},
+  "eval":[
+    {"js":"Array.from({length:5},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})","expect":[[24.32,-27.3,4],[23.69,-31.44,4],[29.24,-31.32,4],[30.05,-34.53,4],[32.22,-32.96,4]]},
+    {"js":"(()=>{const p=__dbg.scene.getObjectByName('Laurel and ivy').geometry.attributes.position; let top=0; for(let i=0;i<p.count;i++){top=Math.max(top,p.getY(i)); if(Math.hypot(p.getX(i),p.getY(i),p.getZ(i))>20.55 || Math.hypot(p.getX(i)+.8,p.getZ(i)+16.6)<1.9)return false} return top>5.6&&top<5.9})()","expect":true}
+  ],
+  "shots":[
+    {"walk":[24.32,-27.3],"yaw":343,"pitch":9,"ui":1,"out":"shots/fern-laurel.jpg"},
+    {"walk":[23.69,-31.44],"yaw":302,"pitch":9,"ui":0,"out":"shots/fern-spikes.jpg"},
+    {"walk":[29.24,-31.32],"yaw":9,"pitch":1,"ui":0,"out":"shots/fern-ivy.jpg"},
+    {"walk":[30.05,-34.53],"yaw":71,"pitch":10,"ui":0,"out":"shots/fern-trail.jpg"},
+    {"walk":[32.22,-32.96],"yaw":74,"pitch":1,"ui":0,"out":"shots/fern-across.jpg"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "w":390,"h":700,"cfg":{"manual":true,"server":null,"survey":"country"},
+  "eval":[
+    {"js":"Array.from({length:6},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})","expect":[[23.25,-25.72,4],[19.75,-21.6,4],[17.81,-25.47,4],[21.5,-29.65,4],[24.8,-30.46,4],[18.08,-25.55,4]]},
+    {"js":"['Country garden','Meadow grass'].every(name=>{const p=__dbg.scene.getObjectByName(name).geometry.attributes.position; for(let i=0;i<p.count;i++)if(!(Math.hypot(p.getX(i),p.getY(i),p.getZ(i))<20.55))return false; return true})","expect":true}
+  ],
+  "shots":[
+    {"walk":[23.25,-25.72],"yaw":47,"pitch":-10,"ui":1,"out":"shots/country-garden.jpg"},
+    {"walk":[19.75,-21.6],"yaw":56,"pitch":-11,"ui":0,"out":"shots/join-garden.jpg"},
+    {"walk":[17.81,-25.47],"yaw":325,"pitch":-13,"ui":0,"out":"shots/mown-garden.jpg"},
+    {"walk":[21.5,-29.65],"yaw":66,"pitch":-12,"ui":0,"out":"shots/bells-garden.jpg"},
+    {"walk":[24.8,-30.46],"yaw":92,"pitch":-7,"ui":0,"out":"shots/fernend-garden.jpg"},
+    {"walk":[18.08,-25.55],"yaw":229,"pitch":-19,"ui":0,"out":"shots/oxeyes-garden.jpg"}
+  ]
+}

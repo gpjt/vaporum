@@ -1,0 +1,13 @@
+{
+  "w":390,"h":700,"cfg":{"manual":true,"server":null,"survey":"wisteria"},
+  "eval":[
+    {"js":"Array.from({length:4},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})","expect":[[20.94,-4.55,4],[19.85,-11.2,4],[22.25,-9.05,4],[19.6,-17.4,4]]},
+    {"js":"__dbg.gardenClearance('White wisteria',2.5)","expect":true}
+  ],
+  "shots":[
+    {"walk":[20.94,-4.55],"yaw":9,"pitch":5,"out":"shots/west-walk.jpg"},
+    {"walk":[19.85,-11.2],"yaw":0,"pitch":45,"ui":0,"out":"shots/wist-canopy.jpg"},
+    {"walk":[22.25,-9.05],"yaw":17,"pitch":3,"ui":0,"out":"shots/wist-trunk.jpg"},
+    {"walk":[19.6,-17.4],"yaw":182,"pitch":6,"ui":0,"out":"shots/wist-return.jpg"}
+  ]
+}

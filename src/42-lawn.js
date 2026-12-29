@@ -47,14 +47,37 @@ function gardenLawn(base,radius,sprays,roots,roll){
       }
     }
     for(const [x,z,r] of roots)shade(x,z,r*1.46,.44);
+    // Break the trellis shadow into patches of light and leaf shade.
+    const speckle=figRandom(318);
+    for(const [x,z] of trellisPosts){
+      shade(x,z,.63,.74);
+      for(let i=0;i<58;i++){
+        const u=x+Math.sign(-12.25-x)*speckle()*2.2;
+        const v=z+Math.sign(5-z)*speckle()*2;
+        shade(u+.2,v-.16,.23+speckle()*.34,.104);
+      }
+    }
     for(const [x,z] of [...grove,...fruitTrees]){
       shade(x,z,2.1,.48);shade(x,z,.79,.69);
     }
+    for(const [x,z] of roses){
+      shade(x,z,1.21,.53);shade(x,z,.65,.82);
+      for(let j=0;j<20;j++){
+        const a=speckle()*TAU,r=.36+speckle()*.49;
+        c.fillStyle=j%3?'#83462255':'#52502b66';
+        c.beginPath();c.ellipse(x+r*Math.cos(a),z+r*Math.sin(a),.067,.023,a,0,TAU);c.fill();
+      }
+    }
+    for(const row of herbBanks)for(const [x,z] of row)shade(x,z,1.12,.7);
     for(const row of glassBorder)for(const [x,z] of row)shade(x,z,1.14,.59);
     for(const [x,z] of fernBeds)shade(x,z,1.81,.61);
+    shade(...laurelCentre,3.15,.68);shade(...laurelCentre,1.86,.74);
+    shade(...ivyPole,.98,.69);
     for(const [x,z,a] of gardenBenches)
       for(let j=-1;j<=1;j++)shade(x+j*.92*Math.cos(a),z+j*.92*Math.sin(a),1.25,.46);
     for(const x of foodRows)for(let j=-2;j<=2;j++)shade(x,15.58+j,1.59,.48);
+    hollyFloor(c,shade);
+    countryFloor(c,shade);
 
     // Short strokes following the lie of the grass. Raise a few into
     // little fans of blades, especially at the edges of the bare earth.

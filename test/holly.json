@@ -1,0 +1,16 @@
+{
+  "w":390,"h":700,"cfg":{"manual":true,"server":null,"survey":"holly"},
+  "eval":[
+    {"js":"Array.from({length:7},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})","expect":[[19.75,-20.3,4],[14.12,-20.32,4],[13.28,-17.24,4],[14.34,-16.02,4],[15.65,-17.8,4],[16.32,-17.72,4],[23.6,-17,4]]},
+    {"js":"(()=>{const tree=__dbg.scene.getObjectByName('Holly'),p=tree.geometry.attributes.position;let top=0;for(let i=0;i<p.count;i++){top=Math.max(top,p.getY(i));if(Math.hypot(p.getX(i)+tree.position.x-32,p.getY(i),p.getZ(i)+tree.position.z+17)>20.55)return false}return top>7.9&&top<8.1})()","expect":true}
+  ],
+  "shots":[
+    {"walk":[19.75,-20.3],"yaw":96,"pitch":-10,"ui":1,"out":"shots/holly-holly.jpg"},
+    {"walk":[14.12,-20.32],"yaw":165,"pitch":-11,"ui":0,"out":"shots/holly-behind.jpg"},
+    {"walk":[13.28,-17.24],"yaw":238,"pitch":-13,"ui":0,"out":"shots/holly-curl.jpg"},
+    {"walk":[14.34,-16.02],"yaw":325,"pitch":-7,"ui":0,"out":"shots/holly-inside.jpg"},
+    {"walk":[15.65,-17.8],"yaw":263,"pitch":22,"ui":0,"out":"shots/holly-glimpse.jpg"},
+    {"walk":[16.32,-17.72],"yaw":96,"pitch":-12,"ui":0,"out":"shots/holly-fork.jpg"},
+    {"walk":[23.6,-17],"yaw":84,"pitch":15,"ui":0,"out":"shots/holly-tree.jpg"}
+  ]
+}

@@ -1,7 +1,7 @@
 // Plant groups for a first walk round the garden. Work in metres from
 // the trunk. Batch the leaves by bed so each side can be culled together.
 function gardenPlanting(cx,cz){
-  const roll=figRandom(1979);
+  let roll=figRandom(1979);
   const pick=list=>list[Math.floor(roll()*list.length)];
   const out=(angle,r,h)=>V(r*Math.sin(angle),h,r*Math.cos(angle));
   const shadeGreens=[0x345f36,0x356f42,0x678739,0x568b49,0x42774c];
@@ -10,7 +10,7 @@ function gardenPlanting(cx,cz){
   let points=[],tones=[],flex=[],faces=[];
   // Give each blade or whole frond a rhythm of its own without changing
   // the sequence used to grow the plants. Longer leaves respond more slowly.
-  const breeze=figRandom(825);
+  let breeze=figRandom(825);
   let air,phase,rate;
   function rhythm(base,length){
     air=base.x*.76-base.z*.53;
@@ -201,22 +201,25 @@ function gardenPlanting(cx,cz){
         box(teal,x,.385,z,.94,.77,.24);
         box(ivory,x,.105,z,1.19,.21,.45);
       }
-      box(ivory,x,.8,15.58,1.29,.34,4.5);
+      // A deeper root zone for the potatoes, with the same picking height.
+      const depth=i===3?.64:.34;
+      box(ivory,x,.97-depth/2,15.58,1.29,depth,4.5);
       box(teal,x,.78,15.58,1.315,.096,4.52);
       box(0x294844,x,.976,15.58,1.16,.025,4.38);
       // Rest the rails on the tray at .97 m. Recess both ends a little
       // so the end grain and the face of the tray never share a plane.
       for(const s of [-1,1])box(sand,x+s*.61,1.0025,15.58,.075,.065,4.46);
-      for(let j=0;j<8;j++)for(const s of [-1,1]){
-        const z=13.7+j*.534,u=x+s*.28;
-        drum(0x94b2a1,u,1,z,.172,.07,.19,0,0,0,10);
-        const palette=[brightGreens,shadeGreens,[0x9c3e3b,0x773340,0xbd6d4d,0x846b42],brightGreens][i];
-        rosette(V(u,1.028,z),.17+.11*roll(),[.24,.47,.29,.34][i]+roll()*.12,14,palette);
+      if(i===3)box(0x5c402c,x,.994,15.58,1.16,.025,4.38);
+      else for(let j=0;j<8;j++){
+        const twin=i===0||i===1&&j<4;
+        for(const dx of twin?[-.246,.246]:[0])
+          drum(0x94b2a1,x+dx,1,13.7+j*.534,.172,.07,.19,0,0,0,10);
       }
       rod(gold,[x,.73,17.86],[x,.38,18.05],.067);
       drum(teal,x,.38,18.05,.14,.25);
       panel(teal,x,.805,13.305,.97,.277,.054,.047);
-      const label=sign('Bed 0'+(i+1),'HYDROPONICS','#176d69','#fff7cf',false);
+      const crops=['Mint & rosemary','Jalapeños & tomatoes','Raspberries & runner beans','Potatoes'];
+      const label=sign(crops[i],'BED 0'+(i+1)+'   /   HYDROPONICS','#176d69','#fff7cf',false);
       card(label,x,.805,13.27,.91,.209,PI);
     }
     rod(gold,[-5.96,.38,18.05],[.78,.38,18.05],.076);
@@ -228,21 +231,36 @@ function gardenPlanting(cx,cz){
   }
 
   local(cx,4,cz,0,()=>{
-    for(const p of grove.slice(0,7))palm(...p);
-    for(const p of fernBeds.slice(5,9))fern(...p);
+    // Keep the original seeds at the planting boundaries. Taking out
+    // a palm should not move the remaining trees or regrow the orchard.
+    palm(...grove[0]);
+    roll=figRandom(3538683346);breeze=figRandom(2564503369);
+    palm(...grove[1]);
+    roll=figRandom(2656087144);breeze=figRandom(3198416105);
+    fern(...fernBeds[5]);
     border(glassBorder[0]);
     finish('Palm walk');
+    roll=figRandom(781995189);breeze=figRandom(1672703569);
     for(const p of fernBeds.slice(0,5))fern(...p);
     border(glassBorder[1]);
     finish('Fern garden');
     border(glassBorder[2]);
+    border(glassBorder[4]);
+    japaneseGarden(cx,cz,blade);
     finish('Pool bank');
-    palm(...grove[7]);
-    for(const p of fernBeds.slice(9))fern(...p);
+    roll=figRandom(1911442269);breeze=figRandom(4256447721);
+    for(const p of fernBeds.slice(6))fern(...p);
     for(const p of fruitTrees)fruitTree(...p);
     border(glassBorder[3]);
     finish('Orchard');
     beds();
-    finish('Hydroponics');
+    kitchenGarden(cx,cz,out);
+    wisteria(cx,cz,{out,rhythm,vertex,faces,count:()=>points.length/3});
+    finish('White wisteria');
+    countryGarden(cx,cz,{out,rhythm,vertex,blade,faces,count:()=>points.length/3});
+    finish('Country garden');
+    fernCorner(cx,cz,out);
+    roseGarden(cx,cz,{out,rhythm,vertex,blade,faces,count:()=>points.length/3});
+    finish('Rose garden');
   });
 }

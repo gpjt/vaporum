@@ -1,0 +1,32 @@
+{
+  "w": 390,
+  "h": 660,
+  "cfg": {
+    "manual": true,
+    "server": null,
+    "survey": "roses"
+  },
+  "shots": [
+    {"walk":[43.66,-13.7],"yaw":251,"pitch":-11,"ui":1,"out":"shots/roses-0.jpg"},
+    {"walk":[45.13,-14],"yaw":238,"pitch":-17,"ui":0,"out":"shots/roses-1.jpg"},
+    {"walk":[47.33,-12.58],"yaw":315,"pitch":-21,"ui":0,"out":"shots/roses-2.jpg"},
+    {"walk":[47.77,-11.55],"yaw":283,"pitch":-29,"ui":0,"out":"shots/roses-3.jpg"},
+    {"walk":[46.74,-12.06],"yaw":161,"pitch":-26,"ui":0,"out":"shots/roses-4.jpg"}
+  ],
+  "eval": [
+    {
+      "js": "Array.from({length:5},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})",
+      "expect": [
+        [43.66,-13.7,4],
+        [45.13,-14,4],
+        [47.33,-12.58,4],
+        [47.77,-11.55,4],
+        [46.74,-12.06,4]
+      ]
+    },
+    {
+      "js": "__dbg.gardenClearance('Rose garden',2)",
+      "expect": true
+    }
+  ]
+}

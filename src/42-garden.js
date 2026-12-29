@@ -82,6 +82,7 @@ function garden(){
   gardenSeats(cx,cz);
   gardenPool(cx,cz);
   gardenPlanting(cx,cz);
+  gardenHolly(cx,cz);
   interior=false;
   seed=savedSeed;
 }

@@ -1,0 +1,44 @@
+{
+  "w": 390,
+  "h": 660,
+  "cfg": {
+    "manual": true,
+    "server": null,
+    "survey": "kitchen"
+  },
+  "shots": [
+    {"walk":[29.5,-6.52],"yaw":180,"pitch":-10,"ui":1,"out":"shots/kitchen-0.jpg"},
+    {"walk":[27.2,-4.8],"yaw":146,"pitch":-27,"ui":0,"out":"shots/kitchen-1.jpg"},
+    {"walk":[27.2,-2.14],"yaw":235,"pitch":-24,"ui":0,"out":"shots/kitchen-2.jpg"},
+    {"walk":[29.4,-1.34],"yaw":135,"pitch":2,"ui":0,"out":"shots/kitchen-3.jpg"},
+    {"walk":[29.4,-3.66],"yaw":220,"pitch":-12,"ui":0,"out":"shots/kitchen-4.jpg"},
+    {"walk":[31.6,-1.47],"yaw":127,"pitch":7,"ui":0,"out":"shots/kitchen-5.jpg"},
+    {"walk":[31.6,-4.7],"yaw":210,"pitch":-28,"ui":0,"out":"shots/kitchen-6.jpg"},
+    {"walk":[23.32,-6.57],"yaw":338,"pitch":-19,"ui":0,"out":"shots/kitchen-7.jpg"},
+    {"walk":[17.04,-14.5],"yaw":171,"pitch":-12,"ui":0,"out":"shots/kitchen-8.jpg"}
+  ],
+  "eval": [
+    {
+      "js": "Array.from({length:9},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})",
+      "expect": [
+        [29.5,-6.52,4],
+        [27.2,-4.8,4],
+        [27.2,-2.14,4],
+        [29.4,-1.34,4],
+        [29.4,-3.66,4],
+        [31.6,-1.47,4],
+        [31.6,-4.7,4],
+        [23.32,-6.57,4],
+        [17.04,-14.5,4]
+      ]
+    },
+    {
+      "js": "__dbg.gardenClearance('Mint and rosemary',2)",
+      "expect": true
+    },
+    {
+      "js": "__dbg.gardenClearance('Kitchen crops',2)",
+      "expect": true
+    }
+  ]
+}

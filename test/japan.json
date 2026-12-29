@@ -1,0 +1,40 @@
+{
+  "w": 390,
+  "h": 680,
+  "cfg": {
+    "manual": true,
+    "server": null,
+    "survey": "japan"
+  },
+  "shots": [
+    {"walk":[40.66,-26.85],"yaw":328,"pitch":1,"ui":1,"out":"shots/japan-0.jpg"},
+    {"walk":[37.52,-28.43],"yaw":356,"pitch":-22,"ui":0,"out":"shots/japan-1.jpg"},
+    {"walk":[35.26,-34.24],"yaw":255,"pitch":-6,"ui":0,"out":"shots/japan-2.jpg"},
+    {"walk":[41.74,-33.5],"yaw":238,"pitch":25,"ui":0,"out":"shots/japan-3.jpg"},
+    {"walk":[42.46,-25.13],"yaw":319,"pitch":-10,"ui":0,"out":"shots/japan-4.jpg"},
+    {"walk":[49.05,-25.03],"yaw":35,"pitch":-22,"ui":0,"out":"shots/japan-5.jpg"},
+    {"walk":[43.44,-22.87],"yaw":340,"pitch":-4,"ui":0,"out":"shots/japan-6.jpg"}
+  ],
+  "eval": [
+    {
+      "js": "Array.from({length:7},()=>{const {x,z,gy}=__dbg.P; document.getElementById('surveyNext').click(); return [x,z,gy]})",
+      "expect": [
+        [40.66,-26.85,4],
+        [37.52,-28.43,4],
+        [35.26,-34.24,4],
+        [41.74,-33.5,4],
+        [42.46,-25.13,4],
+        [49.05,-25.03,4],
+        [43.44,-22.87,4]
+      ]
+    },
+    {
+      "js": "(()=>{const p=__dbg.scene.getObjectByName('Raked sand').geometry.attributes.position; for(let i=0;i<p.count;i++)if(Math.abs(p.getY(i)-.48)>.00001)return false;return true})()",
+      "expect": true
+    },
+    {
+      "js": "['Maple and azaleas','Pool bank','Raked sand'].map(n=>{const p=__dbg.scene.getObjectByName(n).geometry.attributes.position;let d=0;for(let i=0;i<p.count;i++)d=Math.max(d,Math.hypot(p.getX(i),p.getY(i),p.getZ(i)));return d}).every(d=>d<20.55)",
+      "expect": true
+    }
+  ]
+}
