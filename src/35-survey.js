@@ -134,8 +134,16 @@ function openSurvey(){
     ['trace','Flow recorder',4.23,3.65,180,-16],
     ['vessels','Outside',11,12.32,0,16,0]
   ];
+  const towerViews=[
+    ['tower','Road to Artemis',17,-44,97,17,0],
+    ['footing','Deck services',-.5,-42.5,101,2,0],
+    ['braces','Under the lounge',0,-51,141,39,0],
+    ['collar','The sunlit side',-13,-47,220,51,0],
+    ['underdeck','From the north',-4,-59,167,25,0]
+  ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
+  const views=towerViews.some(([name])=>name===surveyName)?towerViews:
+    platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
     hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
     : surveyName==='telescope' ? [

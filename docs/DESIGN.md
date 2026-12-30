@@ -11,11 +11,13 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- After the [air recovery plant](#air-recovery), continue the surface
-  walk at the foot of the Artemis tower. Look at the joint with the
-  lounge and the bare end of the service road. Then try a freight
-  handling area at the Arrivals end. Preserve the open view through
-  the legs and the name on the sunlit south wall.
+- After reviewing the [tower footing](#tower-footing), consider a
+  yellow maintenance gondola on a circular rail under the rim of the
+  lounge. Suited engineers could use it to inspect the glazing. The
+  service road could end at its docking point with a turning area,
+  a locker and a rack of spare curved panes.
+- Then try a freight handling area at the Arrivals end. Preserve the
+  open view through the legs and the name on the sunlit south wall.
 - Keep the west plain open. Consider a small scientific installation
   close to the rim for walkers who go that far.
 - Decide whether the separation works need more activity. Giles
@@ -551,6 +553,21 @@ At z = −32 m, before reaching the tower, head west down the slope
 signed **West plain**. Two 10 m ramps descend to an 8 m crossing
 at −3.3 m. It stays in vacuum. The open ground on either side lets
 a group see who is approaching. It gives no guarantee of privacy.
+
+### Tower footing
+
+Follow the service road at `?survey=tower`. The curved sign shares
+the crescent and lettering over the bar. Below it, the deck services
+hatch faces the road. Two pairs of insulated pipes rise from the
+flared skirt to the collar 9 m up. The 24 anchor bolts sit inside a
+4.62 m radius. A walking route checks a full circuit at 5.25 m,
+including the gap between the footing and the promenade supports.
+
+Look up at `?survey=braces` to see eight swept buttresses carrying
+the lounge. Each has two rounded triangular openings. The curved
+panels between them carry small warm work lights. The five stops
+also take in the hatch up close, the sunlit collar and the view
+from the north.
 
 ## Artemis Lounge · first walkable study
 

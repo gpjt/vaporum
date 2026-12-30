@@ -309,6 +309,18 @@ function artemis(cx,cz,hole){
   seed=oldSeed;
 }
 
+// The crescent over the bar also marks the outside of the tower.
+const artemisLettering=sheet(1024,176,(c,w,h)=>{
+  c.fillStyle='#422439';c.fillRect(0,0,w,h);
+  c.fillStyle='#ffbd48';c.beginPath();c.arc(94,88,69,0,TAU);c.fill();
+  c.fillStyle='#422439';c.beginPath();c.arc(121,69,64,0,TAU);c.fill();
+  c.fillStyle='#fff4c4';
+  c.font='italic 900 133px Arial,sans-serif';
+  c.letterSpacing='23px';
+  c.fillText('ARTEMIS',194,136,821);
+  c.fillStyle='#f65e2c';c.beginPath();c.arc(128,87,15,0,TAU);c.fill();
+});
+
 // A continuous back bar around the closed side of the spiral.
 // The opening from the stair is on the north-west side of the room.
 function artemisBar({band,curve,arcAt,point,postAt,stopArc,pedestalAt,coffee,contact}){
@@ -356,19 +368,9 @@ function artemisBar({band,curve,arcAt,point,postAt,stopArc,pedestalAt,coffee,con
   }
   flush(false);
 
-  const lettering=sheet(1024,176,(c,w,h)=>{
-    c.fillStyle='#422439';c.fillRect(0,0,w,h);
-    c.fillStyle='#ffbd48';c.beginPath();c.arc(94,88,69,0,TAU);c.fill();
-    c.fillStyle='#422439';c.beginPath();c.arc(121,69,64,0,TAU);c.fill();
-    c.fillStyle='#fff4c4';
-    c.font='italic 900 133px Arial,sans-serif';
-    c.letterSpacing='23px';
-    c.fillText('ARTEMIS',194,136,821);
-    c.fillStyle='#f65e2c';c.beginPath();c.arc(128,87,15,0,TAU);c.fill();
-  });
   for(const a of [-28.5,31,97])arcAt(a,6.101,()=>{
     box(plum,0,2.83,-.13,3.41,.56,.27);
-    card(lettering,0,2.83,.009,3.29,.544);
+    card(artemisLettering,0,2.83,.009,3.29,.544);
   });
   const enamel=[0x26847a,0xe34921,0xf2a120,0x542d4c,0x36799a,0xe7d59b];
   // Bands of coloured glass in warm pools of light. Three shelf heights.

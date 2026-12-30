@@ -837,6 +837,16 @@ uses what an earlier one defines.
 - `src/41-routes.js` builds the tower, ramp and airlock.
   The surface, deck and lounge overlap in plan. Use the optional
   height limit in Places and test walks to reach a lower floor.
+  Keep the collar in `src/41-tower.js` hollow for the spiral stair.
+  Match the buttresses to the underside of `shell` in `src/43-artemis.js`.
+  Check the circuit around the footing with the walking tests. See
+  `?survey=tower` for the five surface views, or include the stair
+  and matching sign above the bar with
+
+  ```
+  npm run shot -- tower.json
+  ```
+
 - `src/26-print.js` switches the study between Painted (default) and
   Original (`c8bf208`). Both live and test frames use `renderStudy()`.
   Keep the paper and brush textures anchored to the scene. The owner

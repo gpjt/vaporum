@@ -47,6 +47,7 @@ function tower(){
   for(const y of [3.47,8.25,12.76])hoop(red,cx,y,cz,r,.16,PI/2);
   drum(sand,cx,9.46,cz,1,11.02);
   flush(); // The entire shaft casts a shadow, including the entrance.
+  towerStructure(cx,cz);
   interior=true;
   legend('Artemis  →','LOUNGE   /   +15 M',cx,5.87,cz+1.03,0,1.65);
   // One continuous landing at each end. Match the upper ring's radius

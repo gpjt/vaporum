@@ -125,6 +125,8 @@
 {"js": "['return to lock',__dbg.walk([-2, -14],[-15, -14],2.7,0)]", "expect": ["return to lock", {"reached": true}]},
 {"js": "['ramp sides',__dbg.walk([-15, -5],[-10, -5])]", "expect": ["ramp sides", {"reached": false}]},
 {"js": "['outside pillar',__dbg.walk([-10.26, -14],[-10.26, -10],2.7,0)]", "expect": ["outside pillar", {"reached": false}]},
+{"js":"['Artemis anchor ring',__dbg.walk([5,-41],[-8,-41],2.7,0)]","expect":["Artemis anchor ring",{"reached":false,"x":-3,"y":0}]},
+{"js":"['around the tower footing',__dbg.trace(Array.from({length:65},(_,i)=>[-8+5.25*Math.cos(i*Math.PI/32),-41+5.25*Math.sin(i*Math.PI/32)]),0)]","expect":["around the tower footing",{"stopped":null,"x":-2.75,"y":0,"z":-41}]},
 {"js": "['tower base',__dbg.walk([-8, -14],[-8, -41],2.7,0)]", "expect": ["tower base", {"reached": false}]},
 {"js": "['rover',__dbg.walk([20, 15],[25, 15])]", "expect": ["rover", {"reached": false}]},
 {"js": "['water tanks',__dbg.walk([11, 12],[11, 7])]", "expect": ["water tanks", {"reached": false}]},

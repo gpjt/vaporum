@@ -1,0 +1,13 @@
+{"w":864,"h":540,"cfg":{"manual":true,"server":null,"survey":"tower"},
+ "eval":[
+   {"js":"Array.from({length:5},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[0,0,0,0,0]}
+ ],
+ "shots":[
+  {"walk":[17,-44],"under":0,"yaw":97,"pitch":17,"ui":0,"out":"shots/tower-road.jpg"},
+  {"walk":[0,-51],"under":0,"yaw":141,"pitch":39,"ui":0,"out":"shots/tower-ribs.jpg"},
+  {"walk":[-4,-59],"under":0,"yaw":167,"pitch":25,"ui":0,"out":"shots/tower-north.jpg"},
+  {"walk":[-0.5,-42.5],"under":0,"yaw":101,"pitch":2,"ui":0,"out":"shots/tower-hatch.jpg"},
+  {"walk":[-13,-47],"under":0,"yaw":220,"pitch":51,"ui":0,"out":"shots/tower-west.jpg"},
+  {"walk":[-8,-34],"under":5,"yaw":0,"pitch":11,"ui":0,"out":"shots/tower-stair.jpg"},
+  {"walk":[3.6,-34.05],"under":15,"yaw":59,"pitch":-7,"ui":0,"out":"shots/tower-bar.jpg"}
+]}
