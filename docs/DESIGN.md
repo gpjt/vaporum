@@ -1365,6 +1365,14 @@ npm run shot -- earth.json
   through the airlock change. Watchers see the anonymous colours the
   server assigns them. See `src/79-cast.js`, `src/79-suits.js` and
   `src/80-visitors.js`.
+- The view follows the build other people see. Violet sees from
+  about 1.52 m and Amber from 1.69 m. The head scales more gently
+  than the body. Use the resting pose so the camera stays steady
+  through the figure's breathing and stride. The view eases to the
+  visor when the suit goes on, even if the visitor stands still.
+  A watcher starts at the middle build's eye height. The two-browser
+  check in `test/eyes.cjs` puts Violet and Amber two metres apart
+  across the conversation pit and on the surface.
 - Use `?avatars=1` for the temporary solo viewer. Pick a colour and
   switch between Interior and Surface. Each setting starts with its
   usual outfit. Suit swaps outfits without moving the camera to the

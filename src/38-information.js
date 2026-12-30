@@ -6,6 +6,7 @@ const deskView = new Map([
   ['tea',[4.06,18.58,4,-17]]
 ]).get(new URLSearchParams(location.search).get('desk'));
 
+const headPivot=1.535;
 function travellerRig(x,z,yaw) {
   // Attach each painted batch in its original pose. All the moving joints
   // are measured from the floor, in metres, with +z in the direction they face.
@@ -19,7 +20,7 @@ function travellerRig(x,z,yaw) {
   root.rotation.y=yaw;
   const pelvis=joint(root,0,1.02,0), hips=joint(pelvis,0,-1.02,0);
   const waist=joint(root,0,1.02,0), body=joint(waist,0,-1.02,0);
-  const head=joint(body,0,1.535,0), eyes=joint(head,0,.070,0);
+  const head=joint(body,0,headPivot,0), eyes=joint(head,0,.070,0);
   const free=joint(body,-.197,1.35,0);
   const upper=joint(body,0,0,0), lower=joint(body,0,0,0);
   const cup=joint(body,.046,1.261,.265); // near edge of the rim

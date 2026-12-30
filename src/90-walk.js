@@ -34,7 +34,7 @@ wwwadIcon($('placesBtn'), 'places'); wwwadIcon($('fsBtn'), 'fullscreen');
 
 const walker = wwwadWalk({
   view: canvas, camera, colliders, floors, reduced: REDUCED, test: !!TEST,
-  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: 1.68 }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
+  body: { radius: 0.38, step: 0.5, drop: 0.95, eye: standingEyes() }, speed: { walk: 2.7, run: 5.6 },       // run must not be more than max_speed in place.json
   start: { x: PLACES[0][1], z: PLACES[0][2], yaw: PLACES[0][3] * PI / 180 },       // where the body is before anyone has entered: the first place (whose heading is in degrees; this one is in radians)
   ground: (x, z, y) => groundAt(x, z, y),
   places: PLACES, offMenu: OFF_MENU,
@@ -59,6 +59,7 @@ function update(dt) {
   clock += dt;
   for (const fn of animated) fn(clock, dt);
   if (walker.mode !== 'walk') return;
+  if(net.drawnAs && viewingInSuit!==needsSuit(P.x,P.gy,P.z)) visitorEyes(net.drawnAs);
   walker.step(dt);                                         // move the body, and put the camera in its head
   if(followFlight)trackFerry();
   scopeFrame();

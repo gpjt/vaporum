@@ -14,6 +14,7 @@ function profile(c,rings,f=0,n=16,half=false) {
   geo.setIndex(ix);geo.computeVertexNormals();
   stamp(geo,c,new THREE.Matrix4(),f);
 }
+const faceHeight=1.606, pupilOffset=.001;
 function face(dark,rig,style) {
   const skin=style?.skin ?? (dark?0xa35d40:0xf0af85), tint=style?.tint ?? (dark?0x743c32:0xae6041);
   const hair=style?.hair ?? (dark?0x261922:0x502922), gleam=style?.gleam ?? (dark?0x43252a:0x783c25);
@@ -64,7 +65,7 @@ function face(dark,rig,style) {
     }
   }
   rig.head.attach(flush(false));
-  for(const s of [-1,1]) local(s*.035,.001,.087,s*.41,()=>{
+  for(const s of [-1,1]) local(s*.035,pupilOffset,.087,s*.41,()=>{
     oval(0xffefcf,0,0,.003,.018,.0064,.004);
     oval(hair,-.001,0,.007,.0065,.0067,.002);
     oval(bone,-.003,.002,.009,.0016,.0015,.001,2);
@@ -124,7 +125,7 @@ function traveller(x,z,yaw,dark,rig){
     box(ivory,-.121,1.333,.111,.072,.044,.014);
     box(navy,-.121,1.328,.12,.064,.012,.004);
     rig.body.attach(flush(false));
-    local(0,1.606,.018,0,()=>face(dark,rig,style));
+    local(0,faceHeight,.018,0,()=>face(dark,rig,style));
     for(const s of [-1,1]){
       const bent=s===1 && !style;
       const a=[s*.197,1.35,0], b=bent?[.247,1.09,.01]:[s*.238,1.086,-.023];

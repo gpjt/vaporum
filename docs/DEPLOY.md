@@ -4,9 +4,10 @@ The public site is `https://vaporum.gpjt.dev`. Giles runs the commands
 on an existing WWWAD server. Keep Vivian's watcher preview separate.
 The shared nginx listens on port 80, includes `/etc/nginx/wwwad/*.conf`
 and sits behind the HTTPS front end. Install only Vaporum's server
-block. The existing `wwwad` account and shared allowlist stay in place.
+block. Use the existing `wwwad` account and shared email blocklist.
+For the first upgrade from the allowlist, see [Opening Vaporum](#opening-vaporum).
 For the common proxy settings see the pinned
-[core deployment guide](https://github.com/gpjt/wwwad-core/blob/a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e/docs/DEPLOY.md).
+[core deployment guide](https://github.com/gpjt/wwwad-core/blob/55b4e5f5660ba9318c991cd73321fce14f0b316d8e533161c8a7ff745c6e9545/docs/DEPLOY.md).
 
 ## Checking the shared host
 
@@ -19,7 +20,7 @@ id wwwad
 node --version; npm --version; uv --version; git --version; nginx -v
 ls -l /opt/ /etc/nginx/wwwad/
 grep -H -E 'listen|server_name|proxy_pass|location|alias' /etc/nginx/wwwad/*.conf
-sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_ALLOWED_BOTS|WWWAD_SERVE_STATIC)=" /etc/wwwad/*.env'
+sudo sh -c 'ls -l /etc/wwwad/; grep -H -E "^(PORT|WWWAD_PUBLIC_URL|WWWAD_ALLOWED_EMAILS|WWWAD_BLOCKED_EMAILS|WWWAD_ALLOWED_BOTS|WWWAD_SERVE_STATIC)=" /etc/wwwad/*.env'
 sudo nginx -T 2>/dev/null | grep -E '^\s*(include|listen)' | sort | uniq -c
 ```
 
@@ -50,14 +51,68 @@ you cannot see into the folder.
 | Service | `vaporum`, from `deploy/vaporum.service` |
 | Port | `127.0.0.1:8770` |
 | Settings | `/etc/wwwad/vaporum.env` |
-| Who may join in | `/etc/wwwad/allowed.txt` |
+| Who may join in | Any verified Google account except those in `/etc/wwwad/blocked.txt` |
 | nginx | `/etc/nginx/wwwad/vaporum.conf`, from `deploy/nginx.conf` |
 | Portal picture | `/opt/vaporum/static/pictures`, at `/static/pictures/` |
 | Station sounds | `/opt/vaporum/static/sounds`, at `/static/sounds/` |
 
 The service handles the page, Google sign-in, presence at `/ws` and
 voice at `/voice`. Both static directories are public. Keep keys, the
-allowlist and private reference files out of them.
+email lists and private reference files out of them.
+
+## Opening Vaporum
+
+On Virtua the blocklist already belongs to `root:wwwad` with mode 640.
+Leave both shared files intact. First build the page and install its
+matching server. An older server cannot use the new setting.
+
+```
+sudo -u wwwad test -r /etc/wwwad/blocked.txt &&
+sudo -u wwwad -H bash -c 'cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev'
+```
+
+After that succeeds, replace the single former setting and restart
+only Vaporum. Google sign-in needs exactly one of the two settings.
+The restart disconnects everyone briefly. Reload any page that was
+open before the update to pick up the new client.
+
+```
+F=/etc/wwwad/vaporum.env
+test "$(sudo grep -Ec '^WWWAD_(ALLOWED|BLOCKED)_EMAILS=' "$F")" = 1 &&
+sudo grep -qxF 'WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt' "$F" &&
+sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' "$F" &&
+sudo systemctl restart vaporum
+```
+
+Check the current invocation without printing visitors' addresses.
+Expect the blocklist confirmation and HTTP 200.
+
+```
+sudo journalctl -u vaporum "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value vaporum)" --no-pager |
+  grep -Fq 'anyone with a Google account may join in, but for those listed in /etc/wwwad/blocked.txt' &&
+  echo 'Shared blocklist active'
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8770/
+```
+
+Try a verified account outside the former allowlist. Check that it
+can join, chat and see another visitor. Custom avatars stay disabled.
+Anyone may watch. A blank blocklist excludes nobody. If the file
+becomes unreadable, nobody new can join.
+
+Changes to the list apply on the next connection to each site using
+it. Restarting a service ends all its current connections. Arrival logs
+include names and email addresses. Keep those logs private. See
+`node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, “Keeping someone
+out of an open site”.
+
+To restore the previous policy, including before rolling back to a
+server that predates blocklists, switch just Vaporum back.
+
+```
+sudo -u wwwad test -r /etc/wwwad/allowed.txt &&
+sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked\.txt$|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/vaporum.env &&
+sudo systemctl restart vaporum
+```
 
 ## Installing
 
@@ -145,7 +200,7 @@ npm run leftovers
    echo "WWWAD_GOOGLE_CLIENT_ID=$CID" | sudo tee -a $F > /dev/null
    echo "WWWAD_GOOGLE_CLIENT_SECRET=$CSECRET" | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
-   echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt" | sudo tee -a $F > /dev/null
    unset CID CSECRET
    sudo chown root:wwwad /etc/wwwad/vaporum.env
    sudo chmod 640 /etc/wwwad/vaporum.env
@@ -184,7 +239,7 @@ npm run leftovers
    echo "WWWAD_PUBLIC_URL=https://vaporum.gpjt.dev" | sudo tee -a $F > /dev/null
    sudo grep -E '^WWWAD_GOOGLE_CLIENT_(ID|SECRET)=' /etc/wwwad/othersite.env | sudo tee -a $F > /dev/null
    echo "WWWAD_SESSION_SECRET=$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" | sudo tee -a $F > /dev/null
-   echo "WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt" | sudo tee -a $F > /dev/null
+   echo "WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt" | sudo tee -a $F > /dev/null
    sudo chown root:wwwad $F
    sudo chmod 640 $F
    ```
@@ -201,7 +256,7 @@ npm run leftovers
 
    It should print six names (`PORT`, `WWWAD_PUBLIC_URL`,
    `WWWAD_GOOGLE_CLIENT_ID`, `WWWAD_GOOGLE_CLIENT_SECRET`,
-   `WWWAD_SESSION_SECRET`, `WWWAD_ALLOWED_EMAILS`), then `1`, then the
+   `WWWAD_SESSION_SECRET`, `WWWAD_BLOCKED_EMAILS`), then `1`, then the
    file as `-rw-r-----` and `root wwwad`. Add the seventh setting,
    `WWWAD_SERVE_STATIC=no`, after the nginx range checks below.
 
@@ -221,7 +276,7 @@ npm run leftovers
    anything: read in the same breath, the log stops at "Started".
 
    ```
-   sudo journalctl -u vaporum -n 20 --no-pager
+   sudo journalctl -u vaporum -n 20 --no-pager | grep -E 'listening on|serving /static/|no sign-in|anyone with a Google account'
    ```
 
    The log should say `listening on http://127.0.0.1:8770/` and should
@@ -357,7 +412,7 @@ sudo journalctl -u vaporum -n 50
 ## Updating
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev" &&
 sudo systemctl restart vaporum
 ```
 

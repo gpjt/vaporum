@@ -280,6 +280,21 @@ in the command that does not exist.
    chmod 600 ~/$WWWAD_SITE-allowed.txt
    ```
 
+   Alternatively, let any verified Google account join except those
+   listed in a blocklist. On an updated server, replace the allowlist
+   setting with this one. An empty file lets everyone in. Keep both
+   lists private, along with the server logs which now include the
+   email address behind each arrival.
+
+   ```
+   touch ~/$WWWAD_SITE-blocked.txt
+   chmod 600 ~/$WWWAD_SITE-blocked.txt
+   sed -i "s|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/home/$USER/$WWWAD_SITE-blocked.txt|" ~/$WWWAD_SITE.env
+   ```
+
+   Keep exactly one list setting. See “Keeping someone out of an
+   open site” in wwwad-core's `docs/SIGN-IN-SETUP.md`.
+
 4. **Restart the site** so that it reads the new settings:
 
    ```
@@ -291,8 +306,9 @@ in the command that does not exist.
 Gateway".** That is normal here, and passes by itself: wait, and load
 the page again.
 
-**To let someone else in later**, add their address to the same file
-and restart the site again, as in 4.
+**To let someone else in later**, add their address to the allowlist
+or remove it from the blocklist, depending on which file you chose.
+Restart the site again, as in 4.
 
 Then, in the browser: "Sign in with Google", "Join in", choose a name
 and a colour. Open the site in a second browser, or on a phone, sign

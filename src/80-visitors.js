@@ -85,11 +85,22 @@ function buildVisitors() {
   }
 }
 
+// Only an accepted colour changes the view. A suit change can happen
+// without moving, halfway through the airlock cycle.
+let viewingInSuit=false;
+function visitorEyes(drawn){
+  viewingInSuit=needsSuit(P.x,P.gy,P.z);
+  const {height}=visitorStyle(drawn.colour);
+  const eye=viewingInSuit ? visorHeight*height : standingEyes(height);
+  walker.setBody({eye:eye*drawn.s*drawn.tall});
+}
+
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
   url: surveyName || artemisView ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2,                     // clear the tallest helmet
   dress(v){ v.s=v.tall=1; },                              // the swatch supplies the build, independent of session id
+  worn(_figure,drawn){ visitorEyes(drawn); },
   me: () => [P.x, P.gy, P.z, P.yaw, P.pitch],              // where this visitor is: their feet, and the way they face
   draw: (list) => drawVisitors(list),
   labels: $('labels'), who: $('who'), nameBox: $('name'), swatchRow: $('swatches'), chat: $('chat'),       // the page's elements

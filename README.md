@@ -148,7 +148,11 @@ own scene. Until it loads, the doorway shows a sheet of light.
 
 ## Putting it on the internet
 
-Two ways, both with Google sign-in so that you choose who may join in:
+Both deployment guides cover Google sign-in. You can limit joining
+to listed accounts or let everyone with a verified Google account
+join except those on a blocklist. Anyone can watch. When someone
+joins, the server logs their chosen name and account email for
+moderation. Vaporum uses its six built-in figures.
 
 - `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
   `https://<your username>.pythonanywhere.com`. No machine, DNS or

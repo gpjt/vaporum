@@ -93,6 +93,12 @@ function visitorStride(gait,v,t){
   gait.twist=twist;
 }
 
+// Let the camera follow the standing figure, without copying its idle
+// sway or its lunar stride. The head scales less than the rest of the body.
+const restLift=.012;
+function standingEyes(height=1){
+  return (headPivot+restLift)*height+(faceHeight+pupilOffset-headPivot)*Math.sqrt(height);
+}
 function indoorVisitor(style){
   const rig=travellerRig(0,0,0);
   const {root,pelvis,waist,head,eyes,upper,free}=rig;
@@ -123,7 +129,7 @@ function indoorVisitor(style){
     if(phase!==lastPhase || walking!==lastWeight){
       for(const leg of legs) leg.setStep(walking);
       plantBoots(legs,visitorSteps,i,u,0,(i+u-.5)*.8);
-      pelvis.position.set(.015*support+.032*rest,1.02+.012*(1-walking)+walking*boundingRise(u),0);
+      pelvis.position.set(.015*support+.032*rest,1.02+restLift*(1-walking)+walking*boundingRise(u),0);
       pelvis.rotation.set(0,-.124*twist,.025*support+.033*rest,'YXZ');
       for(const leg of legs)leg.dress(pelvis);
       lastPhase=phase;

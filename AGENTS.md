@@ -75,7 +75,7 @@ top of the file).
   `textContent` to show them.
 - **Keys never go in the repository, in the page, or in a conversation
   with an agent**: Google's client secret, the session secret, bot
-  keys. Nor does the list of people allowed to join in. They live in
+  keys. Keep allowlists, blocklists and arrival logs private. They live in
   files on the machine, outside the repository (`docs/DEPLOY.md`,
   `docs/PYTHONANYWHERE.md`). The same goes for a PythonAnywhere API
   token. Do
@@ -163,6 +163,10 @@ The public address is `https://vaporum.gpjt.dev`. Giles chose nginx
 to serve both pictures and sounds, including partial downloads.
 Keep the aliases in `deploy/nginx.conf` in sync with `place.json`.
 Keep the private watcher preview separate from production.
+Giles chose open membership using the existing shared
+`WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` on Virtua. Never
+overwrite that file. Keep custom avatar uploads disabled until Giles
+asks to enable them. The arrival log now contains email addresses.
 
 ## Phone preview on Vivian
 
@@ -386,6 +390,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
 npm run test:presence    # two browsers and the real server: seeing each other, chat
+npm run test:eyes        # two builds in the pit and outside, suit changes, blocklist
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
 ```
@@ -878,6 +883,11 @@ uses what an earlier one defines.
 - `src/80-visitors.js` the outfit choice and the join to the shared
   visitors code. `src/81-wardrobe.js` is the temporary solo viewer at
   `?avatars=1`. It uses the same figures without connecting to presence.
+  Keep the view at the standing eyes or visor of the accepted build.
+  Core calls `dress` for the local visitor too, without a label or a
+  remote person. Use `worn` and `net.drawnAs` for changes, including
+  a suit switch while standing still. Keep the camera near plane at
+  0.1 m or less. Check both directions in `shots/eyes-*.jpg`.
 - `src/85-sound.js` the join to the shared voice chat and sound
   controls ("Voice", above).
 - `src/90-walk.js` the places, the join to the walking library, the

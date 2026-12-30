@@ -1,5 +1,6 @@
 // Pressure suits. Each part is shared by everyone outside, including
 // both legs of a suit. Only the bands take an individual colour.
+const visorHeight=1.608;
 function pressureSuits(){
   const batches=[], colour=new THREE.Color();
   function batch(name,paired=false,trim=false){
@@ -36,8 +37,8 @@ function pressureSuits(){
   for(let i=-1;i<=1;i++)box(i===0?red:gold,i*.059,1.208,.219,.038,.057,.014,2);
   drum(navy,0,1.422,0,.191,.08);
   oval(bone,0,1.609,0,.222,.234,.226,1);
-  oval(gold,0,1.608,.091,.207,.19,.174,1);
-  oval(0x20395a,0,1.608,.11,.199,.175,.17,1);
+  oval(gold,0,visorHeight,.091,.207,.19,.174,1);
+  oval(0x20395a,0,visorHeight,.11,.199,.175,.17,1);
   oval(0xb3d9dc,-.085,1.68,.243,.027,.049,.008,1,-.38,-.46,-.61);
   const shell=batch('shell');
   drum(0xffffff,0,1.424,0,.194,.036);
