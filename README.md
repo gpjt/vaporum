@@ -38,8 +38,9 @@ npm run serve
 That is expected and harmless: `.npmrc` says why it is there.)
 
 Then open `http://localhost:8780/`. You start in the hall facing the Moon.
-W A S D or the arrow keys walk, dragging looks around. On a phone, the
-left thumb walks and the right looks.
+Use W A S D to walk and hold Shift to hurry. Drag or use the arrow
+keys to look around. Left and right turn, and up and down tilt the view.
+On a phone, the left thumb walks and the right looks.
 
 Press the loudspeaker in Arrivals. Listen for distant conversations
 over the fans. Follow the Promenade to the Station, Garden and Water

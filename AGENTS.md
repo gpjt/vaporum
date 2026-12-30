@@ -656,9 +656,10 @@ Never suggest a conversation is private.
 - `build.mjs`: lists `wwwad-icons.js`, `wwwad-voice.js` and
   `wwwad-sound.js`, in that order.
 - `test/site.cjs` lists the two visitors' positions in `voice.between`.
-  The long voice test runs two software renderers. Its `drawIntervalMs`
-  setting spaces out automatic redraws while movement, networking and
-  audio continue normally. Each explicit test view still renders.
+  The presence and voice tests each run two software renderers. Their
+  `drawIntervalMs` settings space out automatic redraws while movement,
+  networking and audio continue normally. Each explicit test view still
+  renders.
 
 **Rules for voice.** These are about people's microphones, so they are
 not the owner's to waive lightly: raise it with them if a change would

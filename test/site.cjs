@@ -52,7 +52,8 @@ module.exports = {
 
   // Two browsers at once: two spots a few metres apart on open floor (from the second, heading 0 looks at the first), and
   // what the third entry of the Places menu is.
-  presence: { front: [-8, 6], behind: [-8, 10], third: ['promenade', [-8, 11]], phoneDensity: 2 },
+  presence: { front: [-8, 6], behind: [-8, 10], third: ['promenade', [-8, 11]], phoneDensity: 2,
+    cfg: { drawIntervalMs: 2000 } },
 
   // Voice: where the one who speaks stands, where the one who listens stands (a few metres off, well within the radius in
   // place.json), and the listener at that same spot turned so the speaker is square on their right, then on their left.
