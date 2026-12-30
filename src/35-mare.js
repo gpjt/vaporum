@@ -132,7 +132,7 @@ function daylightTest(){
   // Even the lowest eye (in the railway cutting) is above -2 m.
   // The bottom of the Sun gives the longest travel for a given rise.
   const spread=solarRadius/(toSun.y-solarRadius);
-  const weights=V();
+  const weights=V(),masks=new Map();
   for(const mesh of scene.children){
     if(!mesh.isMesh || !mesh.castShadow || !mesh.visible)continue;
     // Opaque batches from flush() are already in world coordinates.
@@ -143,7 +143,9 @@ function daylightTest(){
     if(mesh.material.alphaTest>0){
       pos=position.clone().applyMatrix4(mesh.matrixWorld);
       const {image}=mesh.material.map, {width,height}=image;
-      const pixels=image.getContext('2d').getImageData(0,0,width,height).data;
+      // Several meshes can share a canvas. Keep just one copy of its pixels.
+      if(!masks.has(image))masks.set(image,image.getContext('2d').getImageData(0,0,width,height).data);
+      const pixels=masks.get(image);
       opaque=(i,j,k)=>{
         THREE.Triangle.getBarycoord(hit,a,b,c,weights);
         const u=weights.x*uv.getX(i)+weights.y*uv.getX(j)+weights.z*uv.getX(k);
