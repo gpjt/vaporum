@@ -116,8 +116,9 @@ function basaltPieces(){
   }
   return (x,y,z,rx,ry,rz,w,h,d,c)=>{
     const slab=pieces[Math.floor(rand()*pieces.length)];
-    // The interpolated hillside spans the openings cut out below.
-    // Omit loose rock there after drawing it from the random sequence.
+    // Omit loose rock after drawing it from the random sequence. Keep
+    // the rest of the landscape unchanged when extending the paving.
+    if(Math.hypot(x-turnX,z-turnZ)<turnRadius+w)return;
     if(Math.abs(x+25)<3.25+w && Math.abs(z)>tunnelMouth && Math.abs(z)<tunnelEnd && y-h<5.13)return;
     stamp(w<.145?chip:slab,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),3);
   };
@@ -328,7 +329,10 @@ function gradedFloor(n,stone){
   settleApron(ix,pos);
   let edge=n;
   for(const [j,[x,z,r]] of dents.entries()){
-    const loop=holes[j],m=loop.length,depth=Math.min(.09,.16*r)*(.6+.4*rand());
+    // Grade any old impact under the turning circle flat. Keep its
+    // vertices and random draws so other craters retain their shapes.
+    const paved=Math.hypot(x-turnX,z-turnZ)<turnRadius+1.55*r;
+    const loop=holes[j],m=loop.length,depth=(paved?0:Math.min(.09,.16*r))*(.6+.4*rand());
     let last=edge;
     const skew=.86+.26*rand();
     for(const [width,height,shade] of [[1.14,.19,1],[.96,.56,1.32],[.73,-.28,.68],[.43,-.86,.55]]){

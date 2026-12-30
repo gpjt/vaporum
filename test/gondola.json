@@ -1,0 +1,12 @@
+{"w":864,"h":540,"cfg":{"manual":true,"server":null,"survey":"gondola"},
+ "eval":[
+   {"js":"Array.from({length:5},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click(); return y})","expect":[0,0,0,0,0]}
+ ],
+ "shots":[
+  {"walk":[24,-44],"under":0,"yaw":93,"pitch":12,"ui":0,"out":"shots/dock-road.jpg"},
+  {"walk":[12.6,-48.52],"under":0,"yaw":98,"pitch":-6,"ui":0,"out":"shots/dock-basket.jpg"},
+  {"walk":[3.3,-44.15],"under":0,"yaw":313,"pitch":-8,"ui":0,"out":"shots/dock-gate.jpg"},
+  {"walk":[14,-46],"under":0,"yaw":76,"pitch":53,"ui":0,"out":"shots/dock-rail.jpg"},
+  {"walk":[12,-44],"under":0,"yaw":141,"pitch":0,"ui":0,"out":"shots/dock-glass.jpg"},
+  {"pos":[7.4,13.4,-43.9],"look":[7.4,0,-44],"fov":66,"ui":0,"out":"shots/dock-plan.jpg"}
+ ]}

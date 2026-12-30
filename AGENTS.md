@@ -847,6 +847,15 @@ uses what an earlier one defines.
   npm run shot -- tower.json
   ```
 
+  The gondola in `src/41-gondola.js` is parked. Keep the centre of
+  the turning circle clear and use `?survey=gondola` for its five
+  views. Check for loose stones or crater rims through the paving
+  in the overhead view with
+
+  ```
+  npm run shot -- gondola.json
+  ```
+
 - `src/26-print.js` switches the study between Painted (default) and
   Original (`c8bf208`). Both live and test frames use `renderStudy()`.
   Keep the paper and brush textures anchored to the scene. The owner

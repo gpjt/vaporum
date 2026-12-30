@@ -11,15 +11,12 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- After reviewing the [tower footing](#tower-footing), consider a
-  yellow maintenance gondola on a circular rail under the rim of the
-  lounge. Suited engineers could use it to inspect the glazing. The
-  service road could end at its docking point with a turning area,
-  a locker and a rack of spare curved panes.
-- Then try a freight handling area at the Arrivals end. Preserve the
+- Try a freight handling area at the Arrivals end. Preserve the
   open view through the legs and the name on the sunlit south wall.
 - Keep the west plain open. Consider a small scientific installation
   close to the rim for walkers who go that far.
+- Consider an occasional inspection run in the [gondola](#glazing-dock)
+  with a suited engineer.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -568,6 +565,19 @@ the lounge. Each has two rounded triangular openings. The curved
 panels between them carry small warm work lights. The five stops
 also take in the hatch up close, the sunlit collar and the view
 from the north.
+
+### Glazing dock
+
+The road ends in a turning circle about 14.5 m across. Approach
+at `?survey=gondola` for the whole arrangement. The centre stays
+clear all the way to the tower. On the right, the yellow cradle
+rests on two chocks beneath its carriage. Four cables run up to
+telescopic arms on a circular rail under the lounge rim. The gate
+is shut and the beacon is off. Giles approved the parked gondola.
+
+On the left, two panes matching the 32 bays upstairs lean against
+opposite sides of a transport frame. Look through them towards the
+Promenade at `?survey=panes`. The little locker stands beside the rack.
 
 ## Artemis Lounge · first walkable study
 

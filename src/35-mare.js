@@ -266,6 +266,7 @@ function onServiceRoad(x,z){
   return x>16 ? Math.abs(Math.hypot(x-16,z-20)-9)<3.15
               : x>-12.25 && Math.abs(z-29)<3.15;
 }
+const turnX=7.4,turnZ=-44,turnJoin=14,turnRadius=Math.hypot(turnJoin-turnX,2.96);
 function serviceRoad(){
   // Cross sections in travel order, with the outward normal in plan.
   const path=[];
@@ -276,7 +277,7 @@ function serviceRoad(){
       path.push([x+r*c,z+r*s,c*sign,s*sign]);
     }
   }
-  for(let x=5;x<32;x+=1.5)path.push([x,-44,0,-1]);
+  for(let x=turnJoin;x<32;x+=1.5)path.push([x,turnZ,0,-1]);
   bend(32,-17,27,-PI/2,PI/2,48);
   path.push([32,10,0,1]);
   bend(30,15,5,-PI/2,-PI,8);
@@ -298,15 +299,40 @@ function serviceRoad(){
       }
       indices.push(k,k+2,k+1,k+1,k+2,k+3);
     }
-    strip(-2.51,2.51,slabs[i%4],0,.982);
+    const slab=i+6; // Six former road slabs now fall inside the turning circle.
+    strip(-2.51,2.51,slabs[slab%4],0,.982);
     strip(-2.51,2.51,0x544e57,.982);
     for(const side of [-1,1]){
       const band=(l,h,c)=>side<0?strip(-h,-l,c):strip(l,h,c);
       band(2.51,2.65,ivory);
-      band(2.65,2.87,i%4===0?gold:0x575360);
+      band(2.65,2.87,slab%4===0?gold:0x575360);
       band(2.87,2.96,alloy);
     }
   }
+  // Carry each inlaid band around the turning head. Each arc ends
+  // exactly on its own two corners at the mouth of the road.
+  const steps=80;
+  function edge(d,i){
+    const lip=Math.atan2(d,turnJoin-turnX),a=lip+(TAU-2*lip)*i/steps;
+    const r=turnRadius+d-2.96;
+    return i===0||i===steps ? [turnJoin,turnZ+(i? -d:d)] :
+      [turnX+r*Math.cos(a),turnZ+r*Math.sin(a)];
+  }
+  function paving(points,c){
+    tint.set(c);
+    const k=pos.length/3;
+    for(const [x,z] of points){
+      pos.push(x,-.004,z);col.push(tint.r,tint.g,tint.b);
+    }
+    for(let i=2;i<points.length;i++)indices.push(k,k+i,k+i-1);
+  }
+  const centre=[turnX,turnZ];
+  for(let i=0;i<steps;i++){
+    paving([centre,edge(2.51,i),edge(2.51,i+1)],slabs[Math.floor(i/5)%4]);
+    for(const [lo,hi,c] of [[2.51,2.65,ivory],[2.65,2.87,i%5===2?gold:0x575360],[2.87,2.96,alloy]])
+      paving([edge(lo,i),edge(hi,i),edge(hi,i+1),edge(lo,i+1)],c);
+  }
+  paving([centre,edge(2.51,steps),edge(2.51,0)],slabs[0]);
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));

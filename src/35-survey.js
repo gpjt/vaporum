@@ -141,8 +141,16 @@ function openSurvey(){
     ['collar','The sunlit side',-13,-47,220,51,0],
     ['underdeck','From the north',-4,-59,167,25,0]
   ];
+  const dockViews=[
+    ['gondola','Artemis service road',24,-44,93,12,0],
+    ['basket','Glazing cradle',12.6,-48.52,98,-6,0],
+    ['gateplate','Cradle gate',3.3,-44.15,313,-8,0],
+    ['davits','The travelling rail',14,-46,76,53,0],
+    ['panes','Spare glazing',12,-44,141,0,0]
+  ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=towerViews.some(([name])=>name===surveyName)?towerViews:
+  const views=dockViews.some(([name])=>name===surveyName)?dockViews:
+    towerViews.some(([name])=>name===surveyName)?towerViews:
     platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
     hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
