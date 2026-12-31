@@ -102,6 +102,7 @@ function promenadeGuide(){
     box(-21,13,30,14,'#f8cb86');
     paint('M-21 13H-18',navy,.6);
     for(const [i,col] of [green,red,'#d77728',navy].entries())box(-20.4+i*4.15,24.1,3.8,2.52,col);
+    box(-20.8,18.16,1.7,4.2,rust); // Parcels
     for(const x of [-18.6,-16,-4.1,-1.5])circle(x,16.4,1.06,rust);
     circle(5.38,17.44,1.46,green);circle(5.38,17.44,.88,white);
     box(-3.2,26,3.1,.9,'#66749e');box(5.2,25.54,1.52,1.16,red);

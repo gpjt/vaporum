@@ -148,8 +148,21 @@ function openSurvey(){
     ['davits','The travelling rail',14,-46,76,53,0],
     ['panes','Spare glazing',12,-44,141,0,0]
   ];
+  const portrait=camera.aspect<1;
+  const freightViews=[
+    ['freight','Service road',...(portrait?[-6,40,43,6]:[-8,36,43,4]),0],
+    ['postaltug','Postal tug',...(portrait?[-9.61,34.58,46,-6]:[-10.5,33.2,58,-10]),0],
+    ['consignment','From Lisbon',-16.265,portrait?33.8:32.64,0,-10,0],
+    ['goodsin','Goods in',...(portrait?[-15,28.96,22,-2]:[-14.4,28.83,33,-2]),0],
+    ['sorting','Sorting room',portrait?-4.44:-8.5,19.25,90,0,0],
+    ['railmail','Through the glass',-11.58,19.25,90,0,0],
+    ['parcels','Parcels & Enquiries',portrait?-13.79:-14.5,20.26,90,0],
+    ['weighing','On the scales',-18.21,21.5,90,-13],
+    ['cuttings','Awaiting collection',-18.15,18.97,90,-3]
+  ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=dockViews.some(([name])=>name===surveyName)?dockViews:
+  const views=freightViews.some(([key])=>key===surveyName)?freightViews:
+    dockViews.some(([name])=>name===surveyName)?dockViews:
     towerViews.some(([name])=>name===surveyName)?towerViews:
     platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
     hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
@@ -302,6 +315,8 @@ function openSurvey(){
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
     if(key==='jumpjet')camera.zoom=camera.aspect>=1?2.85:1.78;
     if(camera.aspect<1){
+      if(key==='goodsin')camera.zoom=.80;
+      if(key==='railmail')camera.zoom=.712;
       if(key==='circuit')camera.zoom=.74;
       if(key==='meters')camera.zoom=.61;
       if(key==='trace')camera.zoom=.81;

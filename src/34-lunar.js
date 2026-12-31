@@ -118,7 +118,7 @@ function basaltPieces(){
     const slab=pieces[Math.floor(rand()*pieces.length)];
     // Omit loose rock after drawing it from the random sequence. Keep
     // the rest of the landscape unchanged when extending the paving.
-    if(Math.hypot(x-turnX,z-turnZ)<turnRadius+w)return;
+    if(Math.hypot(x-turnX,z-turnZ)<turnRadius+w || freightPaving(x,z,w))return;
     if(Math.abs(x+25)<3.25+w && Math.abs(z)>tunnelMouth && Math.abs(z)<tunnelEnd && y-h<5.13)return;
     stamp(w<.145?chip:slab,c,pose(x,y,z,rx,ry,rz).scale(V(w,h,d)),3);
   };
@@ -331,7 +331,7 @@ function gradedFloor(n,stone){
   for(const [j,[x,z,r]] of dents.entries()){
     // Grade any old impact under the turning circle flat. Keep its
     // vertices and random draws so other craters retain their shapes.
-    const paved=Math.hypot(x-turnX,z-turnZ)<turnRadius+1.55*r;
+    const paved=Math.hypot(x-turnX,z-turnZ)<turnRadius+1.55*r || freightPaving(x,z,1.55*r);
     const loop=holes[j],m=loop.length,depth=(paved?0:Math.min(.09,.16*r))*(.6+.4*rand());
     let last=edge;
     const skew=.86+.26*rand();

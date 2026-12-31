@@ -11,8 +11,6 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Try a freight handling area at the Arrivals end. Preserve the
-  open view through the legs and the name on the sunlit south wall.
 - Keep the west plain open. Consider a small scientific installation
   close to the rim for walkers who go that far.
 - Consider an occasional inspection run in the [gondola](#glazing-dock)
@@ -578,6 +576,28 @@ is shut and the beacon is off. Giles approved the parked gondola.
 On the left, two panes matching the 32 bays upstairs lean against
 opposite sides of a transport frame. Look through them towards the
 Promenade at `?survey=panes`. The little locker stands beside the rack.
+
+### Goods in
+
+The other end of the service road opens onto a nine-metre apron
+under the west end of Arrivals. The southern view still looks
+through the middle spans beneath the large Vaporum Base sign.
+Start at `?survey=freight` and follow the yellow tug to the two
+sealed loads. A third, for Apogee, sits on the rollers at the cargo
+lock. The deck of a trailer is about level with the sill.
+
+Walk round the corner to `?survey=sorting`. The window looks into
+the extension of the station's lower storey. The inner cargo door
+is on the left, the railway connection on the right, and the lift
+opposite serves the public counter upstairs. These are scenery.
+The tug stays parked and the staff doors stay shut.
+
+Giles approved the nine-stop freight tour. At `?survey=parcels`
+the counter fits against the west glass between
+the seats and the model shop. The note on the partition goes with
+the pot of mint at `?survey=cuttings`. It shares its leaves with
+the garden, where Giles's grandmother's cuttings have had rather
+more room to spread.
 
 ## Artemis Lounge · first walkable study
 

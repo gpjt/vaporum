@@ -111,8 +111,9 @@ function kitchenSheet(){
 
 // Bend a spray out from the stem and let the tip follow the breeze.
 // Group the two herb borders separately from the trays for culling.
+let kitchenMap; // The cuttings in Arrivals share the garden’s mint.
 function kitchenLeaves(cx,cz){
-  const map=kitchenSheet(),roll=figRandom(501);
+  const map=kitchenMap??=kitchenSheet(),roll=figRandom(501);
   return name=>{
     const points=[],uv=[],colours=[],idx=[],motion=[];
     function spray(p,a,tilt,size,id,light=1){

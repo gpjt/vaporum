@@ -4,7 +4,7 @@ const towerX=-8,towerZ=-41;
 // and warm reflected light inside, with a second route in shadow beneath.
 function buildScene(){
   palette(); surface(); rover(); railway();
-  arrivals(); promenade(); garden(); tower(); excursion();
+  arrivals(); parcelsOffice(); promenade(); garden(); tower(); excursion();
   startRailway();
   steamingDrinks(counterDrinks,.064,.86);
   ferryService(); // The ferry shadow shares ground with the railway and tanker.
