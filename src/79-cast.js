@@ -102,6 +102,7 @@ function standingEyes(height=1){
 function indoorVisitor(style){
   const rig=travellerRig(0,0,0);
   const {root,pelvis,waist,head,eyes,upper,free}=rig;
+  eyes.name='visitor eyes';
   upper.position.set(.197,1.35,0);
   const legs=[],wasInside=interior;
   interior=visitorDetails=true;
@@ -129,7 +130,7 @@ function indoorVisitor(style){
     if(phase!==lastPhase || walking!==lastWeight){
       for(const leg of legs) leg.setStep(walking);
       plantBoots(legs,visitorSteps,i,u,0,(i+u-.5)*.8);
-      pelvis.position.set(.015*support+.032*rest,1.02+restLift*(1-walking)+walking*boundingRise(u),0);
+      pelvis.position.set(.015*support+.024*rest,1.02+restLift*(1-walking)+walking*boundingRise(u),0);
       pelvis.rotation.set(0,-.124*twist,.025*support+.033*rest,'YXZ');
       for(const leg of legs)leg.dress(pelvis);
       lastPhase=phase;
@@ -137,10 +138,14 @@ function indoorVisitor(style){
     }
     const idle=REDUCED?0:Math.sin(t*1.43)*.007;
     waist.position.copy(pelvis.position);
-    waist.rotation.set(.026+idle,.082*twist-.047*rest,-.019*support-.043*rest,'YXZ');
+    // Let the shoulders balance the sideways shift onto one boot.
+    // The eyes stay over the centre even as the hips move off it.
+    waist.rotation.set(.026+idle,.082*twist-.047*rest,-.019*support+.041*rest,'YXZ');
     free.rotation.set(-.31*twist-.065+idle,.12*twist,-.023-.04*support,'YXZ');
     upper.rotation.set(.31*twist+.042-idle,-.12*twist,.023-.04*support,'YXZ');
-    head.rotation.set(.015-clamp(v.pitch||0,-.54,.6)*.69,.048*rest-.076*twist,.024*support,'YXZ');
+    // Counter the lean of the torso. At conversation angles the face
+    // follows the visitor's view, with a limit on neck movement.
+    head.rotation.set(-.06-clamp(v.pitch||0,-.43,.44),-waist.rotation.y,.024*support,'YXZ');
     const blink=(t+style.width*12)%5.2;
     eyes.scale.y=REDUCED?1:1-.93*strideEase(blink/.077)*(1-strideEase((blink-.086)/.12));
   }

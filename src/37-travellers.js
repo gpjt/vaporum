@@ -67,8 +67,11 @@ function face(dark,rig,style) {
   rig.head.attach(flush(false));
   for(const s of [-1,1]) local(s*.035,pupilOffset,.087,s*.41,()=>{
     oval(0xffefcf,0,0,.003,.018,.0064,.004);
-    oval(hair,-.001,0,.007,.0065,.0067,.002);
-    oval(bone,-.003,.002,.009,.0016,.0015,.001,2);
+    // The whites wrap round the face. Bring both irises slightly in
+    // towards the nose and under the lid for a straight-ahead gaze.
+    const x=style ? -s*.0013 : -.001, y=style ? .0015 : 0;
+    oval(hair,x,y,.007,.0065,.0067,.002);
+    oval(bone,x-.002,y+.002,.009,.0016,.0015,.001,2);
     rod(hair,[-s*.019,.002,.006],[s*.003,.007,.008],.0018);
     rod(hair,[s*.003,.007,.008],[s*.023,.004,.003],.0021,0,.0007);
   });
