@@ -7,7 +7,7 @@ and sits behind the HTTPS front end. Install only Vaporum's server
 block. Use the existing `wwwad` account and shared email blocklist.
 For the first upgrade from the allowlist, see [Opening Vaporum](#opening-vaporum).
 For the common proxy settings see the pinned
-[core deployment guide](https://github.com/gpjt/wwwad-core/blob/55b4e5f5660ba9318c991cd73321fce14f0b316d8e533161c8a7ff745c6e9545/docs/DEPLOY.md).
+[core deployment guide](https://github.com/gpjt/wwwad-core/blob/0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345/docs/DEPLOY.md).
 
 ## Checking the shared host
 
@@ -104,6 +104,10 @@ it. Restarting a service ends all its current connections. Arrival logs
 include names and email addresses. Keep those logs private. See
 `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, “Keeping someone
 out of an open site”.
+
+Vaporum links to the [shared privacy page](https://wwwad.gpjt.dev/privacy.html)
+before and after joining. Check it against the host settings and
+`node_modules/wwwad-core/docs/PRIVACY.md` when data handling changes.
 
 To restore the previous policy, including before rolling back to a
 server that predates blocklists, switch just Vaporum back.

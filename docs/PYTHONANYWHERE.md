@@ -295,6 +295,10 @@ in the command that does not exist.
    Keep exactly one list setting. See “Keeping someone out of an
    open site” in wwwad-core's `docs/SIGN-IN-SETUP.md`.
 
+   For a separate deployment, set `privacy` in `src/80-visitors.js`
+   to a page describing your own host and logs. See wwwad-core's
+   `docs/PRIVACY.md` for what the shared code handles.
+
 4. **Restart the site** so that it reads the new settings:
 
    ```

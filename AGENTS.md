@@ -167,6 +167,11 @@ Giles chose open membership using the existing shared
 `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` on Virtua. Never
 overwrite that file. Keep custom avatar uploads disabled until Giles
 asks to enable them. The arrival log now contains email addresses.
+The Privacy link in `src/80-visitors.js` opens the shared
+[privacy page](https://wwwad.gpjt.dev/privacy.html). Flag any change
+to what Vaporum stores, logs or shares so Giles can update that page.
+Check the bottom row on a narrow phone both before sign-in and after
+joining with a second browser watching.
 
 ## Phone preview on Vivian
 

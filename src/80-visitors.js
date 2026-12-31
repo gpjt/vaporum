@@ -97,6 +97,7 @@ function visitorEyes(drawn){
 
 // Who is here, their names and what they say, the panel that asks for a name, and the chat: the shared code.
 const net = wwwadVisitors({
+  privacy: 'https://wwwad.gpjt.dev/privacy.html',
   url: surveyName || artemisView ? null : TEST && TEST.server !== undefined ? TEST.server || null : wwwadServerUrl(),       // a test can name a server, or say there is none
   camera, view: canvas, headHeight: 2,                     // clear the tallest helmet
   dress(v){ v.s=v.tall=1; },                              // the swatch supplies the build, independent of session id
