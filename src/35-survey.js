@@ -149,6 +149,17 @@ function openSurvey(){
     ['panes','Spare glazing',12,-44,141,0,0]
   ];
   const portrait=camera.aspect<1;
+  // Start at the quiet lead-in. Each visit rewinds both the railway
+  // and the paper, including the previous seconds already on the roll.
+  const seismicViews=[
+    ['seismology','West plain',486,-54,6,139,0],
+    ['pickup','Sensor 01',485,-62.37,14.46,270,-31],
+    ['telemetry','Telemetry',486,-68.58,15.2,239,6],
+    ['rumble','Gas freight',487,...(portrait?[-67.63,19.06,277,-2]:[-66.85,19.5,282,-4])],
+    ['seismogram','On the drum',487,...(portrait?[-65.62,17.92,270,-7]:[-65.54,17.91,270,-8])],
+    ['localtrain','South Ridge local',119,...(portrait?[-65.3,17.8,270,-10]:[-65.14,17.84,270,-11])]
+  ];
+  const seismicTour=seismicViews.some(([name])=>name===surveyName);
   const freightViews=[
     ['freight','Service road',...(portrait?[-6,40,43,6]:[-8,36,43,4]),0],
     ['postaltug','Postal tug',...(portrait?[-9.61,34.58,46,-6]:[-10.5,33.2,58,-10]),0],
@@ -161,7 +172,8 @@ function openSurvey(){
     ['cuttings','Awaiting collection',-18.15,18.97,90,-3]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=freightViews.some(([key])=>key===surveyName)?freightViews:
+  const views=seismicTour?seismicViews.map(([key,title,,...at])=>[key,title,...at,0]):
+    freightViews.some(([key])=>key===surveyName)?freightViews:
     dockViews.some(([name])=>name===surveyName)?dockViews:
     towerViews.some(([name])=>name===surveyName)?towerViews:
     platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
@@ -335,8 +347,8 @@ function openSurvey(){
       if(key==='sleeves')camera.zoom=.90;
       if(key==='bluecase')camera.zoom=.68;
     }
-    if(railTour){
-      railReview=8*3600+40*60+railViews[i][2]-clock;
+    if(railTour || seismicTour){
+      railReview=8*3600+40*60+(seismicTour?seismicViews:railViews)[i][2]-clock;
       if(key==='rimtrain' || key==='inbound')camera.zoom=2.6;
       if(key==='tunnel')camera.zoom=camera.aspect<1?5.8:4.7;
       if(key==='guards')camera.zoom=camera.aspect<1?2.75:2.1;

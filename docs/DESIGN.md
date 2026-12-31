@@ -11,8 +11,6 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Keep the west plain open. Consider a small scientific installation
-  close to the rim for walkers who go that far.
 - Consider an occasional inspection run in the [gondola](#glazing-dock)
   with a suited engineer.
 - Decide whether the separation works need more activity. Giles
@@ -548,6 +546,34 @@ At z = −32 m, before reaching the tower, head west down the slope
 signed **West plain**. Two 10 m ramps descend to an 8 m crossing
 at −3.3 m. It stays in vacuum. The open ground on either side lets
 a group see who is approaching. It gives no guarantee of privacy.
+
+### West plain seismology
+
+Turn south on leaving the railway underpass. Three foil-skirted
+instruments surround station S 03 at (−64, 18). Walk over the leads
+and round to the rim side of the cabinet. From there you can see
+the railway beyond the recorder. The rest of the plain stays open.
+
+The moving pen and the ink on the drum use the same railway clock.
+Each major division is a second. The illustrative signal follows the
+speed of the train and the passage of each car's bogies. A local
+standing at the platform leaves only the background tremor. The
+four-car gas train makes a much stronger trace. Giles approved
+reducing the train signal to 40% of its first amplitude, leaving
+room on the paper for a moonquake. The background tremor is unchanged.
+
+The canvas updates only near the instrument and reconstructs its
+history on approach. Reduced motion holds the railway and pen still.
+
+Start the solo tour at `?survey=seismology`. Watch the train and
+recorder together at `?survey=rumble`, inspect the same pass at
+`?survey=seismogram`, then compare the departing South Ridge local
+at `?survey=localtrain`. Tap the name to replay. To check the pen,
+paper travel and the trace after a jump in time, run
+
+```
+npm run shot -- seismology.json
+```
 
 ### Tower footing
 

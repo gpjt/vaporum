@@ -1,0 +1,20 @@
+{
+  "w":720,"h":420,"cfg":{"manual":true,"server":null},
+  "eval":[
+    "window.part=name=>__dbg.scene.getObjectByName(name); window.paper=part('Seismogram').material.map; window.readAt=t=>{__dbg.view({pos:[-65.4,1.6,17.92],look:[-64,1.39,17.92],t});return part('Recording pen').position.y}; void 0",
+    "/* Inspect the blue ink at the nib and a second earlier, away from the red grid. */ window.inkAt=x=>{const h=paper.image.height,data=paper.image.getContext('2d').getImageData(x,0,1,h).data;return Array.from({length:h},(_,i)=>data[4*i]<90&&data[4*i+2]>data[4*i]&&Math.abs(i-h/2)<h*.4?i:null).filter(i=>i!==null)}; void 0",
+    {"js":"[40,105,487,501].every(t=>Math.abs(readAt(t))<.009)","expect":true},
+    {"js":"(()=>{const quiet=readAt(105);return part('Local 1').visible&&part('Platform bellows').visible&&Math.abs(quiet)<.009})()","expect":true},
+    {"js":"(()=>{const local=Math.abs(readAt(126.2));return part('Local 1').visible&&local>.01&&local<.025})()","expect":true},
+    {"js":"(()=>{const y=readAt(494);return part('Freight 1').visible&&y>.04&&y<.065&&inkAt(480).some(i=>Math.abs(i-320*(.5-y/.508))<3)})()","expect":true},
+    {"js":"(()=>{const line=inkAt(480);readAt(495);return line.every(i=>inkAt(416).includes(i))&&line.length>0})()","expect":true},
+    {"js":"(()=>{readAt(494);const first=paper.image.toDataURL();readAt(105);readAt(1094);return paper.image.toDataURL()===first})()","expect":true},
+    {"js":"(()=>{const v=paper.version;__dbg.view({pos:[-54,1.6,-30],look:[-64,1,18],t:488});return paper.version===v})()","expect":true}
+  ],
+  "shots":[
+    {"out":"shots/quiet-chart.jpg","pos":[-65.4,1.6,17.92],"look":[-64,1.39,17.92],"t":487,"ui":0},
+    {"out":"shots/local-chart.jpg","pos":[-65.4,1.6,17.92],"look":[-64,1.39,17.92],"t":127,"ui":0},
+    {"out":"shots/freight-chart.jpg","pos":[-65.4,1.6,17.92],"look":[-64,1.39,17.92],"t":494,"ui":0},
+    {"out":"shots/passing-chart.jpg","pos":[-65.4,1.6,17.92],"look":[-64,1.39,17.92],"t":497,"ui":0}
+  ]
+}

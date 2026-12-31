@@ -227,6 +227,7 @@ function trainShade(){
 }
 
 function startRailway(){
+  const record=seismicStation();
   interior=true;
   const setClock=platformClock();
   flush(false);interior=false;
@@ -263,6 +264,7 @@ function startRailway(){
   let second,boardKey,shown;
   function updateRail(t){
     const now=REDUCED?8*3600+41*60+45:TEST?t:railReview===null?Date.now()/1000:railReview+t;
+    record(now);
     if(Math.floor(now)!==second){
       second=Math.floor(now);
       setClock(second);
