@@ -149,6 +149,22 @@ function openSurvey(){
     ['panes','Spare glazing',12,-44,141,0,0]
   ];
   const portrait=camera.aspect<1;
+  const inspectionViews=[
+    ['workshop','Workshop',566.5,-1.15,-46.58,124,-1,0],
+    ['crewtrail','Across the apron',578,1,-52,174,-6,0],
+    ['crewgate','Climbing aboard',588,4.91,-43.27,343,-5,0],
+    ['inspection','Glazing crew',598,...(portrait?[13,-48.52,98,4]:[11.7,-48.52,100,-3]),0],
+    ['hoist','Up the tower',6,24,-44,80,24,0],
+    ['firstpane','At the window',21,...windowAt(292.5,0)],
+    ['alongside','Next pane',41,...windowAt(281.25,1)],
+    ['gauge','Checking the seal',69,...windowAt(270,6)],
+    ['homeward','Back along the rail',108,-.5,-43,281,-4],
+    ['chocks','Touchdown',142,3.3,-44.15,313,portrait?10:-3,0],
+    ['crewdown','Back on the Moon',152,5.63,-43.66,352,-6,0],
+    ['spares','Spare pane',168,12,-43.1,130,-5,0],
+    ['crewin','End of the round',191,-.45,-44.32,88,-2,0]
+  ];
+  const inspectionTour=inspectionViews.some(([name])=>name===surveyName);
   // Start at the quiet lead-in. Each visit rewinds both the railway
   // and the paper, including the previous seconds already on the roll.
   const seismicViews=[
@@ -172,7 +188,8 @@ function openSurvey(){
     ['cuttings','Awaiting collection',-18.15,18.97,90,-3]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=seismicTour?seismicViews.map(([key,title,,...at])=>[key,title,...at,0]):
+  const views=inspectionTour?inspectionViews.map(([key,title,,...at])=>[key,title,...at]):
+    seismicTour?seismicViews.map(([key,title,,...at])=>[key,title,...at,0]):
     freightViews.some(([key])=>key===surveyName)?freightViews:
     dockViews.some(([name])=>name===surveyName)?dockViews:
     towerViews.some(([name])=>name===surveyName)?towerViews:
@@ -324,6 +341,13 @@ function openSurvey(){
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
     earthStudy=surveyName==='earth' && key==='earth';
     if(earthStudy)fitEarth();
+    if(inspectionTour){
+      inspectionStart=inspectionViews[i][2]-clock;
+      if(key==='firstpane'||key==='alongside')camera.zoom=portrait?.74:.83;
+      if(key==='gauge')camera.zoom=portrait?1.4:1.75;
+      if(key==='homeward')camera.zoom=portrait?1:1.4;
+      if(key==='hoist')camera.zoom=portrait?1:1.14;
+    }else if(views===dockViews)inspectionStart=360-clock;
     if(key==='lava')camera.zoom=camera.aspect>=1?1.32:1.75;
     if(key==='jumpjet')camera.zoom=camera.aspect>=1?2.85:1.78;
     if(camera.aspect<1){
@@ -372,6 +396,11 @@ function openSurvey(){
   $('surveyPrev').onclick=()=>visit(-1);
   $('surveyHere').onclick=()=>visit(0);
   $('surveyNext').onclick=()=>visit(1);
+  if(TEST)TEST.visitSurvey=key=>{
+    const index=views.findIndex(([name])=>name===key);
+    if(index<0)throw new Error('No such stop on this tour: '+key);
+    visit(index-i);
+  };
   if(flightTour){
     canvas.addEventListener('pointerdown',stopFollowing);
     addEventListener('keydown',e=>{

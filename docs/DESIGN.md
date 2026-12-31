@@ -11,8 +11,8 @@ the rim from the Artemis Lounge.
 
 ## To do
 
-- Consider an occasional inspection run in the [gondola](#glazing-dock)
-  with a suited engineer.
+- **Rideable trains.** Let visitors board the [local train](#mare-vaporum-railway)
+  and take a trip together. For now the trains are scenery.
 - Decide whether the separation works need more activity. Giles
   feels there is already plenty going on outside.
 - **On hold until custom avatars are ready.** Check how running
@@ -595,9 +595,40 @@ from the north.
 The road ends in a turning circle about 14.5 m across. Approach
 at `?survey=gondola` for the whole arrangement. The centre stays
 clear all the way to the tower. On the right, the yellow cradle
-rests on two chocks beneath its carriage. Four cables run up to
-telescopic arms on a circular rail under the lounge rim. The gate
-is shut and the beacon is off. Giles approved the parked gondola.
+rests on two chocks beneath its carriage. The striped landing pad
+always stays clear for its return. **Visitors cannot ride the
+gondola.** The fixed steps and landing pad stop visitors even
+when the gate opens. The basket has no walking floor.
+
+Giles approved the full inspection round, including the automatic
+gate. The engineer keeps his hands free of the latch. A visible
+gesture to operate the gate can wait.
+
+The inspection runs every ten minutes on a shared clock.
+Half a minute before the lift the WORKSHOP doors part beneath the
+Artemis sign. The workshop is for the crew alone. The threshold
+remains solid to visitors throughout the cycle. The engineer walks
+across the apron and climbs the two steps. The gate opens only
+while the cradle is on its chocks and closes before the beacon lights.
+An amber beacon gives three seconds' warning before the lift.
+The arms telescope up outside the cradle as the four cables wind in.
+At window height the carriage follows the circular rail under the rim.
+The engineer braces one hand on the gate and raises an optical gauge
+to check four successive panes. After two and a half minutes the
+cradle settles on its chocks again. The engineer checks a spare
+pane on the way back. The CREW OUT panel goes dark when the doors
+shut behind him. With reduced motion the empty cradle stays on its
+chocks and the workshop stays shut.
+
+Replay the whole round at `?survey=workshop` or skip to the lift
+at `?survey=inspection`. Try `?survey=firstpane` to see
+the engineer rise into view from Artemis or `?survey=homeward` to
+watch over a cup of tea. Tap a caption to replay that part.
+
+```
+npm run shot -- inspection.json
+npm run shot -- inspection-still.json
+```
 
 On the left, two panes matching the 32 bays upstairs lean against
 opposite sides of a transport frame. Look through them towards the

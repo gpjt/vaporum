@@ -1,0 +1,11 @@
+{
+  "w":640,"h":400,"reduced":true,"cfg":{"manual":true,"server":null,"survey":"workshop"},
+  "eval":[
+    "window.part=name=>__dbg.scene.getObjectByName('Glazing '+name);void 0",
+    {"js":"[3,26,69,194,228].every(elapsed=>{__dbg.view({survey:'workshop',elapsed});return !part('engineer').visible && part('gate').rotation.y===0 && part('cradle').position.y===0 && !part('beacon').material.isMeshBasicMaterial && __dbg.scene.getObjectByName('Crew door 1').position.x<.34})","expect":true}
+  ],
+  "shots":[
+    {"survey":"workshop","elapsed":4,"out":"shots/crew-still.jpg"},
+    {"survey":"crewgate","elapsed":6,"out":"shots/gate-still.jpg"}
+  ]
+}

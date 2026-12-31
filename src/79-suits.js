@@ -29,17 +29,8 @@ function pressureSuits(){
     }
   }
 
-  profile(ivory,[[.75,0,0],[.83,.209,.162],[1.07,.20,.174],[1.23,.246,.18],
-    [1.32,.259,.16],[1.41,.181,.143],[1.42,0,0]]);
-  panel(sand,0,1.14,-.207,.42,.65,.215,.062);
-  panel(ivory,0,1.17,-.265,.399,.567,.155,.05);
-  panel(navy,0,1.205,.178,.244,.16,.073,.028);
-  for(let i=-1;i<=1;i++)box(i===0?red:gold,i*.059,1.208,.219,.038,.057,.014,2);
-  drum(navy,0,1.422,0,.191,.08);
-  oval(bone,0,1.609,0,.222,.234,.226,1);
-  oval(gold,0,visorHeight,.091,.207,.19,.174,1);
-  oval(0x20395a,0,visorHeight,.11,.199,.175,.17,1);
-  oval(0xb3d9dc,-.085,1.68,.243,.027,.049,.008,1,-.38,-.46,-.61);
+  suitTorso();
+  suitHelmet();
   const shell=batch('shell');
   drum(0xffffff,0,1.424,0,.194,.036);
   box(0xffffff,0,1.24,-.35,.38,.081,.017);
@@ -150,4 +141,22 @@ function pressureSuits(){
     for(const arm of arms)arm(torso,walking,twist);
   }
   return {begin,draw,finish};
+}
+
+// The glazing engineer wears the same suit, with a movable helmet.
+function suitTorso(){
+  profile(ivory,[[.75,0,0],[.83,.209,.162],[1.07,.20,.174],[1.23,.246,.18],
+    [1.32,.259,.16],[1.41,.181,.143],[1.42,0,0]]);
+  panel(sand,0,1.14,-.207,.42,.65,.215,.062);
+  panel(ivory,0,1.17,-.265,.399,.567,.155,.05);
+  panel(navy,0,1.205,.178,.244,.16,.073,.028);
+  for(let i=-1;i<=1;i++)box(i===0?red:gold,i*.059,1.208,.219,.038,.057,.014,2);
+  drum(navy,0,1.422,0,.191,.08);
+}
+
+function suitHelmet(){
+  oval(bone,0,1.609,0,.222,.234,.226,1);
+  oval(gold,0,visorHeight,.091,.207,.19,.174,1);
+  oval(0x20395a,0,visorHeight,.11,.199,.175,.17,1);
+  oval(0xb3d9dc,-.085,1.68,.243,.027,.049,.008,1,-.38,-.46,-.61);
 }

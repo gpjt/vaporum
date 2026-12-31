@@ -1,0 +1,30 @@
+{
+  "w":720,"h":420,"cfg":{"manual":true,"server":null,"survey":"inspection"},
+  "eval":[
+    "window.part=name=>__dbg.scene.getObjectByName('Glazing '+name);window.cradle=part('cradle');window.lines=part('cables');window.inspectAt=t=>__dbg.view({survey:'inspection',elapsed:(t+602)%600});void 0",
+    {"js":"Array.from({length:13},()=>{const y=__dbg.P.gy; document.getElementById('surveyNext').click();return y})","expect":[0,0,15,15,15,15,0,0,0,0,0,0,0]},
+    {"js":"(()=>{__dbg.view({survey:'workshop',elapsed:3.5});return [__dbg.scene.getObjectByName('Crew door 1').position.x,part('engineer').visible,__dbg.walk([-.9289,-48.0711],[-8,-41],2.7,0)]})()","expect":[0.957,true,{"reached":false,"x":-4.3,"z":-44.7,"y":0}]},
+    {"js":"[[-7,true],[1,false],[95,false],[157,true],[167,false]].every(([t,open])=>{inspectAt(t);return (part('gate').rotation.y < -1.8)===open && (open?cradle.position.y===0:true)})","expect":true},
+    {"js":"[[-34,false],[-31,true],[45,true],[172,true],[198,true],[202,false],[520,false]].every(([t,visible])=>{inspectAt(t);return part('engineer').visible===visible})","expect":true},
+    {"js":"(()=>{inspectAt(1);return cradle.position.y===0 && part('beacon').material.isMeshBasicMaterial})()","expect":true},
+    {"js":"(()=>{inspectAt(15);return Math.abs(cradle.position.y-7.36)<.03 && Math.abs(lines.position.y+lines.scale.y-18.69)<.001})()","expect":true},
+    {"js":"[35,55,75,95].every((t,i)=>{inspectAt(t);return Math.abs(cradle.parent.rotation.y*180/Math.PI-(112.5-i*11.25))<.001 && cradle.position.y===14.72 && Math.abs(lines.scale.y-2.36)<.001})","expect":true},
+    {"js":"['no boarding while aloft',__dbg.walk([3.51,-46.125],[7.165,-47.752],2.7,0)]","expect":["no boarding while aloft",{"reached":false,"x":5.49,"z":-47.01,"y":0}]},
+    {"js":"[154,595,754].every(t=>{inspectAt(t);return cradle.position.y===0 && Math.abs(cradle.parent.rotation.y*180/Math.PI-114)<.001 && Math.abs(lines.scale.y-12.82)<.001 && !part('beacon').material.isMeshBasicMaterial})","expect":true}
+  ],
+  "shots":[
+    {"survey":"workshop","elapsed":4.3,"out":"shots/g-workshop.jpg"},
+    {"survey":"crewtrail","elapsed":5,"out":"shots/g-crewtrail.jpg"},
+    {"survey":"crewgate","elapsed":5.6,"out":"shots/g-crewgate.jpg"},
+    {"survey":"inspection","elapsed":2.1,"out":"shots/g-inspection.jpg"},
+    {"survey":"hoist","elapsed":10,"out":"shots/g-hoist.jpg"},
+    {"survey":"firstpane","elapsed":9,"out":"shots/g-firstpane.jpg"},
+    {"survey":"alongside","elapsed":7,"out":"shots/g-alongside.jpg"},
+    {"survey":"gauge","elapsed":5,"out":"shots/g-gauge.jpg"},
+    {"survey":"homeward","elapsed":7,"out":"shots/g-homeward.jpg"},
+    {"survey":"chocks","elapsed":6,"out":"shots/g-chocks.jpg"},
+    {"survey":"crewdown","elapsed":4.7,"out":"shots/g-crewdown.jpg"},
+    {"survey":"spares","elapsed":5,"out":"shots/g-spares.jpg"},
+    {"survey":"crewin","elapsed":4.45,"out":"shots/g-crewin.jpg"}
+  ]
+}
