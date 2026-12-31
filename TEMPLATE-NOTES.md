@@ -45,3 +45,13 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
   browser console and the affected geometry was missing. The shot tool
   printed the error but reported zero problems. Count shader compilation
   failures as errors so a broken render cannot pass unnoticed.
+- The owner found a short tour especially helpful for reviewing changes
+  on a phone. We could both revisit the same view after each adjustment
+  and replay an event without waiting for it. Include a small working
+  example in the template with named links, previous and next buttons,
+  and a tappable caption to return to the view and restart the action.
+  Keep the tour solo and separate from public Places.
+- Matching a timed shot to a walkable view takes extra work. In the
+  template at `e3eb52f`, `view(s)` in `src/90-walk.js` reads `s.t` only
+  for the free camera. Let walking and place shots choose the same
+  instant so one view definition can serve a render and a tour stop.
