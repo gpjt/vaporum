@@ -1,9 +1,10 @@
 # Vaporum Base · phase one
 
-The [brief](VAPORUM-BRIEF.md) describes the city. The first phase
-established the painted look and the walkable layout of the visitor
-district. The original courtyard is in `5135bcd` and the small painted
-study in `6b46a52`.
+The [history of Vaporum](VAPORUM-BRIEF.md#how-we-got-here) explains
+how the city grew to [20,000 residents](VAPORUM-BRIEF.md#ten-years-of-growth)
+in a decade. The first phase established the painted look and the
+walkable layout of the visitor district. The original courtyard is in
+`5135bcd` and the small painted study in `6b46a52`.
 
 The scale of the district felt right on the phone. Giles approved the
 [lunar landscape study](LUNAR-LANDSCAPE.md), including the view beyond

@@ -38,11 +38,12 @@ on the scale of Apollo in 1979. People return to the Moon around
 1985 and spend the next five years learning to live and work at a
 research base elsewhere on the Moon.
 
-Around 1990 an independent international consortium begins work on
+In 1990 an independent international consortium begins work on
 Vaporum Base. Earlier settlements grew out of expeditions. Vaporum
-is the first planned as a town from the outset. By 1999 it's a
-thriving industrial colony. It's still growing quickly when the
-first holidaymakers arrive.
+is the first planned as a town from the outset. Fifty people live
+here that first year. By the time you step off the ferry in 2000,
+**20,000 people call Vaporum home.** Nearly half have arrived in
+the last two years.
 
 Take a cue from Arthur C. Clarke's technological optimism in imagining
 the people who built it. By the time we arrive, working together
@@ -60,19 +61,16 @@ Colombo. A plate on the drive unit of a harvester might give the
 maker's address in Bangalore. Let visitors discover these connections
 in passing.
 
-The oldest buildings are barely ten years old. Give them a family
-resemblance to the ones going up today. Show the speed of growth in
-small ways. A station map might already have a new stop pasted over
-the end of the line. Out of the window, the same cream columns that
-support the promenade march off across the dust, waiting for the
-next length of tube.
-
 ### What made Vaporum a boom town
 
-In this version of the year 2000, engineers have made commercial
-fusion power using deuterium and helium-3 a reality. Vaporum supplies
-helium-3 to power stations on Earth and keeps some to generate its
-own electricity through the long lunar night.
+Public money on the scale of Apollo paid for the research bases.
+What paid for a city was the success of the first commercial fusion
+stations on Earth. In our history their engineers have learnt to
+run them on deuterium and helium-3. Long-term orders for fuel give
+the consortium the backing to build factories, homes and a railway.
+The prospect of a well-paid job on the Moon does the rest.
+Vaporum keeps some of the helium-3 to generate its own electricity
+through the long lunar night.
 
 Out on the mare, great slow harvesters work in parallel strips.
 They scoop up the surface dust and use concentrated sunlight to
@@ -82,7 +80,56 @@ the size of the machinery and the tiny consignment of helium-3 that
 eventually leaves for Earth would make a lovely illustrated panel
 in the concourse.
 
+### Ten years of growth
+
+These are working figures for the whole city, including the districts
+beyond the crater rim.
+
+| Year | Residents | What's happening |
+| --- | ---: | --- |
+| 1990 | 50 | The first construction crews move in. |
+| 1992 | 300 | The first industrial workshops open. |
+| 1994 | 1,500 | Commercial shipments of helium-3 begin. |
+| 1996 | 5,000 | The first residential districts open. |
+| 1998 | 11,000 | Families are arriving in large numbers. |
+| 2000 | 20,000 | The first holidaymakers arrive. |
+
+During the last two years the city has gained about 87 residents
+a week. The new arrivals alone could fill most of the seats on two
+fifty-passenger ships every week. Then there are the people coming
+back from leave or flying out on business.
+
+In this future the Space Shuttle has delivered on its promise.
+Reusable craft fly regularly to Earth orbit. Big passenger and
+cargo ships spend their whole working lives plying between Earth
+orbit and lunar orbit. At Clarke Station you change for the ferry
+down to Vaporum.
+
+Freight is the harder problem. Even ten tonnes of imports per
+resident would mean landing 200,000 tonnes in a decade. Look round
+the promenade. The metal in the columns, the glass in the windows
+and most of the oxygen you're breathing came from the Moon. Local
+works also supply the bulk of the radiation shielding. The ships
+from Earth bring precision machinery, electronics and the seeds
+and cuttings for the gardens.
+
+The oldest buildings are barely ten years old. Give them a family
+resemblance to the ones going up today. Out of the window, the same
+cream columns that support the promenade march off across the dust,
+waiting for the next length of tube. A station map might already
+have a new stop pasted over the end of the line. The *Vaporum Post*
+says the first South Ridge local will call at the new nursery from
+Monday.
+
 ### Growing up here
+
+**No child born in Vaporum has yet had an eleventh birthday.**
+
+Most of the neighbours are young adults and young families. New
+schools are opening as fast as the residential districts can make
+room for them. Perhaps a notice in the window of an estate agent
+at South Ridge offers two bedrooms, Earth-facing windows and a
+five-minute walk to the station.
 
 Could this be the town where the Stone family of Robert A. Heinlein's
 *The Rolling Stones* might live a century from now? Borrow the pleasure
