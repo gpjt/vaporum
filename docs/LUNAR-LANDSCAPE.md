@@ -13,6 +13,11 @@ At the south windows, look over Arrivals for [South Ridge](DESIGN.md#south-ridge
 Open `?survey=city` to compare its seven views. The [city plan](plan/city.html#south)
 shows the three groups of flats and the proposed routes beyond the rim.
 
+At the north windows, look over the solar field for
+[Mare Central](DESIGN.md#mare-central-skyline). Open `?survey=central`
+and step back once to see how much of the towers clears the rim from
+the crater floor. The two masts flash in turn above the skyline.
+
 ## Walk round it
 
 Open the site with `?survey=window`. The arrows move between twenty-one
@@ -287,9 +292,10 @@ at zero except for the railway crossing. The inner wall rises from
 100 m. Keep the Sun's detailed shadow camera wide enough for the wall.
 
 The counts omit a one-time render during construction. `mareShadows`
-draws the terrain and distant districts into a 1536 × 576 depth map
+draws the terrain and nearby installations into a 1536 × 576 depth map
 along the same sunlight as the detailed local shadows. It runs before
-the walkable buildings are added. The other texture is a 1024 × 1024
+South Ridge, Mare Central and the walkable buildings are added.
+The other texture is a 1024 × 1024
 sheet of dust marks, sampled at two scales in world coordinates.
 Looking back across the entire base draws considerably more than
 looking out from the lounge. Giles confirmed smooth motion on his

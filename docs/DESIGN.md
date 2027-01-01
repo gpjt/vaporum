@@ -11,7 +11,7 @@ named studies. Recheck them at the same viewpoint before comparing.
 
 | Area | Where to look |
 | --- | --- |
-| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-02--agreed-scale), [South Ridge](#south-ridge-skyline) |
+| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-02--agreed-scale), [South Ridge](#south-ridge-skyline), [Mare Central](#mare-central-skyline) |
 | The crater | [Plan C](#district-plan-c--drawings), [surface](#the-150-m-crater), [airlock](#airlock-01), [goods in](#goods-in), [seismology](#west-plain-seismology) |
 | Indoors | [Arrivals](#arrivals-hall), [shops](#ticket-office), [station](#platform-02), [glasshouse](#the-glasshouse--scale-study), [water reclamation](#water-reclamation-gallery) |
 | Artemis | [Lounge and telescope](#artemis-lounge--first-walkable-study), [tower](#tower-footing), [glazing crew](#glazing-dock), [sky](#light-and-sky) |
@@ -20,22 +20,19 @@ named studies. Recheck them at the same viewpoint before comparing.
 
 ## To do
 
-**1 January 2027 · South Ridge.** The lounge has already worked as a meeting
-place for Giles and a friend. The next question is where Vaporum’s
-20,000 residents live. From the windows, visitors should
-be able to recognise the destinations on the station indicator and
-still feel the distance between settlements.
+**1 January 2027 · Mare Central approved.** From Artemis, visitors can
+pick out [South Ridge](#south-ridge-skyline) beyond Arrivals and
+[Mare Central](#mare-central-skyline) beyond the solar field.
+Both are part of the ordinary walk. Keep enough open Moon in view
+to feel the distance between settlements.
 
-1. [South Ridge](#south-ridge-skyline) is in the ordinary scene. The
-   next district is Mare Central, north of the solar field. Check the
-   gaps between its skyline, the ferry and the arrays from Artemis,
-   then see what shows over the rim from below.
-2. Follow with East Works. Check the view over the glasshouse and leave
-   the west open for harvesting.
-3. Carry the geography into station maps, signs and news. A small
+1. Next is [East Works](plan/city.html#east). Check the long roof lights
+   and foundry over the glasshouse from Artemis. Leave the west open
+   for harvesting. Recheck phone performance from the west plain.
+2. Carry the geography into station maps, signs and news. A small
    walkable station square at South Ridge could come next. Preserve
    the existing walk while exploring how other districts would work.
-4. **Rideable trains** are a later shared experience. Check core
+3. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
    together. Trains and ferries are scenery today. Tickets and the
    videophone are props. The maintenance gondola stays off limits.
@@ -59,9 +56,9 @@ still feel the distance between settlements.
 ## City plan 02 · agreed scale
 
 [The revised drawing](plan/city.html#south) keeps the scale of the first drawing.
-South Ridge shows the agreed terraces, spurs and covered ways.
-The other districts, service roads, railway beyond the tunnels and
-the school and nursery at South Ridge are proposals. The visible
+South Ridge and Mare Central account for 36 of the 40 garden courts.
+East Works, service roads, the railway beyond the tunnels and the
+school and nursery at South Ridge are proposals. The visible
 city is scenery. The [visitor crater](plan/index.html) is still
 150 m across and the [timetable](#first-timetable) is unchanged.
 
@@ -115,6 +112,33 @@ design a visit. The public walk still uses the [existing timetable](#first-timet
 | East Works | (355, −15) | Long roof lights and foundry north of the glasshouse sightline |
 | Shuttle Apron | (−83, −140) | Existing gantry, room for a small terminal |
 | West plain | (−262, −28) | Harvesters and separation plant, no new streets |
+
+### Mare Central skyline
+
+Look north from Artemis, over the solar field. Leave a gap of sky
+between the westernmost flats and the ferry gantry.
+The two office towers are 14 and 11 storeys above their bases. The
+round library at (−25, −274) lines up with the ribbed market vault at
+(−25, −410) from this window. They can look like a single building.
+The avenue and station between them are largely hidden. Both tower
+masts carry the gantry's red double flash, staggered by 1.17 seconds.
+The halo is scaled for the longer view across the mare.
+
+| Solo review | Look for |
+| --- | --- |
+| `?survey=central` | The silhouette above the solar field at normal scale |
+| `?survey=central&stop=avenue` | The two office towers and their staggered red lights |
+| `?survey=central&stop=market` | Gold library roof in front of the turquoise market |
+| `?survey=central&stop=apron` | Sky between the ferry gantry and the nearest street |
+| `?survey=central&stop=below` | Only the tower tops over the rim from the crater floor |
+
+The 12 court centres in `src/35-mare-central.js` follow
+[the plan](plan/city.html#central). The
+eastern streets step down into a hollow. Check `?survey=ridge&stop=nearer`
+before raising them. On the first pass, rows of lit windows appeared
+behind the floodlights. Keep the existing relief, railway and timetable.
+Both districts use the wings and winter gardens in
+`src/35-garden-courts.js`, with one batch of flats per district.
 
 ### South Ridge skyline
 
@@ -179,8 +203,9 @@ are Vaporum’s own.
 **The view from Artemis.** Open `?survey=ferry` in the Artemis Lounge.
 The ferry mast blinks amber for 0.2 seconds every second. Keep its
 original tiny painted lens without a halo.
-The hoist and seven other masts carry small red beacons with a faint
-halo. Each flashes twice every 2.8 seconds, starting at different times.
+The hoist, seven neighbouring masts and the two towers at
+[Mare Central](#mare-central-skyline) carry small red beacons with a
+faint halo. Each flashes twice every 2.8 seconds, starting at different times.
 Going clockwise from the ferry, look for the low light over the tube
 and the high one on the round station at `?survey=rail`, two behind
 the tokamak at `?survey=power`, two above the south district at
@@ -1727,6 +1752,8 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | [Artemis](#artemis-lounge--first-walkable-study) `?artemis=bar` | The bar, pit and window circuit |
 | [Telescope](#light-and-sky) `?survey=telescope` | Earth through the eyepiece and the roof |
 | [Landscape](LUNAR-LANDSCAPE.md) `?survey=window` | The same district from indoors, outside and above the rim |
+| [South Ridge](#south-ridge-skyline) `?survey=city` | The station, three groups of flats and two rocky spurs |
+| [Mare Central](#mare-central-skyline) `?survey=central` | The towers from the north windows and the crater floor |
 | [Railway](#mare-vaporum-railway) `?survey=railway` | Replay a service or use `?survey=rail` for the current train |
 | [Flights](LUNAR-LANDSCAPE.md#lunar-ferries) `?survey=clarke-out` | Follow a departure, then compare the four routes |
 | [Western plain](LUNAR-LANDSCAPE.md#the-western-field) `?survey=tanker` | Follow the tanker between both machines |

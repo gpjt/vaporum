@@ -279,7 +279,13 @@ function openSurvey(){
     : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
     : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
     [key,title,...windowAt(90,-2,yaw)]
-  ) : surveyName==='city' ? [
+  ) : surveyName==='central' ? [
+    ['central','North window',...windowAt(0,-2,3)],
+    ['avenue','Civic avenue',...windowAt(0,4.7,3.5)],
+    ['market','Market & library',...windowAt(0,2.5,4)],
+    ['apron','Towards the ferry',...windowAt(33.75,0,32)],
+    ['below','From the plain',-47,15,356,7,0]
+  ] : surveyName==='city' ? [
     ['city','South window',...windowAt(180)],
     ['gardens','Winter gardens',...windowAt(157.5,-1,154)],
     ['station','Station roof',...windowAt(180,0,178)],
@@ -363,6 +369,11 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(surveyName==='central'){
+      if(key==='avenue')camera.zoom=portrait?1.32:2.7;
+      if(key==='market')camera.zoom=portrait?2.45:5;
+      if(key==='apron' && portrait)camera.zoom=.47;
+    }
     if(surveyName==='city'){
       if(key==='station')camera.zoom=portrait?2.85:4;
       if(key==='gardens'||key==='flats')camera.zoom=2.5;

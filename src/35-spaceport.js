@@ -15,12 +15,12 @@ function signalLamp(name,colour){
   return new THREE.SpriteMaterial({name,map,depthWrite:false,opacity:.58});
 }
 
-// All eight red beacons share the same small lens and halo. Stagger
+// All red beacons share the same small lens and halo. Stagger
 // their starts in seconds, keeping the two flashes distinct on each mast.
 const gantryLight=signalLamp('Gantry','#ff4015'), gantries=[];
 if(!REDUCED) gantryLight.opacity=1;
-function gantryMast(x,y,z,h,delay){
-  const lamp=mast(x,y,z,h,gantryLight,.5);
+function gantryMast(x,y,z,h,delay,lightScale=.5){
+  const lamp=mast(x,y,z,h,gantryLight,lightScale);
   gantries.push({lamp,delay});
   return lamp;
 }

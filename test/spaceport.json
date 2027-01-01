@@ -12,6 +12,8 @@
     {"js":"[.1,.21,.6,.99,1.1,1.21,2.1].map(t=>{atPort(t);return __dbg.scene.getObjectByName('Ferry mast light').visible})","expect":[true,false,false,false,true,false,true]},
     "window.beacons=__dbg.scene.children.filter(n=>n.isSprite&&n.material.name==='Gantry'); void 0",
     {"js":"beacons.length","expect":8},
+    "window.towers=__dbg.scene.getObjectByName('Mare Central').children.filter(n=>n.isSprite&&n.material.name==='Gantry').sort((a,b)=>a.position.x-b.position.x); void 0",
+    {"js":"[.54,.72,.90,1.71,1.89,2.07,3.34].map(t=>{atPort(t);return towers.map(n=>n.visible)})","expect":[[false,true],[false,false],[false,true],[true,false],[false,false],[true,false],[false,true]]},
     {"js":"beacons.every(n=>n.scale.x===1.775&&n.scale.y===1.775)","expect":true},
     {"js":"[.08,.24,.43,.65,2.88].map(t=>{atPort(t);return __dbg.scene.getObjectByName('Ferry gantry').visible})","expect":[true,false,true,false,true]},
     {"js":"(()=>{const flashes=beacons.map(()=>[]);for(let i=0;i<28;i++){atPort(.045+i*.1);beacons.forEach((lamp,k)=>{if(lamp.visible)flashes[k].push(i)})}return new Set(flashes.map(f=>f.join())).size===8&&flashes.every(f=>f.filter(i=>!f.includes((i+27)%28)).length===2)})()","expect":true},

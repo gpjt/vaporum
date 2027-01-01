@@ -87,10 +87,11 @@ async function review(browser, phone) {
     assert.deepEqual(await page.evaluate(() => {
       const wings=[];
       __dbg.scene.traverseVisible(node=>{
-        if(node.name==='South Ridge')wings.push(node.children.find(m=>m.isInstancedMesh)?.count);
+        if(node.name==='South Ridge'||node.name==='Mare Central')
+          wings.push([node.name,node.children.find(m=>m.isInstancedMesh)?.count]);
       });
       return wings;
-    }), [24*4]);
+    }), [['South Ridge',24*4],['Mare Central',12*4]]);
   }
   await checkTown();
   await visit('?survey=city');
@@ -104,6 +105,13 @@ async function review(browser, phone) {
   await press('Prev');
   assert.equal(page.url(), scene.origin + '?survey=city&stop=outcrop');
   assert.equal(await page.evaluate(() => __dbg.camera.zoom), phone ? 1.65 : 4);
+  await visit('?survey=central');
+  assert.equal(await caption(), '1 / 5   North window');
+  await press('Prev');
+  assert.equal(page.url(), scene.origin + '?survey=central&stop=below');
+  assert.equal(await page.evaluate(() => __dbg.P.gy), 0);
+  await press('Next');
+  assert.deepEqual(await page.evaluate(() => [__dbg.P.gy,__dbg.camera.zoom]), [15,1]);
   assert.deepEqual(errors, []);
   await page.close();
 }

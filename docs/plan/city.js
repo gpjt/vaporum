@@ -1,5 +1,5 @@
 // North is up. One drawing unit is one metre, +x east, +z south.
-// Keep the survey of the existing district separate from the proposed town.
+// The visitor crater, South Ridge and Mare Central share the scene's coordinates.
 const $=id=>document.getElementById(id);
 const ink='#193849',milk='#fff2c9',red='#d94825',sea='#087b79',gold='#ffb42c';
 const tower=[-8,-41],garden=[32,-17],station=[-25,6];
@@ -180,13 +180,13 @@ const stops=[
    rail:'The line runs straight on from the southern tunnel. The short dotted extension would bring the first train of the morning to the nursery, just beyond the last flats.',
    view:'Look south over Arrivals. Find the red band on the round station, then follow the garden roofs past the sunlit crags on the left and the long ridge in shadow on the right.'},
   {id:'central',name:'Mare Central',label:[-25,-486,250],point:[-25,-345],detail:[-25,-351,370],
-   growth:'Put the four newest courts at the corners, further from the market. The original civic buildings still stand on the same axis as the station.',
+   growth:'The four newest courts occupy the corners, furthest from the market. The original civic buildings still stand on the same axis as the station.',
    stat:'6,000 residents · 12 courts',
    story:'The last few stalls are still open in the covered market when the offices empty. It’s a short walk home, unless you stop at the library on the way.',
-   caption:'Try a round library at the near end of the avenue, a vaulted market at the far end and two taller office buildings between them. The flats start one street back.',
+   caption:'Follow the covered avenue from the round library to the vaulted market, past the two office towers. The eastern streets of flats step down into a hollow.',
    depart:0,route:'M-25 6V-345',
    rail:'Straight through the north tunnel, past the turn for the ferry. The platforms sit beneath a covered avenue so you can cross town without going outside.',
-   view:'Look straight over the solar field. The market roof and the paired office buildings should make a single recognisable centre, leaving a gap of black sky between the town and the ferry.'},
+   view:'Look over the solar field for two red lights flashing in turn. Between the towers, the turquoise market roof rises behind the gold rim of the library.'},
   {id:'east',name:'East Works',label:[306,-287,232],point:[355,-15],detail:[350,-66,425],
    growth:'As work on South Ridge gathers pace, the works take on a second shift. Two more courts go up behind the first pair.',
    stat:'2,000 residents · 4 courts',
