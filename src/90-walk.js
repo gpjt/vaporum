@@ -167,20 +167,28 @@ function installDebug() {
       }
       return {stopped:null,x:P.x,z:P.z,y:P.gy};
     },
-    // Put the camera somewhere and draw one frame: { place: i }, { walk: [x, z], yaw, pitch, under }, or { pos: [x, y, z], look: [x, y, z] }.
+    get clock() { return clock; },
+    // Place, walking and free shots take an absolute t. Survey shots use
+    // their stop's own framing and event clock, with an optional elapsed.
     view(s) {
       // Hold the same door phase in both browsers for each voice case.
       TEST.lockTime = s.lockTime;
       if (s.ui !== undefined) document.body.dataset.ui = s.ui ? '1' : '0';
+      const step = 0.016;
       if (s.survey) {
         // Use the phone tour's own framing and replay clock.
         TEST.visitSurvey(s.survey);
         walker.setMode('walk');
         clock+=s.elapsed??0;
-        update(.016);
+        update(step);
+      } else if (s.place !== undefined || s.walk) {
+        const p = s.place !== undefined ? PLACES[s.place] : null;
+        if (p) placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]);
+        else placeAt(s.walk[0], s.walk[1], s.yaw ?? 0, s.pitch ?? 0, s.under);
+        walker.setMode('walk');
+        if (s.t !== undefined) clock = s.t - step; // update advances one frame
+        update(step);
       }
-      else if (s.place !== undefined) { const p = PLACES[s.place]; placeAt(p[1], p[2], s.yaw ?? p[3], s.pitch ?? p[4], p[5]); walker.setMode('walk'); update(0.016); }
-      else if (s.walk) { placeAt(s.walk[0], s.walk[1], s.yaw || 0, s.pitch || 0, s.under); walker.setMode('walk'); update(0.016); }
       else { walker.mode = 'free'; camera.position.fromArray(s.pos); camera.lookAt(new THREE.Vector3().fromArray(s.look)); if (s.t !== undefined) clock = s.t; for (const fn of animated) fn(clock, 0); }
       if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); } else resize();
       renderStudy(!s.moving);

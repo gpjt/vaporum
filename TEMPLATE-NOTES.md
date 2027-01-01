@@ -33,6 +33,38 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
 
 ## Notes
 
+### Taking the tours update in a site with its own carousels
+
+Read against template `493cc12`. The two `leftovers.mjs` fixes below
+are in that copy. Core `0c841be` counts shader errors in shots. The
+template now supplies the solo tour and timed shots requested below.
+We took the checks and the walking and Places timing, keeping our
+existing review links, controls and stop-relative `elapsed` shots.
+The owner confirmed on a phone that advancing from stop 5 to stop 6
+and reloading stayed at stop 6, replaying it from its start. The
+owner also checked two different views that share a stop name.
+
+- Step 5 still invites copying `camera.zoom = s.zoom || 1` after
+  updating a frame. In our code the stop, portrait framing or tracking
+  camera may already have set the zoom. That line would silently undo
+  it. Tell sites to check who controls the camera during the frame
+  and verify a magnified view followed by an ordinary one. Keep the
+  site's final render pass and any floor limits too.
+- Preserve the entry link when adding addresses to existing tours.
+  We found the same stop names in different lists, some with their
+  own event clocks. Replacing the entry with just the stop name could
+  select another list on reload. We keep the original query and add
+  `stop` within it. Test by navigating, copying or reloading the URL,
+  then checking the list, view and replay. A test setting that names
+  the tour can mask a broken link by overriding the address.
+- Our carousel can track a moving subject until the visitor takes
+  control. It can also rewind several related events together while
+  leaving others on ordinary time. A blanket clock or camera reset
+  would lose that behaviour. Keep the simple template and invite sites
+  to test one of their own replays, including its dependent animation.
+
+### Original observations
+
 - During deployment checks, `npm run leftovers` reported a missing
   HTML file that occurred only in external references. The pattern
   matches the middle of an absolute URL such as

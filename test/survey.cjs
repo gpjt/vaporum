@@ -1,0 +1,95 @@
+// Follow actual review links, including a reload. Passing the survey
+// through the test settings instead would bypass the address on startup.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { site, launch, serve, watch } = require('wwwad-core/test/tools/browser.cjs');
+const scene = site();
+
+async function review(browser, phone) {
+  const page = await browser.newPage({
+    viewport: phone ? {width: 390, height: 780} : {width: 900, height: 560},
+    isMobile: phone, hasTouch: phone
+  });
+  const errors = [];
+  watch(page, errors);
+  await serve(page, scene);
+  await page.addInitScript(flag => { window[flag] = {manual:true}; }, scene.flag);
+  async function visit(query) {
+    if (query) await page.goto(scene.origin + query);
+    else await page.reload();
+    await page.waitForFunction(() => window.__ready, null, {timeout:120000});
+    await page.evaluate(() => __dbg.loaded());
+    assert.equal(await page.evaluate(() => __dbg.net.client), null);
+  }
+  const caption = () => page.textContent('#surveyHere');
+  const press = id => page.locator('#survey' + id).click();
+  const shot = name => page.screenshot({path:path.join(scene.shots, 'survey-' + name + '.jpg')});
+
+  if (phone) {
+    await visit('?survey=inspection');
+    assert.equal(await page.evaluate(() => __dbg.P.x), 13); // portrait framing
+    await press('Next');
+    assert.equal(await caption(), '5 / 13   Up the tower');
+    const height = await page.evaluate(() => {
+      __dbg.view({survey:'hoist', elapsed:9});
+      return __dbg.scene.getObjectByName('Glazing cradle').position.y;
+    });
+    assert.ok(Math.abs(height - 7.36) < .03, 'halfway up after nine seconds');
+    await press('Here');
+    const replay = await page.evaluate(() => {
+      const p = __dbg.P;
+      __dbg.view({walk:[p.x,p.z], yaw:80, pitch:24, under:0});
+      return [__dbg.scene.getObjectByName('Glazing cradle').position.y, __dbg.camera.zoom];
+    });
+    assert.ok(replay[0] < height, 'caption rewound the lift');
+    assert.equal(replay[1], 1); // only the landscape framing uses 1.14
+    await shot('phone');
+    await press('Next');
+    assert.equal(await page.evaluate(() => __dbg.camera.zoom), .74);
+    await page.evaluate(() => __dbg.view({survey:'firstpane', elapsed:9}));
+    assert.equal(await page.evaluate(() => __dbg.camera.zoom), .74);
+    await shot('window');
+    await press('Prev');
+    await press('Prev');
+    assert.equal(page.url(), scene.origin + '?survey=inspection');
+
+    await visit('?artemis=bar');
+    await press('Prev');
+    assert.equal(page.url(), scene.origin + '?artemis=bar&stop=coffee');
+    await press('Next');
+    assert.equal(page.url(), scene.origin + '?artemis=bar');
+  } else {
+    // "crossing" also names the landscape tour's underpass.
+    await visit('?survey=tanker&zoom=2#position=on');
+    await page.evaluate(() => __dbg.view({survey:'crossing'}));
+    assert.equal(page.url(), scene.origin + '?survey=tanker&zoom=2&stop=crossing#position=on');
+    await visit();
+    assert.equal(await caption(), '4 / 6   Crossing the plain');
+    assert.equal(await page.evaluate(() => __dbg.camera.zoom), 1.6);
+    assert.equal(await page.locator('#surveyChoice a').getAttribute('href'), scene.origin + '?zoom=2#position=on');
+    // The test field runs directly from t. Draw the reloaded camera two
+    // seconds into the crossing, without jumping to the stop again.
+    await page.evaluate(() => {
+      const {x,z,yaw,pitch} = __dbg.P;
+      __dbg.view({walk:[x,z], yaw:yaw*180/Math.PI, pitch:pitch*180/Math.PI, t:185});
+    });
+    await shot('desktop');
+    assert.deepEqual(await page.evaluate(() => {
+      __dbg.view({walk:[55,9], t:12.25});
+      const t = __dbg.clock;
+      __dbg.view({place:8, t:0});
+      return [t, __dbg.clock, __dbg.P.gy];
+    }), [12.25, 0, 0]);
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
+(async () => {
+  const browser = await launch();
+  try {
+    await review(browser, false);
+    await review(browser, true);
+    console.log('Survey links, navigation, replay, framing and shot times passed');
+  } finally { await browser.close(); }
+})().catch(err => { console.error(err); process.exitCode = 1; });

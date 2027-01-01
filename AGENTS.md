@@ -195,188 +195,69 @@ user service `vaporum-plan.service` serves just that directory on the
 Tailscale address, port 8783. It needs no build. Keep the 3D study
 available on 8782 while reviewing the plan.
 
-Plan C is at `index.html`. The current walk tries the 30 m Artemis
-Lounge at (−8, −41) and the 42 m glasshouse at (32, −17)
-in the 150 m crater. Use `?survey=garden` and the next four stops
-to compare the scale and the two approaches. Use `?survey=collection` for
-the ten stops around the garden and `?survey=fig` for the Moreton Bay
-fig itself. Keep a walkable circuit
-inside its five prop roots. Keep a second circuit clear on the lunar
-surface under the 5 m overhang. Use a floor limit of 0 on that walk.
-Giles approved the recessed foundation at `?survey=foundation` and chose
-“Biosystems” over “GARDEN LIFE SUPPORT” for its signs.
-See the [garden sequence](docs/DESIGN.md#the-glasshouse--scale-study)
-for the two quiet seating areas. Giles is keen on plants.
-Giles approved the wisteria arch and the hidden spiral into the holly
-in the [planting study](docs/plan/planting.html). Keep the entrance on
-the glass side and the mown path through the country garden clear.
-Check both approaches in `?survey=holly` and `?survey=country`.
-Giles approved the level sand and denser bamboo at `?survey=japan`.
-Leave the ferns for discussion. Check the grassy route through the
-roses, all three picking aisles and the gap in the herb borders with
-the walking tests. Review the new planting on a phone at
-`?survey=roses` and `?survey=kitchen`.
-The palms can go where space is needed.
-Keep the wisteria posts in step with that plan and check the full
-2.5 m of headroom in the [arch tour](docs/DESIGN.md#the-glasshouse--scale-study).
-Keep the paths, pool and furniture in `src/42-collection.js` in step
-with `docs/plan/rooms.js`. Check the ten stops with
+## Reviewing work with Giles
 
-```
-npm run shot -- collection.json
-```
+Agree on the next experiment. If Giles has already asked for it, go ahead.
+Pick the views while deciding what to build. A single convincing fig in
+an empty glasshouse was enough to decide how to lay out the garden.
 
-Keep the B drawing at `b.html` working when changing
-the shared SVG helpers in `drawing.js`. For the lounge and garden,
-check where friends can stand to chat without blocking a route.
-See `docs/DESIGN.md` for dimensions and assumptions. Test the drawings
-offline on phone and desktop with
+- Use the existing solo carousels in `src/35-survey.js`. Keep old
+  `?survey=` and `?artemis=` links working. A stop name is local to its
+  carousel. Keep replay clocks out of the shared walk and synchronise
+  everything involved, including the train, pen and marks on the paper.
+- Run the relevant checks and inspect the actual views on desktop and
+  upright phone, with the controls visible. Before sending the first
+  link, check the preview serves the new build. Give Giles a clickable
+  starting link and any useful shortcuts. For example, show the train
+  and pen together, then the pen alone during the same pass. Say what
+  you think. One link and a sentence can be enough.
+- For a fault, start at Giles's sightline and describe any movement
+  needed to reproduce it. Keep the approved parts, framing, timing and
+  links through revisions. Use a temporary switch or numbered slider
+  when Giles can settle a choice directly. Follow ideas that come up
+  during review. For live interaction give a short two-device check.
+- Once agreed, bake in the choice, finish checks and record the
+  relative links beside the feature in [DESIGN.md](docs/DESIGN.md).
+  Remove discarded trials. Commit and push only when asked.
 
-```
-node test/plan.cjs
-```
+See [reviewing changes](docs/DESIGN.md#reviewing-changes) for shot
+timing, the phone example and the view catalogue. See
+`docs/LUNAR-LANDSCAPE.md` for the terrain, shadows and vehicle replays.
+Keep private preview addresses out of those notes.
 
-Use `?artemis=bar` for the solo lounge tour. The widened deck is
-above the east approach to the railway crossing. Set the floor limit
-for any lower-level preview, arrival or test under the lounge.
-The pit steps are 15 cm high.
-Check the full window circuit and pit entrance with the walking
-tests, then inspect the groups at the bar and in the pit with
+## Dependencies between parts of the scene
 
-```
-npm run shot -- artemis.json
-```
-
-Review the [model shop](docs/DESIGN.md#model-shop) at `?survey=models`.
-If the ferry, tanker or harvester changes shape, check the scale models
-in the window and regenerate the paintings with the commands in that
-section. The ventilation tests count pictures as well as sounds in
-`__dbg.loaded()`. Update those counts when adding a picture.
-
-Review the [Arrivals hall](docs/DESIGN.md#arrivals-hall) at `?survey=hall`.
-Keep the directory diagram and floor stripes in step with the walking
-routes. Check the USGS chart and its offline Moon locator with
-
-```
-npm run shot -- hall.json
-npm run shot -- hall-without.json
-```
-
-For the [other Arrivals shops](docs/DESIGN.md#news-and-coffee), use
-`?survey=shopfronts` to see the row and `?survey=shoppers` to check the
-projecting signs from the gate. The covers at News and the postcard
-stand across the hall share a sheet. Check both if changing the artwork.
-Vaporum's currency is the credit. Write prices as `3 Cr`, as on the
-Coffee menu at `?survey=pastry`.
-The [ticket office](docs/DESIGN.md#ticket-office) is scenery for now.
-Check `?survey=tickets` and `?survey=railmap` if changing local services
-or ferry routes. Use `?survey=ferrytickets` and `?survey=orbital` for
-the ferry dispenser, `?survey=machine` and `?survey=single` for rail.
-
-```
-npm run shot -- shops.json
-npm run shot -- shops-still.json
-```
-
-Check Sara's floor lamp beside the stairwell with `?survey=lava`.
-The glass shader in `src/43-lava.js` runs only over the bottle.
-Compare the moving wax and the reduced-motion pose with
-
-```
-npm run shot -- lava.json
-npm run shot -- lava-still.json
-```
-
-In the garden, `?survey=koi` replays a surface ripple after 3.5 seconds.
-If the pool outline changes, check the routes in `src/42-koi.js` against
-the new shore. Keep the water and the fish on the same ripple clock.
-
-```
-npm run shot -- koi.json
-npm run shot -- koi-still.json
-```
-
-Use `?artemis=coffee` to compare two cups. Giles wants the steam to
-move independently on each drink. Keep the two carried teas attached
-to the cup joints. Check the window table and sip with
-
-```
-npm run shot -- steam.json
-```
-
-For the district, visitors arrive indoors facing out at the Moon.
-The Interstice designer handles the gate on that site. Keep solar
-arrays beyond the rim, visible only from the Artemis Lounge. Compare
-Arrivals and Window in portrait when adjusting the starting point.
-Keep the return gate clear of the main route across the hall. Keep
-the sky starless and Earth at its natural size. Even looking straight
-at the Sun, the rover and crater wall should remain legible.
-The painted study before the district is preserved in `6b46a52`.
-
-The landscape tour is a solo view at `?survey=window`. See
-`docs/LUNAR-LANDSCAPE.md` for camera stops and shadow maps. After
-changing the rim, check solar field sightlines as well as walking
-routes. The surface includes a cut at z = −32 under the railway.
-Use `crossingHeight` there and limit the floor height when jumping
-under the lounge. The underpass is outdoors even below zero.
-
-```
-npm run shot -- landscape.json
-```
-
-Giles approved the [spaceport lights and vent](docs/DESIGN.md#interstice-follow-up)
-at `?survey=ferry`, with the moving cloud texture. Keep the lights steady
-and omit the jet for reduced motion. Giles approved the steam too.
-Giles approved the first planting pass. Review the
-[moving harvesters](docs/DESIGN.md#moving-vehicles) from Artemis at
-`?survey=harvest` and `?survey=harvest&zoom=2`. Keep moving machinery
-out of the static shadow map. Giles wants moving vehicles to share the
-ferry's short amber flash once a second. Reuse `vehicleLamp` for distant
-vehicles and offset the flashes so neighbouring vehicles blink separately.
-For close views Giles wants a permanent housing and lens. Change the
-brightness while keeping the shape, as in `trainBeacon`. Check with
-
-```
-npm run shot -- harvest.json
-npm run shot -- harvest-still.json
-npm run shot -- tanker.json
-npm run shot -- spaceport.json
-```
-
-In the solo `?survey=tanker` tour the arrows jump the field clock to
-each stage of collection. Keep that override out of the shared walk.
-Use `?survey=harvest` to see the current stage at normal scale.
-
-Giles wants ten quiet minutes with the tube on the rack between
-[garden crane](docs/LUNAR-LANDSCAPE.md#garden-crane) lifts. Use
-`?survey=lift` to replay the work immediately and `?survey=crane`
-for the ordinary timetable.
-
-Giles wants a [local railway](docs/DESIGN.md#mare-vaporum-railway)
-as scenery for now. Keep the line fenced and the gallery accessible.
-Platform 02 shares the shops and ticket machine in Arrivals. Keep
-the glass side of the gallery clear. Review the [platform](docs/DESIGN.md#platform-02)
-at `?survey=platform` and the illustration at `?survey=cutaway`.
-Check the numbered pointers if the artwork changes, and the docking
-plan with the picture held back.
-
-```
-npm run shot -- platform.json
-npm run shot -- platform-without.json
-```
-
-The concourse, platform and Information desk share a timetable.
-Only the [solo railway tour](docs/LUNAR-LANDSCAPE.md#railway-tour)
-at `?survey=railway` jumps to a chosen service. Keep the shorter
-`?survey=rail` bookmark on the normal landscape tour. Review the
-lower tunnel from `?survey=tunnel` and the ramp guards from
-`?survey=guards`. Keep the terrain and loose rock clear of both
-lower bores when changing the rim. Check with
-
-```
-npm run shot -- railway.json
-npm run shot -- railway-still.json
-```
+- Visitors arrive indoors facing out at the Moon. Check Arrivals and
+  Window in portrait and keep the return gate clear of the main route.
+  The Interstice designer handles the gate on that site. Keep the sky
+  starless, Earth at natural size and the rover and wall legible even
+  looking into the Sun.
+- After changing the rim, check walking routes, both lower tunnel bores
+  for intruding rock and the solar field sightlines. Keep the arrays
+  beyond the rim, visible only from Artemis. Use `crossingHeight` at
+  z = −32. The underpass is outdoors even below zero. Set a floor limit
+  when jumping under the lounge or the garden deck.
+- Keep the glasshouse paths, pool and furniture in `src/42-collection.js`
+  aligned with `docs/plan/rooms.js`. Match the wisteria posts and
+  headroom to the [planting study](docs/plan/planting.html). If the
+  shoreline moves, check the routes in `src/42-koi.js`. Fish and ripples
+  share a clock. Keep both garden and lounge gathering spots clear of
+  through traffic. Check both plans when changing shared drawing helpers.
+- Keep the Arrivals directory and floor stripes in step with routes.
+  The concourse, platform and Information desk share a timetable.
+  Check the ticket maps when changing train or ferry services. Leave
+  the fenced line and glazed gallery clear. News covers and postcards
+  share artwork. Use credits (`3 Cr`) for prices.
+- When changing the ferry, tanker or harvesters, check the scale models
+  and regenerate the [kit paintings](docs/DESIGN.md#model-shop).
+  The ventilation tests count pictures as well as sounds in
+  `__dbg.loaded()`. Update counts when adding pictures.
+- Keep moving machinery out of the static shadow map. Use the ferry's
+  short amber flash once a second with offsets for neighbouring
+  vehicles. Use `vehicleLamp` at a distance and a permanent housing and
+  lens with changing brightness like `trainBeacon` close up. Check
+  reduced motion. Keep each drink's steam independent and the two
+  carried teas attached to their cup joints.
 
 ## Commands
 
@@ -395,6 +276,7 @@ npm run test:page        # the page as published, by keyboard, mouse and touch, 
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
 npm run test:presence    # two browsers and the real server: seeing each other, chat
+npm run test:survey      # real carousel URLs, reload, replay, framing and shot times
 npm run test:eyes        # two builds in the pit and outside, suit changes, blocklist
 npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
@@ -834,14 +716,7 @@ uses what an earlier one defines.
   to advance the lock before walking to that point.
 - `src/42-recovery.js` takes the [air recovery plant](docs/DESIGN.md#air-recovery)
   through that same cycle. Keep the pressure dials inside and the
-  route to the west passage clear. Check both directions and the
-  stationary mechanism with
-
-  ```
-  npm run shot -- recovery.json
-  npm run shot -- recovery-still.json
-  ```
-
+  route to the west passage clear.
 - `src/42-garden.js` builds the dome, the west link and the water
   gallery return. Keep both walking routes and the tea stop clear.
 - `src/41-routes.js` builds the tower, ramp and airlock.
@@ -849,23 +724,10 @@ uses what an earlier one defines.
   height limit in Places and test walks to reach a lower floor.
   Keep the collar in `src/41-tower.js` hollow for the spiral stair.
   Match the buttresses to the underside of `shell` in `src/43-artemis.js`.
-  Check the circuit around the footing with the walking tests. See
-  `?survey=tower` for the five surface views, or include the stair
-  and matching sign above the bar with
-
-  ```
-  npm run shot -- tower.json
-  ```
-
-  The gondola in `src/41-gondola.js` is parked. Keep the centre of
-  the turning circle clear and use `?survey=gondola` for its five
-  views. Check for loose stones or crater rims through the paving
-  in the overhead view with
-
-  ```
-  npm run shot -- gondola.json
-  ```
-
+  Check the circuit around the footing with the walking tests.
+- `src/41-gondola.js` runs the [inspection round](docs/DESIGN.md#glazing-dock).
+  Keep the turning circle clear and the workshop and gondola inaccessible
+  to visitors, even with the gate open.
 - `src/26-print.js` switches the study between Painted (default) and
   Original (`c8bf208`). Both live and test frames use `renderStudy()`.
   Keep the paper and brush textures anchored to the scene. The owner

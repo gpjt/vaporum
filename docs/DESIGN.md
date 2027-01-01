@@ -95,6 +95,12 @@ view from the Artemis Lounge in the portal picture.
 
 ## The glasshouse · scale study
 
+Check the walk inside the five fig prop roots and the separate circuit
+on the surface under the overhang (floor limit 0). Keep the glass-side
+entrance into the holly, the mown path through the country garden, the
+route through the roses, the three picking aisles and the gap in the
+herb border open. Walk up to both tables without blocking the paths.
+
 The [planting guide](plan/planting.html) shows ten stops around the
 glasshouse. Tap the numbers for details and the circular inset to
 enlarge them. Choose Map to hide the labels. The cutaway explores
@@ -289,7 +295,13 @@ in a gap between the pads near the bench. One comes to the surface
 every 44 seconds. The other three stay in the broader ends. The water
 reflects the dome over the fish, and their colours fade with depth.
 Use `?survey=koi` for four views. Tap the first caption to replay the
-red-and-white koi's visit. Shared visits use wall time.
+red-and-white koi's visit. Look for the ripple after 3.5 seconds.
+Shared visits use wall time. Compare the surface with reduced motion.
+
+```
+npm run shot -- koi.json
+npm run shot -- koi-still.json
+```
 
 `src/42-collection.js` lays out the paths, furniture and water.
 `src/42-planting.js` builds the plants around them. Keep the curves
@@ -413,7 +425,8 @@ starting with the harvesters. The rest of the order is a proposal.
    pressure tube from a rack, turns it to line up the red stripe and
    lowers it onto the piers for a trial fit. After a pause the crew
    take it back to the rack. Leave ten minutes between lifts so the
-   work is an occasional sight from Artemis.
+   work is an occasional sight from Artemis. Compare `?survey=lift`
+   for immediate replay with `?survey=crane` on the ordinary clock.
 4. **Surface traffic.** Try rovers and maintenance vehicles on the
    service road, visible from Arrivals and on foot. Decide how they
    share the road with walkers before moving the parked truck.
@@ -481,6 +494,14 @@ paper. Keep the 2:1 crop. The lettering, pointers, numbered key and
 small plan are painted separately in the page so they can be revised
 without changing the illustration.
 
+Check the numbered pointers with the illustration loaded, then the
+docking plan with the picture held back.
+
+```
+npm run shot -- platform.json
+npm run shot -- platform-without.json
+```
+
 ### First timetable
 
 The same ten minutes repeat from each ten-minute mark UTC. The
@@ -519,7 +540,8 @@ out of the static shadow maps.
 Giles saw the previous shallow south tunnel from (−21.4, 4, 12.6),
 yaw 165°, and handrails crossing the track from (−21.2, 4, 1.1),
 yaw 16°. The last two [tour stops](LUNAR-LANDSCAPE.md#railway-tour)
-zoom in from those spots. Giles approved both fixes.
+zoom in from those spots at `?survey=tunnel` and `?survey=guards`.
+Giles approved both fixes.
 The ramp guards stop at the bridge.
 The retaining walls and low lights continue underneath it.
 
@@ -590,6 +612,12 @@ panels between them carry small warm work lights. The five stops
 also take in the hatch up close, the sunlit collar and the view
 from the north.
 
+Check the footing, stair and matching sign above the bar together.
+
+```
+npm run shot -- tower.json
+```
+
 ### Glazing dock
 
 The road ends in a turning circle about 14.5 m across. Approach
@@ -619,6 +647,13 @@ cradle settles on its chocks again. The engineer checks a spare
 pane on the way back. The CREW OUT panel goes dark when the doors
 shut behind him. With reduced motion the empty cradle stays on its
 chocks and the workshop stays shut.
+
+The five dock views hold the cradle on its chocks. Check the overhead
+view for loose stones or crater rims showing through the paving.
+
+```
+npm run shot -- gondola.json
+```
 
 Replay the whole round at `?survey=workshop` or skip to the lift
 at `?survey=inspection`. Try `?survey=firstpane` to see
@@ -686,6 +721,14 @@ The motion follows wall time, so friends can watch together. Reduced
 motion holds one arrangement. Use `?survey=lava` for a solo close-up,
 then follow the arrows for the views from the stair and facing the bar.
 
+The glass shader in `src/43-lava.js` covers only the bottle.
+Compare the moving wax with the reduced-motion pose.
+
+```
+npm run shot -- lava.json
+npm run shot -- lava-still.json
+```
+
 **Earth telescope.** At the south windows, between the bench and
 the armchairs, look for the orange tube on a cream pedestal. Giles's
 own Celestron NexStar 6SE inspired the short, broad Schmidt-Cassegrain
@@ -710,7 +753,8 @@ node test/telescope.cjs
 ```
 
 For a solo review use `?artemis=bar` or `?artemis=pit`. Tap the arrows
-for ten viewpoints or the name to return after walking. Use the plain
+for ten viewpoints or the name to return after walking. Check the full
+window circuit and pit entrance with the walking tests. Use the plain
 address for normal shared visits. To review the room with six test
 figures, four in the pit and two at the bar, run
 
@@ -785,6 +829,8 @@ for the rules on either side of the hull.
    and visitor routes. Move Places, arrivals and tests together.
    Revisit the 3D landscape comparison and its old camera stops.
 
+When changing the shared SVG helpers in `drawing.js`, keep the
+[earlier B drawing](plan/b.html) working too.
 The drawings work offline with the adjacent scripts. Check the
 controls on both sizes of screen with
 
@@ -946,6 +992,13 @@ At 840 × 470 the first Arrivals frame in `test/hall.json` went from
 with the hall furnished. These counts include the first shadow map.
 Check the feel of moving through the hall on a real phone.
 
+Check the chart and the offline Moon locator in turn.
+
+```
+npm run shot -- hall.json
+npm run shot -- hall-without.json
+```
+
 To reproduce the 350 kB chart, render just the map panel of the
 [USGS plate](https://pubs.usgs.gov/imap/0548/plate-1.pdf) with Poppler.
 The base marker is drawn in `src/30-directory.js` at pixel (861, 191)
@@ -977,6 +1030,7 @@ The envelope stays on its own if the picture is missing.
 
 ## Ticket office
 
+Start at `?survey=tickets` for both dispensers and the route map.
 The last counter in Arrivals, nearest the Interstice gate, has a
 two-car local painted on its front. At `?survey=railmap` the teal
 branches go north and the vermilion branches south from Platform 02.
@@ -1115,7 +1169,13 @@ The solo links `?lock=recover` and `?lock=return` start three seconds
 before pumping down and refilling respectively. Use `?lock=rotors`
 for the start-up, `?lock=drive` for the couplings,
 `?lock=valves` for the return sequence and `?lock=cooling` to see
-the pipework round the corner.
+the pipework round the corner. Check both directions of the cycle
+and the stationary mechanism.
+
+```
+npm run shot -- recovery.json
+npm run shot -- recovery-still.json
+```
 
 The following sound studies record how we reached the current mix.
 The pressure cycle has replaced the early fades down the ramp.
@@ -1487,6 +1547,40 @@ npm run shot -- earth.json
   door in the Interstice. The picture does not update automatically.
 
 ## Reviewing changes
+
+Start a solo review by appending one of these queries to the preview
+address. The arrows move between stops. Tap the caption to restore the
+framing and replay the action. Copy the address or reload to return
+to that stop. Walking away does not change the bookmark. The cross
+leaves the carousel. Use the ordinary address for a shared visit.
+
+| Start | What to compare |
+| --- | --- |
+| [Arrivals](#arrivals-hall) `?survey=hall` | Directory, chart, videophone and the view from the entrance |
+| [Garden](#the-glasshouse--scale-study) `?survey=collection` | The path round the tree, the pool and the two quiet tables |
+| [Artemis](#artemis-lounge--first-walkable-study) `?artemis=bar` | The bar, pit and window circuit |
+| [Landscape](LUNAR-LANDSCAPE.md) `?survey=window` | The same district from indoors, outside and above the rim |
+| [Railway](#mare-vaporum-railway) `?survey=railway` | Replay a service or use `?survey=rail` for the current train |
+| [Recorder](#west-plain-seismology) `?survey=rumble` | The freight passing, then the pen on the same pass |
+| [Glazing dock](#glazing-dock) `?survey=inspection` | The lift, travelling rail and crew at the window |
+
+Keep the entry query when sharing a stop within a carousel. For
+example, `?survey=tanker&stop=crossing` follows the tanker across
+the plain. The older `?survey=crossing` goes under the railway.
+The same distinction lets `?survey=collection&stop=bench` show the
+east garden window and `?survey=models&stop=bench` show the model kit.
+
+For a matching shot, open the carousel in `cfg` and name the stop
+in the shot. Leave the bar visible when checking portrait framing.
+This example uses the gondola's replay clock. `elapsed` adds seconds
+from the chosen stop. For a walking, Places or free-camera shot,
+`t` sets the absolute page clock. Check the relevant animation when
+comparing times. Some machinery, including the tanker, uses the page
+clock directly under test and a separate offset in the live carousel.
+
+```
+npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"survey":"inspection"},"shots":[{"survey":"hoist","elapsed":9,"ui":1,"out":"shots/hoist-phone.jpg"}]}'
+```
 
 Run the walk checks and compare the same view at each stage. The
 first render includes the cost of the static shadow map. Use the

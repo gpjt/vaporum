@@ -5,7 +5,10 @@
 //     the stand-in for a repository's address (<your-site>);
 //   - each file under static/ that some line names and that is not there (the template's picture, after it has been replaced).
 // It changes nothing. It cannot tell a leftover from a word you meant: a place that really has a courtyard will be shown lines
-// that are right. So it is a list to read, not a test, and it always exits 0.
+// that are right. So it is a list to read, not a test, and it exits 0 whatever it lists. If it could not run at all (no git,
+// or not in the site's folder) it says so and exits 1: nothing listed is then no sign that nothing is left.
+// A file under static/ that is named in the middle of a web address (https://elsewhere.org/static/map.png) is someone else's
+// file, and is not looked for here.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 
@@ -18,14 +21,15 @@ const TEXT = /\.(md|js|mjs|cjs|json|html|css|conf|service|txt|svg)$|^\.[a-z]+$/;
 
 let files;
 try { files = execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean); }
-catch (e) { console.error('this needs git, run in the site\'s folder: ' + e.message.split('\n')[0]); process.exit(0); }
+catch (e) { console.error('Nothing was checked. This needs git, run in the site\'s folder: ' + e.message.split('\n')[0]); process.exit(1); }
 
 let lines = 0; const within = new Set(), missing = new Map();
 for (const file of files) {
   if (SKIP.has(file) || !TEXT.test(file) || !fs.existsSync(file)) continue;
   fs.readFileSync(file, 'utf8').split('\n').forEach((text, i) => {
     if (WORDS.some((w) => w.test(text))) { lines++; within.add(file); console.log(`${file}:${i + 1}: ${text.trim().slice(0, 150)}`); }
-    for (const m of text.matchAll(/static\/[A-Za-z0-9_.\/-]*\.[A-Za-z0-9]+/g)) if (!fs.existsSync(m[0])) missing.set(m[0], [...(missing.get(m[0]) || []), `${file}:${i + 1}`]);
+    // Each name under static/, with whatever is written straight before it: a name that follows "//" is part of an address.
+    for (const m of text.matchAll(/(\S*?)(static\/[A-Za-z0-9_.\/-]*\.[A-Za-z0-9]+)/g)) if (!m[1].includes('//') && !fs.existsSync(m[2])) missing.set(m[2], [...(missing.get(m[2]) || []), `${file}:${i + 1}`]);
   });
 }
 for (const file of files.filter((f) => NAME.test(f))) console.log(`${file}: the file's own name`);

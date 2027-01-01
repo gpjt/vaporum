@@ -1,4 +1,4 @@
-// Temporary solo review of the crater, garden and lounge.
+// Solo review of the crater, garden and lounge.
 // The arrows are local camera bookmarks, never network arrivals.
 const artemisView=TEST?.artemis ?? new URLSearchParams(location.search).get('artemis');
 const surveyName=TEST?.survey ?? new URLSearchParams(location.search).get('survey');
@@ -333,7 +333,23 @@ function openSurvey(){
     ['works','Separation plant',...windowAt(112.5,-4,115)]
   ];
   document.body.classList.add('survey');
-  let i=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));
+  // Keep the original entry point. "bench" in the garden and "bench" in
+  // the model shop are different stops, as are the two "crossing" views.
+  const entry=Math.max(0,views.findIndex(([key])=>key===(artemisView||surveyName)));
+  const stop=new URLSearchParams(location.search).get('stop');
+  let i=views.findIndex(([key])=>key===stop);
+  if(i<0)i=entry;
+  function bookmark(key){
+    const url=new URL(location.href);
+    // A file opened from disk cannot always rewrite its query string.
+    if(url.protocol!=='http:' && url.protocol!=='https:')return;
+    if(!url.searchParams.has('survey') && !url.searchParams.has('artemis'))return;
+    if(i===entry)url.searchParams.delete('stop');
+    else url.searchParams.set('stop',key);
+    if(url.href!==location.href)history.replaceState(history.state,'',url);
+    for(const param of ['survey','artemis','stop'])url.searchParams.delete(param);
+    $('surveyChoice').querySelector('a').href=url.href;
+  }
   function visit(delta){
     leaveScope();
     i=(i+views.length+delta)%views.length;
@@ -389,6 +405,7 @@ function openSurvey(){
     }
     camera.updateProjectionMatrix();
     $('surveyHere').textContent=(i+1)+' / '+views.length+'   '+name;
+    bookmark(key);
     closePlaces();
     placeAt(...at);
     canvas.focus({preventScroll:true});

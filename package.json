@@ -15,13 +15,14 @@
     "test:eyes": "node build.mjs && node test/eyes.cjs",
     "test:portal": "node build.mjs && node node_modules/wwwad-walk/test/tools/portal.cjs",
     "test:voice": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs ventilation.json && node node_modules/wwwad-core/test/tools/shot.cjs ventilation-without.json && node node_modules/wwwad-core/test/tools/voice.cjs",
-    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:eyes",
+    "test:survey": "node build.mjs && node test/survey.cjs",
+    "test": "npm run check && npm run test:page && npm run test:walk && npm run test:pictures && npm run test:presence && npm run test:portal && npm run test:voice && npm run test:eyes && npm run test:survey",
     "shot": "node build.mjs && node node_modules/wwwad-core/test/tools/shot.cjs",
     "leftovers": "node leftovers.mjs"
   },
   "dependencies": {
     "three": "0.185.1",
-    "wwwad-core": "github:gpjt/wwwad-core#0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345",
+    "wwwad-core": "github:gpjt/wwwad-core#0c841bebd4fc2210dab79ed028f5dcff3fb4b1351341c4658c5cdda72b000d8a",
     "wwwad-walk": "github:gpjt/wwwad-walk#59b59ac158db267c77da6b533c76d5cc00af308f4ece719c3f69cb6e8de5953d"
   },
   "devDependencies": {
