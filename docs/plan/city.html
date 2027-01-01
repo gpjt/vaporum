@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A city on the Moon · Vaporum Base</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193849;--sea:#006c69;--red:#b8381c;--paper:#fff6dd;--rule:#c5b794}
+body{margin:0;color:var(--ink);background:#ded3b6;font:16px/1.43 Arial,Helvetica,sans-serif}
+main{max-width:1160px;margin:auto;background:var(--paper);padding:16px 3% 20px}
+header,footer,nav,.row{display:flex;align-items:center;gap:12px}
+h1,h2,p{margin:0}
+header{border-bottom:3px solid;padding-bottom:12px}
+header svg{width:55px}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1;letter-spacing:-.05em}
+small{display:block;font:bold 13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--red)}
+.edition{margin-left:auto;text-align:right;font-size:16px;font-weight:bold}
+.edition:before{content:'';display:block;width:130px;height:9px;margin:0 0 4px auto;background:linear-gradient(90deg,#153f53 25%,#168185 25% 50%,#f3aa25 50% 75%,#db4722 75%)}
+nav{margin:10px 0;gap:3px}
+nav span{margin-left:auto;font-size:14px}
+button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:none;touch-action:manipulation;font-weight:bold;border-radius:4px;padding:10px 16px}
+button:hover{background:#e8dcb9}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:3%;align-items:start}
+svg{display:block;width:100%;height:auto}
+#map,#detail{border:1px solid #9a8b73;background:#e6d9bb}
+#map{touch-action:manipulation}
+.pin{cursor:pointer;outline:none}
+.pin text{font:bold 36px Arial;fill:var(--ink);letter-spacing:-1px;text-anchor:middle}
+.pin rect{stroke:var(--ink);stroke-width:3;fill:#fff6dd}
+.pin[aria-pressed=true] rect,.pin:hover rect,.pin:focus-visible rect{fill:#ffd05c;stroke-width:5}
+.pin path{stroke:var(--ink);stroke-width:4;fill:none;stroke-linejoin:round}
+.pin:focus-visible text{text-decoration:underline}
+#drawing,#lines,#windows{pointer-events:none}
+#targets{cursor:pointer;fill:transparent}
+.growth .old{opacity:.42}
+.growth .new{fill:#ffb42c;stroke:#ad351b;stroke-width:3}
+.growth .new + g{opacity:.85}
+#detail{margin:12px 0}
+.row{gap:4px;border-block:1px solid var(--rule);padding:8px 0;justify-content:space-between}
+.row div{text-align:center}
+.row button{font-size:26px;line-height:1;padding:9px 10px;min-width:44px;background:var(--ink);color:var(--paper)}
+.row button:hover{background:var(--sea)}
+h2{font-size:clamp(23px,2.4vw,30px);letter-spacing:-.04em;line-height:1.1}
+#story{font:19px/1.38 Georgia,serif;margin:12px 0}
+#stat{font-weight:bold;color:var(--sea);margin-top:12px}
+#caption{font-size:15px;margin-top:8px}
+#legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;padding:9px 0 0}
+#legend span{display:flex;gap:5px;align-items:center}
+#legend b{width:20px;height:6px;background:var(--colour)}
+footer{margin-top:14px;border-top:2px solid;padding-top:10px;font-size:14px;justify-content:space-between}
+a{color:var(--sea);font-weight:bold;text-underline-offset:3px}
+@media(max-width:800px){
+ main{max-width:620px;padding:12px 10px}
+ .grid{display:block}
+ #map{width:calc(100% + 20px);margin-left:-10px;border-width:1px 0}
+ header{gap:7px;padding-bottom:10px}
+ header svg{width:39px}
+ header small{font-size:11px}
+ .edition{font-size:12px}
+ .edition:before{width:67px;height:6px}
+ nav{margin:5px 0}
+ nav button{flex:auto;padding:11px 3px;font-size:14px}
+ nav span{display:none}
+ #legend{font-size:13px;gap:3px 12px;padding:7px 0}
+ #legend b{width:15px}
+ #story{font-size:18px;margin:8px 0}
+ #stat{margin-top:8px;font-size:15px}
+ footer{flex-wrap:wrap}
+}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#de4620"/><circle cx="43" cy="19" r="10" fill="#ffbe30"/><path d="M2 23L28 56L63 20L30 40L14 23Z" fill="#fff5da"/></svg>
+<div><small>Mare Vaporum · 2000</small><h1>Vaporum Base</h1></div>
+<div class="edition">City plan 02</div>
+</header>
+<nav aria-label="Layers">
+<button data-layer="city">City</button>
+<button data-layer="growth">Growth</button>
+<button data-layer="rail">Railway</button>
+<button data-layer="artemis">From Artemis</button>
+<span>Pick a district or use the arrows to look round.</span>
+</nav>
+<div class="grid">
+<div>
+<svg id="map" viewBox="-520 -526 1040 1144" aria-label="Vaporum and the surrounding plain, north up">
+<defs>
+<pattern id="paper" width="13" height="15" patternUnits="userSpaceOnUse">
+ <path d="M2 1l2 1m5 7l2 1M1 12l1 1" stroke="#847765" stroke-width="1" opacity=".27"/>
+</pattern>
+<pattern id="furrows" width="8" height="10" patternUnits="userSpaceOnUse">
+ <path d="M1 0V10" stroke="#978671" stroke-width="3"/>
+</pattern>
+<radialGradient id="glass" cx=".28" cy=".2" r=".8">
+ <stop stop-color="#ecffdb"/><stop offset=".43" stop-color="#95d7bb"/><stop offset=".9" stop-color="#39847d"/><stop offset="1" stop-color="#1b535e"/>
+</radialGradient>
+<linearGradient id="pit" x2=".8" y2=".6">
+ <stop stop-color="#968779"/><stop offset=".46" stop-color="#c5b69d"/><stop offset="1" stop-color="#fff3cd"/>
+</linearGradient>
+</defs>
+<g id="drawing"></g>
+<g id="lines"></g>
+<g id="windows"></g>
+<g id="targets" aria-hidden="true">
+ <rect data-stop="central" x="-247" y="-467" width="444" height="278"/>
+ <rect data-stop="south" x="-444" y="188" width="840" height="388"/>
+ <rect data-stop="east" x="211" y="-235" width="270" height="360"/>
+ <rect data-stop="west" x="-460" y="-218" width="295" height="250"/>
+ <rect data-stop="apron" x="-161" y="-165" width="107" height="117"/>
+ <circle data-stop="base" r="85"/>
+</g>
+<g id="pins"></g>
+<g fill="#193849" font-family="Arial" font-size="32" font-weight="bold" text-anchor="middle">
+ <text x="458" y="-476">N</text>
+ <path d="M458 -464l-21 65 21 -16 21 16Z"/>
+ <path d="M458 -453v33l14 11Z" fill="#fff6dd"/>
+ <path d="M-485 -469h200" stroke="#193849" stroke-width="12"/>
+ <path d="M-385 -469h98" stroke="#fff6dd" stroke-width="7"/>
+ <text x="-385" y="-428">200 m</text>
+</g>
+</svg>
+<div id="legend"></div>
+</div>
+<aside>
+<div class="row">
+<button id="prev" aria-label="Previous view">←</button>
+<div aria-live="polite"><small id="count"></small><h2 id="title"></h2></div>
+<button id="next" aria-label="Next view">→</button>
+</div>
+<p id="stat"></p>
+<p id="story"></p>
+<svg id="detail" aria-label="Enlarged detail of the plan"><use href="#drawing"/><use href="#lines"/></svg>
+<p id="caption"></p>
+</aside>
+</div>
+<footer><span>South Ridge from Artemis · Further districts and routes proposed.</span><a href="index.html">Explore the visitor crater →</a></footer>
+</main>
+<script src="city.js"></script>
+</html>

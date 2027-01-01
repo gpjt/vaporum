@@ -117,8 +117,74 @@ async function check(browser,width,height,isMobile) {
     for(let a=-50;a<=-28;a+=.25)if(ctx.isPointInPath(pool,...polar(a,18.47-.2)))return false;
     return true;
   }));
+  await page.goto(new URL('city.html#south/growth',address).href);
+  const selected=async(id,layer)=>{
+    await page.waitForSelector('#pin-'+id+'[aria-pressed=true]');
+    await page.waitForSelector('[data-layer='+layer+'][aria-pressed=true]');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      document.querySelector('#story').textContent.length>0 &&
+      !document.querySelector('#map').innerHTML.includes('NaN')));
+  };
+  await selected('south','growth');
+  assert.equal(await page.locator('#drawing .court').count(),40);
+  assert.equal(await page.locator('#drawing .old').count(),22);
+  assert.equal(await page.locator('#drawing .new').count(),18);
+  // The three neighbourhoods have eight courts each. Keep road and
+  // track centre lines clear of the 80 m square platforms in the scene.
+  assert.deepEqual(await page.evaluate(()=>{
+    const courts=Array.from(document.querySelectorAll('#south-ridge .court'),node=>{
+      const m=node.parentNode.transform.baseVal.getItem(0).matrix;
+      return [m.e,m.f];
+    });
+    const groups=[0,0,0];
+    for(const [x,z] of courts){
+      groups[x<-150?0:x>100?2:1]++;
+      if(z+40>document.querySelector('#map').viewBox.baseVal.height+
+          document.querySelector('#map').viewBox.baseVal.y)return 'clipped court';
+    }
+    const tracks=routes.filter(s=>s.id==='south'||s.id==='east').map(s=>{
+      const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+      line.setAttribute('d',s.route);
+      return line;
+    });
+    const road=document.querySelector('#south-ridge path[stroke-dasharray]');
+    for(const line of [...tracks,road]){
+      const length=line.getTotalLength();
+      for(let d=0;d<=length;d++){
+        const p=line.getPointAtLength(d);
+        if(courts.some(([x,z])=>Math.abs(p.x-x)<45 && Math.abs(p.y-z)<45))
+          return ['route too close to a court',p.x,p.y];
+      }
+    }
+    return groups;
+  }),[8,8,8]);
+  await use('#next');
+  await selected('central','growth');
+  await use('[data-layer=rail]');
+  for(const [id,time] of [['south','08:42'],['east','08:47'],['apron','08:45'],['central','08:40']]){
+    await use('#pin-'+id+' rect:last-of-type');
+    await selected(id,'rail');
+    assert((await page.locator('#stat').innerText()).endsWith(time));
+  }
+  await use('[data-stop=east]');
+  await use('[data-layer=artemis]');
+  await selected('east','artemis');
+  assert.equal(new URL(page.url()).hash,'#east/artemis');
+  await page.reload();
+  await selected('east','artemis');
+  assert.match(await page.locator('#stat').innerText(),/94°.*364 m/);
+  await use('#prev');
+  await selected('central','artemis');
+  await use('#pin-west rect:last-of-type');
+  await use('#next');
+  await selected('base','artemis');
+  await use('[data-layer=city]');
+  await selected('base','city');
+  assert.equal(await page.locator('#windows path').count(),0);
+  await use('footer a');
+  await page.waitForSelector('[data-view=district][aria-pressed=true]');
   assert.deepEqual(errors,[]);
-  console.log(width+' px · '+(callouts+10)+' callouts, planting, garden clearances, both sizes, overlays, links and plan B passed');
+  console.log(width+' px · '+(callouts+10)+' callouts, planting, garden clearances, both sizes, overlays, links, plan B and city passed');
   await page.close();
 }
 

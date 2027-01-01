@@ -9,9 +9,9 @@ another garden just clear the skyline. From the north-east windows of
 Artemis you can see the row of supports. Catch the crane at work and
 you can watch the next length of pressure tube hanging from the hook.
 
-These are views of the built district. See the [city study](DESIGN.md#city-plan-01--agreed-scale)
-for the proposed skyline beyond it. Keep the existing views available
-when testing new sightlines.
+At the south windows, look over Arrivals for [South Ridge](DESIGN.md#south-ridge-skyline).
+Open `?survey=city` to compare its seven views. The [city plan](plan/city.html#south)
+shows the three groups of flats and the proposed routes beyond the rim.
 
 ## Walk round it
 

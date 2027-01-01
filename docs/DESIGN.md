@@ -11,7 +11,7 @@ named studies. Recheck them at the same viewpoint before comparing.
 
 | Area | Where to look |
 | --- | --- |
-| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-01--agreed-scale), [South Ridge](#south-ridge-skyline-trial) |
+| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-02--agreed-scale), [South Ridge](#south-ridge-skyline) |
 | The crater | [Plan C](#district-plan-c--drawings), [surface](#the-150-m-crater), [airlock](#airlock-01), [goods in](#goods-in), [seismology](#west-plain-seismology) |
 | Indoors | [Arrivals](#arrivals-hall), [shops](#ticket-office), [station](#platform-02), [glasshouse](#the-glasshouse--scale-study), [water reclamation](#water-reclamation-gallery) |
 | Artemis | [Lounge and telescope](#artemis-lounge--first-walkable-study), [tower](#tower-footing), [glazing crew](#glazing-dock), [sky](#light-and-sky) |
@@ -26,14 +26,12 @@ place for Giles and a friend. The next question is where Vaporum’s
 be able to recognise the destinations on the station indicator and
 still feel the distance between settlements.
 
-1. Resume the [skyline comparison](#south-ridge-skyline-trial) when
-   Giles is ready. He likes **Stepped with gaps**. Only the left
-   outcrop has had a second pass. Await his judgement on that texture
-   and silhouette before touching the right one or making the city
-   part of the ordinary walk.
-2. Once agreed, align the drawing, service roads and railway with the
-   chosen layout. Work north to Mare Central, then east to East Works.
-   Keep the west open for harvesting. Check from Artemis and below.
+1. [South Ridge](#south-ridge-skyline) is in the ordinary scene. The
+   next district is Mare Central, north of the solar field. Check the
+   gaps between its skyline, the ferry and the arrays from Artemis,
+   then see what shows over the rim from below.
+2. Follow with East Works. Check the view over the glasshouse and leave
+   the west open for harvesting.
 3. Carry the geography into station maps, signs and news. A small
    walkable station square at South Ridge could come next. Preserve
    the existing walk while exploring how other districts would work.
@@ -58,24 +56,21 @@ still feel the distance between settlements.
   and Earth phase. The [telescope](#artemis-lounge--first-walkable-study)
   is already in place. The Sun is fixed.
 
-## City plan 01 · agreed scale
+## City plan 02 · agreed scale
 
-**Local experiment.** These notes preserve the proposal if the working
-copy is lost. At this checkpoint the drawing (`docs/plan/city.html`
-and `docs/plan/city.js`), `src/35-south-ridge.js` and the associated changes in
-`src/35-survey.js`, `src/page.html`, `test/plan.cjs` and `test/survey.cjs`
-are local to Vivian. A clean clone has the existing district. Check
-for those files before using the trial links. If absent, reconstruct
-the experiment separately from the shared visit.
+[The revised drawing](plan/city.html#south) keeps the scale of the first drawing.
+South Ridge shows the agreed terraces, spurs and covered ways.
+The other districts, service roads, railway beyond the tunnels and
+the school and nursery at South Ridge are proposals. The visible
+city is scenery. The [visitor crater](plan/index.html) is still
+150 m across and the [timetable](#first-timetable) is unchanged.
 
 On the plan service open `/city.html`. Tap a district or use the arrows.
 The same six stops work on four maps (city, growth, rail and Artemis).
-The [visitor crater](plan/index.html) is still 150 m across. The
-railway, ferry, power plant, glasshouse and harvesting strips give us
-the bearings. The new districts, roads and railway beyond the tunnels
-are proposals. The drawing leaves the walk and the timetable alone.
+The railway, ferry, power plant, glasshouse and harvesting strips
+give us the bearings.
 
-Try a street of winter gardens as the building block. Four wings of
+The basic unit is a garden court. Four wings of
 flats, each about 48 by 15 m and five storeys high, give roughly
 14,400 m² per court before allowing for stairs, services and the
 curves of the hull. At 500 residents per court that comes to about
@@ -89,8 +84,8 @@ one distribution of the [population](VAPORUM-BRIEF.md#ten-years-of-growth).
 | East Works (`#east`) | 2 | 2 | 2,000 |
 
 Trace the East Works local (`#east/rail`) out of the
-south tunnel and round the end of the flats. Check the tight curve
-to Shuttle Apron (`#apron/rail`) before laying any track.
+south tunnel, beneath the eastern spur and round the end of the flats.
+Check the tight curve to Shuttle Apron (`#apron/rail`) before laying any track.
 The Artemis drawing (`#base/artemis`) gives compass
 bearings clockwise from north and horizontal distances from the centre
 of the lounge. The gold sector spans the footprint of the glasshouse.
@@ -99,14 +94,17 @@ Check actual visibility over the garden and the ridges in 3D.
 Giles likes the scale of the first drawing. At 7.2 m/s with twelve
 seconds each for acceleration and braking, the journeys from Platform
 02 take about 51 seconds to Shuttle Apron, 59 to South Ridge, 61 to
-Mare Central and 111 to East Works. These estimates use the lengths
+Mare Central and 106 to East Works. These estimates use the lengths
 of the drawn curves and exclude dwell time and any slowing for bends.
 
 For a rebuild, use metres east and south of the crater centre.
-Platform 02 is at (−25, 6), Artemis at (−8, −41). The first drawing
-keeps the south and north lines straight, turns the apron branch
-back behind the gantry and sends the works branch east along z = 186
-before turning north. The proposed destinations lie outside
+Platform 02 is at (−25, 6), Artemis at (−8, −41). The south and north
+lines run straight. The apron branch doubles
+back behind the gantry. The longer streets would put the original
+East Works line against the foot of a terrace. Plan 02 moves the
+eastbound stretch from z = 186 to z = 169 with a proposed tunnel
+from x = 7 to 175. The service road loops round the outer courts
+and behind the nursery. The proposed destinations lie outside
 the server’s present walking bounds. Treat them as scenery until we
 design a visit. The public walk still uses the [existing timetable](#first-timetable).
 
@@ -118,50 +116,53 @@ design a visit. The public walk still uses the [existing timetable](#first-timet
 | Shuttle Apron | (−83, −140) | Existing gantry, room for a small terminal |
 | West plain | (−262, −28) | Harvesters and separation plant, no new streets |
 
-### South Ridge skyline trial
+### South Ridge skyline
 
-In the local trial, open `?survey=city` for the south window of Artemis.
-**Before** keeps the original skyline. **Level** adds all 24 courts on the plain.
-**Stepped** raises the land by about ten metres for each street back
-from the front. Both put the station at (−25, 342) with the same five
-storeys in the flats. Look for the second and third rows of gardens
-at `?survey=city&stop=gardens` and the sunlit end of the district at
-`?survey=city&stop=flats`.
+Look south over Arrivals from Artemis. The round station stands beyond
+the nearer pressure vessels, between two fragments of old crater wall.
+Giles chose **Stepped with gaps**. The raised streets show the second
+and third rows of winter gardens. The breaks between them leave the
+Moon in view. The level and continuous versions and the comparison
+buttons have been retired.
 
-**Stepped with gaps** is a fourth option. Look across the western
-spur at `?survey=city&stop=spur`. Giles liked the depth of the stepped
-streets and missed the desolation of the original skyline. The
-preferred version, selected by default in the trial, has eight courts
-around the station and eight beyond each of two rocky spurs.
-The station stays put. Each outer group moves 51 m outwards and 12 m
-north, with a covered way on piers linking it to the centre. Two of
-the courts move to the far end of the central streets. If we keep
-this version, update the city drawing, including the service roads
-round the ends of the flats. Check the East Works track through the
-eastern spur. Only this solo tour builds the trial. Keep
-`?survey=southridge` for the existing platform tour.
+The ordinary walk and the solo carousel use the same scenery in
+`src/35-south-ridge.js`. All 96 wings share an instanced mesh and a
+single window texture. The two spurs can be culled separately.
+Keep `?survey=southridge` for the existing platform tour.
 
-At `?survey=city&stop=outcrop` look at the sunlit mound to the left
-of the station as seen from Artemis. The trial breaks its crest into
-two shoulders and exposes dark ledges and loose basalt on the slope.
-The right-hand mound keeps its original surface for comparison.
-Looking south, left is east. Return to the first stop to judge both
-in the wide view.
+| From the lounge | Look for |
+| --- | --- |
+| `?survey=city` | Both outcrops and the station from the south window |
+| `?survey=city&stop=gardens` | The green roofs behind the nearer streets |
+| `?survey=city&stop=station` | The red band on the round station |
+| `?survey=city&stop=flats` | The sunlit eastern courts |
+| `?survey=city&stop=spur` | The western streets in context |
+| `?survey=city&stop=outcrop` | The sunlit eastern spur, on the left looking south |
+| `?survey=city&stop=west` | The long shoulder in shadow on the right |
 
-**Reconstruction notes.** Start the terrain at +8.5 m, space the
-courts 84 m apart and step successive rows up by 6–9 m. Repeat the
-four wings around a glazed winter garden with instanced geometry.
-The station has a cream drum, red band, dark windows and a mast.
+**Layout.** Keep the court centres and cross-links in `docs/plan/city.js`
+aligned with the scene. The station is at (−25, 342). Eight courts
+surround it and eight stand beyond each spur. The outer groups moved
+51 m outwards and 12 m north from the first drawing. Covered ways on
+piers cross the hollows at the front. Behind the station the last two
+courts flank the proposed nursery. The terrain starts at +8.5 m.
+Most courts are spaced 84 m apart and step up by 6–9 m per row.
+
 Centre the eastern spur at (91, 164) and the western one at (−132, 172).
-The left spur uses a 72 × 38 grid, two shoulders separated by a cleft,
-dipping rock bands and the broken basalt of the inner crater wall.
-The right uses the earlier 44 × 22 grid. Sink both skirts into the mare.
+The left spur uses a 124 × 66 grid, two shoulders separated by a cleft
+and dipping rock bands broken into ribs. The inner crater's slabs looked
+like cut marble here. Half bury irregular fragments along the
+exposed seams and in the scree below. From the outcrop stop, check
+both ends of the seam against the skyline. A shelf supports the left
+edge in front of the flats. The right end dips under the dust. Loose
+rocks on either lip looked as though they were falling.
+The western spur uses a 96 × 50 grid. Keep the low peak on its outer
+slope below the winter garden roof behind it. Sink both skirts into the mare.
 
-The six stop keys in order are `city`, `gardens`, `station`, `flats`,
-`spur` and `outcrop`. The last uses `windowAt(213.75, 1, 206.5)`
-with 4× zoom on desktop and 1.65× in portrait. Compare the close view
-with the ordinary south window before deciding. Once the trial files
-are present, check the drawing and the real carousel URLs with
+The outcrop views use `windowAt(213.75, 1, 206.5)`
+and `windowAt(157.5, 1, 149)`, both at 4× zoom in landscape and 1.65×
+in portrait. Compare the close views with the ordinary south window
+when adjusting the terrain. Check the drawing and the carousel URLs with
 
 ```sh
 node test/plan.cjs
@@ -1062,7 +1063,7 @@ return gate beside the ticket office on the south wall.
 | Airlock | Walk east under the promenade, then round the dome towards the rover. |
 | Lunar surface | See how the district looks from near the eastern wall. |
 | Under the tube | Compare the walk at ground level with the view from the deck above. |
-| Artemis Lounge | Meet at the bar, then walk round to the pit and the south windows. |
+| Artemis Lounge | Meet at the bar, then look south over Arrivals for the three groups of flats. |
 | North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
 

@@ -279,7 +279,15 @@ function openSurvey(){
     : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
     : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
     [key,title,...windowAt(90,-2,yaw)]
-  ) : surveyName==='ridge' ? [
+  ) : surveyName==='city' ? [
+    ['city','South window',...windowAt(180)],
+    ['gardens','Winter gardens',...windowAt(157.5,-1,154)],
+    ['station','Station roof',...windowAt(180,0,178)],
+    ['flats','Eastern courts',...windowAt(213.75,-1,213)],
+    ['spur','Across the ridge',...windowAt(157.5,-4,154)],
+    ['outcrop','Eastern outcrop',...windowAt(213.75,1,206.5)],
+    ['west','Western outcrop',...windowAt(157.5,1,149)]
+  ] : surveyName==='ridge' ? [
     ['ridge','North-east window',...windowAt(326.25,-2,323)],
     ['nearer','North-east ×3',...windowAt(326.25,-1,323)],
     ['power','Fusion station',...windowAt(303.75,-5,308)]
@@ -355,6 +363,12 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(surveyName==='city'){
+      if(key==='station')camera.zoom=portrait?2.85:4;
+      if(key==='gardens'||key==='flats')camera.zoom=2.5;
+      if(key==='spur' && portrait)camera.zoom=.78;
+      if(key==='outcrop'||key==='west')camera.zoom=portrait?1.65:4;
+    }
     earthStudy=surveyName==='earth' && key==='earth';
     if(earthStudy)fitEarth();
     if(inspectionTour){

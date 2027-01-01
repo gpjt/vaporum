@@ -81,6 +81,29 @@ async function review(browser, phone) {
       return [t, __dbg.clock, __dbg.P.gy];
     }), [12.25, 0, 0]);
   }
+  // These are the same four wings per court in any view, even
+  // before visiting the city carousel. Only the camera changes.
+  async function checkTown() {
+    assert.deepEqual(await page.evaluate(() => {
+      const wings=[];
+      __dbg.scene.traverseVisible(node=>{
+        if(node.name==='South Ridge')wings.push(node.children.find(m=>m.isInstancedMesh)?.count);
+      });
+      return wings;
+    }), [24*4]);
+  }
+  await checkTown();
+  await visit('?survey=city');
+  await checkTown();
+  assert.equal(await caption(), '1 / 7   South window');
+  assert.equal(await page.locator('#surveyChoice button').count(),0);
+  // Both ends of the skyline can be compared at the same magnification.
+  await press('Prev');
+  assert.equal(page.url(), scene.origin + '?survey=city&stop=west');
+  assert.equal(await page.evaluate(() => __dbg.camera.zoom), phone ? 1.65 : 4);
+  await press('Prev');
+  assert.equal(page.url(), scene.origin + '?survey=city&stop=outcrop');
+  assert.equal(await page.evaluate(() => __dbg.camera.zoom), phone ? 1.65 : 4);
   assert.deepEqual(errors, []);
   await page.close();
 }
