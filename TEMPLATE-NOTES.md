@@ -33,6 +33,15 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
 
 ## Notes
 
+### Codex project instructions · 1 January 2027
+
+Codex warned that it loaded only the first 32,768 bytes of this site's
+`AGENTS.md`. The template at `ea0de47` already has 65,000 bytes in
+that file. A fresh site using the same budget would miss the microphone
+rules and deployment guidance. Keep the standing rules and review
+workflow in the root file, with links to the longer technical guides
+in `docs/`. Leave room for site-specific instructions.
+
 ### Follow-up · 1 January 2027
 
 The maintainer incorporated the survey feedback below in the

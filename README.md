@@ -11,6 +11,7 @@ others, chat and use voice, subject to the shared blocklist.
 | If you want to… | Start here |
 | --- | --- |
 | Pick up the work | [Current priorities](docs/DESIGN.md#to-do) and [working with Giles](AGENTS.md#reviewing-work-with-giles) |
+| Change the scene | [Code map](docs/DEVELOPMENT.md#how-the-code-is-laid-out) and [walking, visitors and rendering](docs/DEVELOPMENT.md#things-that-are-easy-to-get-wrong) |
 | Understand the look, the people and the history | [Design brief](docs/VAPORUM-BRIEF.md) |
 | Explore the district | [A short walk](docs/DESIGN.md#a-short-walk), [floorplans](docs/plan/index.html) and [planting guide](docs/plan/planting.html) |
 | Revisit an agreed view or replay an event | [Review links](docs/DESIGN.md#reviewing-changes) and [the view beyond the rim](docs/LUNAR-LANDSCAPE.md) |
