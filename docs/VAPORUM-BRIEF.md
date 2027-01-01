@@ -6,6 +6,10 @@
 [Art direction](#how-to-draw-it) · [Sound](#sound) ·
 [First visual study](#the-first-visual-study) · [References](#reference-shelf)
 
+This brief records the world Giles imagined and the original experiments.
+For the built district, later decisions and unfinished work, see
+[the design notes](DESIGN.md) and [current priorities](DESIGN.md#to-do).
+
 ## The holiday
 
 Imagine being a child in 1979, looking at a double-page spread in
@@ -269,27 +273,27 @@ in Mare Vaporum. The preliminary estimate is about 76° above the horizon.
 This should be somewhere people come back to meet friends long after
 they've seen the view.
 
-Two ideas to try later
+The [telescope](DESIGN.md#artemis-lounge--first-walkable-study)
+at the south windows is trained on Earth. Look through it to see
+the oceans and cloud bands up close. Keep the view through the roof
+at its natural scale.
 
-- Put a telescope in the Artemis Lounge, trained on Earth. Let visitors
-  look through it to see the oceans and cloud bands up close. Keep the
-  view through the roof at its natural scale.
-- Use the current date and time to set the direction of the Sun and
-  the phase of Earth. Earth can stay in its mean position in the sky.
-  We can ignore lunar libration. Try the walk in lunar night as well
-  as daylight before deciding whether to keep this.
+One idea for later is to use the current date and time to set the
+direction of the Sun and the phase of Earth. Earth can stay in its
+mean position. We can ignore lunar libration. Try the walk in lunar
+night as well as daylight before deciding whether to keep this.
 
 ### A possible Easter egg
 
-Once the view from the Artemis Lounge works, try a small detail in
-one of several craters in the middle distance. Floodlights pick out
-the rim. A few parked vehicles face outwards at intervals, as though
+Giles kept this [detail](DESIGN.md#north-east-window). The original
+idea was a scene in one of several craters in the middle distance.
+Floodlights pick out the rim. A few parked vehicles face outwards at intervals, as though
 they're guarding something. From one or two tables by the glass you
 can just make out the top of a black monolith above the lip.
 
-Leave it unmarked and unexplained. Try the view with and without it.
-Keep it if you could spend an evening here, notice the lights several
-times and only spot that perfectly straight black edge on your way out.
+Leave it unmarked and unexplained. You should be able to spend an
+evening here, notice the lights several times and only spot that
+perfectly straight black edge on your way out.
 
 ## How to draw it
 
@@ -493,6 +497,10 @@ back in the familiar hum of the base. The first movement of the inner
 door lets the sound of people talking on the ramp back in.
 
 ## The first visual study
+
+The original experiment is preserved at `6b46a52`. The following
+directions describe the questions we set out to answer. Use
+[the walk](DESIGN.md#a-short-walk) for the district as built.
 
 Build a small, standalone Three.js scene that Giles can walk through
 on his phone and desktop. Use the site's renderer and walking controls.

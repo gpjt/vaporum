@@ -2,6 +2,11 @@
 
 26 December 2026 · Response to the core proposal of the same date
 
+**Historical feedback.** The [follow-up review](VOICE-BETWEEN-PLAN.md)
+records the answers, including the closing fade. For the shipped
+airlock behaviour use [the listening decisions](DESIGN.md#visitor-voice-trial).
+The positions and proposed values below belong to the original trial.
+
 **Yes to the proposed interface.** All five controls are useful. The
 one thing we'd like resolved before relying on it is what happens when
 an airlock door shuts while the last words of a sentence are queued.

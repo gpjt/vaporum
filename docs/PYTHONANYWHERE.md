@@ -1,10 +1,10 @@
 # Putting the site on PythonAnywhere
 
-[PythonAnywhere](https://www.pythonanywhere.com/) can run this site from
-an account there, at `https://<your username>.pythonanywhere.com`, with
-no machine of your own, no DNS and no certificate to arrange. This is
-the simplest way to get the site in front of friends. `docs/DEPLOY.md`
-is the other way: a machine of your own.
+**Alternative deployment only.** Giles runs Vaporum on a shared
+WWWAD host. Use [the production guide](DEPLOY.md) for all live
+updates. This is a template-era guide for a separate installation,
+with the Vaporum paths and checks adapted. It has not been tested
+with Vaporum on [PythonAnywhere](https://www.pythonanywhere.com/).
 
 It uses PythonAnywhere's support for sites that listen on a socket,
 which is described in their help pages as being for "ASGI" sites and is
@@ -55,7 +55,7 @@ test -n "$API_TOKEN" && echo "token is set" || echo "no token in this console"
 If it says there is no token, the console is an old one: close it and
 open another.
 
-Then give the site a short name of your own, in place of `courtyard`
+Then give the site a short name of your own, in place of `vaporum`
 below: letters, digits and hyphens only. It names a folder and three
 files in your account and nothing else; visitors never see it. It may
 be the same as your username: the folder is then
@@ -63,7 +63,7 @@ be the same as your username: the folder is then
 it as `$WWWAD_SITE`.
 
 ```
-echo 'export WWWAD_SITE=courtyard' >> ~/.bashrc
+echo 'export WWWAD_SITE=vaporum' >> ~/.bashrc
 source ~/.bashrc
 echo "the site is $WWWAD_SITE"
 ```
@@ -86,15 +86,14 @@ node --version
 ```
 
 `nvm install 22` can take a few minutes. The last line should print a
-version beginning `v22`. If `nvm install 22` fails, try
-`nvm install 20`: the build needs nothing newer.
+version beginning `v22`.
 
 ## 3. Your site's code, and its page
 
-Use your own repository's address:
+For a fork, substitute its clone URL in the first command.
 
 ```
-git clone https://github.com/<you>/<your-site>.git ~/$WWWAD_SITE
+git clone https://github.com/gpjt/vaporum.git ~/$WWWAD_SITE
 cd ~/$WWWAD_SITE
 npm ci --omit=dev
 npm run build
@@ -104,12 +103,9 @@ ls -l dist/index.html
 The last line should show the page, a file of some hundreds of
 kilobytes.
 
-If your repository is private, `git clone` asks for a user name and a
-password. GitHub takes no account password there: the simplest way
-round is to make the repository public, which is safe as long as no
-secret was ever put in it, and none should have been. Otherwise see
-GitHub's help on personal access tokens or deploy keys. That path has
-not been tried here.
+For a private repository use an authorised GitHub credential or
+deploy key. Keep it out of the repository, shell history and chat.
+This path was not part of the template trials.
 
 ## 4. The server
 
@@ -175,11 +171,9 @@ is PythonAnywhere's own, while the site comes up: wait and try again.
 Then open `https://<your username>.pythonanywhere.com/` in a browser:
 you should be standing in your site.
 
-The site's own server also serves the files beside the page: the
-folders that `place.json` lists under `static`, of which the template
-has one, holding the picture in the portal's doorway. PythonAnywhere
-needs no setting for them. To check them, this asks the site for a
-file from each folder and compares it with the one in your clone:
+The site’s own server serves both public folders listed in `place.json`,
+pictures and sounds. This checks one file from each folder against
+your clone.
 
 ```
 cd ~/$WWWAD_SITE && NODE_USE_ENV_PROXY=1 node node_modules/wwwad-core/scripts/static.cjs check https://$USER.pythonanywhere.com
@@ -195,17 +189,16 @@ If it prints `no answer`, ask with `curl`, which is what this step's
 first command used:
 
 ```
-cd ~/$WWWAD_SITE
-curl -s -o /tmp/arrived -w '%{http_code} %{content_type}\n' https://$USER.pythonanywhere.com/static/pictures/interstice.jpg
-cmp /tmp/arrived static/pictures/interstice.jpg && echo "the same as the file here"
+cd ~/$WWWAD_SITE &&
+for file in pictures/interstice.jpg sounds/airlock.mp3; do
+  curl -fsS "https://$USER.pythonanywhere.com/static/$file" | cmp - "static/$file" && echo "$file matches"
+done
 ```
 
-That should print `200 image/jpeg` and then `the same as the file
-here`. Neither check has been tried on PythonAnywhere yet.
-
-In the browser, the doorway in the east wall should have a picture of
-a tower drawn in ink in it. A plain sheet of moving colour there means
-the picture is not arriving.
+Expect two matches. Neither check has been tried on PythonAnywhere.
+Look for the Interstice Concourse in the doorway beside Tickets on
+the south wall of Arrivals. A sheet of light is the fallback. Turn
+on the loudspeaker and listen for fans and conversations.
 
 The server's own account of itself is in two logs. Its first line can
 take a minute to appear after the site has started:
@@ -312,7 +305,9 @@ the page again.
 
 **To let someone else in later**, add their address to the allowlist
 or remove it from the blocklist, depending on which file you chose.
-Restart the site again, as in 4.
+Current core rereads changed lists. An older trial here needed
+a reload. Check with a new connection and repeat step 4 if necessary.
+Changing which file the settings name requires a restart.
 
 Then, in the browser: "Sign in with Google", "Join in", choose a name
 and a colour. Open the site in a second browser, or on a phone, sign
@@ -326,23 +321,26 @@ says which setting is missing or wrong.
 
 ## Updating
 
-After any change, restart the site: a new page, a new `place.json`, or
-a change to who may join in.
+For a page or place update, pull and rebuild. This also installs
+new walking code if the pin changed. If the core pin changed, run
+the server installation block below before reloading.
 
-```
-cd ~/$WWWAD_SITE && git pull && npm run build
-workon wwwad
-pa website reload --domain $USER.pythonanywhere.com
+```sh
+cd ~/$WWWAD_SITE && git pull --ff-only && npm ci --omit=dev && npm run build
 ```
 
-When the commit of `wwwad-core` in `package.json` has changed, install
-the server again as well:
+For a changed `wwwad-core` pin only, reinstall its matching server.
 
-```
-cd ~/$WWWAD_SITE && git pull && npm ci --omit=dev && npm run build
+```sh
 workon wwwad
 CORE=$(grep -o 'wwwad-core#[0-9a-f]*' package.json | cut -d# -f2)
 pip install --force-reinstall "https://github.com/gpjt/wwwad-core/archive/$CORE.tar.gz#subdirectory=server"
+```
+
+After the relevant steps succeed, reload the site.
+
+```sh
+workon wwwad
 pa website reload --domain $USER.pythonanywhere.com
 ```
 
@@ -387,7 +385,7 @@ the site; that need not be PythonAnywhere.
 - How much of a free account's disk Node and the site's dependencies
   take. They fitted on a new one.
 - Why a changed list of people was not noticed without a restart when
-  this was tried, which is why this guide restarts after every change.
+  this was tried with the earlier server. Recheck on the installed pin.
 - The site must run as one process, because who is present is kept in
   its memory. The command above starts one. Nothing here has checked
   what PythonAnywhere does when a site is busy.
@@ -398,8 +396,8 @@ the site; that need not be PythonAnywhere.
   "What it costs"). To try it: two people signed in and joined in,
   near each other, the loudspeaker on in both and the microphone on
   in one. If it does not work, or you would rather not carry it, take
-  `"voice"` out of `place.json`: the buttons go and nothing else
-  changes.
+  `"voice"` out of `place.json` and update. The loudspeaker stays
+  available for station sounds.
 - Whether files beside the page reach visitors here at all: nobody has
   yet run a site with one on PythonAnywhere. Step 7's check is how to
   find out.
@@ -408,5 +406,5 @@ the site; that need not be PythonAnywhere.
   That does not matter if PythonAnywhere's own web server takes the
   file from it at once and feeds the visitor itself, and it is not
   known whether it does. wwwad-core's `docs/STATIC.md` ("Checking")
-  has a command that asks for a file slowly and shows which. The
-  template's picture is 44 kilobytes and is not at risk.
+  has a command that asks for a file slowly and shows which. Check
+  both pictures and sounds on the intended connection.

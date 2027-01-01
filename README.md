@@ -1,10 +1,21 @@
 # Vaporum Base
 
 A holiday on the Moon in the year 2000, as imagined in 1979.
-The [design brief](docs/VAPORUM-BRIEF.md) describes the city and
-[the first visual study](docs/VAPORUM-BRIEF.md#the-first-visual-study).
-The [walkable district](docs/DESIGN.md) takes you from arrivals to
-the lunar surface, the garden and the Artemis Lounge.
+[Visit Vaporum Base](https://vaporum.gpjt.dev/) or meet a friend in
+[the Artemis Lounge](https://vaporum.gpjt.dev/#arrive=artemis-lounge).
+Anyone can explore. Join with a verified Google account to appear to
+others, chat and use voice, subject to the shared blocklist.
+
+## Finding your way around the project
+
+| If you want to… | Start here |
+| --- | --- |
+| Pick up the work | [Current priorities](docs/DESIGN.md#to-do) and [working with Giles](AGENTS.md#reviewing-work-with-giles) |
+| Understand the look, the people and the history | [Design brief](docs/VAPORUM-BRIEF.md) |
+| Explore the district | [A short walk](docs/DESIGN.md#a-short-walk), [floorplans](docs/plan/index.html) and [planting guide](docs/plan/planting.html) |
+| Revisit an agreed view or replay an event | [Review links](docs/DESIGN.md#reviewing-changes) and [the view beyond the rim](docs/LUNAR-LANDSCAPE.md) |
+| Work on audio | [Station sound recipes](docs/sound/README.md), [live voice rules](docs/DESIGN.md#visitor-voice-trial) and [two-device checks](docs/VOICE-LISTENING.md) |
+| Update the live site | [Production settings](docs/DEPLOY.md#production-settings) and [update commands](docs/DEPLOY.md#updating) |
 
 ## About the site
 
@@ -18,9 +29,8 @@ The site began as a copy of `gpjt/wwwad-site-template`. The portal
 to [the Interstice](https://interstice.gpjt.dev/) is on the south wall
 of the arrival hall, beside the ticket office.
 
-You will almost certainly build with a coding agent. `AGENTS.md` is
-written for it, whichever one you use: the rules of the project, the
-commands, and where things are.
+Every coding agent uses [AGENTS.md](AGENTS.md). For a new workstation
+see [restoring the private previews](AGENTS.md#phone-preview-on-vivian).
 
 ## Starting
 
@@ -29,8 +39,9 @@ Clone the repository. You need Node 22 or later and
 by itself).
 
 ```
-npm install
+npm ci
 npx playwright install chromium
+uv sync --project node_modules/wwwad-core/server --no-dev
 npm run serve
 ```
 
@@ -62,11 +73,11 @@ one run. (The site's usual port is the one in `package.json`.)
 npm run serve -- --port 8790
 ```
 
-**There is no sign-in button yet, and that is as it should be.**
-Without sign-in set up, everyone is a watcher: you can walk, but nobody
-sees you, there is no chat, and the page offers no way to sign in. The
-server says so as it starts ("no sign-in is set up"). That is enough to
-build the place.
+**Local sign-in is optional.** Without sign-in settings everyone is
+a watcher. You can walk and listen to the station. Nobody sees you,
+there is no chat, and the page offers no sign-in button. The local
+launcher reads `~/.config/wwwad/dev.env` if present, or the file named
+by `WWWAD_ENV_FILE`. Keep the private phone preview watcher-only.
 
 To see yourself from a second browser and talk, set up sign-in for
 development with `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`: its
@@ -94,13 +105,14 @@ Check that all is well before you change anything:
 npm test
 ```
 
-It takes several minutes: it opens the page in a headless browser as a
-desktop and as a phone, walks the routes in `test/walk.json`, and runs
-two browsers against the real server.
+The suite exercises the page, routes, shared visits, portal, voice,
+eye contact and survey links. Browser tests on this machine queue
+behind one another. Allow time for other sites. The [command list](AGENTS.md#commands)
+also covers the separate floorplan and telescope checks.
 
-## Working on the study
+## Working on the district
 
-1. **Change the place.** `src/40-scene.js` assembles the study. Move a
+1. **Change the place.** `src/40-scene.js` assembles the district. Move a
    wall or change a colour, then build the page again and reload it in
    the browser. The server can be left running: it reads the page
    afresh each time it is asked for.
@@ -117,8 +129,7 @@ two browsers against the real server.
    npm run leftovers
    ```
 
-   Review each result. The checker also finds historical mentions
-   of the template and external links containing `/static/`.
+   Review each result. References to the template in its history can be intentional.
 3. **Keep the three lists of places in step**: `PLACES` in
    `src/90-walk.js`, `arrivals` in `place.json`, and the spots in
    `test/site.cjs`.
@@ -148,16 +159,15 @@ own scene. Until it loads, the doorway shows a sheet of light.
 
 ## Putting it on the internet
 
-Both deployment guides cover Google sign-in. You can limit joining
-to listed accounts or let everyone with a verified Google account
-join except those on a blocklist. Anyone can watch. When someone
-joins, the server logs their chosen name and account email for
-moderation. Vaporum uses its six built-in figures.
+Giles deploys Vaporum on an existing WWWAD host using
+[the deployment guide](docs/DEPLOY.md). The server logs joining
+visitors’ chosen names and account emails for moderation. Check the
+[shared privacy page](https://wwwad.gpjt.dev/privacy.html) when
+changing data handling. Visitors choose among six built-in figures.
+Custom uploads are disabled.
 
-- `docs/PYTHONANYWHERE.md`: an account on PythonAnywhere, at
-  `https://<your username>.pythonanywhere.com`. No machine, DNS or
-  certificate to arrange. Start here.
-- `docs/DEPLOY.md`: a machine of your own, at a name of your own.
+The [PythonAnywhere notes](docs/PYTHONANYWHERE.md) describe an
+alternative for a separate installation.
 
 ## What is here
 
@@ -167,7 +177,7 @@ moderation. Vaporum uses its six built-in figures.
   folders of files it serves beside the page, and whether it has
   voice chat and how far a voice carries (take `"voice"` out and it
   has none).
-- `static/` the portal picture and the station sounds.
+- `static/` the public pictures and station sounds.
 - `test/` what the shared tests need to know about this site, and its
   walking routes.
 - `deploy/`, `docs/DEPLOY.md`, `docs/PYTHONANYWHERE.md` running it for
@@ -180,25 +190,28 @@ moderation. Vaporum uses its six built-in figures.
 - `TEMPLATE-NOTES.md` notes for the template's keeper, kept by your
   coding agent as it works: what in the template was wrong, misleading
   or missing. Yours to send or not.
-- `CHANGES.md` what has changed in the template, by date: for seeing
-  what a newer copy would have that yours does not.
+- `CHANGES.md` the original template history, frozen when this site
+  began. Compare the [current template steps](https://github.com/gpjt/wwwad-site-template/blob/main/CHANGES.md) with the pins in `package.json` before an upgrade.
 
 The code for presence, chat, voice, sign-in and the server is
 [wwwad-core](https://github.com/gpjt/wwwad-core), and for walking
 [wwwad-walk](https://github.com/gpjt/wwwad-walk). Both are fetched by
-`npm install`, pinned to a commit in `package.json`. To take a newer
+`npm ci`, pinned to a commit in `package.json`. To take a newer
 version of either, install it again at the newer commit and run the
 tests:
 
 ```
 npm install "git+https://github.com/gpjt/wwwad-core.git#<commit>"
+npm ci
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm test
 ```
 
-Use that command. Changing the commit in `package.json` by hand and
+For a walking update, substitute `wwwad-walk` and its commit in the
+first command. Changing the commit in `package.json` by hand and
 then running `npm install` leaves the old version in `node_modules`
 and says "up to date".
 
 ## Licence
 
-Apache 2.0; see `LICENSE`. Your site is yours: change the licence of
-what you add if you wish.
+Apache 2.0. See [LICENSE](LICENSE).

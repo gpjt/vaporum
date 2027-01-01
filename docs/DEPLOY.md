@@ -5,9 +5,11 @@ on an existing WWWAD server. Keep Vivian's watcher preview separate.
 The shared nginx listens on port 80, includes `/etc/nginx/wwwad/*.conf`
 and sits behind the HTTPS front end. Install only Vaporum's server
 block. Use the existing `wwwad` account and shared email blocklist.
-For the first upgrade from the allowlist, see [Opening Vaporum](#opening-vaporum).
-For the common proxy settings see the pinned
-[core deployment guide](https://github.com/gpjt/wwwad-core/blob/0ff39b763c2de7403f9530f433edf911d8a43fbce4be74aa46270398b0e0d345/docs/DEPLOY.md).
+For routine releases go straight to [Updating](#updating), then
+[Checking it](#checking-it). Use [Installing](#installing) only to
+set up a fresh copy. The common proxy settings are in
+`node_modules/wwwad-core/docs/DEPLOY.md` at the version installed by
+`npm ci`.
 
 ## Checking the shared host
 
@@ -53,7 +55,7 @@ you cannot see into the folder.
 | Settings | `/etc/wwwad/vaporum.env` |
 | Who may join in | Any verified Google account except those in `/etc/wwwad/blocked.txt` |
 | nginx | `/etc/nginx/wwwad/vaporum.conf`, from `deploy/nginx.conf` |
-| Portal picture | `/opt/vaporum/static/pictures`, at `/static/pictures/` |
+| Public pictures | `/opt/vaporum/static/pictures`, at `/static/pictures/` |
 | Station sounds | `/opt/vaporum/static/sounds`, at `/static/sounds/` |
 
 The service handles the page, Google sign-in, presence at `/ws` and
@@ -62,27 +64,11 @@ email lists and private reference files out of them.
 
 ## Opening Vaporum
 
-On Virtua the blocklist already belongs to `root:wwwad` with mode 640.
-Leave both shared files intact. First build the page and install its
-matching server. An older server cannot use the new setting.
-
-```
-sudo -u wwwad test -r /etc/wwwad/blocked.txt &&
-sudo -u wwwad -H bash -c 'cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev'
-```
-
-After that succeeds, replace the single former setting and restart
-only Vaporum. Google sign-in needs exactly one of the two settings.
-The restart disconnects everyone briefly. Reload any page that was
-open before the update to pick up the new client.
-
-```
-F=/etc/wwwad/vaporum.env
-test "$(sudo grep -Ec '^WWWAD_(ALLOWED|BLOCKED)_EMAILS=' "$F")" = 1 &&
-sudo grep -qxF 'WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt' "$F" &&
-sudo sed -i 's|^WWWAD_ALLOWED_EMAILS=.*|WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt|' "$F" &&
-sudo systemctl restart vaporum
-```
+The move to open membership is complete. Virtua uses exactly one
+email setting, `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt`.
+The shared file belongs to `root:wwwad` with mode 640. The former
+allowlist was deleted. Never create an empty replacement, overwrite
+the shared list or roll back to a server that requires the old policy.
 
 Check the current invocation without printing visitors' addresses.
 Expect the blocklist confirmation and HTTP 200.
@@ -94,13 +80,14 @@ sudo journalctl -u vaporum "_SYSTEMD_INVOCATION_ID=$(systemctl show -p Invocatio
 curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8770/
 ```
 
-Try a verified account outside the former allowlist. Check that it
-can join, chat and see another visitor. Custom avatars stay disabled.
-Anyone may watch. A blank blocklist excludes nobody. If the file
-becomes unreadable, nobody new can join.
+Giles verified sign-in with an account outside the former allowlist.
+For a repeat check use an eligible account and a second joined visitor.
+Custom avatars stay disabled. Anyone may watch. A blank blocklist
+excludes nobody. If the file becomes unreadable, nobody new can join.
 
-Changes to the list apply on the next connection to each site using
-it. Restarting a service ends all its current connections. Arrival logs
+Editing the list needs no restart. Changes apply on the next connection
+to each site using it. Existing visitors stay connected until they
+leave or the service restarts. Arrival logs
 include names and email addresses. Keep those logs private. See
 `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`, “Keeping someone
 out of an open site”.
@@ -109,22 +96,18 @@ Vaporum links to the [shared privacy page](https://wwwad.gpjt.dev/privacy.html)
 before and after joining. Check it against the host settings and
 `node_modules/wwwad-core/docs/PRIVACY.md` when data handling changes.
 
-To restore the previous policy, including before rolling back to a
-server that predates blocklists, switch just Vaporum back.
-
-```
-sudo -u wwwad test -r /etc/wwwad/allowed.txt &&
-sudo sed -i 's|^WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked\.txt$|WWWAD_ALLOWED_EMAILS=/etc/wwwad/allowed.txt|' /etc/wwwad/vaporum.env &&
-sudo systemctl restart vaporum
-```
+If an update fails, use a known working revision with blocklist
+support. Leave the settings and shared list in place.
 
 ## Installing
 
 The Interstice uses port 8780 on this host. Check the local listeners
-before first installation. The following should show no rows.
+before first installation. The first command should show no rows. The
+second checks access to the existing list without showing any addresses.
 
 ```
 ss -Hltn 'sport = :8770'
+sudo -u wwwad test -r /etc/wwwad/blocked.txt && echo 'Blocklist readable'
 ```
 
 If the port is taken, choose a free port and change this guide and
@@ -216,12 +199,9 @@ npm run leftovers
    sudo grep -c 'apps.googleusercontent.com$' /etc/wwwad/vaporum.env
    ```
 
-   It should print `1`. If it prints `0`, a prompt took the wrong
-   thing. Remove the file and do this step again:
-
-   ```
-   sudo rm /etc/wwwad/vaporum.env
-   ```
+   It should print `1`. If it prints `0`, stop and check the new
+   file locally. Repeat the prompts and write block only for the fresh
+   installation. Never replace a live settings file this way.
 
    **If another site on the machine already uses the same Google
    client** (one client for all your sites is what the sign-in guide
@@ -285,7 +265,9 @@ npm run leftovers
 
    The log should say `listening on http://127.0.0.1:8770/` and should
    not carry a warning that no sign-in is set up. It should also say
-   `serving /static/pictures/ from /opt/vaporum/static/pictures`.
+   `serving /static/pictures/ from /opt/vaporum/static/pictures` and
+   the corresponding line for sounds on first installation. Once
+   nginx takes over both directories these two lines go away.
 
 5. **nginx, and `https`.** First see that the file in the clone has
    your site's name and port, and not the template's:
@@ -336,12 +318,19 @@ for file in pictures/interstice.jpg sounds/airlock.mp3; do
 done
 ```
 
-After both pass, disable the duplicate static handler. Skip this if
-`WWWAD_SERVE_STATIC=no` is already set. The restart disconnects visitors.
+**First installation only.** After both pass, let nginx serve the
+files alone. On the existing host `WWWAD_SERVE_STATIC=no` is already
+set. Skip this block for routine checks. A restart disconnects visitors.
 
-```
-echo "WWWAD_SERVE_STATIC=no" | sudo tee -a /etc/wwwad/vaporum.env > /dev/null
-sudo systemctl restart vaporum
+```sh
+F=/etc/wwwad/vaporum.env
+sudo grep -q '^WWWAD_SERVE_STATIC=' "$F"
+case $? in
+  0) echo "Static setting already present. Check it locally." ;;
+  1) echo "WWWAD_SERVE_STATIC=no" | sudo tee -a "$F" > /dev/null &&
+     sudo systemctl restart vaporum ;;
+  *) echo "Could not read the file. Stop here." ;;
+esac
 ```
 
 Wait for startup, then check the application port. Both files should
@@ -369,8 +358,8 @@ redirect_uri=https%3A%2F%2Fvaporum.gpjt.dev%2Fauth%2Fgoogle%2Fcallback
 ```
 
 If it starts `http%3A`, `WWWAD_PUBLIC_URL` is not reaching the server:
-look at the settings file of step 3. If it prints nothing, the server
-has no sign-in settings, and its log says so as it starts. (The
+look at the settings file of step 3. If it prints nothing, check the
+HTTP response and the sign-in status in the startup log. (The
 command shows only that one part of the address the server sends
 people to. The rest carries your client ID, which nobody helping you
 needs to see.)
@@ -393,8 +382,8 @@ send part of one.
 Then in a browser:
 
 1. Start in Arrivals. Turn on the loudspeaker and listen for fans
-   and conversations. Look for an ink drawing of a tower in the
-   Interstice doorway on the south wall beside Tickets. If
+   and conversations. Look for the Interstice Concourse in the
+   doorway on the south wall beside Tickets. If
    it is a plain sheet of moving colour, the picture is not arriving:
    the check above says what the site answers for it.
 2. "Sign in with Google", then "Join in": choose a name and a colour.
@@ -406,14 +395,26 @@ Then in a browser:
 4. Walk into the portal, and press Back to return.
 5. On a phone: walk, look, and open the chat.
 
-If signing in fails, `docs/SIGN-IN-SETUP.md` has a section on what goes
-wrong. The server's own account of it is in:
+For sign-in failures see `node_modules/wwwad-core/docs/SIGN-IN-SETUP.md`.
+Inspect the log locally. It can contain visitors’ names and emails.
+Keep it out of chat and Git.
 
 ```
 sudo journalctl -u vaporum -n 50
 ```
 
 ## Updating
+
+On Virtua check what the checkout will pick up. A push alone says
+nothing about which revision visitors are running.
+
+```sh
+sudo -u wwwad -H git -C /opt/vaporum status --short --branch
+sudo -u wwwad -H git -C /opt/vaporum log -1 --oneline
+```
+
+For dependency or place changes use the full update. If the pull or
+build fails, diagnose it before restarting.
 
 ```
 sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev" &&
@@ -425,12 +426,22 @@ environment with it; that is why `uv sync` runs every time, and why the
 service is restarted. A restart drops everyone for a few seconds; pages
 reconnect by themselves.
 
-When only the page or the files in `static/` have changed
-(`package.json` and `place.json` untouched), this is enough, with no
-restart:
+For page or static asset edits alone, with both package files and
+`place.json` unchanged, rebuild without restarting. Documentation alone
+needs no deployment.
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull && npm run build"
+sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm run build"
+```
+
+After either update confirm the revision, check the service and follow
+[Checking it](#checking-it). Reload existing tabs for the new page.
+Service or nginx configuration changes also need the relevant install
+step. A pull alone does not replace the installed copies.
+
+```sh
+sudo -u wwwad -H git -C /opt/vaporum log -1 --oneline
+systemctl is-active vaporum
 ```
 
 ## Changing the static folders
@@ -453,20 +464,17 @@ does not require a restart. Repeat the public file check.
 wwwad-core's `docs/VOICE.md` (`node_modules/wwwad-core/docs/VOICE.md`)
 is the owner's guide, with what it costs in traffic and what each
 setting does. To turn it off, take that entry out of `place.json` in
-the repository and update: the buttons go, and the server hands out
-no voice connections.
+the repository and update. The microphone and live voices disappear.
+The loudspeaker still controls station sounds.
 
-A page that listens or speaks opens a second WebSocket, at `/voice`,
-beside the ordinary one at `/ws`. `location /` in this site's nginx
-file covers both, and how a WebSocket is passed on is set once for
-every site, so nginx needs nothing more. (Two sites built on
-wwwad-core have run voice behind nginx set up this way since December
-2026. Verify Vaporum separately.)
+A joined visitor using voice opens a second WebSocket at `/voice`
+beside `/ws`. This site’s nginx `location /` covers both. Giles
+completed the [two-device trial](VOICE-LISTENING.md) on the live site.
 
 After a restart the service's log should say that voice is on:
 
 ```
-sudo journalctl -u vaporum -n 30 --no-pager | grep -i voice
+sudo journalctl -u vaporum "_SYSTEMD_INVOCATION_ID=$(systemctl show -p InvocationID --value vaporum)" --no-pager | grep -F 'voice is on: heard within'
 ```
 
 It should read `voice is on: heard within 12 m, at most 4 voices to a
@@ -478,8 +486,10 @@ near each other, both joined in:
 2. In both, press the loudspeaker. In one, press the microphone and
    say yes when the browser asks. Speak: the other should hear it.
    Use headphones on at least one if they are in the same room.
-3. Walk one of them away: the voice should fade, and be gone by
-   twelve metres.
+3. Walk apart indoors. The voice fades to silence at 12 m. On the
+   surface, helmet radio holds its level through 12 m and cuts off
+   beyond it. Use the [airlock check](VOICE-LISTENING.md#4--walk-both-thresholds)
+   for the transitions. The server can still send silenced speech.
 
 Watchers see the loudspeaker for station sounds. Only visitors who
 have joined in can use the microphone or hear other visitors.
@@ -491,11 +501,13 @@ on. There should be a second connection, to `/voice?ticket=...`, that
 stays open. If it fails or closes at once, the trouble is between the
 browser and the site's server, and `/voice` not being passed on as a
 WebSocket is the first thing to suspect. If it stays open, the
-trouble is in the page.
+next checks are microphone permission, listener settings, range and
+the [acoustic rules](DESIGN.md#visitor-voice-trial). Keep the ticket private.
 
 ## Bots
 
-A bot is a separate program that joins in as a visitor: a character
+Vaporum currently admits no bots. This section is for a future change
+requested by Giles. A bot is a separate program, a character
 that stands or walks somewhere and answers when spoken to
 (wwwad-core's `docs/BOTS.md`). Nothing about a bot is kept in this
 repository. Your part, as the site's owner, is a list of the bots you

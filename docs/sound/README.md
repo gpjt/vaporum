@@ -5,6 +5,12 @@ and, for speech, perform the supplied words with distinct speakers.
 The first recordings used Sound. The target is a similar impression
 in each room. Expect different voices and breaths on each remake.
 
+The [approved mix](../DESIGN.md#checking-the-mix) uses the seven
+room conversations, recirculation fans, English radio, natural
+breathing and suit ventilation. Only the four earlier radio and
+breathing takes need special links. All 15 files below are public.
+Live visitor speech has [separate rules](../DESIGN.md#visitor-voice-trial).
+
 | Public asset | Recipe | Duration | Decoded RMS | Peak |
 | --- | --- | --- | --- | --- |
 | `concourse.mp3` | [Arrivals](concourse.mp3.md) | 111 s | −31.19 dBFS | −8.38 dBFS |
@@ -22,6 +28,12 @@ in each room. Expect different voices and breaths on each remake.
 | `breathing-natural.mp3` | [Helmet breathing](breathing-natural.mp3.md) | 62 s | −38.00 dBFS | −15.22 dBFS |
 | `breathing-soft.mp3` | [Second breathing trial](breathing-soft.mp3.md) | 62 s | −38.03 dBFS | −14.52 dBFS |
 | `breathing.mp3` | [First breathing trial](breathing.mp3.md) | 62 s | −37.66 dBFS | −14.52 dBFS |
+
+For comparison, use `?sound=tune&radio=1#arrive=lunar-surface`
+or `?sound=tune&breath=1#arrive=airlock`. Change 1 to 2 for the
+second take and 3 for the approved recording. Explicit `breath`
+comparisons omit suit airflow unless you add `&suit=1` before the
+hash. Remove the query for the ordinary visit.
 
 For each new sound, put `<filename including extension>.md` here and
 add a row. Keep only the finished assets in `static/sounds/`. It is

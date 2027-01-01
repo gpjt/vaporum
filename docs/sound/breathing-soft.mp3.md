@@ -1,5 +1,7 @@
 # Helmet breathing with a softer exhale
 
+Second breathing comparison. The normal visit uses the [slower recording](breathing-natural.mp3.md).
+
 Use or create a tool to make the two quiet performances described in
 the [first breathing trial](breathing.mp3.md). Follow its instructions
 for selecting cuts and setting up Python, NumPy and FFmpeg. Use the

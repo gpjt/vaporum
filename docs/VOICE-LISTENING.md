@@ -10,6 +10,12 @@ confirmed that the revised airlock worked as intended. The optional
 unfiltered comparison was unnecessary. The boxes below are for repeat
 checks. For the airlock alone, use the setup and [step 4](#4--walk-both-thresholds).
 
+The [approved mix and door rules](DESIGN.md#visitor-voice-trial)
+are in [the sound code](../src/85-sound.js). At reset, the two main
+sliders both show 100%. The exported defaults are 100 for station
+sounds and 85 for live voices. Leave the sliders at reset for a
+regression check. Only adjust them to audition a new mix.
+
 ## Set up
 
 - [ ] Reload [Vaporum Base](https://vaporum.gpjt.dev/) on both devices.

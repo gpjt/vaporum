@@ -1,5 +1,7 @@
 # Breathing inside the helmet
 
+First breathing comparison. The normal visit uses the [slower recording](breathing-natural.mp3.md).
+
 Use or create a tool that can record or generate a single adult
 breathing quietly at rest. The listener should occasionally become
 aware of their own breath while looking across the crater. A sharp

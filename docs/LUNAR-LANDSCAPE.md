@@ -1,9 +1,17 @@
 # Over the rim at Vaporum
 
+[Window circuit](#walk-round-it) · [Ferries](#lunar-ferries) ·
+[Crane](#garden-crane) · [Railway](#railway-tour) ·
+[Harvesters and tanker](#the-western-field) · [Checks](#checks-and-costs)
+
 The first clue is in Arrivals. Above the rover, a crane and the roof of
-another garden just clear the skyline. From the north-east windows of the
-Artemis Lounge you can see the row of supports and the next length of
-pressure tube hanging from the hook.
+another garden just clear the skyline. From the north-east windows of
+Artemis you can see the row of supports. Catch the crane at work and
+you can watch the next length of pressure tube hanging from the hook.
+
+These are views of the built district. See the [city study](DESIGN.md#city-plan-01--agreed-scale)
+for the proposed skyline beyond it. Keep the existing views available
+when testing new sightlines.
 
 ## Walk round it
 
@@ -11,6 +19,8 @@ Open the site with `?survey=window`. The arrows move between twenty-one
 spots. Walk or look around. Tap the name to return to the original
 view, or **×** for the ordinary site. These are local camera stops in
 a solo preview. The ordinary Places menu has a separate set of arrivals.
+For a particular stop within a replay keep the entry query as well as
+`stop`. See [sharing a view](DESIGN.md#reviewing-changes).
 
 | Start at | Look for |
 | --- | --- |
@@ -185,8 +195,10 @@ the ferry a pressure cabin, exposed tanks and braced legs. It only flies
 in vacuum. The fusion station and harvesting equipment belong to the
 [imagined history](VAPORUM-BRIEF.md) of Vaporum.
 
-All the geometry and surface marks are generated here. No reference
-photographs, scans or paintings ship with the page.
+The terrain and distant machinery are generated here. The photographs
+and paintings listed above are references only. The visitor district
+has separate [public artwork](../static/pictures/), including the
+[geological map](DESIGN.md#arrivals-hall).
 
 ## The western field
 
@@ -279,5 +291,7 @@ draws the terrain and distant districts into a 1536 × 576 depth map
 along the same sunlight as the detailed local shadows. It runs before
 the walkable buildings are added. The other texture is a 1024 × 1024
 sheet of dust marks, sampled at two scales in world coordinates.
-Try the west plain on a phone. Looking back across the entire base
-draws considerably more than looking out from the lounge.
+Looking back across the entire base draws considerably more than
+looking out from the lounge. Giles confirmed smooth motion on his
+phone from `?survey=west` with a train passing. Repeat that check
+after expanding the skyline.

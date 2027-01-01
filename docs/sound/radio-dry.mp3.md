@@ -1,5 +1,7 @@
 # Surface · taking turns on the radio
 
+Second radio comparison. The normal visit uses the [English calls](radio-english.mp3.md).
+
 Loop 119 seconds. Use or create a tool to record three people on a
 routine shift. Record each person separately with a close, dry headset
 microphone. Give them the context of the call they're answering. Use

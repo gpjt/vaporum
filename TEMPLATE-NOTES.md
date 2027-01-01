@@ -33,6 +33,17 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
 
 ## Notes
 
+### Follow-up · 1 January 2027
+
+The maintainer incorporated the survey feedback below in the
+template steps. Vaporum kept its own carousels. At core `47b8c79`
+the browser tools take a shared lock. Our standalone drawing test
+joined the queue with two changes, importing `launch` from
+`wwwad-core/test/tools/browser.cjs` and calling `launch([])` to
+keep its original browser flags. A second process identified the
+holder, waited and acquired the lock after the first exited.
+No further request is open from this review.
+
 ### Taking the tours update in a site with its own carousels
 
 Read against template `493cc12`. The two `leftovers.mjs` fixes below

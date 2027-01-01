@@ -1,29 +1,179 @@
-# Vaporum Base · phase one
+# Vaporum Base · the visitor district
 
-The [history of Vaporum](VAPORUM-BRIEF.md#how-we-got-here) explains
-how the city grew to [20,000 residents](VAPORUM-BRIEF.md#ten-years-of-growth)
-in a decade. The first phase established the painted look and the
-walkable layout of the visitor district. The original courtyard is in
-`5135bcd` and the small painted study in `6b46a52`.
+[A short walk](#a-short-walk) · [Current work](#to-do) ·
+[Review links](#reviewing-changes) · [How it works](#how-it-works)
 
-The scale of the district felt right on the phone. Giles approved the
-[lunar landscape study](LUNAR-LANDSCAPE.md), including the view beyond
-the rim from the Artemis Lounge.
+The [brief](VAPORUM-BRIEF.md) gives the story and the art direction.
+These notes describe the walk, decisions made with Giles and how to
+check them. The courtyard survives in `5135bcd` and the small painted
+study in `6b46a52`. Draw costs throughout are measurements from the
+named studies. Recheck them at the same viewpoint before comparing.
+
+| Area | Where to look |
+| --- | --- |
+| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-01--agreed-scale), [South Ridge](#south-ridge-skyline-trial) |
+| The crater | [Plan C](#district-plan-c--drawings), [surface](#the-150-m-crater), [airlock](#airlock-01), [goods in](#goods-in), [seismology](#west-plain-seismology) |
+| Indoors | [Arrivals](#arrivals-hall), [shops](#ticket-office), [station](#platform-02), [glasshouse](#the-glasshouse--scale-study), [water reclamation](#water-reclamation-gallery) |
+| Artemis | [Lounge and telescope](#artemis-lounge--first-walkable-study), [tower](#tower-footing), [glazing crew](#glazing-dock), [sky](#light-and-sky) |
+| Beyond the rim | [Landscape and replays](LUNAR-LANDSCAPE.md), [vehicles](#moving-vehicles), [railway](#mare-vaporum-railway), [lights and steam](#interstice-follow-up) |
+| Sound | [Mix](#checking-the-mix), [recordings](sound/README.md), [live voices](#visitor-voice-trial), [listening script](VOICE-LISTENING.md) |
 
 ## To do
 
-- **Rideable trains.** Let visitors board the [local train](#mare-vaporum-railway)
-  and take a trip together. For now the trains are scenery.
-- Decide whether the separation works need more activity. Giles
-  feels there is already plenty going on outside.
-- **On hold until custom avatars are ready.** Check how running
-  animations will work with custom avatars before building them.
-  Indoors, keep a familiar running motion with huge strides in lunar
-  gravity. Outside, try Apollo-style bunny hops in the pressure suit.
-- Try a conversation in the 30 m Artemis Lounge. Review the space
-  for standing friends, the window walk and the view over the seats.
+**1 January 2027 · South Ridge.** The lounge has already worked as a meeting
+place for Giles and a friend. The next question is where Vaporum’s
+20,000 residents live. From the windows, visitors should
+be able to recognise the destinations on the station indicator and
+still feel the distance between settlements.
 
-### Interstice follow-up
+1. Resume the [skyline comparison](#south-ridge-skyline-trial) when
+   Giles is ready. He likes **Stepped with gaps**. Only the left
+   outcrop has had a second pass. Await his judgement on that texture
+   and silhouette before touching the right one or making the city
+   part of the ordinary walk.
+2. Once agreed, align the drawing, service roads and railway with the
+   chosen layout. Work north to Mare Central, then east to East Works.
+   Keep the west open for harvesting. Check from Artemis and below.
+3. Carry the geography into station maps, signs and news. A small
+   walkable station square at South Ridge could come next. Preserve
+   the existing walk while exploring how other districts would work.
+4. **Rideable trains** are a later shared experience. Check core
+   support before planning boarding, moving passengers or journeys
+   together. Trains and ferries are scenery today. Tickets and the
+   videophone are props. The maintenance gondola stays off limits.
+   See the [boarding questions](#first-timetable) and
+   [ticket office](#ticket-office) before designing a trip.
+
+**Other ideas for later**
+
+- Running animations await the custom avatar work. Indoors try huge
+  strides, outdoors Apollo-style hops. Shift already changes speed.
+  Keep custom uploads disabled until Giles asks.
+- [Road traffic](#moving-vehicles) needs a way to share the road with
+  walkers. Leave the parked rover in place for now. Consider whether
+  the separation works need any more activity at all.
+- A robot as a bot could test future avatar support. Keep the bot
+  separate from the site. Other possibilities include sitting,
+  changing facilities, quiet lounge music and date-dependent sunlight
+  and Earth phase. The [telescope](#artemis-lounge--first-walkable-study)
+  is already in place. The Sun is fixed.
+
+## City plan 01 · agreed scale
+
+**Local experiment.** These notes preserve the proposal if the working
+copy is lost. At this checkpoint the drawing (`docs/plan/city.html`
+and `docs/plan/city.js`), `src/35-south-ridge.js` and the associated changes in
+`src/35-survey.js`, `src/page.html`, `test/plan.cjs` and `test/survey.cjs`
+are local to Vivian. A clean clone has the existing district. Check
+for those files before using the trial links. If absent, reconstruct
+the experiment separately from the shared visit.
+
+On the plan service open `/city.html`. Tap a district or use the arrows.
+The same six stops work on four maps (city, growth, rail and Artemis).
+The [visitor crater](plan/index.html) is still 150 m across. The
+railway, ferry, power plant, glasshouse and harvesting strips give us
+the bearings. The new districts, roads and railway beyond the tunnels
+are proposals. The drawing leaves the walk and the timetable alone.
+
+Try a street of winter gardens as the building block. Four wings of
+flats, each about 48 by 15 m and five storeys high, give roughly
+14,400 m² per court before allowing for stairs, services and the
+curves of the hull. At 500 residents per court that comes to about
+29 m² each. The growth drawing (`/city.html#base/growth`) tries
+one distribution of the [population](VAPORUM-BRIEF.md#ten-years-of-growth).
+
+| District | Courts in 1998 | Added by 2000 | Residents in 2000 |
+| --- | ---: | ---: | ---: |
+| South Ridge (`#south`) | 12 | 12 | 12,000 |
+| Mare Central (`#central`) | 8 | 4 | 6,000 |
+| East Works (`#east`) | 2 | 2 | 2,000 |
+
+Trace the East Works local (`#east/rail`) out of the
+south tunnel and round the end of the flats. Check the tight curve
+to Shuttle Apron (`#apron/rail`) before laying any track.
+The Artemis drawing (`#base/artemis`) gives compass
+bearings clockwise from north and horizontal distances from the centre
+of the lounge. The gold sector spans the footprint of the glasshouse.
+Check actual visibility over the garden and the ridges in 3D.
+
+Giles likes the scale of the first drawing. At 7.2 m/s with twelve
+seconds each for acceleration and braking, the journeys from Platform
+02 take about 51 seconds to Shuttle Apron, 59 to South Ridge, 61 to
+Mare Central and 111 to East Works. These estimates use the lengths
+of the drawn curves and exclude dwell time and any slowing for bends.
+
+For a rebuild, use metres east and south of the crater centre.
+Platform 02 is at (−25, 6), Artemis at (−8, −41). The first drawing
+keeps the south and north lines straight, turns the apron branch
+back behind the gantry and sends the works branch east along z = 186
+before turning north. The proposed destinations lie outside
+the server’s present walking bounds. Treat them as scenery until we
+design a visit. The public walk still uses the [existing timetable](#first-timetable).
+
+| Stop | Map point (x, z) | Landmarks seen from Artemis |
+| --- | --- | --- |
+| South Ridge | (−25, 342) | Round station, coloured streets, winter gardens |
+| Mare Central | (−25, −345) | Library, vaulted market, two office buildings beyond the solar field |
+| East Works | (355, −15) | Long roof lights and foundry north of the glasshouse sightline |
+| Shuttle Apron | (−83, −140) | Existing gantry, room for a small terminal |
+| West plain | (−262, −28) | Harvesters and separation plant, no new streets |
+
+### South Ridge skyline trial
+
+In the local trial, open `?survey=city` for the south window of Artemis.
+**Before** keeps the original skyline. **Level** adds all 24 courts on the plain.
+**Stepped** raises the land by about ten metres for each street back
+from the front. Both put the station at (−25, 342) with the same five
+storeys in the flats. Look for the second and third rows of gardens
+at `?survey=city&stop=gardens` and the sunlit end of the district at
+`?survey=city&stop=flats`.
+
+**Stepped with gaps** is a fourth option. Look across the western
+spur at `?survey=city&stop=spur`. Giles liked the depth of the stepped
+streets and missed the desolation of the original skyline. The
+preferred version, selected by default in the trial, has eight courts
+around the station and eight beyond each of two rocky spurs.
+The station stays put. Each outer group moves 51 m outwards and 12 m
+north, with a covered way on piers linking it to the centre. Two of
+the courts move to the far end of the central streets. If we keep
+this version, update the city drawing, including the service roads
+round the ends of the flats. Check the East Works track through the
+eastern spur. Only this solo tour builds the trial. Keep
+`?survey=southridge` for the existing platform tour.
+
+At `?survey=city&stop=outcrop` look at the sunlit mound to the left
+of the station as seen from Artemis. The trial breaks its crest into
+two shoulders and exposes dark ledges and loose basalt on the slope.
+The right-hand mound keeps its original surface for comparison.
+Looking south, left is east. Return to the first stop to judge both
+in the wide view.
+
+**Reconstruction notes.** Start the terrain at +8.5 m, space the
+courts 84 m apart and step successive rows up by 6–9 m. Repeat the
+four wings around a glazed winter garden with instanced geometry.
+The station has a cream drum, red band, dark windows and a mast.
+Centre the eastern spur at (91, 164) and the western one at (−132, 172).
+The left spur uses a 72 × 38 grid, two shoulders separated by a cleft,
+dipping rock bands and the broken basalt of the inner crater wall.
+The right uses the earlier 44 × 22 grid. Sink both skirts into the mare.
+
+The six stop keys in order are `city`, `gardens`, `station`, `flats`,
+`spur` and `outcrop`. The last uses `windowAt(213.75, 1, 206.5)`
+with 4× zoom on desktop and 1.65× in portrait. Compare the close view
+with the ordinary south window before deciding. Once the trial files
+are present, check the drawing and the real carousel URLs with
+
+```sh
+node test/plan.cjs
+npm run test:survey
+```
+
+## Interstice follow-up
+
+**Complete.** The [return portal](../README.md#portals) leads to
+`vaporum-door`. The Interstice artist’s suggestions at the end of
+this section inspired our lights, vent and steam. The timings here
+are Vaporum’s own.
 
 **The view from Artemis.** Open `?survey=ferry` in the Artemis Lounge.
 The ferry mast blinks amber for 0.2 seconds every second. Keep its
@@ -55,7 +205,7 @@ the timing and see the view from both levels, run
 npm run shot -- spaceport.json
 ```
 
-**Coffee and tea.** Giles approved the steam across the first 27 drinks.
+**Coffee and tea.** Giles approved the steam on the tables and the carried drinks.
 Open `?artemis=coffee` for the pair by the north window.
 The 21 cups in Artemis, four in the garden, six in Arrivals and two carried teas
 share the steam shader in `src/36-steam.js`. Each cup samples a different
@@ -111,7 +261,7 @@ spreads over the 3 m trellis. Allow 50 cm for hanging flowers across
 the whole arch, leaving 2.5 m of headroom. Short flowering shoots
 emerge at intervals along the trunks, the lowest ones facing the lawn.
 Giles approved the arch. It is part of the ordinary garden walk.
-The palms can give way as the remaining planting goes in.
+The holly and the pool bank replaced two of the original palms.
 
 Open `?survey=wisteria` for the west approach, the view up into the
 flowers, one trunk and the reverse view towards the Water gallery.
@@ -248,7 +398,7 @@ npm run shot -- kitchen.json
 ### Earlier studies
 
 Giles approved the empty shell and the new tower position. The first
-planting experiment is a single Moreton Bay fig (*Ficus macrophylla*),
+planting experiment was a single Moreton Bay fig (*Ficus macrophylla*),
 inspired by the figueiras-da-Austrália in Lisbon's Jardim do Príncipe
 Real. Giles likes the shape and found it ran well on his phone.
 Build the garden around the tree.
@@ -281,8 +431,7 @@ Open `?survey=collection` for the first walk. Turn left at the west
 entrance. A pale ochre path runs about 78 m around the fig, 2.45 m
 wide. The lawn inside it stays open. The ten stops take in the palms,
 the fern table, the lily pool, the east window, the orchard table,
-six little citrus trees and four hydroponic beds. These are first
-choices to test the spaces with Giles. The two tables are 29.8 m apart.
+six little citrus trees and four hydroponic beds. The two tables are 29.8 m apart.
 People can stand between the chairs to talk. Sitting is still a future
 possibility.
 
@@ -360,7 +509,7 @@ completely. At the second stop, walk north from (55, −42) to (55, −43.5)
 to watch it appear through the fig. The last stop shows the full glare
 over the rover. The fixed shadow on the crater wall is unchanged.
 
-For the solo [tour](LUNAR-LANDSCAPE.md), open `?survey=garden` and
+For the solo [landscape tour](LUNAR-LANDSCAPE.md#walk-round-it), open `?survey=garden` and
 step right. Look down from Artemis, compare both roofs from the south,
 then step into the glasshouse. The next two stops show both exits
 and the way along the water tanks. In the ordinary visit, choose **Garden**.
@@ -386,9 +535,10 @@ well before the slab does.
 
 ## Moving vehicles
 
-After the first garden pass, show visitors what made Vaporum a
-[boom town](VAPORUM-BRIEF.md#what-made-vaporum-a-boom-town). Giles liked
-starting with the harvesters. The rest of the order is a proposal.
+The machinery shows what made Vaporum a
+[boom town](VAPORUM-BRIEF.md#what-made-vaporum-a-boom-town). The
+harvesters, tanker, trains, crane and ferry all run on the shared
+clock. Only the road traffic below is still a proposal.
 
 1. **Helium-3 harvesters.** Start at `?survey=harvest` in Artemis.
    The separation works are on the left and the ferry is on the right.
@@ -841,6 +991,7 @@ node test/plan.cjs
 
 ## District plan B
 
+Use [Plan C](#district-plan-c--drawings) for the current layout.
 Open [the earlier annotated district plan](plan/b.html) in a browser.
 It works offline with `drawing.js` and `plan.js` alongside it. Plan A is in `dde44d3`
 and B in `ecf4568`. The map uses metres east and south of the crater
@@ -1129,7 +1280,7 @@ moves anyone caught in the gap onto the nearer side, picking a side
 at random for an exact tie. Other visitors change into their temporary
 suits halfway through pump-down and out of them halfway through refill.
 The changing facilities can wait. [Visitor voices](#visitor-voice-trial)
-have their own rules during this trial.
+follow the door gaps and suit changes.
 
 Ordinary visits use the device clock. For a solo review use
 `?lock=ramp` or `?lock=surface` to approach an open door. Use `?lock=out` and
@@ -1180,6 +1331,8 @@ npm run shot -- recovery-still.json
 
 The following sound studies record how we reached the current mix.
 The pressure cycle has replaced the early fades down the ramp.
+Use [Checking the mix](#checking-the-mix) for today’s controls and
+[the sound recipes](sound/README.md) to rebuild the recordings.
 
 ## Sound study 01 · life support
 
@@ -1217,7 +1370,7 @@ the voices and added room reflections so that the listener can hear
 the change of speaker without needing to follow the words.
 
 Even at low volume Giles could recognise the same two speakers in
-every exchange. The current trial keeps their conversation about the
+every exchange. The finished recording keeps their conversation about the
 drawing and gives each of the other three exchanges a different pair
 of voices. Sound generated the six new parts. We matched the room
 reflections and the average level of each exchange to the previous mix.
@@ -1242,7 +1395,7 @@ The Promenade dies away at the foot of the tower stairs.
 ## Sound study 04 · throughout the district
 
 Giles chose 35% ventilation and 55% conversations in the two-room
-trial. The later four-slider mix below builds on those levels.
+trial. The [current mix](#checking-the-mix) builds on those levels.
 
 Listen for ordinary life in the other rooms. Passengers check their
 train and collect bags at the Station. In the Garden someone offers
@@ -1250,7 +1403,9 @@ a leaf of lemon basil. Engineers listen for air in the pipes in the
 Water Gallery. At the top of the spiral stair, friends in the Artemis
 Lounge are trying to pick out a road on the surface. The last voices
 on the way outside are people helping each other with their suits.
-Both voices and ventilation fade as the chamber empties.
+The recorded conversations stop when the interior door shuts. The
+fans fade as the chamber empties. The recorded radio follows the
+surface door. [Live voices](#visitor-voice-trial) follow separate rules.
 
 The browser starts fetching sounds on the first interaction with sound
 enabled. Arrivals needs only the fans and two neighbouring loops.
@@ -1299,10 +1454,13 @@ it did standing still. Add `&mix=1` before the hash for the Breathing slider.
 The third trial slows the recordings directly, preserving more of
 the low frequencies in each breath. Compare `breath=2` for the earlier
 treble cut on the exhale, `breath=1` for the brighter first trial
-or `breath=0` for silence inside the lock.
+or `breath=0` to remove breathing. The fans and recorded speech still follow
+the cycle.
 
 The [62-second loop](sound/breathing-natural.mp3.md) fades in as pressure
-drops, holds steady outside and fades during repressurisation. The earlier `breath` links omit suit ventilation for comparison.
+drops, holds steady outside and fades during repressurisation. Explicit
+`breath` comparisons omit suit ventilation unless you add `&suit=1`
+before the hash.
 
 ## Visitor voice trial
 
@@ -1351,7 +1509,8 @@ Only the speaker needs to switch on their microphone.
    through once a door shuts between them. Stay together through the
    suit changes and check the voice changes with the other figure.
 
-The arrow beside the loudspeaker opens **Station sounds** and **Voices**.
+For joined visitors the arrow beside the loudspeaker opens **Station
+sounds** and **Voices**.
 Set the indoor balance and reverb, then use **Advanced → Copy settings as
 JSON**. Give Giles's chosen numbers to `SOUND_SETTINGS` as a whole. After
 deployment, anyone who adjusted the sliders should reload and press
@@ -1558,12 +1717,25 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | Start | What to compare |
 | --- | --- |
 | [Arrivals](#arrivals-hall) `?survey=hall` | Directory, chart, videophone and the view from the entrance |
+| [Shops](#ticket-office) `?survey=shopfronts` | Travel tickets, coffee, news and the model kits |
+| [Station](#platform-02) `?survey=platform` | Indicator, cutaway and docking sleeves |
+| [Goods in](#goods-in) `?survey=freight` | From the road to the parcel counter |
+| [Water gallery](#water-reclamation-gallery) `?survey=circuit` | Treatment plant and flow instruments |
 | [Garden](#the-glasshouse--scale-study) `?survey=collection` | The path round the tree, the pool and the two quiet tables |
+| [Garden details](#the-glasshouse--scale-study) | `?survey=holly`, `?survey=japan`, `?survey=koi` and `?survey=fronds` |
 | [Artemis](#artemis-lounge--first-walkable-study) `?artemis=bar` | The bar, pit and window circuit |
+| [Telescope](#light-and-sky) `?survey=telescope` | Earth through the eyepiece and the roof |
 | [Landscape](LUNAR-LANDSCAPE.md) `?survey=window` | The same district from indoors, outside and above the rim |
 | [Railway](#mare-vaporum-railway) `?survey=railway` | Replay a service or use `?survey=rail` for the current train |
+| [Flights](LUNAR-LANDSCAPE.md#lunar-ferries) `?survey=clarke-out` | Follow a departure, then compare the four routes |
+| [Western plain](LUNAR-LANDSCAPE.md#the-western-field) `?survey=tanker` | Follow the tanker between both machines |
+| [Crane](LUNAR-LANDSCAPE.md#garden-crane) `?survey=lift` | Replay the trial fit without waiting ten minutes |
 | [Recorder](#west-plain-seismology) `?survey=rumble` | The freight passing, then the pen on the same pass |
 | [Glazing dock](#glazing-dock) `?survey=inspection` | The lift, travelling rail and crew at the window |
+
+The [airlock](#airlock-01) uses separate timed links, including
+`?lock=out` and `?lock=in`. For actual conversation use a shared visit
+and [two signed-in devices](VOICE-LISTENING.md).
 
 Keep the entry query when sharing a stop within a carousel. For
 example, `?survey=tanker&stop=crossing` follows the tanker across
@@ -1571,8 +1743,9 @@ the plain. The older `?survey=crossing` goes under the railway.
 The same distinction lets `?survey=collection&stop=bench` show the
 east garden window and `?survey=models&stop=bench` show the model kit.
 
-For a matching shot, open the carousel in `cfg` and name the stop
-in the shot. Leave the bar visible when checking portrait framing.
+For a matching shot, use `address` to open the real carousel URL and
+name the stop in the shot. Use `{"reload":true}` in `eval` or `after`
+to exercise reload. Older `cfg` shortcuts bypass URL selection. Leave the bar visible when checking portrait framing.
 This example uses the gondola's replay clock. `elapsed` adds seconds
 from the chosen stop. For a walking, Places or free-camera shot,
 `t` sets the absolute page clock. Check the relevant animation when
@@ -1580,7 +1753,7 @@ comparing times. Some machinery, including the tanker, uses the page
 clock directly under test and a separate offset in the live carousel.
 
 ```
-npm run shot -- '{"w":390,"h":780,"cfg":{"manual":true,"survey":"inspection"},"shots":[{"survey":"hoist","elapsed":9,"ui":1,"out":"shots/hoist-phone.jpg"}]}'
+npm run shot -- '{"w":390,"h":780,"address":"?survey=inspection","shots":[{"survey":"hoist","elapsed":9,"ui":1,"out":"shots/hoist-phone.jpg"}]}'
 ```
 
 Run the walk checks and compare the same view at each stage. The

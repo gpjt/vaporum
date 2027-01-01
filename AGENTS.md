@@ -4,24 +4,25 @@ This is a World-wide WAD site: one web page that draws a small 3D place
 people can walk round, see each other in, and chat. Portals to other
 sites are plain links. It began as a copy of `gpjt/wwwad-site-template`.
 
-Read `README.md` first for what is here and how to run it,
-`docs/DESIGN.md` for the current scene and `docs/VAPORUM-BRIEF.md`
-for the agreed direction and first visual study. The project this belongs to is
-described in `gpjt/world-wide-wad` (`DESIGN.md` there); you do not need
-it to work here.
+Start with [README.md](README.md), then [where we left off](docs/DESIGN.md#to-do).
+Check for work in progress. A trial can span several reviews. Keep
+unrelated changes separate even if they share a file.
 
-This file is for any coding agent. If the owner gives you a rule for
-this project, or you learn something the next agent will need, add it
-here.
+```sh
+git status --short --branch
+git log -5 --oneline
+```
 
-`TEMPLATE-NOTES.md` is a different thing: notes for whoever keeps the
-template this site began as, about what the template got wrong. Its
-top says what goes in it, and "Rules" below says when.
+Read [the brief](docs/VAPORUM-BRIEF.md) for what the city should feel
+like and [the design notes](docs/DESIGN.md) for what has actually been
+built. Record the current question, decision and review link there.
+`gpjt/world-wide-wad` describes the wider project.
 
-`CHANGES.md` is the template's own history, as it stood when this copy
-was made. It is not this site's: do not add to it. To see what the
-template has gained since, read its current one (the address is at the
-top of the file).
+Keep durable instructions for all agents here. [TEMPLATE-NOTES.md](TEMPLATE-NOTES.md)
+is feedback for the template maintainer. Leave `CHANGES.md` alone.
+It preserves the template history at the time this site was copied.
+For upgrades read the [current steps](https://github.com/gpjt/wwwad-site-template/blob/main/CHANGES.md)
+and compare the pins with `package.json`.
 
 ## What you may change freely, and what you may not
 
@@ -142,17 +143,18 @@ top of the file).
   notes and in messages, not only in a sentence.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
-- Commit or push only when the owner asks. Before the first commit,
-  ask which branch it should go to. For a site that one person is
-  building that is usually the main one; a habit of your own, such as
-  a new branch for each piece of work, is not the owner's wish until
-  they say so.
+- Commit or push only when Giles asks. The established branch is `main`.
+  Visual approval alone is not a request to publish. Before a push,
+  check exactly what is staged, including any shared files.
 
 ## Private visual references
 
-The owner keeps a local mood board in `mood-board-images/`. Use it for
+Giles keeps a local mood board in `mood-board-images/`. Use it for
 inspiration only. Keep the originals and any copies out of Git, the
-site and the preview. The directory is deliberately ignored.
+site and the preview. The directory is deliberately ignored. A new
+clone will lack it, as well as `.codex-attachments/`, `shots/`, private
+audio takes and local credentials. The [art direction](docs/VAPORUM-BRIEF.md#how-to-draw-it)
+and [sound recipes](docs/sound/README.md) are the portable references.
 
 ## Production
 
@@ -163,6 +165,7 @@ The public address is `https://vaporum.gpjt.dev`. Giles chose nginx
 to serve both pictures and sounds, including partial downloads.
 Keep the aliases in `deploy/nginx.conf` in sync with `place.json`.
 Keep the private watcher preview separate from production.
+Use [the full update](docs/DEPLOY.md#updating) for dependency changes.
 Giles chose open membership using the existing shared
 `WWWAD_BLOCKED_EMAILS=/etc/wwwad/blocked.txt` on Virtua. Never
 overwrite that file. Keep custom avatar uploads disabled until Giles
@@ -175,25 +178,52 @@ joining with a second browser watching.
 
 ## Phone preview on Vivian
 
-The owner reviews work on a phone over Tailscale. The temporary user
-service `vaporum-preview.service` serves this checkout on Vivian's
-Tailscale IPv4 address only, port 8782. The owner confirmed the
-courtyard works there. Keep this preview watcher-only. The presence
-and voice tests exercise signed-in behaviour with a stand-in for Google.
+Giles reviews work on his phone over Tailscale. The temporary user
+services bind only to this machine’s Tailscale IPv4 address. The 3D
+preview on 8782 is watcher-only. The plan server on 8783 serves only
+`docs/plan/`. It needs no build. Keep both available.
 
-Check the service and address, then rebuild and ask the owner to refresh
-the same URL. A temporary service may be gone after a reboot.
+From the checkout, check the services and build the preview. Keep
+the actual address out of Git.
 
-```
-systemctl --user is-active vaporum-preview.service
+```sh
+systemctl --user is-active vaporum-preview.service vaporum-plan.service
 tailscale ip -4
 npm run build
 ```
 
-The district plan is a separate drawing in `docs/plan/`. The temporary
-user service `vaporum-plan.service` serves just that directory on the
-Tailscale address, port 8783. It needs no build. Keep the 3D study
-available on 8782 while reviewing the plan.
+**On a replacement machine**, first follow [Starting](README.md#starting)
+through the Python sync, then build. With Tailscale connected, run
+only the block for each missing service from the repository root.
+These commands need Linux with a systemd user session. Running the
+installed server in a clean environment keeps local development
+credentials out of the preview.
+
+```sh
+ip=$(tailscale ip -4) && test -n "$ip" &&
+systemd-run --user --collect --unit=vaporum-preview --working-directory="$PWD" \
+  /usr/bin/env -i HOME="$HOME" PATH="$PATH" \
+  "$PWD/node_modules/wwwad-core/server/.venv/bin/wwwad-server" \
+  --place place.json --page dist/index.html --host "$ip" --port 8782
+```
+
+```sh
+ip=$(tailscale ip -4) && test -n "$ip" &&
+systemd-run --user --collect --unit=vaporum-plan --working-directory="$PWD" \
+  "$(command -v python3)" -m http.server 8783 --bind "$ip" --directory docs/plan
+```
+
+Compare the served page with the build and check the plan index.
+Expect `preview matches` and `plan matches`. The WebSocket check
+should print `sign-in is set up: false`. Check the URL Giles will
+actually open, including its query and stop.
+
+```sh
+ip=$(tailscale ip -4) && test -n "$ip" &&
+curl --noproxy '*' -fsS "http://$ip:8782/" | cmp - dist/index.html && echo 'preview matches'
+curl --noproxy '*' -fsS "http://$ip:8783/" | cmp - docs/plan/index.html && echo 'plan matches'
+node -e "const ws = new WebSocket('ws://$ip:8782/ws'); ws.onmessage = e => { console.log('sign-in is set up:', JSON.parse(e.data).sign_in); ws.close(); }; ws.onerror = () => console.log('no server answered there');"
+```
 
 ## Reviewing work with Giles
 
@@ -262,10 +292,16 @@ Keep private preview addresses out of those notes.
 ## Commands
 
 ```
-npm install
+npm ci
 npx playwright install chromium     # once, for the tests' browser
-npm run serve                       # the site at http://localhost:8780/ (needs `uv`)
-npm test                            # everything; several minutes
+uv sync --project node_modules/wwwad-core/server --no-dev
+npm run serve                       # stays running at http://localhost:8780/
+```
+
+The main suite starts its own servers. Run it in a separate terminal.
+
+```sh
+npm test
 ```
 
 One part at a time:
@@ -282,8 +318,21 @@ npm run test:portal      # this site's side of its portals
 npm run test:voice       # two browsers and the real server: one speaks, the other hears, from the correct side
 ```
 
-Run browser tests one at a time. Several at once, drawing without a
-graphics card, make each other time out.
+The drawing and telescope checks are separate from `npm test`.
+
+```sh
+node test/plan.cjs
+npm run build && node test/telescope.cjs
+```
+
+Run browser tests one at a time. Use `launch()` from
+`wwwad-core/test/tools/browser.cjs` for new tests. Its first call
+waits for the machine’s shared browser lock. The process keeps the
+lock until it exits, so another site can take a turn between stages
+of `npm test`. Allow for the queue when setting timeouts. The shot
+tool takes the same lock. See the pinned core’s `docs/TESTING.md`.
+The offline Earth painter in `tools/earth.mjs` starts Chromium
+directly, so keep that out of a busy test session too.
 
 A new walking route goes into `test/walk.json` as a line with no
 expectation: a string holding the expression, like the `js` of the
@@ -367,9 +416,8 @@ A line at the top gives `x, y, z yaw degrees`.
 
 The page is one file, and what would make it heavy is kept out of it:
 a picture, a model or a sound is an ordinary file beside the page,
-which the page asks for once it has started. The template has one, as
-the example to copy: the picture of the Interstice in the portal's
-doorway. The whole account is
+which the page asks for once it has started. See `src/60-portal.js`
+for the Interstice picture. The full guide is in
 `node_modules/wwwad-core/docs/STATIC.md`. In short:
 
 - **Where the files go.** `static/pictures/`, which `place.json` lists
@@ -533,12 +581,8 @@ This changes local playback only. The server still sends nearby speech across bo
 and a silenced speaker still counts towards the four nearest voices.
 Never suggest a conversation is private.
 
-- `place.json`: `"voice": {"radius": 12}` turns it on, and says how
-  many metres a voice carries. Take the entry out and there is no
-  voice: the loudspeaker and the microphone are then not shown (unless
-  the place has a sound of its own, when the loudspeaker stays for
-  that). The guide lists the other settings and what voice costs the
-  server in traffic.
+- `place.json` sets `"voice": {"radius": 12}`. Removing voice leaves
+  the station loudspeaker available to everyone.
 - `src/85-sound.js`: tells the shared code about this place. Where
   the visitor is, where the others are, which way is the visitor's
   right, and, when you have them, the numbers for how the place sounds
@@ -593,30 +637,14 @@ touch one.
   on. Do not choose these numbers yourself and call
   them good, and do not make a quiet place louder to meet voices:
   `voicesPercent` is what brings voices down to it.
-- Where the notice and the menu sit, and the colours: rules for
-  `#soundBox` in `src/page.html`, and the `--wwwad-...` colours there,
-  which the chat box shares. To colour the sound controls and not the
-  chat box, set those variables on `#sound` and `#soundBox`, not on
-  `body`. On a narrow screen the menu opens just under the row of
-  buttons, over the title where it has moved down: that is as the
-  template has it. If your title is more than bare words (a plaque, a
-  picture), move `#soundBox` down below it on a narrow screen.
-- Whether the site has voice at all (above).
+- Layout and colours in `src/page.html`. The sound controls share
+  variables with chat. Scope adjustments to `#sound` and `#soundBox`
+  if they affect sound alone. Check narrow screens with the title,
+  comparison controls and menu visible.
 
-**The buttons at the top are pictures.** The sound controls draw
-theirs. Places and Full screen are this page's own buttons, written
-in `src/page.html` as buttons of words, and `src/90-walk.js` gives
-each its picture with `wwwadIcon` (from `wwwad-core`'s
-`wwwad-icons.js`; its top lists the pictures there are). The words
-become the button's name for a screen reader. A button of your own in
-that row wants a picture too, or it will look odd beside the rest: if
-none of the pictures fits, tell the owner, and keep words for now.
-Code that changes what such a button says must set its `aria-label`,
-not its text, or the picture is wiped. For someone who has joined in
-the row is five buttons, about 235 px wide: on a narrow phone the
-title at the top left moves down out of its way (the rule for `#mark`
-in `src/page.html`). A longer title needs that rule to start at a
-wider screen: `shots/voice_phone.jpg` shows the row at its widest.
+Keep the button icons from `wwwadIcon`. Use `aria-label` for a change
+of accessible name. Replacing `textContent` removes the icon. Check
+the signed-in button row at phone width if you add another control.
 
 **Testing it, and what the test cannot tell you.** `npm run
 test:voice` starts the real server and two browsers, one with a sound
@@ -630,48 +658,12 @@ way is right that is no longer true. If "which side" fails after you
 changed the camera, `right` in `src/85-sound.js` is the place to
 look.
 
-**It cannot tell you how anything sounds, or that a real microphone
-works.** Say so to the owner, and ask them to try it:
-
-- on a server with sign-in set up, since only someone who has joined
-  in can speak or hear. On `npm run serve` with no sign-in settings
-  everyone is a watcher. In a place with no sound of its own, a
-  watcher is shown no loudspeaker and no microphone. In a place with
-  a sound of its own, a watcher has the loudspeaker, for that sound,
-  and its menu holds the one slider for it: no "Voices", no
-  "Advanced" and no microphone. Neither is a fault, and neither is a
-  trial of voice: tell the owner which they will see, or the menu
-  looks as if half of it is missing.
-- at an `https` address (or `localhost`). A browser gives a microphone
-  to no other kind of page.
-- with a second person, or a second device in another room. Two
-  devices in one room hear each other through the air as well, which
-  muddles what is being judged.
-- on a phone as well as a desktop.
-
-Ask what they heard by name: the other voice at all; quieter as they
-walked away, and gone by the radius; from the left when the other
-person was on their left.
-
-**Say, in the same message, how their settings get back to you.** The
-trial is when the owner can set how the place sounds ("What is yours
-to change", above), and they will not know that the menu can hand
-you its numbers unless you say so. Something like this, with the
-part in brackets for a place with a sound of its own:
-
-> Both of you sign in and join in, at the site's `https` address (or
-> `localhost`). Turn the sound on, and open the menu with the arrow
-> beside the loudspeaker. While the other person talks, set how loud
-> voices are with the "Voices" slider [and how loud the place's own
-> sound is with the slider above it], and open "Advanced" to set the
-> reverb. When it sounds right, press "Copy settings as JSON" at the
-> bottom of "Advanced", and send me all of what it copies. Someone
-> who has not joined in sees no "Voices" and no "Advanced".
-
-What they send goes into `SOUND_SETTINGS`, whole. Once the site is
-running with it, ask everyone who moved a slider during the trial to
-load the page again and press "Reset the mix" (it reads "Reset the
-volume" in a place with no sound of its own) and "Reset advanced".
+**The browser checks cannot judge the sound or a real microphone.**
+For voice changes use the [two-device listening script](docs/VOICE-LISTENING.md).
+Use HTTPS or localhost, two joined visitors in separate rooms and a
+phone as well as a desktop. Watchers hear station sounds only.
+Tell Giles how to export the chosen settings and reset the controls
+as described above.
 
 ## How the code is laid out
 
@@ -774,78 +766,25 @@ fails after you renamed something in the page, look there first.
 
 ## Helping the owner put the site on the web
 
-There are two guides: `docs/PYTHONANYWHERE.md` (an account on
-PythonAnywhere; suggest this first) and `docs/DEPLOY.md` (a machine of
-their own). Read the whole of the one they choose before starting.
+Giles runs the commands on Virtua. Use [Updating](docs/DEPLOY.md#updating)
+for routine releases and [Checking it](docs/DEPLOY.md#checking-it)
+to diagnose a problem. The [production choices](#production) are settled.
+Use the install steps only for a new installation. Leave the other sites,
+shared nginx configuration and email list alone.
 
-- **You will usually not be on the machine.** The commands run in the
-  owner's PythonAnywhere console or on their server, typed by them.
-  Give one step at a time, each command in a command block, say what
-  it should print, and wait for them to tell you what happened.
-- **Follow the guide; do not improvise a different way.** The steps
-  were tried in that order. If one fails, ask for the exact output and
-  work from that and from the logs the guide names.
-- **Push first, with the site's real name and port in it.** The guide
-  clones the owner's repository, so what is not pushed is not
-  deployed, and it copies `deploy/nginx.conf` and the service file
-  straight out of the clone: the address, the port and the site's
-  name in `deploy/` and in the guide must be the real ones, committed
-  and pushed, before the first command is run on the machine.
-  `npm run leftovers` lists any of the template's that remain.
-- **Never ask to see a secret**, the API token included, and never ask
-  for a command's output when that output would show one. The guides'
-  commands write secrets to files without showing them; keep it so.
-- **A command that waits for something to be typed gets a command
-  block to itself**, as the guides' prompts for the Google keys have.
-  Pasted together with the lines after it, such a prompt can take the
-  next line as its answer.
-- **Ask whether the machine already runs a World-wide WAD site, or
-  anything else behind nginx,** before starting `docs/DEPLOY.md`. Its
-  first section is for a new machine and replaces nginx's
-  configuration. A site added to a machine that is already set up
-  starts at "Installing", with a port of its own. Ask too what
-  provides `https` there: where a web server in front of nginx does,
-  step 5 ends after the site's file. The guide has commands that show
-  what such a machine has, and print no secret: start with those.
-- **Ask who is to serve the static files, every time, before the
-  settings are written.** On a machine of the owner's there are two
-  ways (`docs/DEPLOY.md`, "The picture, and other files beside the
-  page"), and the choice is theirs, not yours. If they do not know
-  what is being asked, explain it and say what each costs:
-  - *The site's own server.* Nothing to set up, and nothing that can
-    be set up wrongly. It sends each file whole and gives it ten
-    seconds to go: fine for pictures and small models, not for big
-    files.
-  - *nginx, in the server's place.* What a web server is for: it
-    sends big files well, and part of one when asked. It costs a line
-    in the settings file and a block in the site's nginx file, and the
-    user nginx runs as must be able to read the folder.
-
-  Say which the machine's other sites use, if it has any (the guide's
-  commands for looking at the machine show it), and which you would
-  choose. On PythonAnywhere there is nothing to ask: that guide has
-  the site's own server send them.
-- **When something does not answer, find which part.** "Checking it"
-  in `docs/DEPLOY.md` asks the site's server, then nginx, then the
-  public address, and its check of sign-in prints the address Google
-  will send people back to and nothing else. Ask for that, not for the
-  whole address the server sends people to.
-- **Where a guide says something is untried or not known, say so** to
-  the owner before they rely on it, and if a step turns out wrong,
-  correct the guide in the same piece of work.
-- **Have the owner check the static files for real, once the site is
-  up.** The tests here serve them from this machine and prove nothing
-  about the deployed site. Each guide has the check: a command that
-  asks the site for a file from each folder and compares it with the
-  one in the repository, and then a look at the place in a browser, on
-  a phone too. The portal's doorway shows a tower drawn in ink when its
-  picture has come, and a plain sheet of moving colour when it has not.
-- **When the site is up and checked, tell the owner about
-  `TEMPLATE-NOTES.md`**: that it is there, what you have written in
-  it, and that the template's keeper would be glad of it (the file's
-  top says where to send it). Go through it with them first for
-  anything of theirs that should not leave. You ask; the owner
-  decides, and the owner sends it.
+- Verify that the intended commits reached `origin/main` before giving
+  the update command. Changes to dependencies require the full install,
+  Python sync and restart. Warn Giles that a restart disconnects visitors.
+- For a new installation or a fault, give one step at a time. Say what
+  should happen and check the result before continuing. Give prompts
+  their own command block. Never ask for secrets, raw arrival logs or
+  the full Google redirect URL. Report any untried steps.
+- Check the application, nginx and public address separately. Test
+  partial downloads of both a picture and a sound on the host. A local
+  browser test cannot verify the public deployment. Check the portal
+  picture, sound and the phone controls on the live site.
+- Giles decides which observations in `TEMPLATE-NOTES.md` to pass on.
+  Review them for private information before sharing.
 - **Keep the two [portal destinations](README.md#portals) in sync with
   the Interstice.** The outward destination is `vaporum-door` in
   `arrive` (`src/60-portal.js`) and `asks` (`test/site.cjs`). Keep the
@@ -854,10 +793,10 @@ their own). Read the whole of the one they choose before starting.
 ## Things that are easy to get wrong
 
 - Drawing a thing does not make it solid, and does not make it a floor.
-  `block` adds a collider unless told `{ solid: false }`; only
-  `standOn` and `steps` add floors.
-- A visitor cannot go where there is no floor under them. Leaving the
-  floor out is how the template keeps people from under the steps.
+  `block` adds a collider unless told `{ solid: false }`. The walker
+  needs a matching entry in `floors`. Use `standOn` for a flat or sloping
+  rectangle. `steps` adds a slope beneath the drawn treads. A missing
+  floor can stop a visitor even when there is no collider in the way.
 - Where one floor is above another (a bridge over a path, an upstairs
   room), putting a visitor at a spot puts them on the highest floor
   there. To mean a lower one, give its height: a sixth value in a
@@ -875,7 +814,7 @@ their own). Read the whole of the one they choose before starting.
   `y0`, the height it set off from, and `npm run test:page` checks
   each place's height against `place.json`.
 - A collider stops anyone whose body is level with it, whichever floor
-  they are on: it is passed over or under only if its top is no more
+  they are on: it is passed over or under only if its top is less
   than 0.3 m above their feet, or its bottom more than 1.75 m above
   them. So a rail on a bridge must not reach down to the path beneath,
   and the path's own floor must still be there under the bridge.
@@ -884,9 +823,8 @@ their own). Read the whole of the one they choose before starting.
   middle 0.84 m of room. Give a route that comes at it from an angle
   and one that hits the jamb, not only one down the middle.
 - A portal's test for "walked in" must end on the far side of the
-  doorway as well as the near (`src/60-portal.js`). In the courtyard
-  nothing is behind the wall. Once something is, a test with no far
-  side takes whoever walks past behind it.
+  doorway as well as the near (`src/60-portal.js`). A test with no far
+  side can take someone walking behind the wall.
 - A watcher (someone who has not signed in) is not shown people as
   they are. The server gives each person a number for a name and a
   colour picked at random, and picks again whenever that person joins

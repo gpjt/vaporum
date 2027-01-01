@@ -18,11 +18,12 @@ fade](#3-how-a-voice-fades-at-a-closed-door).
 The [original brief](VOICE-ACOUSTICS.md) and
 [proposal feedback](VOICE-BETWEEN-FEEDBACK.md) explain the design.
 
-The trial pins `wwwad-core` to
+The original trial pinned `wwwad-core` to
 `a740d6930dbdbbee8608a98ab16f47b9f8a2045a358dfc06757cf2524938333e`.
 I read “What lies between two people”, “Not done” and the site voice
 test header at that revision. Line numbers below refer to its
-`docs/VOICE.md`. The paper review follows.
+`docs/VOICE.md`. For the current pin see [package.json](../package.json).
+The paper review follows.
 
 **This changes playback only.** The server can still send speech that
 the page silences. Nothing here provides privacy. A silenced speaker
@@ -223,7 +224,8 @@ to the level before closure, assuming the door stays shut.
 | About half a second | Exactly zero |
 
 This also qualifies the 1.23 s row of the guide's timeline. The
-maintainer plans to clarify both passages in the next guide update.
+maintainer clarified the fade in the subsequent guide. See the
+timeline in `node_modules/wwwad-core/docs/VOICE.md`.
 The code is unchanged. Scheduling a separate gain change for each
 frame against the audio clock would revisit an approach that left
 a voice stuck at one level on an iPhone on 20 December.

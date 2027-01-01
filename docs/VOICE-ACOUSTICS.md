@@ -1,6 +1,10 @@
 # Voice chat at Vaporum Base
 
-Draft for the WWWAD infrastructure maintainer
+**Historical request to the WWWAD infrastructure maintainer.** Core
+implemented `between`. See the [review](VOICE-BETWEEN-PLAN.md), the
+[approved live behaviour](DESIGN.md#visitor-voice-trial) and the
+[listening checklist](VOICE-LISTENING.md). The gradual pressure blend
+below was a proposal. Live speech now switches with the suits.
 
 Stand on the promenade and look down. A friend in a spacesuit can walk
 directly beneath you, four metres away. You can wave to each other.
@@ -82,7 +86,7 @@ audio, so a closed door provides **no privacy guarantee**.
 
 ## A possible first implementation
 
-In the version of `wwwad-core` pinned by Vaporum (`39b4d7e`), the
+In the version of `wwwad-core` pinned at the time (`39b4d7e`), the
 client's `volume()` already has both positions. [Vaporum's voice
 setup](../src/85-sound.js) supplies them. A site could return `null`
 from `where(id)` to suppress a voice today, but that loses its real
