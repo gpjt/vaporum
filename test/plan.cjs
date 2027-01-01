@@ -1,6 +1,6 @@
 // Run separately from the 3D tests. Exercise the same documents offline
 // as on Vivian. An optional URL points to the root of the plan service.
-const { chromium } = require('playwright');
+const { launch } = require('wwwad-core/test/tools/browser.cjs');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
@@ -123,7 +123,7 @@ async function check(browser,width,height,isMobile) {
 }
 
 (async()=>{
-  const browser=await chromium.launch();
+  const browser=await launch([]);
   try{
     await check(browser,360,760,true);
     await check(browser,1200,880,false);
