@@ -24,16 +24,22 @@ named studies. Recheck them at the same viewpoint before comparing.
 can pick out [South Ridge](#south-ridge-skyline) beyond Arrivals,
 [Mare Central](#mare-central-skyline) beyond the solar field and
 [East Works](#east-works-skyline) between the fusion station and the
-glasshouse. Keep enough bare Moon in view to feel the distances.
+glasshouse. The [station map](#city-services-map) above the seats on
+Platform 02 ties the three districts to the local railway.
 
-1. Carry the geography into station maps, signs and news. Recheck
-   phone performance from the west plain with a train passing.
-2. A small walkable station square at South Ridge could come next. Preserve
-   the existing walk while exploring how other districts would work.
+1. Carry the geography into signs and news. Recheck phone performance
+   from the west plain with a train passing. Keep enough bare Moon in
+   view to feel the distances.
+2. A small walkable station square at South Ridge could come next.
+   Consider a temporary Places link for testing it before trains
+   carry passengers. Check walking bounds and keep the intervening
+   terrain out of reach.
 3. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
-   together. Trains and ferries are scenery today. Tickets and the
-   videophone are props. The maintenance gondola stays off limits.
+   together. Giles likes the idea of eventually requiring the train
+   journey to visit another district. Trains and ferries are scenery
+   today. Tickets and the videophone are props. The maintenance
+   gondola stays off limits.
    See the [boarding questions](#first-timetable) and
    [ticket office](#ticket-office) before designing a trip.
 
@@ -704,6 +710,26 @@ docking plan with the picture held back.
 npm run shot -- platform.json
 npm run shot -- platform-without.json
 ```
+
+### City services map
+
+The map above the orange seats faces west. As you look at it,
+north is on your left, as on the ticket diagram. Follow the teal line
+round the bend to Shuttle Apron or the vermilion line under the spur
+to East Works. The towers, garden roofs and foundry are drawn large
+enough to recognise from the [Artemis windows](#city-plan-02--agreed-scale).
+The taped nursery notice follows the newsagent's Monday announcement.
+The [timetable](#first-timetable) still has four passenger destinations.
+
+Open `?survey=citymap` for the whole board. Step through `northbound`,
+`junction`, `southbound` and `waiting` to check the smaller lettering
+and the view from across the gallery. The double-faced clock moved
+47 cm north to clear the title. Keep the south window clear of the map
+so the train remains visible as it enters the tunnel.
+
+`src/31-city-map.js` draws a single canvas when the scene starts.
+Keep the route colours and names in step with `src/30-tickets.js`,
+`src/31-railway.js` and the [city plan](plan/city.html#base/rail).
 
 ### First timetable
 
@@ -1774,6 +1800,7 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | [Arrivals](#arrivals-hall) `?survey=hall` | Directory, chart, videophone and the view from the entrance |
 | [Shops](#ticket-office) `?survey=shopfronts` | Travel tickets, coffee, news and the model kits |
 | [Station](#platform-02) `?survey=platform` | Indicator, cutaway and docking sleeves |
+| [City services](#city-services-map) `?survey=citymap` | Railway map above the orange seats. Add `&stop=southbound` for the nursery notice |
 | [Goods in](#goods-in) `?survey=freight` | From the road to the parcel counter |
 | [Water gallery](#water-reclamation-gallery) `?survey=circuit` | Treatment plant and flow instruments |
 | [Garden](#the-glasshouse--scale-study) `?survey=collection` | The path round the tree, the pool and the two quiet tables |

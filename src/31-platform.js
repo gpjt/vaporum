@@ -126,7 +126,7 @@ function platformSeats(){
 // Both sides of the station clock read the same second as Departures.
 function platformClock(){
   const face=sheet(256,256,()=>{});
-  local(-18.79,6.72,9.38,0,()=>{
+  local(-18.79,6.72,8.91,0,()=>{
     rod(navy,[0,.36,0],[0,.69,0],.042);
     drum(navy,0,0,0,.431,.204,.431,1,PI/2,0,48);
     for(const s of [-1,1]){
@@ -169,6 +169,14 @@ function stationGallery(){
   card(sign('Arrivals  ↱','TICKETS   /   SHOPS'),-18.415,6.764,7,2.97,.68,-PI/2);
   for(const x of [-21.26,-19.04])box(sand,x,7.19,12.58,.047,.399,.047,1);
   legend('Platform 02','MARE VAPORUM RAILWAY',-20.15,6.64,12.58,PI,3.55,'#145e60');
+  // Above the seats, inside the existing bench footprint. Leave
+  // the south window clear for watching the trains enter the tunnel.
+  local(-18.235,5.92,10.17,-PI/2,()=>{
+    for(const x of [-.89,.89])box(sand,x,-.23,-.055,.052,3.4,.1,1);
+    panel(navy,0,0,0,2.29,1.345,.1,.057);
+    panel(sand,0,0,.055,2.24,1.295,.025,.042,1);
+    card(cityRailMap(),0,0,.073,2.16,1.215).name='City railway map';
+  });
   box(red,-21.95,4.005,6,.067,.01,15.61);
   box(gold,-21.863,4.005,6,.036,.01,15.61);
   for(const z of [2,10]){

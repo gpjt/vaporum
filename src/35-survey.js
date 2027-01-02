@@ -123,6 +123,13 @@ function openSurvey(){
     ['local','From the gallery',-21.68,11.8,28,-23]
   ];
   const platformTour=platformViews.some(([name])=>name===surveyName);
+  const mapViews=[
+    ['citymap','City services',camera.aspect<1?-21.1:-19.91,10.17,270,camera.aspect<1?6:10],
+    ['northbound','Northbound',-19.64,9.63,270,11],
+    ['junction','You are here',-19.4,10.13,270,16],
+    ['southbound','Southbound',-19.4,10.84,270,9],
+    ['waiting','From the gallery',-21.55,9.86,264,-2]
+  ];
   const waterViews=[
     ['reclamation','From the garden',20.77,1.7,180,0],
     ['gallery','Water gallery',20.91,3.55,96,-7],
@@ -193,6 +200,7 @@ function openSurvey(){
     freightViews.some(([key])=>key===surveyName)?freightViews:
     dockViews.some(([name])=>name===surveyName)?dockViews:
     towerViews.some(([name])=>name===surveyName)?towerViews:
+    surveyName==='citymap'?mapViews:
     platformTour?platformViews:waterViews.some(([name])=>name===surveyName)?waterViews:
     hallViews.some(([name])=>name===surveyName)?hallViews:shops ? shopViews : flightTour ? flights.map(([key,title])=>
     [key,title,...(key==='flights'?[-15.87,-48.87,45,19]:windowAt(56.25,0,63))])
@@ -375,6 +383,12 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(surveyName==='citymap'){
+      if(portrait)camera.zoom=Math.min(1,camera.aspect*2)*(key==='waiting'?.74:1);
+      else if(key==='citymap')camera.zoom=Math.min(1,camera.aspect/1.35);
+      else if(key==='junction')camera.zoom=1.6;
+      else if(key==='southbound')camera.zoom=1.21;
+    }
     if(surveyName==='eastworks'){
       // Start during a break in the glazing round so the basket
       // doesn't arrive between the viewer and the foundry.

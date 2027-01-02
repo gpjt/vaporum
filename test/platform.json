@@ -10,6 +10,7 @@
     {"walk":[-20,3.8],"yaw":180,"pitch":-4,"ui":0,"out":"shots/platform-south.jpg"},
     {"walk":[-21.65,1.56],"yaw":270,"pitch":-2,"ui":0,"out":"shots/platform-wall.jpg"},
     {"walk":[-21.38,10.94],"yaw":270,"pitch":-10,"ui":0,"out":"shots/platform-blue.jpg"},
+    {"walk":[-19.91,10.17],"yaw":270,"pitch":10,"ui":0,"out":"shots/platform-city.jpg"},
     {"pos":[-20.63,5.68,4.7],"look":[-19.29,5.99,9.38],"t":31305,"ui":0,"out":"shots/platform-clock.jpg"},
     {"pos":[-21.45,5.68,6.99],"look":[-17,6.11,7],"t":105,"ui":0,"out":"shots/platform-exit.jpg"}
   ]

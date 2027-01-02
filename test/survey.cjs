@@ -119,6 +119,18 @@ async function review(browser, phone) {
   await press('Prev');
   assert.equal(page.url(), scene.origin + '?survey=eastworks');
   assert.deepEqual(await page.evaluate(() => [__dbg.P.gy,__dbg.camera.zoom]), [15,1]);
+  await visit('?survey=citymap');
+  assert.equal(await caption(), '1 / 5   City services');
+  assert.equal(await page.evaluate(() => __dbg.P.gy), 4);
+  // The frame loop is off. Draw each stop before capturing the board.
+  await page.evaluate(() => __dbg.view({survey:'citymap'}));
+  await shot(phone ? 'citymap-phone' : 'citymap-desktop');
+  await press('Prev');
+  await press('Prev');
+  assert.equal(page.url(), scene.origin + '?survey=citymap&stop=southbound');
+  assert.equal(await caption(), '4 / 5   Southbound');
+  await page.evaluate(() => __dbg.view({survey:'southbound'}));
+  await shot(phone ? 'southbound-phone' : 'southbound-desktop');
   assert.deepEqual(errors, []);
   await page.close();
 }
