@@ -1,4 +1,4 @@
-// The same factory-built flats on both sides of the crater. Share
+// The same factory-built flats in all three districts. Share
 // geometry and pigments, but let each district be culled separately.
 function gardenCourts(){
   // A single strip round a wing. Let the mipmaps take over as the rows

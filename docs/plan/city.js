@@ -1,5 +1,5 @@
 // North is up. One drawing unit is one metre, +x east, +z south.
-// The visitor crater, South Ridge and Mare Central share the scene's coordinates.
+// The visitor crater and all three districts share the scene's coordinates.
 const $=id=>document.getElementById(id);
 const ink='#193849',milk='#fff2c9',red='#d94825',sea='#087b79',gold='#ffb42c';
 const tower=[-8,-41],garden=[32,-17],station=[-25,6];
@@ -145,12 +145,14 @@ function central(){
 }
 function works(){
   let s=road('M400 257L481 148V-248H240Q200 -248 200 -318H191M481 126H250Q191 126 123 20');
-  s+=tube('M261 -191H433V-66M263 -191V-15H426M351 -191V-12');
+  s+=tube('M263 -191H433V-66M263 -191V-15H450M351 -191V-15');
   for(let i=0;i<2;i++)for(let j=0;j<2;j++)s+=court(263+i*88,-191+j*85,sea,j===0);
   for(let j=0;j<3;j++){
     const z=-198+66*j;
-    s+=hall(433,z,59,48,gold)+repeat(5,i=>box(433,z+i*7-14,51,4,milk,1,ink,1));
+    s+=hall(433,z,59,j===2?38:48,gold)+repeat(5,i=>box(433,z+i*7-14,51,4,milk,1,ink,1));
   }
+  s+=drum(430,-210,8)+drum(430,-189,8);
+  s+=box(397,-124,7,94,gold,1)+box(397,-138,8,13,red,1);
   for(const x of [257,305,402,450]){
     s+=box(x+4,15,39,113,'#918370',5,'none')+box(x,11,39,113,milk,5)+
        repeat(8,i=>box(x,i*13-34,30,7,i%3?sea:gold,2));
@@ -194,7 +196,7 @@ const stops=[
    caption:'Long roof lights pick out the assembly halls. Shift workers live across the line from the foundry. The helium separation plant stays on the other side of town, beside the harvesting strips.',
    depart:7,route:'M-25 6V146Q-25 169 -2 169H253Q355 169 355 67V-15',
    rail:'Take the southbound local. It swings east beneath the sunlit spur, runs along the foot of the terraces and turns north into the works.',
-   view:'The station is close to the edge of the glasshouse. Put the tallest parts of the foundry to the north, in the gap between the glass and the fusion plant. Check this window early.'},
+   view:'Look between the glasshouse and the fusion plant. Two striped hoppers and a yellow gantry clear the ridge. Follow the row of curved roofs behind the garden crane.'},
   {id:'apron',name:'Shuttle Apron',label:[-374,-276,268],point:[-83,-140],detail:[-87,-129,240],
    growth:'Two fifty-seat ships a week could barely keep up with the new residents alone. Imagine the departure boards filling up before the first holidaymaker even sets foot here.',
    stat:'Ferries to Clarke Station and lunar ports',

@@ -279,7 +279,13 @@ function openSurvey(){
     : railTour ? railViews.map(([key,title,,...at])=>[key,title,...at])
     : fieldTour ? tankerViews.map(([key,title,,,yaw])=>
     [key,title,...windowAt(90,-2,yaw)]
-  ) : surveyName==='central' ? [
+  ) : surveyName==='eastworks' ? [
+    ['eastworks','East window',...windowAt(270,-3,276)],
+    ['foundry','Foundry',...windowAt(292.5,3.6,285.5)],
+    ['halls','Assembly halls',...windowAt(281.25,1,265)],
+    ['shift','Garden courts',...windowAt(303.75,1,298)],
+    ['glasshouse','Over the garden',...windowAt(247.5,-8,257)]
+  ] : surveyName==='central' ? [
     ['central','North window',...windowAt(0,-2,3)],
     ['avenue','Civic avenue',...windowAt(0,4.7,3.5)],
     ['market','Market & library',...windowAt(0,2.5,4)],
@@ -369,6 +375,15 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(surveyName==='eastworks'){
+      // Start during a break in the glazing round so the basket
+      // doesn't arrive between the viewer and the foundry.
+      inspectionStart=210-clock;
+      if(key==='foundry')camera.zoom=portrait?2.25:4.7;
+      if(key==='halls')camera.zoom=portrait?1.62:3.6;
+      if(key==='shift')camera.zoom=portrait?2:4.5;
+      if(key==='glasshouse' && portrait)camera.zoom=.78;
+    }
     if(surveyName==='central'){
       if(key==='avenue')camera.zoom=portrait?1.32:2.7;
       if(key==='market')camera.zoom=portrait?2.45:5;

@@ -11,7 +11,7 @@ named studies. Recheck them at the same viewpoint before comparing.
 
 | Area | Where to look |
 | --- | --- |
-| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-02--agreed-scale), [South Ridge](#south-ridge-skyline), [Mare Central](#mare-central-skyline) |
+| The city | [Ten years of growth](VAPORUM-BRIEF.md#ten-years-of-growth), [scale and journey times](#city-plan-02--agreed-scale), [South Ridge](#south-ridge-skyline), [Mare Central](#mare-central-skyline), [East Works](#east-works-skyline) |
 | The crater | [Plan C](#district-plan-c--drawings), [surface](#the-150-m-crater), [airlock](#airlock-01), [goods in](#goods-in), [seismology](#west-plain-seismology) |
 | Indoors | [Arrivals](#arrivals-hall), [shops](#ticket-office), [station](#platform-02), [glasshouse](#the-glasshouse--scale-study), [water reclamation](#water-reclamation-gallery) |
 | Artemis | [Lounge and telescope](#artemis-lounge--first-walkable-study), [tower](#tower-footing), [glazing crew](#glazing-dock), [sky](#light-and-sky) |
@@ -20,17 +20,15 @@ named studies. Recheck them at the same viewpoint before comparing.
 
 ## To do
 
-**1 January 2027 · Mare Central approved.** From Artemis, visitors can
-pick out [South Ridge](#south-ridge-skyline) beyond Arrivals and
-[Mare Central](#mare-central-skyline) beyond the solar field.
-Both are part of the ordinary walk. Keep enough open Moon in view
-to feel the distance between settlements.
+**2 January 2027 · All three skylines approved.** From Artemis, visitors
+can pick out [South Ridge](#south-ridge-skyline) beyond Arrivals,
+[Mare Central](#mare-central-skyline) beyond the solar field and
+[East Works](#east-works-skyline) between the fusion station and the
+glasshouse. Keep enough bare Moon in view to feel the distances.
 
-1. Next is [East Works](plan/city.html#east). Check the long roof lights
-   and foundry over the glasshouse from Artemis. Leave the west open
-   for harvesting. Recheck phone performance from the west plain.
-2. Carry the geography into station maps, signs and news. A small
-   walkable station square at South Ridge could come next. Preserve
+1. Carry the geography into station maps, signs and news. Recheck
+   phone performance from the west plain with a train passing.
+2. A small walkable station square at South Ridge could come next. Preserve
    the existing walk while exploring how other districts would work.
 3. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
@@ -56,10 +54,9 @@ to feel the distance between settlements.
 ## City plan 02 · agreed scale
 
 [The revised drawing](plan/city.html#south) keeps the scale of the first drawing.
-South Ridge and Mare Central account for 36 of the 40 garden courts.
-East Works, service roads, the railway beyond the tunnels and the
-school and nursery at South Ridge are proposals. The visible
-city is scenery. The [visitor crater](plan/index.html) is still
+All 40 garden courts are in the scene. The service roads, the railway
+beyond the tunnels and the school and nursery at South Ridge are
+proposals. The visible city is scenery. The [visitor crater](plan/index.html) is still
 150 m across and the [timetable](#first-timetable) is unchanged.
 
 On the plan service open `/city.html`. Tap a district or use the arrows.
@@ -113,6 +110,34 @@ design a visit. The public walk still uses the [existing timetable](#first-timet
 | Shuttle Apron | (−83, −140) | Existing gantry, room for a small terminal |
 | West plain | (−262, −28) | Harvesters and separation plant, no new streets |
 
+### East Works skyline
+
+At [East Works](plan/city.html#east) they make the next street of
+Vaporum. Giles liked the ridge hiding the lower part of the foundry.
+Keep the striped hoppers and the lifting block clear of the crest.
+The big gantry stands still, with a red beacon at the end of the beam
+and another on the taller hopper. The smaller crane in front of the
+assembly halls is fitting a length of pressure tube to the new garden.
+
+| Solo review | Look for |
+| --- | --- |
+| `?survey=eastworks` | The view between the fusion station and the glasshouse |
+| `?survey=eastworks&stop=foundry` | The feed hoppers and lifting gantry above the ridge |
+| `?survey=eastworks&stop=halls` | The assembly halls behind the garden crane |
+| `?survey=eastworks&stop=shift` | The flats behind the fusion station |
+| `?survey=eastworks&stop=glasshouse` | The garden dome against the skyline |
+
+Use `?survey=works` for the older helium separation plant across the
+western plain. The two districts have different jobs. The East Works
+carousel starts during a break in the glazing round so the basket
+leaves the glass clear. The ordinary walk keeps the shared clock.
+
+At 980 × 545 with the clock at 119 s, East Works added three draw
+calls and 11,376 triangles in each of two walking views. From the
+east window (5.85, −41), yaw 276°, pitch 0°, the new total was 149
+calls and 1,022,928 triangles. From the west plain (−54, −30),
+yaw 237°, pitch 9°, it was 528 calls and 1,268,837 triangles.
+
 ### Mare Central skyline
 
 Look north from Artemis, over the solar field. Leave a gap of sky
@@ -137,7 +162,7 @@ The 12 court centres in `src/35-mare-central.js` follow
 eastern streets step down into a hollow. Check `?survey=ridge&stop=nearer`
 before raising them. On the first pass, rows of lit windows appeared
 behind the floodlights. Keep the existing relief, railway and timetable.
-Both districts use the wings and winter gardens in
+All three districts use the wings and winter gardens in
 `src/35-garden-courts.js`, with one batch of flats per district.
 
 ### South Ridge skyline
@@ -203,8 +228,9 @@ are Vaporum’s own.
 **The view from Artemis.** Open `?survey=ferry` in the Artemis Lounge.
 The ferry mast blinks amber for 0.2 seconds every second. Keep its
 original tiny painted lens without a halo.
-The hoist, seven neighbouring masts and the two towers at
-[Mare Central](#mare-central-skyline) carry small red beacons with a
+The hoist, seven neighbouring masts, the two towers at
+[Mare Central](#mare-central-skyline) and the gantry and hopper at
+[East Works](#east-works-skyline) carry small red beacons with a
 faint halo. Each flashes twice every 2.8 seconds, starting at different times.
 Going clockwise from the ferry, look for the low light over the tube
 and the high one on the round station at `?survey=rail`, two behind
@@ -1754,6 +1780,7 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | [Landscape](LUNAR-LANDSCAPE.md) `?survey=window` | The same district from indoors, outside and above the rim |
 | [South Ridge](#south-ridge-skyline) `?survey=city` | The station, three groups of flats and two rocky spurs |
 | [Mare Central](#mare-central-skyline) `?survey=central` | The towers from the north windows and the crater floor |
+| [East Works](#east-works-skyline) `?survey=eastworks` | The foundry above the ridge and the assembly halls behind the garden crane |
 | [Railway](#mare-vaporum-railway) `?survey=railway` | Replay a service or use `?survey=rail` for the current train |
 | [Flights](LUNAR-LANDSCAPE.md#lunar-ferries) `?survey=clarke-out` | Follow a departure, then compare the four routes |
 | [Western plain](LUNAR-LANDSCAPE.md#the-western-field) `?survey=tanker` | Follow the tanker between both machines |

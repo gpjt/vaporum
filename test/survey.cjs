@@ -87,11 +87,11 @@ async function review(browser, phone) {
     assert.deepEqual(await page.evaluate(() => {
       const wings=[];
       __dbg.scene.traverseVisible(node=>{
-        if(node.name==='South Ridge'||node.name==='Mare Central')
+        if(['South Ridge','Mare Central','East Works'].includes(node.name))
           wings.push([node.name,node.children.find(m=>m.isInstancedMesh)?.count]);
       });
       return wings;
-    }), [['South Ridge',24*4],['Mare Central',12*4]]);
+    }), [['South Ridge',24*4],['Mare Central',12*4],['East Works',4*4]]);
   }
   await checkTown();
   await visit('?survey=city');
@@ -111,6 +111,13 @@ async function review(browser, phone) {
   assert.equal(page.url(), scene.origin + '?survey=central&stop=below');
   assert.equal(await page.evaluate(() => __dbg.P.gy), 0);
   await press('Next');
+  assert.deepEqual(await page.evaluate(() => [__dbg.P.gy,__dbg.camera.zoom]), [15,1]);
+  await visit('?survey=eastworks');
+  assert.equal(await caption(), '1 / 5   East window');
+  await press('Next');
+  assert.equal(page.url(), scene.origin + '?survey=eastworks&stop=foundry');
+  await press('Prev');
+  assert.equal(page.url(), scene.origin + '?survey=eastworks');
   assert.deepEqual(await page.evaluate(() => [__dbg.P.gy,__dbg.camera.zoom]), [15,1]);
   assert.deepEqual(errors, []);
   await page.close();

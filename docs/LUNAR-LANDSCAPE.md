@@ -18,6 +18,11 @@ At the north windows, look over the solar field for
 and step back once to see how much of the towers clears the rim from
 the crater floor. The two masts flash in turn above the skyline.
 
+At the east windows, look between the fusion station and the
+glasshouse for [East Works](DESIGN.md#east-works-skyline). Open
+`?survey=eastworks` and advance twice to see the curved roofs of
+the assembly halls behind the garden crane.
+
 ## Walk round it
 
 Open the site with `?survey=window`. The arrows move between twenty-one
@@ -294,7 +299,7 @@ at zero except for the railway crossing. The inner wall rises from
 The counts omit a one-time render during construction. `mareShadows`
 draws the terrain and nearby installations into a 1536 × 576 depth map
 along the same sunlight as the detailed local shadows. It runs before
-South Ridge, Mare Central and the walkable buildings are added.
+South Ridge, Mare Central, East Works and the walkable buildings are added.
 The other texture is a 1024 × 1024
 sheet of dust marks, sampled at two scales in world coordinates.
 Looking back across the entire base draws considerably more than
