@@ -232,7 +232,7 @@ function trainShade(){
 function startRailway(){
   const record=seismicStation();
   interior=true;
-  const setClock=platformClock();
+  const setClock=platformClock(railClockFace);
   flush(false);interior=false;
   const shade=trainShade();
   const link=railCollars();

@@ -9,6 +9,7 @@
 // Where a visitor can be put: by the Places menu, by a link from another site, and when they first arrive (the first one).
 // Each is: name, x, z, heading in degrees (0 = north, 90 = west, 180 = south, 270 = east), pitch, and an optional height limit when selecting a floor.
 // place.json must list the same spots under the same names: the server lets a visitor jump only to those.
+const squareArrival = ['South Ridge · Station Square', -15.6, 342.13, 56, 13];
 const PLACES = [
   ['Arrivals', -1.65, 22.35, 285, -3],
   ['Window', 6.55, 21.94, 280, -6],
@@ -23,10 +24,11 @@ const PLACES = [
   ['North windows', -8, -54.85, 0, -5],
   ['Earth', -7.65, -27.64, 163, 76],
   ['Interstice door', -1.65, 22.35, 285, -3],
+  squareArrival,
 ];
-// A place by a portal is left out of the Places menu, so that portals are found by walking. It is still a place: the site at
-// the other end asks for it by name.
-const OFF_MENU = ['Interstice door'];
+// Keep the gate discoverable on foot and older bookmarks working without
+// offering several jumps into the same room.
+const OFF_MENU = ['Interstice door', 'Window', 'Concourse', 'Under the tube', 'North windows'];
 
 // Places and Full screen are buttons of words in src/page.html. Here each is given its picture, and its words become its name
 // for a screen reader (wwwad-core's wwwad-icons.js). What they do is the walking library's.

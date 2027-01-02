@@ -105,6 +105,19 @@ async function review(browser, phone) {
   await press('Prev');
   assert.equal(page.url(), scene.origin + '?survey=city&stop=outcrop');
   assert.equal(await page.evaluate(() => __dbg.camera.zoom), phone ? 1.65 : 4);
+  await visit('?survey=square&stop=advert');
+  assert.equal(await caption(), '4 / 11   Open house');
+  // Every viewpoint must be on the new deck and clear of furniture.
+  for(let i=0;i<11;i++){
+    const offset=await page.evaluate(()=>{
+      const {x,z,gy}=__dbg.P;
+      const end=__dbg.trace([[x,z],[x+.07,z]],gy);
+      return [gy,end.stopped];
+    });
+    assert.deepEqual(offset,[14.5,null],await caption());
+    await press('Next');
+  }
+  assert.equal(page.url(), scene.origin + '?survey=square&stop=advert');
   await visit('?survey=central');
   assert.equal(await caption(), '1 / 5   North window');
   await press('Prev');

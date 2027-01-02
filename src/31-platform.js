@@ -123,9 +123,10 @@ function platformSeats(){
   barrier(-18.54,11.99,.70,1.286,4,6.11);
 }
 
-// Both sides of the station clock read the same second as Departures.
-function platformClock(){
-  const face=sheet(256,256,()=>{});
+// Both sides of the platform clock and all four faces in Station Square
+// read the same second as Departures.
+const railClockFace=sheet(256,256,()=>{});
+function platformClock(face){
   local(-18.79,6.72,8.91,0,()=>{
     rod(navy,[0,.36,0],[0,.69,0],.042);
     drum(navy,0,0,0,.431,.204,.431,1,PI/2,0,48);

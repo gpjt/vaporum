@@ -29,12 +29,10 @@ Platform 02 ties the three districts to the local railway. Giles
 approved the [station guide and local paper](#city-services-and-the-local-paper)
 and confirmed the [West plain phone check](#reviewing-changes) was smooth.
 
-1. Review the [South Ridge station square](#south-ridge-station-square)
-   before building the first walk.
-   Consider a temporary Places link for testing it before trains
-   carry passengers. Check walking bounds and keep the intervening
-   terrain out of reach. Keep enough bare Moon in view from Artemis
-   to feel the distances as the city grows.
+1. Try [South Ridge Station Square](#south-ridge-station-square)
+   with friends using Places. The streets to the residential courts
+   are still closed. Keep enough bare Moon in view from Artemis to
+   feel the distances as the city grows.
 2. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
    together. Giles likes the idea of eventually requiring the train
@@ -70,7 +68,8 @@ and confirmed the [West plain phone check](#reviewing-changes) was smooth.
 [The revised drawing](plan/city.html#south) keeps the scale of the first drawing.
 All 40 garden courts are in the scene. The service roads, the railway
 beyond the tunnels and the school and nursery at South Ridge are
-proposals. The visible city is scenery. The [visitor crater](plan/index.html) is still
+proposals. [Station Square](#south-ridge-station-square) is the first
+walkable part of the city beyond the rim. The [visitor crater](plan/index.html) is still
 150 m across and the [timetable](#first-timetable) is unchanged.
 
 On the plan service open `/city.html`. Tap a district or use the arrows.
@@ -112,9 +111,10 @@ back behind the gantry. The longer streets would put the original
 East Works line against the foot of a terrace. Plan 02 moves the
 eastbound stretch from z = 186 to z = 169 with a proposed tunnel
 from x = 7 to 175. The service road loops round the outer courts
-and behind the nursery. The proposed destinations lie outside
-the server’s present walking bounds. Treat them as scenery until we
-design a visit. The public walk still uses the [existing timetable](#first-timetable).
+and behind the nursery. The server bounds now extend south to z = 366
+for Station Square. There is no walking floor between the crater and
+the square. The other districts remain scenery and the trains still
+use the [existing timetable](#first-timetable).
 
 | Stop | Map point (x, z) | Landmarks seen from Artemis |
 | --- | --- | --- |
@@ -234,25 +234,28 @@ npm run test:survey
 
 ### South Ridge station square
 
-**First proposal.** Open [the square](plan/ridge.html#clock) or
+**First walk.** Choose **South Ridge · Station Square** in Places or
+use `#arrive=south-ridge-station-square` to meet someone there.
+Use Places to return to the crater until the trains carry passengers.
+The 48 m round station has a deck 6 m above the local dust (+14.5 m
+from the crater floor). From the clock you can see both covered streets
+through their closed doors. The clock keeps the same time as Platform 02.
+
+The solo carousel `?survey=square` starts in the same spot. Look west
+for the estate agent’s open house (`&stop=advert`) and east for the
+school drawings (`&stop=drawing`). Giles is happy to keep the second
+jump jet here for now. The other is in the Arrivals model shop.
+The seats by the nursery’s three lemon trees are beyond the clock’s
+12 m voice range. Look back towards the crater and Mare Central at
+`&stop=north`. The square interior is built on the first visit. Back
+in the crater the distant shell returns and the camera range goes
+back from 950 m to 600 m.
+
+**On paper.** Open [the square](plan/ridge.html#clock) or
 [the platform](plan/ridge.html#train) from the [city plan](plan/city.html#south).
-Switch on **Walk home** and change floors to follow the route from
-either carriage to the west courts. The nine stops and the section
-are a drawing only. South Ridge is still scenery in the walk.
-
-Try just the square first. The existing round shell is 48 m across.
-Put the deck 6 m above the local dust (+14.5 m from the crater floor)
-with 4 m clear between the two covered streets. Start at the top of
-the stairs. The clock hangs 6½ m north of the crossing. Friends waiting
-under it can see both doors. Leave the street doors shut with a glimpse
-of the way home beyond the glass. Check how the sloping streets meet
-the deck and how the proposed low north and south windows look from
-Artemis. Keep the red band and the high ring of windows.
-
-Try the [estate agent’s window](plan/ridge.html#homes) on the west side
-and the school’s drawings on the east. Seats beneath the nursery’s
-three lemon trees are about 18 m from the clock, beyond the current
-12 m voice range. The school and nursery themselves are still on paper.
+Switch on **Walk home** and change floors to follow the proposed route
+from either carriage to the west courts. The school and nursery
+themselves are still on paper.
 
 Reserve room below for the two-car local on the north–south line.
 The enclosed platform would sit east of the track, 1.2 m above the
@@ -1201,23 +1204,24 @@ feel of walking on a real phone.
 
 ## A short walk
 
-Start at **Arrivals**. Compare **Window**, about eight metres
-closer to the glass. Turn around and walk west across the concourse
+Start at **Arrivals**. Walk about eight metres towards the glass.
+Turn around and walk west across the concourse
 to the promenade. To go back to the Interstice, look for the
 return gate beside the ticket office on the south wall.
 
 | Places | What to try |
 |---|---|
-| Concourse | Look for the way onto the promenade from the arrival hall. |
 | Promenade | Walk north to the tower. Turn right at the core and climb two and a half turns. |
 | Station | Read the indicator at the north end, then watch the next local from above. |
 | Garden | Walk across the dome, then return to the promenade past the water tanks. |
 | Airlock | Walk east under the promenade, then round the dome towards the rover. |
 | Lunar surface | See how the district looks from near the eastern wall. |
-| Under the tube | Compare the walk at ground level with the view from the deck above. |
 | Artemis Lounge | Meet at the bar, then look south over Arrivals for the three groups of flats. |
-| North windows | Look over the rim for the three rows of solar panels. |
 | Earth | Look up through the lounge roof between the ribs. |
+| South Ridge · Station Square | Meet under the clock, then look back towards the crater through the north window. |
+
+Window, Concourse, Under the tube and North windows still work as
+arrival links for old bookmarks. They no longer appear in Places.
 
 Giles approved all four Arrivals shops. From the [ticket office](#ticket-office)
 walk past [Coffee and News](#news-and-coffee) to the [model shop](#model-shop).
@@ -1644,7 +1648,8 @@ brightness. The [listening checklist](VOICE-LISTENING.md) covers the
 door changes in step 4.
 
 Try this with two signed-in visitors in separate rooms, using headphones.
-Only the speaker needs to switch on their microphone.
+Only the speaker needs to switch on their microphone. See the
+[listening trial](VOICE-LISTENING.md) for links to spots off the menu.
 
 1. Start at Arrivals and Concourse, about 3.7 m apart. Turn the listener
    round and check the voice follows the speaker. Try Window, then
@@ -1886,6 +1891,7 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | [Telescope](#light-and-sky) `?survey=telescope` | Earth through the eyepiece and the roof |
 | [Landscape](LUNAR-LANDSCAPE.md) `?survey=window` | The same district from indoors, outside and above the rim |
 | [South Ridge](#south-ridge-skyline) `?survey=city` | The station, three groups of flats and two rocky spurs |
+| [Station Square](#south-ridge-station-square) `?survey=square` | The clock, open house, lemon trees, school drawings and view back |
 | [Mare Central](#mare-central-skyline) `?survey=central` | The towers from the north windows and the crater floor |
 | [East Works](#east-works-skyline) `?survey=eastworks` | The foundry above the ridge and the assembly halls behind the garden crane |
 | [Railway](#mare-vaporum-railway) `?survey=railway` | Replay a service or use `?survey=rail` for the current train |

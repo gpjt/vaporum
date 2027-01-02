@@ -1,4 +1,4 @@
-// South Ridge is scenery beyond the passenger station. Positions in
+// South Ridge is south of the crater. Positions in
 // docs/plan/city.js use the same metres east and south of the crater.
 function southRidge(courts){
   const base=8.5;
@@ -103,6 +103,7 @@ function southRidge(courts){
   // All 96 wings share a single draw call.
   const court=courts(town,24);
   box(0xaba197,-25,base-.65,382,898,1,400,3.4);
+  const links=[];
   for(const side of [-1,1]){
     let last=[-25,base+6,342];
     for(let i=0;i<4;i++){
@@ -122,16 +123,21 @@ function southRidge(courts){
           drum(alloy,px,base+5,pz,1.3,11,1,0,0,0,6);
           box(teal,px,base+9,pz,3.6,1.6,6);
         }
-      }else rod(ivory,last,[x,y+6,z],3,0,3,8);
+      }else if(i)rod(ivory,last,[x,y+6,z],3,0,3,8);
+      else links.push([last,[x,y+6,z]]);
       last=[x,y+6,z];
       // Eight courts in each neighbourhood. Leave room for the
       // nursery between the last two pairs behind the station.
       const end=[2,0,1,1][i];
       const street=j=>z+j*84+(j===2?18:0);
       rod(ivory,[x,y+6-rise,street(-1)],[x,y+6+rise*end,street(end)],2.5,0,2.5,8);
-      for(let j=-1;j<=end;j++)court(x,y+j*rise,street(j),band);
+      for(let j=-1;j<=end;j++)court(x,y+j*rise,street(j),band,!i && !j ? side : 0);
     }
   }
+  town.add(flush(false));
+  // The cheap, closed shell and the two solid tubes are only seen from
+  // outside. Keep them separate from the courts visible through the glass.
+  for(const [a,b] of links)rod(ivory,a,b,3,0,3,8);
   local(-25,base,342,0,()=>{
     drum(ivory,0,7,0,24,14,24,0,0,0,24);
     drum(red,0,12,0,24.3,2,24.3);
@@ -141,6 +147,7 @@ function southRidge(courts){
     drum(teal,0,24,0,8,2,7);
     drum(ivory,0,31,0,.8,13,.4,0,0,0,6);
   });
-  town.add(flush(false));
+  ridgeShell=flush(false);
+  town.add(ridgeShell);
   scene.add(town);
 }

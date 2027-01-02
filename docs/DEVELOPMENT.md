@@ -27,6 +27,11 @@ uses what an earlier one defines.
   through 39 build the scenery and staged figures. See `docs/DESIGN.md`
   for their roles. Mark indoor finishes with `interior`. The sun shadow
   map is drawn once.
+- `src/35-square.js` builds Station Square on the first floor query
+  there, including a direct arrival. When the camera enters the square,
+  `squareView()` swaps the distant station shell for the interior and
+  extends the view to Mare Central. Keep the camera and the painted
+  depth pass in sync on the return to the crater too.
 - `plant()` in `src/32-fittings.js` serves every room. Its leaf motion
   assumes two consecutive copies of each blade with three vertices
   across each fold. Revisit `addLeafMotion` if changing that geometry.

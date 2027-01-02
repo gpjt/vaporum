@@ -145,6 +145,7 @@ function renderStudy(settle=false){
   drawStudy(settle);
 }
 function drawStudy(settle){
+  squareView();
   projectFerry();
   updateSky(settle);
   renderer.info.reset();

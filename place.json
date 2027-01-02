@@ -1,6 +1,6 @@
 {
   "name": "Vaporum Base",
-  "bounds": {"min": [-77, -4, -77], "max": [77, 26, 77]},
+  "bounds": {"min": [-77, -4, -77], "max": [77, 26, 366]},
   "max_speed": 5.6,
   "voice": {"radius": 12},
   "arrivals": [
@@ -16,7 +16,8 @@
     {"name": "Artemis Lounge", "p": [3.6, 15, -34.05], "yaw": 59},
     {"name": "North windows", "p": [-8, 15, -54.85], "yaw": 0},
     {"name": "Earth", "p": [-7.65, 15, -27.64], "yaw": 163},
-    {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285}
+    {"name": "Interstice door", "p": [-1.65, 4, 22.35], "yaw": 285},
+    {"name": "South Ridge · Station Square", "p": [-15.6, 14.5, 342.13], "yaw": 56}
   ],
   "static": [
     {"name": "pictures", "url": "/static/pictures/", "dir": "static/pictures"},

@@ -1,8 +1,12 @@
 # Vaporum Base · two-device listening trial
 
 Allow about 10–15 minutes. A is the talker. B is the listener with
-headphones. Use **Places** (the pin) for all moves unless a step says
-to walk. After each jump give the other figure a moment to settle.
+headphones. Use **Places** (the pin) for jumps. Three stops now have
+links only. Open [Concourse](https://vaporum.gpjt.dev/#arrive=concourse),
+[Window](https://vaporum.gpjt.dev/#arrive=window) or
+[Under the tube](https://vaporum.gpjt.dev/#arrive=under-the-tube)
+in the same tab, reload and rejoin. Check the speaker’s microphone
+after a reload. After each jump give the other figure a moment to settle.
 
 **Completed on the live site at `4c51d46`.** Giles approved the indoor
 mix, silence through the deck, filtered radio and 12 m cutoff. He then

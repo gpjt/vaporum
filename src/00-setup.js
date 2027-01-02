@@ -23,8 +23,10 @@ const SKY = 0x090816;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 
-// The far end of the western field is visible even from the east rim.
-const camera = new THREE.PerspectiveCamera(62, 1, 0.1, 600);
+// Enough for the western field from the east rim. South Ridge needs a
+// longer view across the crater to Mare Central (see 35-square.js).
+const craterRange=600;
+const camera = new THREE.PerspectiveCamera(62, 1, 0.1, craterRange);
 camera.rotation.order = 'YXZ';                       // turn, then tilt: what a head does. The walking library expects it.
 
 // The low sun and the landscape are fixed. Reuse the first shadow map

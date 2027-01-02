@@ -1,4 +1,10 @@
 {"cfg":{"manual":true,"server":null},"shots":[],"eval":[
+{"js":"['South Ridge: only the station deck beyond the crater', [[-25,100],[-25,300],[-47,320],[-25,342]].map(([x,z])=>Number.isFinite(__dbg.floorAt(x,z,20)))]","expect":["South Ridge: only the station deck beyond the crater",[false,false,false,true]]},
+{"js":"['South Ridge: from the stairs to the clock, then west',__dbg.trace([[-16.8,338],[-25,335.5],[-25,342],[-47,342]],14.5)]","expect":["South Ridge: from the stairs to the clock, then west",{"stopped":null,"y":14.5}]},
+{"js":"['South Ridge: east to west',__dbg.walk([-3,342],[-47,342]).reached]","expect":["South Ridge: east to west",true]},
+{"js":"['South Ridge: from the north window through the seats to the south',__dbg.trace([[-25,321],[-31,323],[-31,329],[-25,335.5],[-25,355.5],[-25,359.48],[-26.25,359.6],[-29.8,359.6],[-25,363]],14.5).stopped]","expect":["South Ridge: from the north window through the seats to the south",null]},
+{"js":"['South Ridge: glass and doors',[[0,26],[0,-26],[26,0],[-26,0],[18,18]].map(([x,z])=>__dbg.walk([-25+x*.82,342+z*.82],[-25+x,342+z]).reached)]","expect":["South Ridge: glass and doors",[false,false,false,false,false]]},
+{"js":"['South Ridge: stair gate, lift, flats, school, lemons, table, seats',[[8,0,8,-9],[12,0,12,-9],[-8,-7,-13,-12],[10,7,16,12],[0,14,0,18],[0,13.5,3,13.5],[3,9,3,12]].map(([x,z,u,v])=>__dbg.walk([x-25,z+342],[u-25,v+342]).reached)]","expect":["South Ridge: stair gate, lift, flats, school, lemons, table, seats",[false,false,false,false,false,false,false]]},
 {"js": "['gate to east glass',__dbg.walk([-1.65, 22.35],[11, 22.35])]", "expect": ["gate to east glass", {"reached": false}]},
 {"js": "['desk',__dbg.walk([5, 21],[5, 17])]", "expect": ["desk", {"reached": false}]},
 {"js": "['telescope',__dbg.walk([-10.05,-27.8],[-10.05,-30.3])]", "expect": ["telescope", {"x":-10.05,"y":15,"z":-29.105,"reached":false}]},

@@ -52,7 +52,7 @@ module.exports = {
 
   // Two browsers at once: two spots a few metres apart on open floor (from the second, heading 0 looks at the first), and
   // what the third entry of the Places menu is.
-  presence: { front: [-8, 6], behind: [-8, 10], third: ['promenade', [-8, 11]], phoneDensity: 2,
+  presence: { front: [-8, 6], behind: [-8, 10], third: ['Station', [-20.95, 10.9]], phoneDensity: 2,
     cfg: { drawIntervalMs: 2000 } },
 
   // Voice: where the one who speaks stands, where the one who listens stands (a few metres off, well within the radius in
@@ -64,7 +64,7 @@ module.exports = {
     cfg: { ambience: true, drawIntervalMs: 2000 }, ownSound: '__dbg.ventilation()', between },
 
   // Where a visitor with no link starts, and one place by the name a link would use.
-  spots: { start: [-1.65, 22.35], named: ['artemis-lounge', [3.6, -34.05]] },
+  spots: { start: [-1.65, 22.35], named: ['south-ridge-station-square', [-15.6, 342.13]] },
 
   // Each portal: where to stand to walk into it, what the page says, the place its link asks the other site for, and the
   // place here (and where that is) that the other site's portal asks for.

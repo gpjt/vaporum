@@ -47,8 +47,12 @@ function gardenCourts(){
     const wings=new THREE.InstancedMesh(geo,walls,count*4);
     town.add(wings);
     let index=0;
-    return (x,y,z,band)=>local(x,y,z,0,()=>{
-      box(0xa79886,0,-15,0,80,30,80,3.4);
+    return (x,y,z,band,entrance=0)=>local(x,y,z,0,()=>{
+      // Recess the threshold where the station streets meet the plinth.
+      if(entrance){
+        for(const s of [-1,1])box(0xa79886,0,-15,s*21.6,80,30,36.8,3.4);
+        box(0xa79886,entrance*2.5,-15,0,75,30,6.4,3.4);
+      }else box(0xa79886,0,-15,0,80,30,80,3.4);
       for(let k=0;k<4;k++)local(0,0,0,k*PI/2,()=>{
         wings.setMatrixAt(index++,frameMatrix.clone().multiply(pose(0,0,27.5,0,0,0)));
         box(band,0,15.2,27.5,32,1,4.6);

@@ -197,7 +197,19 @@ function openSurvey(){
   const shops=shopViews.some(([name])=>name===surveyName);
   const paperPages={library:3,mint:4,nursery:2};
   const tube=[-13.27,portrait?22.6:23.36,180,portrait?6:11];
-  const views=surveyName==='localpaper'?[
+  const views=surveyName==='square'?[
+    ['square','Off the train',...squareArrival.slice(1)],
+    ['clock','Meet me under the clock',-29,345.6,338,17],
+    ['homes','Flats to let',-33,335.5,46,0],
+    ['advert','Open house',-36.34,332.16,45,-2],
+    ['west','The way home',-40,343.6,83,3],
+    ['lemons','On loan from the nursery',-35.64,348.6,235,5],
+    ['seats','Under the lemons',-25,356,0,6],
+    ['school','My journey to school',-16.56,348.2,234,-5],
+    ['drawing','An ingenious solution',-11.19,352.12,235,-10],
+    ['train','Back to Vaporum Base',-15,347,15,5],
+    ['north','Looking back',-25,321.8,0,3]
+  ]:surveyName==='localpaper'?[
     ['localpaper','Which train?',portrait?-14.2:-16.18,7,90,portrait?14:26],
     ['board','From Arrivals',-14.52,portrait?21.7:17.65,0,portrait?6:12],
     ['library','Mare Central',...tube],

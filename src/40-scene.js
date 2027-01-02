@@ -9,7 +9,10 @@ function buildScene(){
   steamingDrinks(counterDrinks,.064,.86);
   ferryService(); // The ferry shadow shares ground with the railway and tanker.
 }
-function groundAt(x,z,y){return walker.floorAt(x,z,y);}
+function groundAt(x,z,y){
+  if(z>300)ensureSquare();
+  return walker.floorAt(x,z,y);
+}
 function barrier(x,z,w,d,y=4,top=y+3.4){
   colliders.push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,y0:y,y1:top});
 }
