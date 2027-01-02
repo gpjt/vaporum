@@ -33,6 +33,28 @@ The initial package manifest pins `wwwad-core` at `39b4d7e` and
 
 ## Notes
 
+### Build guard and Tuning · 2 January 2027
+
+With template `0912cbf` in an empty checkout, Node resolved the static
+import of `wwwad-core/scripts/static.cjs` before the pin check could run.
+It printed `ERR_MODULE_NOT_FOUND` and skipped the recovery advice. Moving
+that import below the guard with `await import(...)` let the guard name
+both missing pins. A stale installation also failed before any write.
+With the right pins the generated page was byte-for-byte identical.
+
+“Ends `?sound=tune`” is sufficient but can mislead a site with its own
+listening links. Core checks the value of the `sound` query parameter.
+`?sound=tune&radio=1#arrive=lunar-surface` also asks for Tuning.
+It would help to mention that extra parameters and arrival fragments
+work, and that a site using the same parameter should check its links.
+
+During this upgrade a browser check waited over 15 minutes while the
+lock changed hands repeatedly. In `browser.cjs` a new process can take
+the port immediately while earlier callers sleep for 1.5–2.5 seconds
+between attempts. The lock keeps tests apart, but a long string of
+short commands can keep overtaking a waiter. Consider giving existing
+waiters the first chance when a process finishes.
+
 ### Codex project instructions · 1 January 2027
 
 Codex warned that it loaded only the first 32,768 bytes of this site's

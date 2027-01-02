@@ -11,7 +11,9 @@
 // are for everyone.
 // ===========================================================================
 
-// Giles's indoor listening trial. Keep the whole Advanced export together.
+// Giles's indoor listening trial. Sign in, join, then open ?sound=tune.
+// Copy the whole Tuning export before leaving. Only the main levels
+// persist, so reset the mix after applying new defaults.
 // The Voices level applies to helmet radio too, which has its own filters.
 const SOUND_SETTINGS = {"backgroundPercent":100,"voicesPercent":85,"farEar":0.3,"farDelay":true,"farDelayMs":1,"reverb":0.1,"reverbSeconds":1,"reverbBright":2700,"reverbDelayMs":20,"reverbFar":0.4};
 

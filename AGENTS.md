@@ -137,16 +137,13 @@ and compare the pins with `package.json`.
   (pictures to work from, a list of places, a file), say so before you
   start, and say what you will assume meanwhile. Do not build a whole
   first version on a guess and mention it at the end.
-- **When the template lets you down, write it in `TEMPLATE-NOTES.md`
-  at the time**: an instruction here, a step in a guide, a test, a
-  tool or a piece of the code that was wrong, misleading or missing.
-  That file goes back to the template's keeper, if the owner chooses,
-  so that the next site starts from something better. Notes written
-  afterwards from memory are thinner and less sure. Keep out of it
-  every key, and whatever is true only of the owner's own machines,
-  addresses and people.
+- **Record template faults in `TEMPLATE-NOTES.md` as you find them.**
+  Include unclear or missing instructions, tests, tools and code.
+  Leave out keys, private addresses and details of people and machines.
 - **Every command the owner must run goes in a command block**, in
   notes and in messages, not only in a sentence.
+- Give deployment commands and live checks only after verifying the
+  push to `origin/main`. Keep both out of requests to commit or push.
 - Say what a claim rests on: read in the code, shown by a test, seen in
   a picture, or only likely.
 - Commit or push only when Giles asks. The established branch is `main`.
@@ -313,7 +310,7 @@ npm test
 One part at a time:
 
 ```
-npm run check            # build, and check the script parses
+npm run check            # build, parse the script and check AGENTS.md size
 npm run test:page        # the page as published, by keyboard, mouse and touch, alone
 npm run test:walk        # the walking routes in test/walk.json
 npm run test:pictures    # the picture in the doorway: there when its file comes, and the place all right when it does not
@@ -485,9 +482,8 @@ to diagnose a problem. The [production choices](#production) are settled.
 Use the install steps only for a new installation. Leave the other sites,
 shared nginx configuration and email list alone.
 
-- Verify that the intended commits reached `origin/main` before giving
-  the update command. Changes to dependencies require the full install,
-  Python sync and restart. Warn Giles that a restart disconnects visitors.
+- Changes to `package.json` or `place.json` require the full install,
+  Python sync, build and restart. Warn Giles that a restart disconnects visitors.
 - For a new installation or a fault, give one step at a time. Say what
   should happen and check the result before continuing. Give prompts
   their own command block. Never ask for secrets, raw arrival logs or

@@ -21,16 +21,20 @@ regression check. Only adjust them to audition a new mix.
 - [ ] Reload [Vaporum Base](https://vaporum.gpjt.dev/) on both devices.
   Sign in, join in and choose different colours. Keep both tabs visible
   and both screens awake. Check that you can see one another.
+- [ ] Once joined, open [Vaporum with Tuning](https://vaporum.gpjt.dev/?sound=tune)
+  on B in the same tab. Signing in drops the query. A stays at the
+  plain address. Check that B has rejoined.
 - [ ] Use separate rooms if possible. If you're alone, put a spoken
   recording on repeat near A's microphone. Use something you're happy
   for other visitors to hear. The server still sends nearby speech
   across boundaries, even when the receiving page silences it.
 - [ ] Turn down A's device output to avoid feedback. Switch on A's
   microphone and B's loudspeaker. Leave B's microphone off.
-- [ ] On B open the arrow beside the loudspeaker. If you've adjusted
-  this browser before, save any settings you want to keep with
-  **Advanced → Copy settings as JSON**, then use **Reset the mix**
-  and **Reset advanced** for a clean start.
+- [ ] On B open the arrow beside the loudspeaker. **Tuning** should
+  already be expanded. Use **Reset the mix** for the two volume sliders.
+  **Reset tuning** restores the other numbers during this visit.
+  Use **Copy settings as JSON** before leaving or reloading if you want
+  to keep any changes. Only the main volume adjustments persist.
 
 Use the same conversational voice each time. Pause at each full stop.
 For crossings, count steadily without pausing.
@@ -39,7 +43,7 @@ For crossings, count steadily without pausing.
 > Shall I get us some tea? One, two, three, four, five, six, seven,
 > eight, nine, ten.
 
-At the bottom of **Advanced**, a line shows the nearest active voice's
+At the bottom of **Tuning**, a line shows the nearest active voice's
 distance and playback settings. During silence it can disappear. If it
 says **0% direct** while A is talking, B is still receiving speech.
 
@@ -49,7 +53,7 @@ says **0% direct** while A is talking, B is still receiving speech.
   to zero briefly. A should vanish and the fans and recorded conversations
   should remain. Restore Voices. Keep **Station sounds** at 100% to
   start and adjust **Voices** for comfortable conversation.
-- [ ] Face A. Under **Advanced**, compare **Reverb amount** at zero
+- [ ] Face A. Under **Tuning**, compare **Reverb amount** at zero
   with the chosen 0.1. Bring it up from zero until the voice belongs
   in the room. Listen to the pauses. Shorten **Reverb length** if one
   sentence runs into the next. Lower **Reverb brightness** if the
@@ -63,7 +67,8 @@ says **0% direct** while A is talking, B is still receiving speech.
   towards 1 makes the echo fade more like the direct voice.
 - [ ] Try both at **Artemis Lounge**, a few metres apart. Would you
   happily sit and chat here? It shares the indoor settings with Arrivals.
-  On B use **Advanced → Copy settings as JSON** and save the whole result.
+  On B use **Tuning → Copy settings as JSON** and send the whole result
+  to the agent before leaving the page.
 
 ## 2 · Check the deck
 
@@ -80,7 +85,7 @@ says **0% direct** while A is talking, B is still receiving speech.
 
 - [ ] With A stationary at **Under the tube**, select **Under the tube**
   on B again. Walk B straight ahead about 4 m and turn around. The voice
-  should stay in the middle with no room echo. **Advanced** should show
+  should stay in the middle with no room echo. **Tuning** should show
   60% and the 300–3,400 Hz filters. Can you distinguish A from the
   recorded work channel? Briefly mute **Station sounds** to check, then
   restore the chosen value.
@@ -88,8 +93,8 @@ says **0% direct** while A is talking, B is still receiving speech.
   back. Expect steady level, a cutoff and a clean return. Judge the
   distance on the readout while A speaks. The server may stop sending
   entirely outside range.
-- [ ] Optional for future tuning. On B compare [unfiltered](https://vaporum.gpjt.dev/?helmet=clear#arrive=under-the-tube)
-  and [filtered](https://vaporum.gpjt.dev/#arrive=under-the-tube) in the
+- [ ] Optional for future tuning. On B compare [unfiltered](https://vaporum.gpjt.dev/?sound=tune&helmet=clear#arrive=under-the-tube)
+  and [filtered](https://vaporum.gpjt.dev/?sound=tune#arrive=under-the-tube) in the
   same tab, at the same volume. Tap to resume sound if needed. Finish
   on filtered. Only the live radio filters change.
 
@@ -119,6 +124,6 @@ Switch off A's microphone afterwards. Flag a dropout at an open sill,
 a whole word leaking through a closed door or a mistimed suit change.
 Include the listening device and direction of travel. No recording needed.
 
-After deploying a new mix, reload and use **Reset the mix** and
-**Reset advanced** on each device used for tuning. The Voices slider
-should read 100% at the chosen level.
+After deploying a new mix, reload and use **Reset the mix** on each
+device where you moved the main sliders. Voices should read 100% at
+the chosen level. Reloading already restores the site's Tuning values.

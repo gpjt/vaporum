@@ -129,11 +129,11 @@ npm run leftovers
    ```
    sudo git clone https://github.com/gpjt/vaporum.git /opt/vaporum &&
    sudo chown -R wwwad:wwwad /opt/vaporum &&
-   sudo -u wwwad -H bash -c "cd /opt/vaporum && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev"
+   sudo -u wwwad -H bash -c "cd /opt/vaporum && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build"
    ```
 
-   Expect the clone, production npm dependencies, a build of
-   `dist/index.html` and installation of `websockets` and `wwwad-server`.
+   Expect the clone, production npm dependencies, installation of
+   `websockets` and `wwwad-server`, then a build of `dist/index.html`.
    An `allow-git` warning is expected with some npm versions.
 
 2. **Google sign-in.** Follow wwwad-core's `docs/SIGN-IN-SETUP.md`,
@@ -411,28 +411,37 @@ nothing about which revision visitors are running.
 ```sh
 sudo -u wwwad -H git -C /opt/vaporum status --short --branch
 sudo -u wwwad -H git -C /opt/vaporum log -1 --oneline
+ls -l /opt/vaporum/node_modules/wwwad-core/server/.venv/bin/wwwad-server
 ```
 
-For dependency or place changes use the full update. If the pull or
-build fails, diagnose it before restarting.
+**Use the full update if `package.json` or `place.json` changed** since
+the installed revision. This includes a pin moved just for a test tool.
+Also use it to recover a missing server executable. Stop on any error
+and check the executable before restarting.
 
 ```
-sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && npm run build && uv sync --project node_modules/wwwad-core/server --no-dev" &&
+sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm ci --omit=dev && uv sync --project node_modules/wwwad-core/server --no-dev && npm run build && test -x node_modules/wwwad-core/server/.venv/bin/wwwad-server" &&
 sudo systemctl restart vaporum
 ```
 
-`npm ci` empties `node_modules`, which takes the server's Python
-environment with it; that is why `uv sync` runs every time, and why the
-service is restarted. A restart drops everyone for a few seconds; pages
-reconnect by themselves.
+**Never run `npm ci` alone on the server.** It empties `node_modules`,
+including the Python environment. The running process can appear
+healthy until a restart or reboot fails. Always follow the install
+with the Python sync, build and restart. Visitors disconnect briefly
+and their pages reconnect automatically.
 
-For page or static asset edits alone, with both package files and
+For page or static asset edits alone, with `package.json` and
 `place.json` unchanged, rebuild without restarting. Documentation alone
 needs no deployment.
 
 ```
 sudo -u wwwad -H bash -c "cd /opt/vaporum && git pull --ff-only && npm run build"
 ```
+
+The build refuses to write the page if installed revisions differ
+from the pins. Use the full update to fix that. A `NOTE` about a missing
+Python environment means the page built but the service needs repair.
+Use the full update now, before the next restart.
 
 After either update confirm the revision, check the service and follow
 [Checking it](#checking-it). Reload existing tabs for the new page.

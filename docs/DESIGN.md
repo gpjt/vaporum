@@ -1562,11 +1562,14 @@ Only the speaker needs to switch on their microphone.
    suit changes and check the voice changes with the other figure.
 
 For joined visitors the arrow beside the loudspeaker opens **Station
-sounds** and **Voices**.
-Set the indoor balance and reverb, then use **Advanced → Copy settings as
-JSON**. Give Giles's chosen numbers to `SOUND_SETTINGS` as a whole. After
-deployment, anyone who adjusted the sliders should reload and press
-**Reset the mix** and **Reset advanced**. The helmet settings in
+sounds** and **Voices**. Sign in and join first, then open
+[Tuning](https://vaporum.gpjt.dev/?sound=tune) on the listening device.
+Set the indoor balance and reverb, then use **Tuning → Copy settings
+as JSON** before leaving or reloading. Give Giles's chosen numbers to
+`SOUND_SETTINGS` as a whole. After deployment, anyone who adjusted
+the main sliders should reload and press **Reset the mix**. The browser
+remembers those levels. Tuning changes last only until reload or exit.
+**Reset tuning** restores the defaults during a visit. The helmet settings in
 `voiceBetween` and `helmetRadio` are separate from that export.
 
 ## Checking the mix

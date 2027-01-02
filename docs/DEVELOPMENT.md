@@ -245,8 +245,10 @@ The current baseline applies Giles's 125% ventilation, 65% conversation,
 300% breathing and 300% radio settings to the previous mix. All four
 now read 100% in `?mix=1`. See `baseMix` in `src/85-sound.js`.
 Giles wants the five trial sliders hidden. Only `mix=1` and the
-test harness enable them and apply saved adjustments. Keep the
-`sound=tune` comparison links free of the panel.
+test harness enable them and apply saved adjustments. The separate
+**Tuning** section in the shared menu appears for joined visitors at
+`?sound=tune`, including comparison links with other parameters.
+Those links alone leave the five station sliders hidden.
 When baking in another mix, change the storage key so the old trims
 do not apply twice. Compare with `?sound=tune-two` for Arrivals and
 Promenade alone or `?sound=3` for fans alone. Keep each inhabited room's
@@ -374,19 +376,21 @@ Never suggest a conversation is private.
   12.1 m. Include both feet positions for tests on overlapping floors.
 - How the place sounds, and how loud people's voices are in it:
   `SOUND_SETTINGS` at the top of `src/85-sound.js`. **You cannot hear
-  it, so these numbers are the owner's.** They move the sliders in
-  the sound menu while someone talks to them (the two at the top for
-  how loud voices and the place's own sound are, the ones under
-  "Advanced" for the reverb), press "Copy settings as JSON", and give
-  you what it copied. You put it into `SOUND_SETTINGS` whole, as it
-  came: every number in it has a use, and the file gives it to both
-  pieces of shared code. Then ask the owner to press "Reset the mix"
-  in their own browser, or they hear the mix twice over (and so does
-  anyone else who moved those two sliders while it was tuned); and
-  "Reset advanced", so that their browser follows the site from now
-  on. Do not choose these numbers yourself and call
-  them good, and do not make a quiet place louder to meet voices:
-  `voicesPercent` is what brings voices down to it.
+  it, so these numbers are the owner's.** For a listening trial give
+  Giles the [Tuning link](https://vaporum.gpjt.dev/?sound=tune) and
+  [two-device instructions](VOICE-LISTENING.md) together. Sign in
+  and join first because the callback loses the query. While the
+  other person speaks, adjust Station sounds and Voices at the top
+  of the menu and the reverb and far ear controls under **Tuning**.
+  Ask Giles to use **Copy settings as JSON** and send the entire
+  result before leaving the page. Put it into `SOUND_SETTINGS` whole.
+  Use `voicesPercent` to bring voices down to a quiet scene.
+  After the new mix goes live ask anyone who moved either main
+  slider to press **Reset the mix** so their adjustment is applied
+  only once. The browser remembers those levels and the loudspeaker
+  switch. Reloading clears Tuning adjustments and drops any old
+  saved voice overrides. **Reset tuning** restores the site's
+  values without a reload.
 - Layout and colours in `src/page.html`. The sound controls share
   variables with chat. Scope adjustments to `#sound` and `#soundBox`
   if they affect sound alone. Check narrow screens with the title,
