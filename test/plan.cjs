@@ -217,12 +217,48 @@ async function check(browser,width,height,isMobile) {
   await stationStop(8);
   await use('[data-floor=square]');
   await stationStop(0);
+  await use('#mimosa');
+  const homeStop=async(i,plan)=>{
+    await page.waitForSelector('#pins [data-index="'+i+'"][aria-pressed=true]');
+    await page.waitForSelector('[data-plan='+plan+'][aria-pressed=true]');
+    assert.equal(await page.locator('#pins .pin:visible').count(),plan==='street'?4:2);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      !/NaN|undefined/.test(document.querySelector('main').innerHTML)));
+  };
+  await homeStop(0,'street');
+  await use('#route');
+  for(let i=1;i<8;i++){
+    if(i===4||i===6)await use('#next');
+    else await use('#pins [data-index="'+i+'"] circle:last-of-type');
+    await homeStop(i,i<4?'street':i<6?'court':'home');
+    assert(await page.locator('#trail').isHidden());
+  }
+  assert.equal(new URL(page.url()).hash,'#earth');
+  await page.reload();
+  await homeStop(7,'home');
+  assert(await page.locator('#trail').isVisible());
+  // The pane must fit between the 4.6 m roof band and the bevel at 6 m.
+  // The corridor takes the first 1.1 m from the centre of the wing.
+  assert(await page.evaluate(()=>{
+    const z=1.1+pane[1],half=29/48;
+    return z-half>2.3 && z+half<6 && Math.abs(elevation-76)<.5;
+  }));
+  await use('#next');
+  await homeStop(0,'street');
+  await use('[data-plan=court]');
+  await homeStop(4,'court');
+  await use('#key [data-index="6"]');
+  await homeStop(6,'home');
+  await use('#prev');
+  await homeStop(5,'court');
+  await use('footer a');
+  await stationStop(5);
   await use('footer a');
   await selected('south','city');
   await use('footer a');
   await page.waitForSelector('[data-view=district][aria-pressed=true]');
   assert.deepEqual(errors,[]);
-  console.log(width+' px · '+(callouts+19)+' callouts, planting, garden clearances, both sizes, overlays, links, plan B, city and South Ridge passed');
+  console.log(width+' px · '+(callouts+27)+' callouts, planting, garden clearances, both sizes, overlays, links, plan B, city, South Ridge and Mimosa passed');
   await page.close();
 }
 

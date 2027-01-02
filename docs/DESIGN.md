@@ -29,10 +29,11 @@ Platform 02 ties the three districts to the local railway. Giles
 approved the [station guide and local paper](#city-services-and-the-local-paper)
 and confirmed the [West plain phone check](#reviewing-changes) was smooth.
 
-1. Try [South Ridge Station Square](#south-ridge-station-square)
-   with friends using Places. The streets to the residential courts
-   are still closed. Keep enough bare Moon in view from Artemis to
-   feel the distances as the city grows.
+1. Giles confirmed [South Ridge Station Square](#south-ridge-station-square)
+   working live at `78e16c8`. Review the [walk to Mimosa Court](#mimosa-court-study)
+   on paper. The streets to the residential courts are still closed.
+   Keep enough bare Moon in view from Artemis to feel the distances
+   as the city grows.
 2. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
    together. Giles likes the idea of eventually requiring the train
@@ -285,6 +286,35 @@ homes closed.
 Start with the two-bedroom flat from the advert. Can you stand at
 the window and see Earth? At that elevation the top-floor flats
 might have a very good reason for a sloping roof window.
+
+### Mimosa Court study
+
+**Proposal only.** Follow the [walk home](plan/mimosa.html#west)
+from the west doors in Station Square. On the plan server use
+`/mimosa.html#west`. **Walk home** hides or restores the route.
+The [garden](plan/mimosa.html#garden) and [roof lights](plan/mimosa.html#earth)
+have their own drawings. The live walk ends at the square.
+
+- The first west court at (−89, 342) touches the station at x = −49.
+  Try calling it Cedar. Continue the covered street at +14.5 m beneath
+  its +19.1 m garden. First left at x = −67 leads up to Cedar.
+  Second left at x = −89 turns south towards Mimosa.
+- Try Mimosa at (−89, 426), the next court up the slope. Allow four
+  flights and a lift to gain 11.6 m before the glazed crossing from
+  z = 377 to 391. The level floor at +26.1 m will need a local change
+  to the existing sloping tube. Check the silhouette from Artemis.
+  The five minutes on the letting card is a resident’s estimate.
+  Time the actual walk once the stairs are in.
+- Keep the 26 m winter garden open down the middle. Go up at the
+  west end of the south wing. Try the fourth door along the top
+  landing for the open house. The plan reserves the bay for two
+  bedrooms and a living room. Leave the room layout for discussion.
+- The Earth direction in `src/35-mare.js` puts the centre of Earth
+  about 0.53 m south and 0.17 m west of vertical at the ceiling,
+  assuming seated eyes at 1.15 m and glazing at 3.4 m. Check from
+  standing height too. The section tests the angle, not a rendered
+  sightline. Before opening the street, extend the server bounds in
+  x, y and z and make sure no one can step outside the pressurised walk.
 
 ## Interstice follow-up
 
