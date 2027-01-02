@@ -155,6 +155,53 @@ function platformClock(){
   };
 }
 
+// Match the enamel guide to the changing indicators. The two sides of
+// the ticket diagram have their own colours, each service its own mark.
+function railBadge(c,service,x,y,size){
+  const ground=service.dir<0?'#007672':'#d84020',paper='#fff5d5';
+  c.save();c.translate(x,y);c.scale(size/100,size/100);
+  c.fillStyle=ground;c.beginPath();c.roundRect(-50,-50,100,100,19);c.fill();
+  c.fillStyle=paper;
+  switch(service.mark){
+    case 'book':
+      c.fill(new Path2D('M-37 -25Q-18 -29 -3 -20V26Q-18 17 -37 20ZM37 -25Q18 -29 3 -20V26Q18 17 37 20Z'));
+      break;
+    case 'leaf':
+      c.fill(new Path2D('M-31 -22Q-3 -21 -3 5Q-30 4 -31 -22M34 -36Q32 0 3 0Q3 -29 34 -36M-36 4Q-7 4 -3 29Q-31 28 -36 4M34 -1Q32 26 3 27Q4 3 34 -1'));
+      c.fillRect(-3,-8,6,46);
+      break;
+    case 'lander':
+      c.fill(new Path2D('M-23 -20L-13 -34H13L23 -20V-6H-23ZM-26 0H26V10H-26ZM-8 15H8L13 26H-13ZM-23 8H-16L-29 30H-22V36H-42V30H-36ZM23 8H16L29 30H22V36H42V30H36Z'));
+      c.fillStyle=ground;c.fillRect(-14,-24,28,8);
+      break;
+    case 'cog':
+      for(let j=0;j<8;j++){c.rotate(PI/4);c.fillRect(-7,-38,14,16)}
+      c.beginPath();c.arc(0,0,29,0,TAU);c.arc(0,0,13,0,TAU);c.fill('evenodd');
+      break;
+  }
+  c.restore();
+}
+
+function platformGuide(){
+  return sheet(1536,540,(c,w,h)=>{
+    const paper='#fff1cd',blue='#19344e';
+    c.fillStyle=paper;c.fillRect(0,0,w,h);
+    c.fillStyle='#145e60';c.fillRect(0,0,w,168);
+    c.fillStyle='#ffb621';c.fillRect(0,168,w,10);
+    emblem(c,90,84,66);
+    c.fillStyle=paper;c.font='bold 116px sans-serif';c.fillText('Platform 02',192,126,722);
+    c.font='bold 40px monospace';c.textAlign='right';c.fillText('MARE VAPORUM RAILWAY',1494,104);
+    c.textAlign='left';
+    c.fillStyle='#c69c65';c.fillRect(766,204,4,308);
+    for(const [i,s] of localServices.entries()){
+      const x=s.dir<0?43:810,y=i<2?274:443;
+      railBadge(c,s,x+66,y,132);
+      c.fillStyle=blue;c.font='bold 67px sans-serif';c.fillText(s.name,x+166,y-3,533);
+      c.font='49px sans-serif';c.fillText(s.for,x+166,y+56,533);
+    }
+  });
+}
+
 function stationGallery(){
   local(-18.235,5.68,1.53,-PI/2,()=>{
     for(const x of [-2.25,2.25])box(sand,x,0,-.055,.084,3.04,.104,1);
@@ -164,8 +211,11 @@ function stationGallery(){
   });
   barrier(-18.25,1.53,.18,5.34,4.3,7.06);
   platformSeats();
-  for(const z of [6,8])box(sand,-18.34,7.21,z,.042,.38,.042,1);
-  legend('Platform 02','MARE VAPORUM RAILWAY',-18.34,6.764,7,PI/2,2.97,'#145e60');
+  for(const z of [6,8])box(sand,-18.34,7.29,z,.042,.22,.042,1);
+  local(-18.34,6.64,7,PI/2,()=>{
+    panel(ink,0,0,0,3.192,1.2,.13,.09);
+    card(platformGuide(),0,0,.071,3.072,1.08).name='Platform guide';
+  });
   card(sign('Arrivals  ↱','TICKETS   /   SHOPS'),-18.415,6.764,7,2.97,.68,-PI/2);
   for(const x of [-21.26,-19.04])box(sand,x,7.19,12.58,.047,.399,.047,1);
   legend('Platform 02','MARE VAPORUM RAILWAY',-20.15,6.64,12.58,PI,3.55,'#145e60');

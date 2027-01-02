@@ -95,9 +95,11 @@ function arrivals(){
   flush(false).name='South wall fittings';
   baggage();
   flush(false).name='Baggage trolleys';
-  const board=railIndicator();
-  panel(ink,-15.86,6.26,13.4,7.63,2.68,.22,.21);
-  card(board,-15.86,6.26,13.53,7.47,2.55).name='Concourse departures';
+  // Keep the entire indicator between the projecting corner of the
+  // gallery and the promenade. The old corner post hid the route marks.
+  for(const x of [-16.74,-12.3])box(sand,x,6.5,13.22,.11,1.93,.19,1);
+  panel(ink,-14.52,6.5,13.4,6.56,2.34,.22,.17);
+  card(railIndicator(),-14.52,6.5,13.53,6.4,2.2).name='Concourse departures';
   for(const x of [-18.6,-4.1]){
     seat(x,16.4,.15,red);table(x+1.3,17,4,x===-18.6);seat(x+2.6,16.4,-.4,teal);
   }

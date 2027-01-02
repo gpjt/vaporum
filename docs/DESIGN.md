@@ -25,16 +25,16 @@ can pick out [South Ridge](#south-ridge-skyline) beyond Arrivals,
 [Mare Central](#mare-central-skyline) beyond the solar field and
 [East Works](#east-works-skyline) between the fusion station and the
 glasshouse. The [station map](#city-services-map) above the seats on
-Platform 02 ties the three districts to the local railway.
+Platform 02 ties the three districts to the local railway. Giles
+approved the [station guide and local paper](#city-services-and-the-local-paper)
+and confirmed the [West plain phone check](#reviewing-changes) was smooth.
 
-1. Carry the geography into signs and news. Recheck phone performance
-   from the west plain with a train passing. Keep enough bare Moon in
-   view to feel the distances.
-2. A small walkable station square at South Ridge could come next.
+1. Plan a small walkable station square at [South Ridge](plan/city.html#south).
    Consider a temporary Places link for testing it before trains
    carry passengers. Check walking bounds and keep the intervening
-   terrain out of reach.
-3. **Rideable trains** are a later shared experience. Check core
+   terrain out of reach. Keep enough bare Moon in view from Artemis
+   to feel the distances as the city grows.
+2. **Rideable trains** are a later shared experience. Check core
    support before planning boarding, moving passengers or journeys
    together. Giles likes the idea of eventually requiring the train
    journey to visit another district. Trains and ferries are scenery
@@ -51,9 +51,16 @@ Platform 02 ties the three districts to the local railway.
 - [Road traffic](#moving-vehicles) needs a way to share the road with
   walkers. Leave the parked rover in place for now. Consider whether
   the separation works need any more activity at all.
+- **Artemis Lounge music.** Giles would like two quiet discoveries
+  on each of his sites. Vaporum already has the koi under the lilies.
+  For the other, try John Dowland’s *Flow my tears* as gloriously
+  cheesy 1970s instrumental muzak. Make our own arrangement from a
+  period score. Let it come softly through the lounge ceiling speakers,
+  just audible on the last few stairs. Compare with and without it
+  while friends are talking in the pit.
 - A robot as a bot could test future avatar support. Keep the bot
   separate from the site. Other possibilities include sitting,
-  changing facilities, quiet lounge music and date-dependent sunlight
+  changing facilities and date-dependent sunlight
   and Earth phase. The [telescope](#artemis-lounge--first-walkable-study)
   is already in place. The Sun is fixed.
 
@@ -731,6 +738,22 @@ so the train remains visible as it enters the tunnel.
 Keep the route colours and names in step with `src/30-tickets.js`,
 `src/31-railway.js` and the [city plan](plan/city.html#base/rail).
 
+### City services and the local paper
+
+The guide hangs over the entrance to Platform 02. Look for an
+open book for Mare Central, a sprig for South Ridge, a lander for
+Shuttle Apron and a cog for East Works. Teal and vermilion match the
+railway map. The same marks follow the destinations on the indicators
+in Arrivals and the gallery. The monochrome enquiries terminal
+keeps its text display. All three still use the same timetable.
+
+At `?survey=localpaper` compare the guide with the indicator in
+Arrivals (`&stop=board`). The last three stops hold a page of
+[the Post](#news-and-coffee) for reading. Try `&stop=library` for the
+late shift, `&stop=mint` for the fitters' winter garden and
+`&stop=nursery` for the original South Ridge announcement.
+The unclaimed cuttings at `?survey=cuttings` are still waiting.
+
 ### First timetable
 
 The same ten minutes repeat from each ten-minute mark UTC. The
@@ -1288,8 +1311,9 @@ the walkway. Compare `?survey=shoppers` from the gate with
 `?survey=shopfronts` from the promenade.
 
 At `?survey=news` the local paper comes on a cartridge. The big colour
-tube at `?survey=post` shows each of three pages for 24 seconds by
-the device clock. Reduced motion keeps the garden page in view.
+tube at `?survey=post` shows each of five pages for 24 seconds by
+the device clock. Reduced motion keeps the marmalade page in view
+unless a reader selects a story in the [solo review](#city-services-and-the-local-paper).
 The newsagent is trying out the first tourist postcards by the east
 window as described in the [brief](VAPORUM-BRIEF.md#arrivals).
 Their designs come from the twelve magazine covers. Compare
@@ -1801,6 +1825,7 @@ leaves the carousel. Use the ordinary address for a shared visit.
 | [Shops](#ticket-office) `?survey=shopfronts` | Travel tickets, coffee, news and the model kits |
 | [Station](#platform-02) `?survey=platform` | Indicator, cutaway and docking sleeves |
 | [City services](#city-services-map) `?survey=citymap` | Railway map above the orange seats. Add `&stop=southbound` for the nursery notice |
+| [Signs and news](#city-services-and-the-local-paper) `?survey=localpaper` | Station guide, departures and three district stories |
 | [Goods in](#goods-in) `?survey=freight` | From the road to the parcel counter |
 | [Water gallery](#water-reclamation-gallery) `?survey=circuit` | Treatment plant and flow instruments |
 | [Garden](#the-glasshouse--scale-study) `?survey=collection` | The path round the tree, the pool and the two quiet tables |
@@ -1855,7 +1880,8 @@ and lighting on the phone itself before committing to the technique.
 
 Giles checked the view across the wider crater from the west plain
 (`?survey=west`) on his phone. Motion stayed smooth even as a train
-passed.
+passed. He repeated the check on 2 January 2027 with all three
+skylines and the railway map in place and found it very smooth.
 
 At 900 × 580 with the UI hidden and the camera at (0, 1.68, 6)
 facing north, the courtyard drew 324 triangles in 20 calls. Study

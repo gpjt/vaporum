@@ -3,10 +3,10 @@
 // Offsets are UTC seconds from each ten-minute mark. +z runs south.
 const railPeriod=600,railStop=6,railDwell=30;
 const localServices=[
-  {at:0,dir:-1,name:'MARE CENTRAL'},
-  {at:120,dir:1,name:'SOUTH RIDGE'},
-  {at:300,dir:-1,name:'SHUTTLE APRON'},
-  {at:420,dir:1,name:'EAST WORKS'}
+  {at:0,dir:-1,name:'MARE CENTRAL',mark:'book',for:'Library & market'},
+  {at:120,dir:1,name:'SOUTH RIDGE',mark:'leaf',for:'Winter gardens'},
+  {at:300,dir:-1,name:'SHUTTLE APRON',mark:'lander',for:'Ferry terminal'},
+  {at:420,dir:1,name:'EAST WORKS',mark:'cog',for:'Foundry & assembly'}
 ];
 const gasService={at:495,dir:-1,name:'GAS FREIGHT'};
 const railTraffic=[...localServices,gasService];
@@ -37,10 +37,11 @@ function railHM(seconds){
 }
 function departures(now){
   const base=now-now%railPeriod;
-  return localServices.map(({at,name})=>{
+  return localServices.map(service=>{
+    const {at,name}=service;
     const time=base+at+(base+at<=now?railPeriod:0),left=time-now;
     const status=left<=4?'CLOSING':left<=27?'BOARD':left<=30?'DOCKING':left<=52?'DUE':'ON TIME';
-    return {time,name,status};
+    return {time,name,status,service};
   }).sort((a,b)=>a.time-b.time);
 }
 
@@ -63,7 +64,9 @@ function paintDepartures(now,rows){
     const y=82+i*65;
     c.fillStyle=i?'#202c3c':'#16434a';c.fillRect(28,y,968,59);
     c.font='bold 38px monospace';c.fillStyle=i?'#fff5ce':'#a7f5de';
-    c.fillText(railHM(row.time),45,y+43);c.fillText(row.name,218,y+43);
+    c.fillText(railHM(row.time),45,y+43);
+    railBadge(c,row.service,217,y+29,49);
+    c.fillText(row.name,261,y+43);
     c.fillStyle='#d5cec2';c.font='30px monospace';c.fillText('02',667,y+41);
     c.fillStyle=row.status==='ON TIME'?'#ffedcd':'#ffb839';
     c.font='bold 35px monospace';c.fillText(row.status,784,y+42);

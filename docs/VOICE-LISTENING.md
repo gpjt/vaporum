@@ -10,6 +10,13 @@ confirmed that the revised airlock worked as intended. The optional
 unfiltered comparison was unnecessary. The boxes below are for repeat
 checks. For the airlock alone, use the setup and [step 4](#4--walk-both-thresholds).
 
+**2 January 2027 · Live Tuning checks passed.** Giles confirmed all
+three checks for the core update in `61fffb3`. The plain sound menu
+showed only the mix controls. After joining, opening `?sound=tune`
+showed **Tuning** expanded with **Reset tuning** and **Copy settings
+as JSON**. Reloading after moving the reverb slider restored the
+site's value of 0.1. The approved mix was unchanged.
+
 The [approved mix and door rules](DESIGN.md#visitor-voice-trial)
 are in [the sound code](../src/85-sound.js). At reset, the two main
 sliders both show 100%. The exported defaults are 100 for station

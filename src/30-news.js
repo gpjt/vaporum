@@ -121,13 +121,16 @@ function newsIllustrations(){
 
 // A domestic news service on a big colour tube. Keep all pages on
 // one texture, changing the crop at the same instant for everyone.
+let postPreview=null;
 function newsTube(){
   const pages=[
     ['GARDEN','First marmalade on sale',['The garden has sent its first','oranges to the station kitchen.','Try a jar at the coffee counter.']],
     ['SPORT','Tycho win by two runs',['A six into the gallery almost','saved the day for Vaporum.','The return match is on Sunday.']],
-    ['TRANSPORT','Extra stop for gardeners',['The first South Ridge local','will call at the new nursery','each morning from Monday.']]
+    ['TRANSPORT','Extra stop for gardeners',['The first South Ridge local','will call at the new nursery','each morning from Monday.']],
+    ['MARE CENTRAL','Late turn at the library',['The library will stay open','until midnight at the request','of the East Works late shift.']],
+    ['EAST WORKS','“We only planted one”',['Mint from a single cutting','has taken over a second bed','in the fitters’ winter garden.']]
   ];
-  const map=sheet(768,432*3,c=>{
+  const map=sheet(768,432*pages.length,c=>{
     for(const [i,[section,headline,lines]] of pages.entries()){
       c.save();c.translate(0,i*432);
       c.fillStyle='#102239';c.fillRect(0,0,768,432);
@@ -144,10 +147,11 @@ function newsTube(){
       c.restore();
     }
   });
-  map.repeat.y=1/3;
-  const show=t=>{map.offset.y=(2-Math.floor(t/24)%3)/3};
+  map.repeat.y=1/pages.length;
+  const show=i=>{map.offset.y=(pages.length-1-i)/pages.length};
   show(0);
-  if(!REDUCED)animated.push(t=>show(TEST?t:Date.now()/1000));
+  // In the solo review the reader can linger on an individual page.
+  animated.push(t=>show(postPreview??(REDUCED?0:Math.floor((TEST?t:Date.now()/1000)/24)%pages.length)));
   return map;
 }
 

@@ -195,7 +195,15 @@ function openSurvey(){
     ['cuttings','Awaiting collection',-18.15,18.97,90,-3]
   ];
   const shops=shopViews.some(([name])=>name===surveyName);
-  const views=inspectionTour?inspectionViews.map(([key,title,,...at])=>[key,title,...at]):
+  const paperPages={library:3,mint:4,nursery:2};
+  const tube=[-13.27,portrait?22.6:23.36,180,portrait?6:11];
+  const views=surveyName==='localpaper'?[
+    ['localpaper','Which train?',portrait?-14.2:-16.18,7,90,portrait?14:26],
+    ['board','From Arrivals',-14.52,portrait?21.7:17.65,0,portrait?6:12],
+    ['library','Mare Central',...tube],
+    ['mint','East Works',...tube],
+    ['nursery','South Ridge',...tube]
+  ]:inspectionTour?inspectionViews.map(([key,title,,...at])=>[key,title,...at]):
     seismicTour?seismicViews.map(([key,title,,...at])=>[key,title,...at,0]):
     freightViews.some(([key])=>key===surveyName)?freightViews:
     dockViews.some(([name])=>name===surveyName)?dockViews:
@@ -383,6 +391,11 @@ function openSurvey(){
     i=(i+views.length+delta)%views.length;
     const [key,name,...at]=views[i];
     camera.zoom=key==='nearer'?3:key==='harvest' && closeHarvest?2:1;
+    if(surveyName==='localpaper'){
+      postPreview=paperPages[key]??null;
+      // Leave both ends of the indicator in frame on a folded-out phone.
+      camera.zoom=Math.min(1,camera.aspect/(portrait?.49:1.55));
+    }
     if(surveyName==='citymap'){
       if(portrait)camera.zoom=Math.min(1,camera.aspect*2)*(key==='waiting'?.74:1);
       else if(key==='citymap')camera.zoom=Math.min(1,camera.aspect/1.35);

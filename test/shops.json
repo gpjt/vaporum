@@ -1,8 +1,8 @@
 {
   "w":900,"h":540,"cfg":{"manual":true,"server":null},
   "eval":[
-    "window.edition=t=>{__dbg.view({pos:[-13.27,5.68,22.64],look:[-13.27,5.81,24.5],t});return Math.round(__dbg.scene.getObjectByName('Vaporum Post').material.map.offset.y*3)};void 0",
-    {"js":"[0,23.99,24,48,72].map(edition)","expect":[2,2,1,0,2]},
+    "window.edition=t=>{__dbg.view({pos:[-13.27,5.68,22.64],look:[-13.27,5.81,24.5],t});const map=__dbg.scene.getObjectByName('Vaporum Post').material.map;return Math.round((1-map.offset.y)/map.repeat.y)};void 0",
+    {"js":"[0,23.99,24,48,72,96,119.99,120].map(edition)","expect":[1,1,2,3,4,5,5,1]},
     {"js":"__dbg.scene.getObjectByName('News covers').geometry.index.count/6","expect":24},
     {"js":"__dbg.walk([-10.06,23.65],[-14.18,23.65]).reached","expect":true},
     {"js":"__dbg.walk([-1.65,23.65],[-10.06,23.65]).reached","expect":true},
