@@ -317,6 +317,7 @@ function show(){
   $('stat').textContent=info;
   $('story').textContent=description;
   $('caption').textContent=caption;
+  $('ridge').hidden=current.id!=='south';
 }
 window.addEventListener('hashchange',show);
 show();

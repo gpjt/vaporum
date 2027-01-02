@@ -181,10 +181,48 @@ async function check(browser,width,height,isMobile) {
   await use('[data-layer=city]');
   await selected('base','city');
   assert.equal(await page.locator('#windows path').count(),0);
+  assert(await page.locator('#ridge').isHidden());
+  await use('#pin-south rect:last-of-type');
+  await selected('south','city');
+  await use('#ridge');
+  const stationStop=async i=>{
+    await page.waitForSelector('#pins [data-index="'+i+'"][aria-pressed=true]');
+    assert.equal(await page.locator('#pins .pin:visible').count(),i<6?6:3);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      !document.querySelector('#map').innerHTML.includes('NaN')));
+  };
+  await stationStop(0);
+  for(let i=1;i<6;i++){
+    await use('#pins [data-index="'+i+'"] circle:last-of-type');
+    await stationStop(i);
+  }
+  await use('#route');
+  assert(await page.locator('#trail').isVisible());
+  const upperRoute=await page.locator('#trail').innerHTML();
+  await use('[data-floor=rail]');
+  await stationStop(6);
+  assert(await page.locator('#trail').isVisible());
+  assert.notEqual(await page.locator('#trail').innerHTML(),upperRoute);
+  await use('#prev');
+  await stationStop(5);
+  await use('#next');
+  await stationStop(6);
+  await use('#pins [data-index="7"] circle:last-of-type');
+  await stationStop(7);
+  assert.equal(new URL(page.url()).hash,'#sleeves');
+  await page.reload();
+  await stationStop(7);
+  assert(await page.locator('#trail').isHidden());
+  await use('#key [data-index="8"]');
+  await stationStop(8);
+  await use('[data-floor=square]');
+  await stationStop(0);
+  await use('footer a');
+  await selected('south','city');
   await use('footer a');
   await page.waitForSelector('[data-view=district][aria-pressed=true]');
   assert.deepEqual(errors,[]);
-  console.log(width+' px · '+(callouts+10)+' callouts, planting, garden clearances, both sizes, overlays, links, plan B and city passed');
+  console.log(width+' px · '+(callouts+19)+' callouts, planting, garden clearances, both sizes, overlays, links, plan B, city and South Ridge passed');
   await page.close();
 }
 

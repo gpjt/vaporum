@@ -29,7 +29,8 @@ Platform 02 ties the three districts to the local railway. Giles
 approved the [station guide and local paper](#city-services-and-the-local-paper)
 and confirmed the [West plain phone check](#reviewing-changes) was smooth.
 
-1. Plan a small walkable station square at [South Ridge](plan/city.html#south).
+1. Review the [South Ridge station square](#south-ridge-station-square)
+   before building the first walk.
    Consider a temporary Places link for testing it before trains
    carry passengers. Check walking bounds and keep the intervening
    terrain out of reach. Keep enough bare Moon in view from Artemis
@@ -230,6 +231,57 @@ when adjusting the terrain. Check the drawing and the carousel URLs with
 node test/plan.cjs
 npm run test:survey
 ```
+
+### South Ridge station square
+
+**First proposal.** Open [the square](plan/ridge.html#clock) or
+[the platform](plan/ridge.html#train) from the [city plan](plan/city.html#south).
+Switch on **Walk home** and change floors to follow the route from
+either carriage to the west courts. The nine stops and the section
+are a drawing only. South Ridge is still scenery in the walk.
+
+Try just the square first. The existing round shell is 48 m across.
+Put the deck 6 m above the local dust (+14.5 m from the crater floor)
+with 4 m clear between the two covered streets. Start at the top of
+the stairs. The clock hangs 6½ m north of the crossing. Friends waiting
+under it can see both doors. Leave the street doors shut with a glimpse
+of the way home beyond the glass. Check how the sloping streets meet
+the deck and how the proposed low north and south windows look from
+Artemis. Keep the red band and the high ring of windows.
+
+Try the [estate agent’s window](plan/ridge.html#homes) on the west side
+and the school’s drawings on the east. Seats beneath the nursery’s
+three lemon trees are about 18 m from the clock, beyond the current
+12 m voice range. The school and nursery themselves are still on paper.
+
+Reserve room below for the two-car local on the north–south line.
+The enclosed platform would sit east of the track, 1.2 m above the
+dust, with two pressure sleeves 8 m apart. Two flights of sixteen
+150 mm steps and a lift would bridge the 4.8 m to the square.
+Agree boarding and lift behaviour separately before building either.
+
+### South Ridge residential courts
+
+**For a later walk.** Station Square is the hub. Open the covered
+streets east and west so people can walk from the station into the
+residential courts. Giles wants the feel of a new suburb. You’re
+welcome to walk through, though unless you live here or know someone
+who does, you’ll probably be on your way again quite soon. A few
+pushchairs parked by the lift and a row of identical front doors
+beginning to acquire quite different plants would suit the
+[young families moving in](VAPORUM-BRIEF.md#ten-years-of-growth).
+
+Try a few **open houses**. A visitor should be able to find one easily
+and feel sure they’ve been invited in. One idea is to mark a few cards
+in the [estate agent’s window](plan/ridge.html#homes) with an **OPEN
+HOUSE** sign, a court name, a flat number and simple directions.
+Repeat the sign at the entrance to the court and by the open door,
+where it might say “Come in and have a look round”. Leave the other
+homes closed.
+
+Start with the two-bedroom flat from the advert. Can you stand at
+the window and see Earth? At that elevation the top-floor flats
+might have a very good reason for a sloping roof window.
 
 ## Interstice follow-up
 
